@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pocket3D — Verifiable Local Code-to-3D Studio (CP412704 AI Workshop II)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/styles.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "./vendor/three/build/three.module.js",
+        "three/addons/": "./vendor/three/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <!-- TOPBAR (Single vertical centre line — Gridlines aligned) -->
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="#overview" class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round">
+            <path d="M12 2L21 7v10l-9 5-9-5V7l9-5z"/>
+            <path d="M12 22V12"/>
+            <path d="M21 7l-9 5-9-5"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">POCKET3D</span>
+          <span class="brand-sub">CP412704 · KKU 2026s2</span>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary sections">
+        <a href="#overview" data-i18n="nav_overview">Overview</a>
+        <a href="#statechart" data-i18n="nav_statechart">Statechart</a>
+        <a href="#studio" data-i18n="nav_studio">3D Studio</a>
+        <a href="#experiments" data-i18n="nav_experiments">Experiments</a>
+        <a href="#failures" data-i18n="nav_failures">Failure Log</a>
+      </nav>
+
+      <div class="topbar-actions">
+        <div class="lang-toggle" role="group" aria-label="Language switch">
+          <button class="lang-btn active" data-lang="en">EN</button>
+          <button class="lang-btn" data-lang="th">ไทย</button>
+        </div>
+        <button class="btn btn-sm btn-hide-sm" onclick="window.print()" data-i18n="btn_report">Print View</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ============================================================
+         HERO & KEY RESEARCH LEDGER
+         ============================================================ -->
+    <section id="overview" class="hero">
+      <div class="container">
+        <div class="hero-grid">
+          <div>
+            <div class="paper-meta">
+              <span>CP412704 · AI Workshop II</span>
+              <span class="paper-meta-dot" aria-hidden="true"></span>
+              <span>College of Computing, KKU</span>
+              <span class="paper-meta-dot" aria-hidden="true"></span>
+              <span>Advisor: Dr. Teerapong Panboonyuen</span>
+            </div>
+
+            <h1 class="hero-title">
+              <span data-i18n="hero_title_pre">Verifiable Code-to-3D on </span><em data-i18n="hero_title_em">Apple Silicon</em>
+            </h1>
+
+            <p class="hero-subtitle" data-i18n="hero_subtitle">
+              A single 2.80 GiB 4-bit MLX vision-language model (WePM-1.0-2B) trained through fair 4-way LoRA ablations and on-policy GRPO-RLVR, then closed locally with 3D Asset RAG, deterministic sand3d verification, and a native Visual-Semantic Critic.
+            </p>
+
+            <div class="hero-actions">
+              <a href="#studio" class="btn btn-primary">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 2L21 7v10l-9 5-9-5V7l9-5z"/><path d="M12 22V12"/></svg>
+                <span data-i18n="cta_studio">Inspect 3D Comparator</span>
+              </a>
+              <a href="#statechart" class="btn">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="7" height="6" rx="1.5"/><rect x="14" y="14" width="7" height="6" rx="1.5"/><path d="M10 7h4a3 3 0 0 1 3 3v4"/></svg>
+                <span data-i18n="cta_statechart">Step Through Statechart</span>
+              </a>
+            </div>
+
+            <div class="hero-specs">
+              <span><strong>Local:</strong> MacBook Air M4 · 16 GB · MLX 4-bit</span>
+              <span><strong>Cloud:</strong> Colab Pro L4 · 18.51 / 591.40 units</span>
+              <span><strong>Engine:</strong> sand3d 1.7.0 + Blender bpy 5.2</span>
+            </div>
+          </div>
+
+          <div class="hero-evolution-card">
+            <div class="card-head">
+              <h2 class="card-title" data-i18n="hero_card_title">Matched SimReady-10 Progression (0% -> 80%)</h2>
+              <span class="tag tag-emerald">100% Verified</span>
+            </div>
+            <div id="hero-spark"></div>
+          </div>
+        </div>
+
+        <!-- Barless Typographic KPI Ledger -->
+        <div class="kpi-ledger" role="region" aria-label="Headline research metrics">
+          <div class="kpi-cell">
+            <div class="kpi-label" data-i18n="kpi1_label">Local M4 Closed-Loop Pass</div>
+            <div class="kpi-value tabular"><span class="accent">80.0%</span></div>
+            <div class="kpi-delta" data-i18n="kpi1_delta">8/10 executable .glb (0% Untuned Base)</div>
+          </div>
+          <div class="kpi-cell">
+            <div class="kpi-label" data-i18n="kpi2_label">GRPO-RLVR Lift Over SFT</div>
+            <div class="kpi-value tabular">2.5&times;</div>
+            <div class="kpi-delta" data-i18n="kpi2_delta">20% -> 50% SimReady-10 (+75.8% reward)</div>
+          </div>
+          <div class="kpi-cell">
+            <div class="kpi-label" data-i18n="kpi3_label">Local 3D Asset RAG (256-d)</div>
+            <div class="kpi-value tabular">85.3%</div>
+            <div class="kpi-delta" data-i18n="kpi3_delta">Text->3D R@5 · 8x smaller than 2048-d</div>
+          </div>
+          <div class="kpi-cell">
+            <div class="kpi-label" data-i18n="kpi4_label">Peak Apple Silicon Metal RAM</div>
+            <div class="kpi-value tabular">2.80 <span style="font-size:16px;color:var(--ink-muted)">GiB</span></div>
+            <div class="kpi-delta" data-i18n="kpi4_delta">1 model, all 3 modes (G/E/J) · 100% offline</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         01 / INTERACTIVE ARCHITECTURAL STATECHART (Tinycharts Craft)
+         ============================================================ -->
+    <section id="statechart" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="section-kicker" data-i18n="sc_kicker">01 / Executable Finite-State Machine</div>
+            <h2 class="section-title" data-i18n="sc_title">Closed-Loop Architecture Statechart</h2>
+            <p class="section-lead" data-i18n="sc_lead">
+              Driven by real Phase 4 benchmark traces rather than a scripted loop. Select a real SimReady-10 asset and step through how Mode E (RAG), Mode G (GRPO policy), sand3d/Blender, and Mode J (Visual Critic) interact.
+            </p>
+          </div>
+        </div>
+
+        <div class="statechart-toolbar">
+          <div id="sc-scenarios" class="scenario-pills"></div>
+          <div class="fsm-controls">
+            <button id="sc-prev" class="btn btn-sm" data-i18n="sc_prev">Prev</button>
+            <button id="sc-play" class="btn btn-sm btn-primary" data-i18n="sc_play">Play Trace</button>
+            <button id="sc-next" class="btn btn-sm" data-i18n="sc_next">Next</button>
+            <button id="sc-reset" class="btn btn-sm" data-i18n="sc_reset">Reset</button>
+            <span id="sc-counter" class="step-counter tabular">Step 1 / 1</span>
+          </div>
+        </div>
+
+        <div class="statechart-shell">
+          <div class="drafting-board">
+            <svg id="sc-svg" class="statechart-svg" viewBox="0 0 650 426" role="img" aria-label="Interactive Pocket3D Closed-Loop Statechart"></svg>
+            <div class="board-caption">
+              <span data-i18n="sc_hint">Click any drafted state node or use Step controls to inspect live JSON telemetry.</span>
+              <span>FSM Source: phase4_closed_loop_results.json</span>
+            </div>
+          </div>
+
+          <aside class="state-inspector" aria-live="polite">
+            <div class="inspector-phase-row">
+              <span id="sc-badge" class="tag tag-teal">Stage 0</span>
+              <span class="mono" style="font-size:11px;color:var(--ink-muted)">LIVE TRACE INSPECTOR</span>
+            </div>
+            <h3 id="sc-step-title" class="inspector-title">Loading trace...</h3>
+            <p id="sc-step-desc" class="inspector-desc"></p>
+
+            <div id="sc-stats" class="inspector-metrics"></div>
+
+            <div class="inspector-preview-row">
+              <img id="sc-thumb" class="inspector-thumb" alt="Stage visual preview" />
+              <div>
+                <div id="sc-thumb-label" class="mono" style="font-size:11px;font-weight:700;color:var(--ink-primary);margin-bottom:4px">Preview</div>
+                <div style="font-size:12px;color:var(--ink-muted)">Click thumbnail to open high-resolution inspection sheet.</div>
+              </div>
+            </div>
+
+            <pre id="sc-code" class="code-box"></pre>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         02 / SIDE-BY-SIDE THREE.JS 3D COMPARATOR
+         ============================================================ -->
+    <section id="studio" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="section-kicker" data-i18n="s3d_kicker">02 / Live WebGL PBR Inspection</div>
+            <h2 class="section-title" data-i18n="s3d_title">Side-by-Side 3D Model Comparator</h2>
+            <p class="section-lead" data-i18n="s3d_lead">
+              Orbit real compiled .glb meshes across Ground Truth, Phase 2 LoRA, Phase 3 SFT/GRPO, and Phase 4 Local Closed-Loop. Inspect how geometry-only RLVR induced single-loft proxy gaming — and how Visual Critic caught it.
+            </p>
+          </div>
+        </div>
+
+        <div id="asset-strip" class="asset-strip" role="tablist" aria-label="Select 3D Asset"></div>
+
+        <div class="studio-toolbar">
+          <div class="toolbar-group">
+            <button id="btn-sync" class="toggle-chip active" data-i18n="s3d_sync">Sync Cameras</button>
+            <button class="toggle-chip active" data-mat-mode="pbr" data-i18n="s3d_pbr">Studio PBR</button>
+            <button class="toggle-chip" data-mat-mode="clay" data-i18n="s3d_clay">Clay Audit</button>
+            <button class="toggle-chip" data-mat-mode="wire" data-i18n="s3d_wire">Wireframe</button>
+          </div>
+          <div class="toolbar-group">
+            <button id="btn-spin" class="toggle-chip active" data-i18n="s3d_spin">Auto-Spin</button>
+            <button id="btn-reset-cam" class="toggle-chip" data-i18n="s3d_reset">Reset View</button>
+            <button id="btn-toggle-code" class="toggle-chip" data-i18n="s3d_code">Toggle sand3d Code</button>
+          </div>
+        </div>
+
+        <div class="compare-grid">
+          <!-- Left Viewport -->
+          <div class="viewport-pane">
+            <div class="pane-header">
+              <select id="select-left" class="variant-select" aria-label="Left 3D model variant"></select>
+              <span id="badge-left" class="tag tag-neutral">Left</span>
+            </div>
+            <div id="stage-left" class="canvas-stage">
+              <div id="status-left" class="canvas-overlay-status">Initializing WebGL...</div>
+              <div class="canvas-corner-hint">Drag to orbit · Scroll to zoom</div>
+            </div>
+            <div class="pane-telemetry">
+              <div id="tel-left" class="telemetry-row"></div>
+              <p id="note-left" class="pane-note"></p>
+              <div class="pane-footer-actions">
+                <button id="sheet-left" class="btn btn-sm" data-i18n="s3d_4view">4-View Sheet</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Viewport -->
+          <div class="viewport-pane">
+            <div class="pane-header">
+              <select id="select-right" class="variant-select" aria-label="Right 3D model variant"></select>
+              <span id="badge-right" class="tag tag-emerald">Right</span>
+            </div>
+            <div id="stage-right" class="canvas-stage">
+              <div id="status-right" class="canvas-overlay-status">Initializing WebGL...</div>
+              <div class="canvas-corner-hint">Synced camera · RoomEnvironment PBR</div>
+            </div>
+            <div class="pane-telemetry">
+              <div id="tel-right" class="telemetry-row"></div>
+              <p id="note-right" class="pane-note"></p>
+              <div class="pane-footer-actions">
+                <button id="sheet-right" class="btn btn-sm" data-i18n="s3d_4view">4-View Sheet</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Collapsible Generated Code Comparison Drawer -->
+        <div id="code-drawer" class="code-drawer">
+          <div class="card card-tight">
+            <div class="card-head"><h3 class="card-title">Left Model · sand3d Source</h3></div>
+            <pre id="code-left" class="code-box" style="max-height:240px"></pre>
+          </div>
+          <div class="card card-tight">
+            <div class="card-head"><h3 class="card-title">Right Model · sand3d Source</h3></div>
+            <pre id="code-right" class="code-box" style="max-height:240px"></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         03 / INTERACTIVE EXPERIMENTS & ABLATIONS LEDGER
+         ============================================================ -->
+    <section id="experiments" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="section-kicker" data-i18n="exp_kicker">03 / Quantitative Evidence Ledger</div>
+            <h2 class="section-title" data-i18n="exp_title">Experiments, Ablations &amp; Training Dynamics</h2>
+            <p class="section-lead" data-i18n="exp_lead">
+              Every metric below is parsed live from results/metrics.json and full Phase 1–4 logs under controlled seeds, matched splits, and transparent compute accounting (18.51 / 591.40 Colab Pro units).
+            </p>
+          </div>
+        </div>
+
+        <div class="tab-strip" role="tablist">
+          <button class="tab-btn active" data-tab="panel-p4" data-i18n="tab_p4">4-Phase &amp; M4 Closed-Loop</button>
+          <button class="tab-btn" data-tab="panel-p2" data-i18n="tab_p2">Phase 2: LoRA Ablations</button>
+          <button class="tab-btn" data-tab="panel-p3" data-i18n="tab_p3">Phase 3: GRPO-RLVR &amp; 3-Mode Audit</button>
+          <button class="tab-btn" data-tab="panel-p1" data-i18n="tab_p1">Phase 1: RAG &amp; All Figures</button>
+        </div>
+
+        <!-- TAB 1: Phase 4 & 4-Phase Mastery -->
+        <div id="panel-p4" class="tab-panel active">
+          <div class="chart-grid-2">
+            <div class="card">
+              <div class="card-head">
+                <h3 class="card-title">Matched SimReady-10 Progression</h3>
+                <div id="prog-metric-switch" class="toolbar-group">
+                  <button class="toggle-chip active" data-metric="glb">GLB %</button>
+                  <button class="toggle-chip" data-metric="reward">Reward</button>
+                  <button class="toggle-chip" data-metric="syntax">Syntax %</button>
+                  <button class="toggle-chip" data-metric="vram_gib">RAM</button>
+                </div>
+              </div>
+              <div class="chart-box">
+                <div id="chart-progression"></div>
+                <div id="tip-progression" class="chart-tooltip"></div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-head">
+                <h3 class="card-title">Local M4 Self-Correction (Pass 1 &rarr; Best)</h3>
+                <span class="tag tag-teal">7/10 Improved</span>
+              </div>
+              <div class="chart-box">
+                <div id="chart-dumbbell"></div>
+                <div id="tip-dumbbell" class="chart-tooltip"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table class="ledger-table">
+              <thead>
+                <tr>
+                  <th>SimReady-10 Asset</th>
+                  <th>Outcome</th>
+                  <th class="num">Composite (P1 &rarr; Best)</th>
+                  <th class="num">Meshes / Faces</th>
+                  <th class="num">256-d Vis Sim</th>
+                  <th class="num">JEV P(Acc)</th>
+                  <th>Winning Strategy</th>
+                </tr>
+              </thead>
+              <tbody id="tbl-p4-body"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- TAB 2: Phase 2 LoRA Family Ablations -->
+        <div id="panel-p2" class="tab-panel">
+          <div class="chart-grid-2">
+            <div class="card">
+              <div class="card-head">
+                <h3 class="card-title">Fair 4-Way SFT Loss Curves (150 Steps · Colab L4)</h3>
+                <span class="tag tag-emerald">rsLoRA: 0.4485</span>
+              </div>
+              <div class="chart-box">
+                <div id="chart-p2-loss"></div>
+                <div id="tip-p2-loss" class="chart-tooltip"></div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-head">
+                <h3 class="card-title">Key Ablation Takeaways (11.58 Colab Units)</h3>
+                <span class="tag tag-neutral">r=16, alpha=32</span>
+              </div>
+              <ul style="margin:0;padding-left:18px;color:var(--ink-secondary);display:grid;gap:10px;font-size:13.8px">
+                <li><strong>rsLoRA (&alpha;/&radic;r = 8.0) won optimization at every single step:</strong> dropped loss <code>1.2072 &rarr; 0.4485</code> in the shortest time (<code>11.3m</code>) and merged cleanly (<code>186/186</code> layers) onto Apple Silicon MLX.</li>
+                <li><strong>QLoRA (4-bit NF4) saved 30.6% VRAM (5.26 vs 7.58 GiB):</strong> matched BF16 LoRA loss (<code>0.5279</code>) while achieving the highest Phase 2 SimReady-10 syntax pass (<code>60%</code>).</li>
+                <li><strong>LoRA (Greedy) built our first verified .glb:</strong> <code>spatula_h01</code> compiled with <code>2</code> meshes and <code>R=0.995</code>.</li>
+                <li><strong>DoRA BF16 failed honestly:</strong> all <code>1,200/1,200</code> micro-batches returned <code>NaN</code> loss (<code>opt_steps=0</code>) and unmerged eval ran 5&times; slower (<code>173s/item</code>).</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table class="ledger-table">
+              <thead>
+                <tr>
+                  <th>Adapter Variant (186 Linear Layers)</th>
+                  <th class="num">Peak VRAM</th>
+                  <th class="num">Train Time</th>
+                  <th class="num">Final Loss</th>
+                  <th class="num">Sim10 Syntax</th>
+                  <th class="num">Sim10 GLB</th>
+                  <th class="num">Mean Gen</th>
+                </tr>
+              </thead>
+              <tbody id="tbl-p2-body"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- TAB 3: Phase 3 GRPO-RLVR & 3-Mode Retention -->
+        <div id="panel-p3" class="tab-panel">
+          <div class="chart-grid-2">
+            <div class="card">
+              <div class="card-head">
+                <h3 class="card-title">On-Policy GRPO-RLVR Curve (50 Steps &times; G=4)</h3>
+                <span class="tag tag-teal">&beta;_KL = 0.04 · 6.93 Units</span>
+              </div>
+              <div class="chart-box">
+                <div id="chart-p3-grpo"></div>
+                <div id="tip-p3-grpo" class="chart-tooltip"></div>
+              </div>
+              <div class="mono" style="font-size:11px;color:var(--ink-muted);margin-top:8px">
+                Solid Teal = MA10 Reward (0.25 &rarr; 0.88) · Dashed Blue = Schulman k3 KL (0.11–0.27) · Amber Dots = 6 Zero-Var Skipped Steps
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-head">
+                <h3 class="card-title">3-Mode Retention Audit (GRPO-2B-MLX)</h3>
+                <span class="tag tag-emerald">Zero Forgetting</span>
+              </div>
+              <p style="font-size:13.2px;color:var(--ink-secondary);margin:0 0 12px">
+                After merging 186 GRPO-RLVR LLM layers, <strong>WePM Mode E (256-d)</strong> and <strong>Mode J (JEV Decision Head)</strong> remained fully intact — catching Phase 3's single-loft proxy gaming automatically:
+              </p>
+              <div class="table-wrap" style="border-radius:8px">
+                <table class="ledger-table">
+                  <thead>
+                    <tr>
+                      <th>Audited Render</th>
+                      <th class="num">Sim (GRPO)</th>
+                      <th class="num">Sim (Base)</th>
+                      <th class="num">P(Acc)</th>
+                      <th class="num">P(Proxy)</th>
+                      <th>Verdict</th>
+                    </tr>
+                  </thead>
+                  <tbody id="tbl-retention-body"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 4: Phase 1 RAG & All High-Res Publication Figures -->
+        <div id="panel-p1" class="tab-panel">
+          <div class="card card-tight">
+            <div class="card-head" style="margin-bottom:6px">
+              <h3 class="card-title">Phase 1 Local Foundation (WePM-1.0-2B MLX 4-bit · 2.55 GiB Peak Metal RAM)</h3>
+              <span class="tag tag-teal">256-d MRL == 2048-d Full</span>
+            </div>
+            <p style="margin:0;font-size:13.5px;color:var(--ink-secondary)">
+              Verified Generation (<code>5.42s</code>), Embedding (<code>1.08s/img</code>), and Decision JEV (<code>1.12s</code>) natively on Apple Silicon. Local 3D Asset RAG over <code>120</code> assets / <code>22</code> families achieved <strong>85.3% Text&rarr;3D Recall@5</strong> and <strong>67.7% Image&rarr;3D Recall@5</strong> with zero accuracy drop at 256-d (8&times; smaller storage). Click any generated publication figure below to zoom:
+            </p>
+          </div>
+          <div id="figures-grid" class="figures-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         04 / HONEST FAILURE LEDGER
+         ============================================================ -->
+    <section id="failures" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="section-kicker" data-i18n="fail_kicker">04 / Scientific Transparency</div>
+            <h2 class="section-title" data-i18n="fail_title">Honest Failure Log — Every Failed Run Is a Result</h2>
+            <p class="section-lead" data-i18n="fail_lead">
+              Following Dr. Teerapong's workshop rule, every engineering bug, BF16 divergence, decoding trap, and subtle RL proxy-gaming discovery is preserved with its root cause and verified resolution.
+            </p>
+          </div>
+        </div>
+        <div id="failure-grid" class="failure-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div>
+        <strong style="color:var(--ink-primary)">Pocket3D — CP412704 Artificial Intelligence Workshop II</strong>
+        <p style="margin:6px 0 0">
+          College of Computing, Khon Kaen University · Semester 2, 2026 · Instructor: Dr. Teerapong Panboonyuen (P'Kao).<br />
+          Built 100% locally on MacBook Air M4 (16 GB) + Google Colab Pro L4 (<code>18.51 / 591.40</code> compute units total). Offline-ready Three.js ESM + data-driven SVG showcase.
+        </p>
+      </div>
+      <div>
+        <div class="mono" style="font-size:11px;text-transform:uppercase;margin-bottom:6px;color:var(--ink-primary)" data-i18n="footer_repro">Local M4 Reproduction (Zero Cloud)</div>
+        <pre class="code-box" style="max-height:110px">python3 web/serve.py --port 8765
+# Run Local Closed-Loop Studio on any image/prompt:
+.venvs/wepm-mlx/bin/python src/studio/pocket3d_studio.py --benchmark-simready10</pre>
+      </div>
+    </div>
+  </footer>
+
+  <!-- LIGHTBOX MODAL -->
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="High resolution figure viewer">
+    <div class="lightbox-inner">
+      <div class="lightbox-bar">
+        <strong id="lightbox-title" style="font-size:13.5px">Inspection View</strong>
+        <button id="lightbox-close" class="btn btn-sm">Close (Esc)</button>
+      </div>
+      <div class="lightbox-body">
+        <img id="lightbox-img" alt="Zoomed inspection visual" />
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
