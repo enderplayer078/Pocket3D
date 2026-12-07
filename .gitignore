@@ -1,0 +1,30 @@
+# Virtual environments & caches (kept on /Volumes/A, never committed)
+.venvs/
+cache/
+models/
+data/raw/
+course_repo/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Secrets & local env
+.env
+*.pem
+*.key
+
+# macOS
+.DS_Store
+._*
+
+# Large temporary renders / checkpoints
+*.safetensors
+*.gguf
+*.bin
+*.pt
+*.ckpt
+*.blend1

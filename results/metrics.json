@@ -1,0 +1,130 @@
+{
+  "project": "Pocket3D",
+  "course": "CP412704 Artificial Intelligence Workshop II (KKU 2026s2)",
+  "updated": "2026-12-07",
+  "hardware": {
+    "local": "MacBook Air M4 16GB RAM (External SSD /Volumes/A)",
+    "cloud": "Google Colab Pro (T4 / L4 / A100 + High-RAM via google-colab-cli)"
+  },
+  "runs": [
+    {
+      "run_id": "phase1_v2_wepm2b_zero_shot",
+      "stage": "Phase 1 Baseline (Exact API Prompt)",
+      "model": "WePocketModel1.0-2B-MLX (4-bit)",
+      "method": "zero_shot",
+      "n_samples": 10,
+      "syntax_pass_rate": 0.9,
+      "glb_build_pass_rate": 0.0,
+      "mean_reward": 0.18,
+      "mean_gen_seconds": 30.3,
+      "peak_memory_gib": 2.73,
+      "error_breakdown": {
+        "wrong_api_args": 8,
+        "syntax_or_format": 1,
+        "other_runtime": 1
+      }
+    },
+    {
+      "run_id": "phase1_v2_wepm2b_rag_1shot",
+      "stage": "Phase 1 Baseline (Exact API Prompt)",
+      "model": "WePocketModel1.0-2B-MLX (4-bit)",
+      "method": "rag_1shot",
+      "n_samples": 10,
+      "syntax_pass_rate": 0.7,
+      "glb_build_pass_rate": 0.0,
+      "mean_reward": 0.14,
+      "mean_gen_seconds": 33.44,
+      "peak_memory_gib": 2.922,
+      "error_breakdown": {
+        "wrong_api_args": 7,
+        "syntax_or_format": 3
+      }
+    }
+  ],
+  "ablations": [],
+  "rlvr_curves": [],
+  "failed_runs": [
+    {
+      "date": "2026-12-07",
+      "phase": "Phase 1 v1",
+      "reason": "Prompt cheat sheet listed s3d.cyl/s3d.rot instead of exact sand3d 1.7.0 signatures (s3d.cylinder, s3d.at with rx/ry/rz), causing 9/10 zero-shot wrong_api_args failures.",
+      "archived_runs": [
+        {
+          "run_id": "phase1_wepm2b_zero_shot",
+          "stage": "Phase 1 Baseline",
+          "model": "WePocketModel1.0-2B-MLX (4-bit)",
+          "method": "zero_shot",
+          "n_samples": 10,
+          "syntax_pass_rate": 0.9,
+          "glb_build_pass_rate": 0.0,
+          "mean_reward": 0.18,
+          "mean_gen_seconds": 31.16,
+          "peak_memory_gib": 2.644,
+          "error_breakdown": {
+            "wrong_api_args": 9,
+            "syntax_or_format": 1
+          }
+        },
+        {
+          "run_id": "phase1_wepm2b_rag_1shot",
+          "stage": "Phase 1 Baseline",
+          "model": "WePocketModel1.0-2B-MLX (4-bit)",
+          "method": "rag_1shot",
+          "n_samples": 10,
+          "syntax_pass_rate": 0.7,
+          "glb_build_pass_rate": 0.0,
+          "mean_reward": 0.14,
+          "mean_gen_seconds": 39.2,
+          "peak_memory_gib": 3.018,
+          "error_breakdown": {
+            "hallucinated_s3d_api": 1,
+            "wrong_api_args": 3,
+            "syntax_or_format": 3,
+            "other_runtime": 3
+          }
+        }
+      ]
+    }
+  ],
+  "showcase_samples": [],
+  "local_vlm_profile": {
+    "model": "WePocketModel1.0-2B-MLX",
+    "quantize_bits": 4,
+    "load_seconds": 5.369,
+    "peak_memory_gib": 2.552,
+    "gen_seconds": 5.424,
+    "gen_sample_id": "simready-testingTool_multimeter_c01",
+    "gen_text": "The object is a remote control with a rectangular body, a central circular button, and a small square screen on the top.",
+    "embed_seconds_per_img": 1.076,
+    "embed_sim_matrix_256d": {
+      "aa": 0.8297,
+      "ab": 0.5552,
+      "bb": 0.8564,
+      "ba": 0.6464
+    },
+    "decision_seconds": 1.122,
+    "decision_answers": {
+      "q": {
+        "probabilities": {
+          "pass_clean": 0.7820918560028076,
+          "minor_flaw": 0.1939190924167633,
+          "broken": 0.02398904785513878
+        }
+      }
+    }
+  },
+  "rag_3d_benchmark": {
+    "index_size": 120,
+    "val_queries": 40,
+    "val_queries_in_vocab_family": 34,
+    "unique_families_indexed": 22,
+    "image_to_3d_family_recall_at_1_256d": 0.5,
+    "image_to_3d_family_recall_at_5_256d": 0.6765,
+    "image_to_3d_family_recall_at_1_2048d": 0.5,
+    "image_to_3d_family_recall_at_5_2048d": 0.6765,
+    "text_to_3d_family_recall_at_1_256d": 0.5294,
+    "text_to_3d_family_recall_at_5_256d": 0.8529,
+    "total_seconds": 498.2,
+    "peak_memory_gib": 2.552
+  }
+}

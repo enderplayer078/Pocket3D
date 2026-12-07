@@ -1,0 +1,26 @@
+{
+  "model": "WePocketModel1.0-2B-MLX",
+  "quantize_bits": 4,
+  "load_seconds": 5.369,
+  "peak_memory_gib": 2.552,
+  "gen_seconds": 5.424,
+  "gen_sample_id": "simready-testingTool_multimeter_c01",
+  "gen_text": "The object is a remote control with a rectangular body, a central circular button, and a small square screen on the top.",
+  "embed_seconds_per_img": 1.076,
+  "embed_sim_matrix_256d": {
+    "aa": 0.8297,
+    "ab": 0.5552,
+    "bb": 0.8564,
+    "ba": 0.6464
+  },
+  "decision_seconds": 1.122,
+  "decision_answers": {
+    "q": {
+      "probabilities": {
+        "pass_clean": 0.7820918560028076,
+        "minor_flaw": 0.1939190924167633,
+        "broken": 0.02398904785513878
+      }
+    }
+  }
+}
