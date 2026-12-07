@@ -23,8 +23,8 @@ Text / 2D Image → 3D Asset RAG (WePM Embedding) → VLM Code-to-3D (SFT / GRPO
 | **Phase 1** | W2–3 | Local `WePM 1.0-2B` (MLX 4-bit) + `sand3d 1.7.0` + 3D Asset RAG + Automated Verifier + Baseline Eval | ✅ Done |
 | **Phase 2** | W4–7 | SFT Fine-tuning & LoRA Family Ablations (`LoRA` vs `QLoRA` vs `DoRA` vs `rsLoRA`) on Colab Pro `L4` (`11.58` units) + Merge `rsLoRA → MLX` | ✅ Done |
 | **Phase 3** | W8–12 | Automated 3D Verifier v2 + On-Policy `GRPO` (RLVR) vs Short `rsLoRA` SFT Baseline on Colab Pro `L4` (`6.93` units) + Merge `GRPO → MLX` | ✅ Done |
-| **Phase 4** | W13–14 | End-to-End Local Closed-Loop Studio on MacBook Air M4 (`WePM` JEV Visual Critic + Self-Correction) | ⬜ Next |
-| **Phase 5** | W15–16 | Interactive Explainer Showcase Web (Statechart + Three.js `.glb` Compare) + Report + Demo | ⬜ Planned |
+| **Phase 4** | W13–14 | End-to-End Local Closed-Loop Studio on MacBook Air M4 (`WePM` E+J Visual Critic + RAG Repair, **`80%` GLB Pass** in `2.80 GiB` RAM) | ✅ Done |
+| **Phase 5** | W15–16 | Interactive Explainer Showcase Web (Statechart + Three.js `.glb` Compare) + Report + Demo | ⬜ Next |
 
 ---
 
@@ -77,9 +77,24 @@ Text / 2D Image → 3D Asset RAG (WePM Embedding) → VLM Code-to-3D (SFT / GRPO
 ![Phase 3 SFT vs GRPO Eval](results/figures/phase3_sft_vs_grpo_eval.png)
 ![Phase 3 KL and Hacking Monitor](results/figures/phase3_kl_and_hacking_monitor.png)
 
+### Phase 4: Local Closed-Loop Studio (`MacBook Air M4` · 100% Offline MLX 4-bit · `2.80 GiB` Peak RAM)
+*(Detailed report: [docs/experiments/E04_phase4_closed_loop_studio.md](docs/experiments/E04_phase4_closed_loop_studio.md) · CLI: `src/studio/pocket3d_studio.py`)*
+
+| Stage / System | Runtime | SimReady10 Syntax | SimReady10 GLB Pass | Mean Geom Reward | Composite Visual Score | Peak Memory |
+| :--- | :--- | :---: | :---: | :---: | :---: | :---: |
+| Phase 1 Untuned Base | Local M4 | 90.0% | 0.0% (`0/10`) | `0.180` | – | 2.73 GiB |
+| Phase 3 SFT Baseline (`sft_short_rslora`) | Colab L4 | 70.0% | 20.0% (`2/10`) | `0.295` | – | 7.60 GiB |
+| Phase 3 GRPO-RLVR (Single-Pass) | Colab L4 | 60.0% | 50.0% (`5/10`) | `0.518` | – | 9.75 GiB |
+| **Phase 4 Local MLX GRPO (Pass 1, `k=1`)** | **Local M4** | 30.0% | 30.0% (`3/10`) | `0.300` | `0.257` | 2.54 GiB |
+| **Phase 4 Local Closed-Loop (`k ≤ 3`)** | **Local M4** | **90.0%** | **80.0% (`8/10`)** | **`0.820`** | **`0.661`** | **2.80 GiB** |
+
+![Phase 4 Progression Across Phases](results/figures/phase4_progression_across_phases.png)
+![Phase 4 Visual Critic and Loop](results/figures/phase4_visual_critic_and_loop.png)
+
 ---
 
 ## Weekly Lab Log
+- **Week 02 / Phase 4 (2026-12-08):** Built and benchmarked **End-to-End Local Closed-Loop Pocket3D Studio** (`src/studio/pocket3d_studio.py` + `visual_critic.py` + `rag_3d/retriever.py`) running **100% offline on MacBook Air M4** in a single `2.795 GiB` 4-bit MLX model (`WePM-2B-MLX-Pocket3D-GRPO`, verified 3-mode retention across G/E/J). On matched `SimReady 10`, Closed-Loop (`k ≤ 3`) boosted executable `.glb` build pass from **`30% → 80%` (`8/10`)** (surpassing Cloud L4 BF16 GRPO's `50%` single-pass!), mean reward **`0.300 → 0.820`**, composite visual-semantic score **`0.257 → 0.661`**, improved `7/10` items, and caught + refined single-loft proxy gaming on `spatula_h01` (`proxy: 1 → 0`, `1 → 2` meshes). See [E04_phase4_closed_loop_studio.md](docs/experiments/E04_phase4_closed_loop_studio.md).
 - **Week 02 / Phase 3 (2026-12-08):** Completed **On-Policy GRPO-RLVR vs Short-Program `rsLoRA` SFT Baseline** on Colab Pro `NVIDIA L4` (`6.93` compute units spent, `572.89` remaining): `GRPO-RLVR` (`50` steps × `G=4` parallel live `sand3d->GLB` rollouts, `β_KL=0.04`) boosted held-out `SimReady10` `.glb` build pass **2.5× (`20% → 50%`)** and mean reward **`+75.8%` (`0.295 → 0.518`)** with `0` explicit reward-hack flags and `0` runtime crashes. Visual audit of 4-view Blender renders uncovered subtle single-loft structural mode collapse (geometry-only proxy gaming) — directly motivating Phase 4's Local Visual Critic (`WePM` JEV). Merged `GRPO` (`186` layers) to `WePM-2B-MLX-Pocket3D-GRPO` and verified 100% local M4 MLX 4-bit `.glb` generation (`2.543 GiB` Peak Metal RAM, `R=1.000`). See [E03_phase3_grpo_rlvr.md](docs/experiments/E03_phase3_grpo_rlvr.md).
 - **Week 02 / Phase 2 (2026-12-07):** Ran fair 4-way LoRA ablation (`LoRA`, `QLoRA`, `DoRA`, `rsLoRA`) on Colab Pro `NVIDIA L4` (`11.58` compute units spent, `579.82` remaining): `rsLoRA` achieved lowest loss (`1.21 → 0.4485`, fastest `11.3m`), `QLoRA` saved `30.6%` VRAM (`5.26 GiB`) and hit `60%` SimReady10 syntax pass, `LoRA` built our first verified `.glb` (`spatula_h01`, `R=0.995`), and `DoRA` diverged in BF16 (`opt_steps=0` + 5× slower unmerged eval). Merged winning `rsLoRA` (`186` layers) back into local Apple Silicon MLX (`WePM-2B-MLX-Pocket3D-rsLoRA`). See [E02_phase2_lora_ablations.md](docs/experiments/E02_phase2_lora_ablations.md).
 - **Week 02 (2026-12-07):** Completed Week 02 Attention Lab, linked Colab Pro CLI (`591.40` units), and completed **Phase 1 Local Baseline**: verified `WePM-1.0-2B` MLX 4-bit across all 3 modes (`2.55 GiB` RAM), built Local 3D Asset RAG (`85.3%` Text→3D R@5), built Automated 3D Verifier v1, and established the untuned `0.0%` GLB Build Pass baseline (`wrong_api_args` bottleneck). See [docs/weekly/W02_kickoff.md](docs/weekly/W02_kickoff.md) and [E01_phase1_local_baseline.md](docs/experiments/E01_phase1_local_baseline.md).

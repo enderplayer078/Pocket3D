@@ -1128,5 +1128,34 @@
         "wrong_api_args": 1
       }
     }
+  },
+  "phase4_closed_loop": {
+    "hardware": "MacBook Air M4 16GB (100% Local Apple Silicon MLX 4-bit)",
+    "model": "WePM-2B-MLX-Pocket3D-GRPO",
+    "split": "SimReady_10",
+    "max_iters": 3,
+    "load_seconds": 5.04,
+    "peak_memory_gib": 2.795,
+    "total_wall_seconds": 1046.87,
+    "summary": {
+      "n_items": 10,
+      "pass1_syntax_rate": 0.3,
+      "closed_loop_syntax_rate": 0.9,
+      "pass1_glb_pass_rate": 0.3,
+      "closed_loop_glb_pass_rate": 0.8,
+      "pass1_glb_count": 3,
+      "closed_loop_glb_count": 8,
+      "pass1_mean_reward": 0.3,
+      "closed_loop_mean_reward": 0.82,
+      "pass1_mean_composite": 0.2566,
+      "closed_loop_mean_composite": 0.6609,
+      "proxy_gaming_caught_pass1": 1,
+      "items_improved_by_loop": 7,
+      "early_exit_count": 3,
+      "mean_iterations": 2.6,
+      "mean_latency_seconds": 103.94,
+      "mean_visual_sim_built": 0.8022,
+      "mean_jev_accurate_built": 0.5806
+    }
   }
 }
