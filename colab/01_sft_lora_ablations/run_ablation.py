@@ -261,7 +261,7 @@ def extract_code(text: str) -> str:
     return text.strip()
 
 
-def verify_sand3d(raw_text: str, save_glb: Path | None = None, gt_extents: list[float] | None = None, timeout: int = 20) -> dict:
+def verify_sand3d(raw_text: str, save_glb: Path | None = None, gt_extents: list[float] | None = None, entry_hint: str | None = None, timeout: int = 20) -> dict:
     code = extract_code(raw_text)
     res = {"reward": 0.0, "r_syntax": 0.0, "r_build": 0.0, "r_geometry": 0.0, "syntax_ok": False, "build_ok": False, "error": None, "faces": 0, "mesh_count": 0, "extents": [], "aspect_sim": None}
     if not code:
@@ -315,7 +315,7 @@ def verify_sand3d(raw_text: str, save_glb: Path | None = None, gt_extents: list[
         gf = save_glb if save_glb else (tdp / "out.glb")
         gf.parent.mkdir(parents=True, exist_ok=True)
         try:
-            p = subprocess.run([sys.executable, str(rf), str(cf), str(gf)], capture_output=True, text=True, timeout=timeout)
+            p = subprocess.run([sys.executable, str(rf), str(cf), str(gf), entry_hint or ""], capture_output=True, text=True, timeout=timeout)
         except subprocess.TimeoutExpired:
             res["error"] = "Timeout"
             res["reward"] = 0.20
@@ -406,6 +406,7 @@ def load_wepm_runtime(quantize_4bit: bool = False) -> UniModelTransformers:
                 use_safetensors=True,
             )
         rt.model = prepare_model_for_kbit_training(rt.model, use_gradient_checkpointing=True)
+        rt.model.get_input_embeddings().to(dtype=torch.bfloat16)
         rt.device = torch.device("cuda")
         rt.mgvb.to(device="cuda")
 
@@ -454,13 +455,13 @@ def compute_generation_loss(rt: UniModelTransformers, peft_model, row: dict, max
         return None
 
     tgt = torch.tensor([ans], device="cuda")
-    base = peft_model.base_model.model
+    base = rt.model
     ans_emb = base.get_input_embeddings()(tgt).to(dtype=torch.bfloat16)
     start = int(pos[1:].max()) + 1
     cont = torch.arange(len(ans), device="cuda").view(1, 1, -1).expand(4, 1, -1).clone() + start
     cont[0] = torch.arange(ids.shape[1], ids.shape[1] + len(ans), device="cuda")
 
-    full_emb = torch.cat((emb, ans_emb), dim=1)
+    full_emb = torch.cat((emb, ans_emb), dim=1).detach().requires_grad_(True)
     full_pos = torch.cat((pos, cont), dim=-1)
     hidden = base.model.language_model(
         inputs_embeds=full_emb, position_ids=full_pos, use_cache=False, return_dict=True
@@ -478,21 +479,44 @@ def generate_code(rt: UniModelTransformers, model_for_lm, row: dict, max_new_tok
     emb = emb.to(dtype=torch.bfloat16)
     tok = rt.processor.tokenizer
     stop_ids = rt._stop_token_ids()
-    base = model_for_lm.base_model.model if hasattr(model_for_lm, "base_model") else model_for_lm
+    base = rt.model
 
     out = base.model.language_model(
         inputs_embeds=emb, position_ids=pos, use_cache=True, return_dict=True
     )
     past_kv = out.past_key_values
-    next_id = int(base.lm_head(out.last_hidden_state[:, -1]).argmax(dim=-1).item())
-    generated = []
+    generated: list[int] = []
     cur_pos_0 = ids.shape[1]
     cur_mrope = int(pos[1:].max()) + 1
 
-    for _ in range(max_new_tokens):
+    def pick_next(logits_1d: torch.Tensor) -> int:
+        scores = logits_1d.float().clone()
+        # Gentle repetition penalty on last 48 tokens + 5-gram no-repeat guard
+        if generated:
+            for tid in set(generated[-48:]):
+                scores[tid] = scores[tid] / 1.08 if scores[tid] > 0 else scores[tid] * 1.08
+            if len(generated) >= 4:
+                prefix = tuple(generated[-4:])
+                banned = set()
+                for i in range(len(generated) - 4):
+                    if tuple(generated[i : i + 4]) == prefix:
+                        banned.add(generated[i + 4])
+                for tid in banned:
+                    scores[tid] = -1e9
+        return int(scores.argmax().item())
+
+    next_id = pick_next(base.lm_head(out.last_hidden_state[:, -1])[0])
+    fence_tok = tok.encode("```", add_special_tokens=False)
+
+    for step_i in range(max_new_tokens):
         if next_id in stop_ids:
             break
         generated.append(next_id)
+        # Early stop once closing ``` appears after opening ```python
+        if step_i >= 12 and step_i % 4 == 0:
+            dec_now = tok.decode(generated, skip_special_tokens=True)
+            if dec_now.count("```") >= 2:
+                break
         tok_t = torch.tensor([[next_id]], device="cuda")
         tok_emb = base.get_input_embeddings()(tok_t).to(dtype=torch.bfloat16)
         step_pos = torch.full((4, 1, 1), cur_mrope, device="cuda", dtype=torch.long)
@@ -501,7 +525,7 @@ def generate_code(rt: UniModelTransformers, model_for_lm, row: dict, max_new_tok
             inputs_embeds=tok_emb, position_ids=step_pos, past_key_values=past_kv, use_cache=True, return_dict=True
         )
         past_kv = out.past_key_values
-        next_id = int(base.lm_head(out.last_hidden_state[:, -1]).argmax(dim=-1).item())
+        next_id = pick_next(base.lm_head(out.last_hidden_state[:, -1])[0])
         cur_pos_0 += 1
         cur_mrope += 1
 
@@ -662,47 +686,52 @@ def main() -> None:
     print("Computing ground-truth GLB extents for 20 validation samples...", flush=True)
     gt_extents_map = {}
     for r in val_rows:
-        v = verify_sand3d(f"```python\n{r['program']}\n```", timeout=20)
+        v = verify_sand3d(f"```python\n{r['program']}\n```", entry_hint=r.get("entry"), timeout=20)
         if v["build_ok"]:
             gt_extents_map[r["id"]] = v["extents"]
     print(f"Verified GT extents for {len(gt_extents_map)}/{len(val_rows)} val items.", flush=True)
 
-    results = {
-        "gpu": gpu_name,
-        "date": time.strftime("%Y-%m-%d"),
-        "base_model": "tencent/WePocketModel1.0-2B",
-        "train_size": len(train_rows),
-        "val_size": len(val_rows),
-        "runs": {},
-    }
+    res_path = OUT_DIR / "phase2_ablation_results.json"
+    if res_path.exists():
+        results = json.loads(res_path.read_text(encoding="utf-8"))
+        print(f"Resuming existing Phase 2 results ({list(results.get('runs', {}).keys())})", flush=True)
+    else:
+        results = {
+            "gpu": gpu_name,
+            "date": time.strftime("%Y-%m-%d"),
+            "base_model": "tencent/WePocketModel1.0-2B",
+            "train_size": len(train_rows),
+            "val_size": len(val_rows),
+            "runs": {},
+        }
 
     # 1) Untuned base reference with identical SFT prompt
-    rt_base = load_wepm_runtime(quantize_4bit=False)
-    results["runs"]["base_untuned"] = {
-        "variant": "base_untuned",
-        "trainable_params": 0,
-        "train_seconds": 0.0,
-        "peak_vram_gib": round(torch.cuda.max_memory_allocated() / (2**30), 3),
-        "eval": evaluate_model(rt_base, rt_base.model, val_rows, gt_extents_map, tag="base_untuned"),
-    }
-    del rt_base
-    gc.collect()
-    torch.cuda.empty_cache()
+    if "base_untuned" not in results["runs"]:
+        rt_base = load_wepm_runtime(quantize_4bit=False)
+        results["runs"]["base_untuned"] = {
+            "variant": "base_untuned",
+            "trainable_params": 0,
+            "train_seconds": 0.0,
+            "peak_vram_gib": round(torch.cuda.max_memory_allocated() / (2**30), 3),
+            "eval": evaluate_model(rt_base, rt_base.model, val_rows, gt_extents_map, tag="base_untuned"),
+        }
+        del rt_base
+        gc.collect()
+        torch.cuda.empty_cache()
+        res_path.write_text(json.dumps(results, indent=2, ensure_ascii=False), encoding="utf-8")
 
     # 2) Fair 4-Way Adapter Ablation
     for variant in ["lora", "qlora", "dora", "rslora"]:
+        if variant in results["runs"]:
+            print(f"Skipping already-completed variant: {variant}", flush=True)
+            continue
         results["runs"][variant] = train_and_eval_variant(
             variant, train_rows, val_rows, gt_extents_map, epochs=2, grad_accum=8, lr=1.5e-4
         )
-        # Incremental checkpoint save after every variant
-        (OUT_DIR / "phase2_ablation_results.json").write_text(
-            json.dumps(results, indent=2, ensure_ascii=False), encoding="utf-8"
-        )
+        res_path.write_text(json.dumps(results, indent=2, ensure_ascii=False), encoding="utf-8")
 
     results["total_wall_seconds"] = round(time.monotonic() - t_all, 1)
-    (OUT_DIR / "phase2_ablation_results.json").write_text(
-        json.dumps(results, indent=2, ensure_ascii=False), encoding="utf-8"
-    )
+    res_path.write_text(json.dumps(results, indent=2, ensure_ascii=False), encoding="utf-8")
     print("\n=== PHASE 2 ABLATION COMPLETE ===", flush=True)
     for k, v in results["runs"].items():
         ov = v["eval"]["overall"]

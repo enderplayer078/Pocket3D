@@ -21,8 +21,8 @@ Text / 2D Image → 3D Asset RAG (WePM Embedding) → VLM Code-to-3D (SFT / GRPO
 | :--- | :--- | :--- | :--- |
 | **Phase 0** | W2 | Workspace setup (`/Volumes/A`), Colab Pro CLI (`591.4` units, `T4` verified), Course Kickoff | ✅ Done |
 | **Phase 1** | W2–3 | Local `WePM 1.0-2B` (MLX 4-bit) + `sand3d 1.7.0` + 3D Asset RAG + Automated Verifier + Baseline Eval | ✅ Done |
-| **Phase 2** | W4–7 | SFT Fine-tuning & LoRA Family Ablations (`LoRA` vs `QLoRA` vs `DoRA`) on Colab Pro `L4`/`A100` | ⬜ Next |
-| **Phase 3** | W8–12 | Automated 3D Verifier + `GRPO` (RLVR) vs SFT Baseline on Colab Pro `A100` | ⬜ Planned |
+| **Phase 2** | W4–7 | SFT Fine-tuning & LoRA Family Ablations (`LoRA` vs `QLoRA` vs `DoRA` vs `rsLoRA`) on Colab Pro `L4` (`11.58` units) + Merge `rsLoRA → MLX` | ✅ Done |
+| **Phase 3** | W8–12 | Automated 3D Verifier + `GRPO` (RLVR) vs `rsLoRA` SFT Baseline on Colab Pro `L4`/`A100` | ⬜ Next |
 | **Phase 4** | W13–14 | End-to-End Local Closed-Loop Prototype on MacBook Air M4 | ⬜ Planned |
 | **Phase 5** | W15–16 | Interactive Explainer Showcase Web (Statechart + Three.js `.glb` Compare) + Report + Demo | ⬜ Planned |
 
@@ -47,7 +47,23 @@ Text / 2D Image → 3D Asset RAG (WePM Embedding) → VLM Code-to-3D (SFT / GRPO
 ![Local 3D Asset RAG](results/figures/phase1_rag_retrieval.png)
 ![Phase 1 Baseline Eval](results/figures/phase1_baseline_eval.png)
 
+### Phase 2: Fair 4-Way LoRA Family Ablation (`WePM-1.0-2B` · Colab Pro `L4` · `600` train / `20` held-out val · `r=16, 2 epochs`)
+*(Detailed report: [docs/experiments/E02_phase2_lora_ablations.md](docs/experiments/E02_phase2_lora_ablations.md))*
+
+| Variant | Peak VRAM | Train Time | Final Loss | Overall20 Syntax | SimReady10 Syntax | GLB Build Pass | Key Finding |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :--- |
+| Untuned Base | 4.19 GiB | – | – | 20.0% | 20.0% | 0.0% | Hallucinates `sand3d` API |
+| **LoRA (BF16)** | 7.58 GiB | 13.0m | `0.5214` | 10.0% *(5% greedy)* | 20.0% *(10% greedy)* | **5.0% (10% Sim10)** | First compiled `.glb` (`spatula_h01`, **`R=0.995`**) |
+| **QLoRA (4-bit)** | **5.26 GiB** | 14.3m | `0.5279` | **30.0%** | **60.0%** | 0.0% | **`-30.6%` VRAM**, highest syntax pass |
+| **DoRA (BF16)** | 7.12 GiB | 13.2m | NaN (`0` steps) | 0.0% | 0.0% | 0.0% | Diverged in BF16 on Qwen3.5 + `173s`/sample unmerged |
+| **rsLoRA (`α/√r`)** | 7.59 GiB | **11.3m** | **`0.4485`** | 10.0% | 20.0% | 0.0% | **Lowest loss (`-62.9%`) & fastest**, merged to Mac MLX |
+
+![Phase 2 Loss Curves](results/figures/phase2_loss_curves.png)
+![Phase 2 Ablation Comparison](results/figures/phase2_ablation_comparison.png)
+![Phase 2 VRAM vs Loss Trade-off](results/figures/phase2_vram_speed_tradeoff.png)
+
 ---
 
 ## Weekly Lab Log
+- **Week 02 / Phase 2 (2026-12-07):** Ran fair 4-way LoRA ablation (`LoRA`, `QLoRA`, `DoRA`, `rsLoRA`) on Colab Pro `NVIDIA L4` (`11.58` compute units spent, `579.82` remaining): `rsLoRA` achieved lowest loss (`1.21 → 0.4485`, fastest `11.3m`), `QLoRA` saved `30.6%` VRAM (`5.26 GiB`) and hit `60%` SimReady10 syntax pass, `LoRA` built our first verified `.glb` (`spatula_h01`, `R=0.995`), and `DoRA` diverged in BF16 (`opt_steps=0` + 5× slower unmerged eval). Merged winning `rsLoRA` (`186` layers) back into local Apple Silicon MLX (`WePM-2B-MLX-Pocket3D-rsLoRA`). See [E02_phase2_lora_ablations.md](docs/experiments/E02_phase2_lora_ablations.md).
 - **Week 02 (2026-12-07):** Completed Week 02 Attention Lab, linked Colab Pro CLI (`591.40` units), and completed **Phase 1 Local Baseline**: verified `WePM-1.0-2B` MLX 4-bit across all 3 modes (`2.55 GiB` RAM), built Local 3D Asset RAG (`85.3%` Text→3D R@5), built Automated 3D Verifier v1, and established the untuned `0.0%` GLB Build Pass baseline (`wrong_api_args` bottleneck). See [docs/weekly/W02_kickoff.md](docs/weekly/W02_kickoff.md) and [E01_phase1_local_baseline.md](docs/experiments/E01_phase1_local_baseline.md).

@@ -1,0 +1,3180 @@
+{
+  "gpu": "NVIDIA L4",
+  "date": "2026-12-07",
+  "base_model": "tencent/WePocketModel1.0-2B",
+  "train_size": 600,
+  "val_size": 20,
+  "runs": {
+    "base_untuned": {
+      "variant": "base_untuned",
+      "trainable_params": 0,
+      "train_seconds": 0.0,
+      "peak_vram_gib": 4.188,
+      "eval": {
+        "overall": {
+          "n": 20,
+          "syntax_pass_rate": 0.2,
+          "glb_build_pass_rate": 0.0,
+          "mean_reward": 0.04,
+          "mean_gen_sec": 28.36
+        },
+        "simready_10": {
+          "n": 10,
+          "syntax_pass_rate": 0.2,
+          "glb_build_pass_rate": 0.0,
+          "mean_reward": 0.04,
+          "mean_gen_sec": 31.08
+        },
+        "cad_10": {
+          "n": 10,
+          "syntax_pass_rate": 0.2,
+          "glb_build_pass_rate": 0.0,
+          "mean_reward": 0.04,
+          "mean_gen_sec": 25.64
+        },
+        "error_breakdown": {
+          "syntax_or_format": 16,
+          "hallucinated_s3d_api": 4
+        },
+        "details": [
+          {
+            "id": "simready-testingTool_multimeter_c01",
+            "source": "simready_val",
+            "family": "measuring instrument",
+            "gen_sec": 88.58,
+            "error_category": "syntax_or_format",
+            "verify": {
+              "reward": 0.0,
+              "r_syntax": 0.0,
+              "r_build": 0.0,
+              "r_geometry": 0.0,
+              "syntax_ok": false,
+              "build_ok": false,
+              "error": "SyntaxError: '(' was never closed",
+              "faces": 0,
+              "mesh_count": 0,
+              "extents": [],
+              "aspect_sim": null
+            },
+            "code_preview": "```python\nimport sand3d as s3d\n\ndef measuring_instrument():\n    return s3d.assembly(\n        s3d.Cylinder(radius=1, height=2),\n        s3d.Cylinder(radius=0.5, height=1),\n        s3d.Cylinder(radius=0.25, height=0.5),\n        s3d.Cylinder(radius=0.125, height=0.25),\n        s3d.Cylinder(radius=0.062"
+          },
+          {
+            "id": "simready-decor_candle_d01",
+            "source": "simready_val",
+            "family": "decor",
+            "gen_sec": 30.97,
+            "error_category": "syntax_or_format",
+            "verify": {
+              "reward": 0.0,
+              "r_syntax": 0.0,
+              "r_build": 0.0,
+              "r_geometry": 0.0,
+              "syntax_ok": false,
+              "build_ok": false,
+              "error": "SyntaxError: '(' was never closed",
+              "faces": 0,
+              "mesh_count": 0,
+              "extents": [],
+              "aspect_sim": null
+            },
+            "code_preview": "```python\nimport sand3d as s3d\n\ndef decor():\n    return s3d.assembly(\n        s3d.Cylinder(radius=1, height=10),\n        s3d.Cylinder(radius=2, height=5),\n        s3d.Cylinder(radius=3, height=3),\n        s3d.Cylinder(radius=4, height=2),\n        s3d.Cylinder(radius=5, height=1),\n        s3d.Cylinde"
+          },
+          {
+            "id": "simready-decor_candle_h01",
+            "source": "simready_val",
+            "family": "decor",
+            "gen_sec": 30.89,
+            "error_category": "syntax_or_format",
+            "verify": {
+              "reward": 0.0,
+              "r_syntax": 0.0,
+              "r_build": 0.0,
+              "r_geometry": 0.0,
+              "syntax_ok": false,
+              "build_ok": false,
+              "error": "SyntaxError: '(' was never closed",
+              "faces": 0,
+              "mesh_count": 0,
+              "extents": [],
+              "aspect_sim": null
+            },
+            "code_preview": "```python\nimport sand3d as s3d\n\ndef decor():\n    return s3d.assembly(\n        s3d.Cylinder(radius=1, height=10, color='brown'),\n        s3d.Cylinder(radius=1, height=5, color='brown'),\n        s3d.Cylinder(radius=1, height=10, color='brown'),\n        s3d.Cylinder(radius=1, height=10, color='brown'),"
+          },
+          {
+            "id": "simready-consumable_lubricant_grease_white_lithium_a01",
+            "source": "simready_val",
+            "family": "container",
+            "gen_sec": 2.6,
+            "error_category": "hallucinated_s3d_api",
+            "verify": {
+              "reward": 0.2,
+              "r_syntax": 0.2,
+              "r_build": 0.0,
+              "r_geometry": 0.0,
+              "syntax_ok": true,
+              "build_ok": false,
+              "error": "                        ^^^^^^^^^^^^ | AttributeError: module 'sand3d' has no attribute 'Cylinder'. Did you mean: 'cylinder'?",
+              "faces": 0,
+              "mesh_count": 0,
+              "extents": [],
+              "aspect_sim": null
+            },
+            "code_preview": "```python\nimport sand3d as s3d\n\ndef container():\n    return s3d.assembly(s3d.Cylinder(radius=1, height=5), s3d.Cylinder(radius=1, height=1))\n```"
+          },
+          {
+            "id": "simready-food_beverage_beerBottle_h01",
+            "source": "simready_val",
+            "family": "packaging",
+            "gen_sec": 30.83,
+            "error_category": "syntax_or_format",
+            "verify": {
+              "reward": 0.0,
+              "r_syntax": 0.0,
+              "r_build": 0.0,
+              "r_geometry": 0.0,
+              "syntax_ok": false,
+              "build_ok": false,
+              "error": "SyntaxError: unterminated string literal (detected at line 32)",
+              "faces": 0,
+              "mesh_count": 0,
+              "extents": [],
+              "aspect_sim": null
+            },
+            "code_preview": "```python\nimport sand3d as s3d\n\ndef create_bottle():\n    return s3d.assembly(\n        s3d.Cylinder(radius=1, height=10, color='darkgreen'),\n        s3d.Cylinder(radius=0.5, height=2, color='darkgreen'),\n        s3d.Cylinder(radius=0.5, height=2, color='darkgreen'),\n        s3d.Cylinder(radius=0.5, h"
+          },
+          {
+            "id": "simready-tool_hammer_a03",
+            "source": "simready_val",
+            "family": "hand tool",
+            "gen_sec": 30.62,
+            "error_category": "syntax_or_format",
+            "verify": {
+              "reward": 0.0,
+              "r_syntax": 0.0,
+              "r_build": 0.0,
+              "r_geometry": 0.0,
+              "syntax_ok": false,
+              "build_ok": false,
+              "error": "SyntaxError: '(' was never closed",
+              "faces": 0,
+              "mesh_count": 0,
+              "extents": [],
+              "aspect_sim": null
+            },
+            "code_preview": "```python\nimport sand3d as s3d\n\ndef hammer():\n    return s3d.assembly(\n        s3d.Cylinder(10, 10, 10),\n        s3d.Cylinder(10, 10, 10),\n        s3d.Cylinder(10, 10, 10),\n        s3d.Cylinder(10, 10, 10),\n        s3d.Cylinder(10, 10, 10),\n        s3d.Cylinder(10, 10, 10),\n        s3d.Cylinder(10, "
+          },
+          {
+            "id": "simready-suspension_strut_assembly_b01",
+            "source": "simready_val",
+            "family": "vehicle",
+            "gen_sec": 31.18,
+            "error_category": "syntax_or_format",
+            "verify": {
+              "reward": 0.0,
+              "r_syntax": 0.0,
+              "r_build": 0.0,
+              "r_geometry": 0.0,
+              "syntax_ok": false,
+              "build_ok": false,
+              "error": "SyntaxError: '(' was never closed",
+              "faces": 0,
+              "mesh_count": 0,
+              "extents": [],
+              "aspect_sim": null
+            },
+            "code_preview": "```python\nimport sand3d as s3d\n\ndef entry():\n    return s3d.assembly(\n        s3d.Cylinder(),\n        s3d.Spring(),\n        s3d.Cylinder(),\n        s3d.Cylinder(),\n        s3d.Cylinder(),\n        s3d.Cylinder(),\n        s3d.Cylinder(),\n        s3d.Cylinder(),\n        s3d.Cylinder(),\n        s3d.Cyli"
+          },
+          {
+            "id": "simready-kitchenware_spatula_i02",
+            "source": "simready_val",
+            "family": "cookware",
+            "gen_sec": 3.83,
+            "error_category": "hallucinated_s3d_api",
+            "verify": {
+              "reward": 0.2,
+              "r_syntax": 0.2,
+              "r_build": 0.0,
+              "r_geometry": 0.0,
+              "syntax_ok": true,
+              "build_ok": false,
+              "error": "    ^^^^^^^^^^^^ | AttributeError: module 'sand3d' has no attribute 'Cylinder'. Did you mean: 'cylinder'?",
+              "faces": 0,
+              "mesh_count": 0,
+              "extents": [],
+              "aspect_sim": null
+            },
+            "code_preview": "```python\nimport sand3d as s3d\n\ndef cookware():\n    return s3d.assembly(\n        s3d.Cylinder(radius=1, height=2, color='black'),\n        s3d.Slab(width=2, depth=1, height=1, color='gray', slots=3)\n    )\n```"
+          },
+          {
+            "id": "simready-kitchenware_spoon_k01",
+            "source": "simready_val",
+            "family": "tableware",
+            "gen_sec": 30.62,
+            "error_category": "syntax_or_format",
+            "verify": {
+              "reward": 0.0,
+              "r_syntax": 0.0,
+              "r_build": 0.0,
+              "r_geometry": 0.0,
+              "syntax_ok": false,
+              "build_ok": false,
+              "error": "SyntaxError: '(' was never closed",
+              "faces": 0,
+              "mesh_count": 0,
+              "extents": [],
+              "aspect_sim": null
+            },
+            "code_preview": "```python\nimport sand3d as s3d\n\ndef spoon():\n    return s3d.assembly(\n        s3d.Sphere(radius=1, color='gray'),\n        s3d.Sphere(radius=0.5, color='gray'),\n        s3d.Sphere(radius=0.2, color='gray'),\n        s3d.Sphere(radius=0.1, color='gray'),\n        s3d.Sphere(radius=0.05, color='gray'),\n "
+          },
+          {
+            "id": "simready-kitchenware_spatula_h01",
+            "source": "simready_val",
+            "family": "cookware",
+            "gen_sec": 30.68,
+            "error_category": "syntax_or_format",
+            "verify": {
+              "reward": 0.0,
+              "r_syntax": 0.0,
+              "r_build": 0.0,
+              "r_geometry": 0.0,
+              "syntax_ok": false,
+              "build_ok": false,
+              "error": "SyntaxError: '(' was never closed",
+              "faces": 0,
+              "mesh_count": 0,
+              "extents": [],
+              "aspect_sim": null
+            },
+            "code_preview": "```python\nimport sand3d as s3d\n\ndef cookware():\n    return s3d.assembly(\n        s3d.Cylinder(radius=1, height=2, color='black'),\n        s3d.Sketch(\n            s3d.Cylinder(radius=1, height=2, color='black'),\n            s3d.Sketch(\n                s3d.Cylinder(radius=1, height=2, color='black'),\n"
+          },
+          {
+            "id": "zero-to-cad-89d897de-0e19-3df1-30e9-6ff13fcd2f1b",
+            "source": "cad_val",
+            "family": "34",
+            "gen_sec": 30.86,
+            "error_category": "syntax_or_format",
+            "verify": {
+              "reward": 0.0,
+              "r_syntax": 0.0,
+              "r_build": 0.0,
+              "r_geometry": 0.0,
+              "syntax_ok": false,
+              "build_ok": false,
+              "error": "SyntaxError: '(' was never closed",
+              "faces": 0,
+              "mesh_count": 0,
+              "extents": [],
+              "aspect_sim": null
+            },
+            "code_preview": "```python\nimport sand3d as s3d\n\ndef model_34():\n    return s3d.assembly(\n        s3d.Cylinder(radius=1, height=10),\n        s3d.Cylinder(radius=0.5, height=10),\n        s3d.Cylinder(radius=0.25, height=10),\n        s3d.Cylinder(radius=0.125, height=10),\n        s3d.Cylinder(radius=0.0625, height=10)"
+          },
+          {
+            "id": "zero-to-cad-84ce5e41-b266-3606-e86a-9c5294514639",
+            "source": "cad_val",
+            "family": "98",
+            "gen_sec": 30.86,
+            "error_category": "syntax_or_format",
+            "verify": {
+              "reward": 0.0,
+              "r_syntax": 0.0,
+              "r_build": 0.0,
+              "r_geometry": 0.0,
+              "syntax_ok": false,
+              "build_ok": false,
+              "error": "SyntaxError: '(' was never closed",
+              "faces": 0,
+              "mesh_count": 0,
+              "extents": [],
+              "aspect_sim": null
+            },
+            "code_preview": "```python\nimport sand3d as s3d\n\ndef entry():\n    return s3d.assembly(\n        s3d.Cylinder(radius=1, height=1),\n        s3d.Cylinder(radius=1, height=1),\n        s3d.Cylinder(radius=1, height=1),\n        s3d.Cylinder(radius=1, height=1),\n        s3d.Cylinder(radius=1, height=1),\n        s3d.Cylinder"
+          },
+          {
+            "id": "zero-to-cad-11a056fe-49ea-2cec-461d-5a6cb717f6a7",
+            "source": "cad_val",
+            "family": "122",
+            "gen_sec": 30.63,
+            "error_category": "syntax_or_format",
+            "verify": {
+              "reward": 0.0,
+              "r_syntax": 0.0,
+              "r_build": 0.0,
+              "r_geometry": 0.0,
+              "syntax_ok": false,
+              "build_ok": false,
+              "error": "SyntaxError: '(' was never closed",
+              "faces": 0,
+              "mesh_count": 0,
+              "extents": [],
+              "aspect_sim": null
+            },
+            "code_preview": "```python\nimport sand3d as s3d\n\ndef entry():\n    return s3d.assembly(\n        s3d.Cube(100, 100, 100),\n        s3d.Cylinder(50, 50, 50, 100),\n        s3d.Cylinder(50, 50, 50, 100),\n        s3d.Cylinder(50, 50, 50, 100),\n        s3d.Cylinder(50, 50, 50, 100),\n        s3d.Cylinder(50, 50, 50, 100),\n  "
+          },
+          {
+            "id": "zero-to-cad-21403efe-6113-7437-1b4e-1e7d4dcf4456",
+            "source": "cad_val",
+            "family": "3",
+            "gen_sec": 3.37,
+            "error_category": "hallucinated_s3d_api",
+            "verify": {
+              "reward": 0.2,
+              "r_syntax": 0.2,
+              "r_build": 0.0,
+              "r_geometry": 0.0,
+              "syntax_ok": true,
+              "build_ok": false,
+              "error": "                        ^^^^^^^^ | AttributeError: module 'sand3d' has no attribute 'Cube'. Did you mean: 'tube'?",
+              "faces": 0,
+              "mesh_count": 0,
+              "extents": [],
+              "aspect_sim": null
+            },
+            "code_preview": "```python\nimport sand3d as s3d\n\ndef entry():\n    return s3d.assembly(s3d.Cube(1, 1, 1), s3d.Cube(1, 1, 1), s3d.Cube(1, 1, 1))\n```"
+          },
+          {
+            "id": "zero-to-cad-c3959fe1-8556-f6c7-32eb-caec91df798b",
+            "source": "cad_val",
+            "family": "14",
+            "gen_sec": 30.82,
+            "error_category": "syntax_or_format",
+            "verify": {
+              "reward": 0.0,
+              "r_syntax": 0.0,
+              "r_build": 0.0,
+              "r_geometry": 0.0,
+              "syntax_ok": false,
+              "build_ok": false,
+              "error": "SyntaxError: '(' was never closed",
+              "faces": 0,
+              "mesh_count": 0,
+              "extents": [],
+              "aspect_sim": null
+            },
+            "code_preview": "```python\nimport sand3d as s3d\n\ndef model_14():\n    return s3d.assembly(\n        s3d.Cylinder(radius=1, height=2),\n        s3d.Cylinder(radius=1, height=2),\n        s3d.Cylinder(radius=1, height=2),\n        s3d.Cylinder(radius=1, height=2),\n        s3d.Cylinder(radius=1, height=2),\n        s3d.Cylin"
+          },
+          {
+            "id": "zero-to-cad-6e0cd1c3-e980-3b37-9042-995089ace232",
+            "source": "cad_val",
+            "family": "122",
+            "gen_sec": 30.79,
+            "error_category": "syntax_or_format",
+            "verify": {
+              "reward": 0.0,
+              "r_syntax": 0.0,
+              "r_build": 0.0,
+              "r_geometry": 0.0,
+              "syntax_ok": false,
+              "build_ok": false,
+              "error": "SyntaxError: '(' was never closed",
+              "faces": 0,
+              "mesh_count": 0,
+              "extents": [],
+              "aspect_sim": null
+            },
+            "code_preview": "```python\nimport sand3d as s3d\n\ndef entry():\n    return s3d.assembly(\n        s3d.Cube(10, 10, 10),\n        s3d.Cylinder(2, 2, 2),\n        s3d.Cylinder(2, 2, 2),\n        s3d.Cylinder(2, 2, 2),\n        s3d.Cylinder(2, 2, 2),\n        s3d.Cylinder(2, 2, 2),\n        s3d.Cylinder(2, 2, 2),\n        s3d.Cy"
+          },
+          {
+            "id": "zero-to-cad-b775cd20-f30b-54a2-0849-017c5799ec6c",
+            "source": "cad_val",
+            "family": "60",
+            "gen_sec": 6.73,
+            "error_category": "hallucinated_s3d_api",
+            "verify": {
+              "reward": 0.2,
+              "r_syntax": 0.2,
+              "r_build": 0.0,
+              "r_geometry": 0.0,
+              "syntax_ok": true,
+              "build_ok": false,
+              "error": "    ^^^^^^^^^^^^ | AttributeError: module 'sand3d' has no attribute 'Cylinder'. Did you mean: 'cylinder'?",
+              "faces": 0,
+              "mesh_count": 0,
+              "extents": [],
+              "aspect_sim": null
+            },
+            "code_preview": "```python\nimport sand3d as s3d\n\ndef entry():\n    return s3d.assembly(\n        s3d.Cylinder(radius=1, height=2),\n        s3d.Cylinder(radius=0.5, height=0.5),\n        s3d.Cylinder(radius=0.5, height=0.5),\n        s3d.Cylinder(radius=0.5, height=0.5),\n        s3d.Cylinder(radius=0.5, height=0.5),\n    "
+          },
+          {
+            "id": "zero-to-cad-ab575bd0-3816-e0ec-ad85-9863a05bc1a8",
+            "source": "cad_val",
+            "family": "52",
+            "gen_sec": 30.86,
+            "error_category": "syntax_or_format",
+            "verify": {
+              "reward": 0.0,
+              "r_syntax": 0.0,
+              "r_build": 0.0,
+              "r_geometry": 0.0,
+              "syntax_ok": false,
+              "build_ok": false,
+              "error": "SyntaxError: '(' was never closed",
+              "faces": 0,
+              "mesh_count": 0,
+              "extents": [],
+              "aspect_sim": null
+            },
+            "code_preview": "```python\nimport sand3d as s3d\n\ndef entry():\n    return s3d.assembly(\n        s3d.Cylinder(radius=1, height=2),\n        s3d.Cylinder(radius=1, height=2),\n        s3d.Cylinder(radius=1, height=2),\n        s3d.Cylinder(radius=1, height=2),\n        s3d.Cylinder(radius=1, height=2),\n        s3d.Cylinder"
+          },
+          {
+            "id": "zero-to-cad-8689f991-6487-cb9a-c620-dd85f67d7f01",
+            "source": "cad_val",
+            "family": "60",
+            "gen_sec": 30.77,
+            "error_category": "syntax_or_format",
+            "verify": {
+              "reward": 0.0,
+              "r_syntax": 0.0,
+              "r_build": 0.0,
+              "r_geometry": 0.0,
+              "syntax_ok": false,
+              "build_ok": false,
+              "error": "SyntaxError: '(' was never closed",
+              "faces": 0,
+              "mesh_count": 0,
+              "extents": [],
+              "aspect_sim": null
+            },
+            "code_preview": "```python\nimport sand3d as s3d\n\ndef entry():\n    return s3d.assembly(\n        s3d.Cylinder(radius=1, height=2),\n        s3d.Cylinder(radius=0.5, height=0.5),\n        s3d.Cylinder(radius=0.5, height=0.5),\n        s3d.Cylinder(radius=0.5, height=0.5),\n        s3d.Cylinder(radius=0.5, height=0.5),\n    "
+          },
+          {
+            "id": "zero-to-cad-3d0c4462-d86b-9a2d-768d-660ec217a4ca",
+            "source": "cad_val",
+            "family": "34",
+            "gen_sec": 30.75,
+            "error_category": "syntax_or_format",
+            "verify": {
+              "reward": 0.0,
+              "r_syntax": 0.0,
+              "r_build": 0.0,
+              "r_geometry": 0.0,
+              "syntax_ok": false,
+              "build_ok": false,
+              "error": "SyntaxError: '(' was never closed",
+              "faces": 0,
+              "mesh_count": 0,
+              "extents": [],
+              "aspect_sim": null
+            },
+            "code_preview": "```python\nimport sand3d as s3d\n\ndef entry():\n    return s3d.assembly(\n        s3d.Cylinder(radius=1, length=10),\n        s3d.Cylinder(radius=1, length=10),\n        s3d.Cylinder(radius=1, length=10),\n        s3d.Cylinder(radius=1, length=10),\n        s3d.Cylinder(radius=1, length=10),\n        s3d.Cyl"
+          }
+        ]
+      }
+    },
+    "lora": {
+      "variant": "lora",
+      "rank": 16,
+      "alpha": 32,
+      "epochs": 2,
+      "opt_steps": 150,
+      "skipped_long_samples": 0,
+      "trainable_params": 16819200,
+      "total_params": 2230060864,
+      "trainable_pct": 0.754,
+      "train_seconds": 777.1,
+      "peak_vram_gib": 7.584,
+      "final_loss": 0.5214,
+      "loss_curve": [
+        {
+          "step": 1,
+          "epoch": 0.35,
+          "loss": 1.2072,
+          "lr": 2.5e-05
+        },
+        {
+          "step": 10,
+          "epoch": 0.34,
+          "loss": 0.9727,
+          "lr": 0.0001375
+        },
+        {
+          "step": 20,
+          "epoch": 0.27,
+          "loss": 0.792,
+          "lr": 0.0001488
+        },
+        {
+          "step": 30,
+          "epoch": 0.94,
+          "loss": 0.8284,
+          "lr": 0.0001438
+        },
+        {
+          "step": 40,
+          "epoch": 0.56,
+          "loss": 0.6862,
+          "lr": 0.0001353
+        },
+        {
+          "step": 50,
+          "epoch": 0.72,
+          "loss": 0.6829,
+          "lr": 0.0001236
+        },
+        {
+          "step": 60,
+          "epoch": 0.81,
+          "loss": 0.6174,
+          "lr": 0.0001095
+        },
+        {
+          "step": 70,
+          "epoch": 0.79,
+          "loss": 0.707,
+          "lr": 9.36e-05
+        },
+        {
+          "step": 80,
+          "epoch": 1.43,
+          "loss": 0.4922,
+          "lr": 7.67e-05
+        },
+        {
+          "step": 90,
+          "epoch": 1.96,
+          "loss": 0.4898,
+          "lr": 5.97e-05
+        },
+        {
+          "step": 100,
+          "epoch": 1.53,
+          "loss": 0.5858,
+          "lr": 4.36e-05
+        },
+        {
+          "step": 110,
+          "epoch": 1.97,
+          "loss": 0.6335,
+          "lr": 2.9e-05
+        },
+        {
+          "step": 120,
+          "epoch": 1.56,
+          "loss": 0.5102,
+          "lr": 1.68e-05
+        },
+        {
+          "step": 130,
+          "epoch": 1.87,
+          "loss": 0.526,
+          "lr": 7.6e-06
+        },
+        {
+          "step": 140,
+          "epoch": 1.92,
+          "loss": 0.4804,
+          "lr": 7.5e-06
+        },
+        {
+          "step": 150,
+          "epoch": 1.07,
+          "loss": 0.5214,
+          "lr": 7.5e-06
+        }
+      ],
+      "eval": {
+        "overall": {
+          "n": 20,
+          "syntax_pass_rate": 0.1,
+          "glb_build_pass_rate": 0.0,
+          "mean_reward": 0.02,
+          "mean_gen_sec": 34.86
+        },
+        "simready_10": {
+          "n": 10,
+          "syntax_pass_rate": 0.2,
+          "glb_build_pass_rate": 0.0,
+          "mean_reward": 0.04,
+          "mean_gen_sec": 46.21
+        },
+        "cad_10": {
+          "n": 10,
+          "syntax_pass_rate": 0.0,
+          "glb_build_pass_rate": 0.0,
+          "mean_reward": 0.0,
+          "mean_gen_sec": 23.51
+        },
+        "error_breakdown": {
+          "syntax_or_format": 18,
+          "undefined_name": 1,
+          "wrong_api_args": 1
+        },
+        "details": [
+          {
+            "id": "simready-testingTool_multimeter_c01",
+            "source": "simready_val",
+            "family": "measuring instrument",
+            "gen_sec": 58.32,
+            "error_category": "syntax_or_format",
+            "verify": {
+              "reward": 0.0,
+              "r_syntax": 0.0,
+              "r_build": 0.0,
+              "r_geometry": 0.0,
+              "syntax_ok": false,
+              "build_ok": false,
+              "error": "SyntaxError: unexpected indent",
+              "faces": 0,
+              "mesh_count": 0,
+              "extents": [],
+              "aspect_sim": null
+            },
+            "code_preview": "```python\nimport sand3d as s3d\n\n\ndef remote():\n    body = s3d.at(arm(), x=0, y=-1.5)\n    return s3d.assembly(\"remote\", body)\n\n\ndef arm(w=78.2, d=64.9, h=27.2, t=1.2):\n    outline = s3d.poly([(0, 0), (w/2, 0), s3d.spline([(w/2,0),(64,5),(70,18),(69,27),(58,27),(48,20),(38,10),(28,0)]), (0,0)])\n    bo"
+          },
+          {
+            "id": "simready-decor_candle_d01",
+            "source": "simready_val",
+            "family": "decor",
+            "gen_sec": 56.2,
+            "error_category": "syntax_or_format",
+            "verify": {
+              "reward": 0.0,
+              "r_syntax": 0.0,
+              "r_build": 0.0,
+              "r_geometry": 0.0,
+              "syntax_ok": false,
+              "build_ok": false,
+              "error": "SyntaxError: positional argument follows keyword argument",
+              "faces": 0,
+              "mesh_count": 0,
+              "extents": [],
+              "aspect_sim": null
+            },
+            "code_preview": "```python\nimport sand3d as s3d\n\n\ndef candle_holder():\n    base = s3d.at(candle_base(), x=0, y=0, z=0)\n    stem = s3d.transform(s3d.copy(stick()), x=-1.5, y=2.5, z=46)\n    return s3d.assembly(\"candle_holder\", base, stem)\n\n\ndef candle_base(d=80, h=27):\n    profile = [(0, 1), (5, 1.5), (10, 3), (14, 6)"
+          },
+          {
+            "id": "simready-decor_candle_h01",
+            "source": "simready_val",
+            "family": "decor",
+            "gen_sec": 32.93,
+            "error_category": "syntax_or_format",
+            "verify": {
+              "reward": 0.0,
+              "r_syntax": 0.0,
+              "r_build": 0.0,
+              "r_geometry": 0.0,
+              "syntax_ok": false,
+              "build_ok": false,
+              "error": "SyntaxError: '(' was never closed",
+              "faces": 0,
+              "mesh_count": 0,
+              "extents": [],
+              "aspect_sim": null
+            },
+            "code_preview": "```python\nimport sand3d as s3d\n\n\ndef candle_holder():\n    base = s3d.at(circular_base(), x=0, y=0, z=0)\n    stem = s3d.transform(s3d.at(stem_body(), x=-1.5, y=24, z=6))\n    return s3d.assembly(\"candle_holder\", base, stem)\n\n\ndef circular_base(d=80, h=27, rim_d=90):\n    profile = s3d.poly([(0, 0), (d/"
+          },
+          {
+            "id": "simready-consumable_lubricant_grease_white_lithium_a01",
+            "source": "simready_val",
+            "family": "container",
+            "gen_sec": 26.75,
+            "error_category": "undefined_name",
+            "verify": {
+              "reward": 0.2,
+              "r_syntax": 0.2,
+              "r_build": 0.0,
+              "r_geometry": 0.0,
+              "syntax_ok": true,
+              "build_ok": false,
+              "error": "                                                                 ^ | NameError: name 'h' is not defined",
+              "faces": 0,
+              "mesh_count": 0,
+              "extents": [],
+              "aspect_sim": null
+            },
+            "code_preview": "```python\nimport sand3d as s3d\n\n\ndef bottle():\n    body = s3d.at(bottle_body(), x=0, y=0, z=0)\n    return s3d.assembly(\"bottle\", body)\n\n\ndef bottle_body(d=42.5, h=167.8, shoulder_d=45.9, shoulder_h=10):\n    profile = s3d.poly([(0, 0), (d/2, 0), s3d.spline([(d/2,0),(36,1),(37.5,4),(38,9),(38.5,13),(3"
+          },
+          {
+            "id": "simready-food_beverage_beerBottle_h01",
+            "source": "simready_val",
+            "family": "packaging",
+            "gen_sec": 27.0,
+            "error_category": "wrong_api_args",
+            "verify": {
+              "reward": 0.2,
+              "r_syntax": 0.2,
+              "r_build": 0.0,
+              "r_geometry": 0.0,
+              "syntax_ok": true,
+              "build_ok": false,
+              "error": "                                                           ~~~~~^^^^^^ | TypeError: 'float' object cannot be interpreted as an integer",
+              "faces": 0,
+              "mesh_count": 0,
+              "extents": [],
+              "aspect_sim": null
+            },
+            "code_preview": "```python\nimport sand3d as s3d\n\n\ndef bottle():\n    body = s3d.at(bottle_body(), x=0, y=0, z=0)\n    return s3d.assembly(\"bottle\", body)\n\n\ndef bottle_body(w=51.2, h=146.7, shoulder_h=89, neck_w=28, neck_h=30, base_d=48, foot_d=46):\n    outline = s3d.poly([(0, 0), (base_d / 2, 0), s3d.spline([(base_d /"
+          },
+          {
+            "id": "simready-tool_hammer_a03",
+            "source": "simready_val",
+            "family": "hand tool",
+            "gen_sec": 55.62,
+            "error_category": "syntax_or_format",
+            "verify": {
+              "reward": 0.0,
+              "r_syntax": 0.0,
+              "r_build": 0.0,
+              "r_geometry": 0.0,
+              "syntax_ok": false,
+              "build_ok": false,
+              "error": "SyntaxError: '(' was never closed",
+              "faces": 0,
+              "mesh_count": 0,
+              "extents": [],
+              "aspect_sim": null
+            },
+            "code_preview": "```python\nimport sand3d as s3d\n\n\ndef hammer():\n    head = s3d.at(hammer_head(), x=0, y=0, z=0)\n    handle = s3d.extrude(\"handle\", s3d.poly([(-12.5,-4),(9.5,-4),(-12.6,7.5)], d=1.8), h=10)\n    return s3d.assembly(\"hammer\", head, handle)\n\n\ndef hammer_head(w=19.5, d=40, h=26):\n    profile = s3d.poly([("
+          },
+          {
+            "id": "simready-suspension_strut_assembly_b01",
+            "source": "simready_val",
+            "family": "vehicle",
+            "gen_sec": 55.58,
+            "error_category": "syntax_or_format",
+            "verify": {
+              "reward": 0.0,
+              "r_syntax": 0.0,
+              "r_build": 0.0,
+              "r_geometry": 0.0,
+              "syntax_ok": false,
+              "build_ok": false,
+              "error": "SyntaxError: invalid syntax. Maybe you meant '==' or ':=' instead of '='?",
+              "faces": 0,
+              "mesh_count": 0,
+              "extents": [],
+              "aspect_sim": null
+            },
+            "code_preview": "```python\nimport sand3d as s3d\n\n\ndef shock():\n    body = s3d.at(shock_body(), x=0, y=0, z=0)\n    return s3d.assembly(\"shock\", body)\n\n\ndef shock_body(d=25.4, h=167.9, bore=18.5, collar_d=25.5, collar_h=10, shaft_d=13, shaft_h=13, sleeve_d=18, sleeve_h=14, shoulder_d=26, shoulder_h=10):\n    body = [s3"
+          },
+          {
+            "id": "simready-kitchenware_spatula_i02",
+            "source": "simready_val",
+            "family": "cookware",
+            "gen_sec": 37.61,
+            "error_category": "syntax_or_format",
+            "verify": {
+              "reward": 0.0,
+              "r_syntax": 0.0,
+              "r_build": 0.0,
+              "r_geometry": 0.0,
+              "syntax_ok": false,
+              "build_ok": false,
+              "error": "SyntaxError: closing parenthesis ']' does not match opening parenthesis '('",
+              "faces": 0,
+              "mesh_count": 0,
+              "extents": [],
+              "aspect_sim": null
+            },
+            "code_preview": "```python\nimport sand3d as s3d\n\n\ndef spatula():\n    handle = s3d.at(handle_bar(), x=0, y=-12.5, z=0)\n    blade = s3d.transform(s3d.copy(spade_blade()), x=0, z=46)\n    return s3d.assembly(\"spatula\", handle, blade)\n\n\ndef handle_bar(d=25.7, h=18, t=1.5):\n    solid = s3d.revolve(\"handle\", s3d.poly([(0, "
+          },
+          {
+            "id": "simready-kitchenware_spoon_k01",
+            "source": "simready_val",
+            "family": "tableware",
+            "gen_sec": 55.96,
+            "error_category": "syntax_or_format",
+            "verify": {
+              "reward": 0.0,
+              "r_syntax": 0.0,
+              "r_build": 0.0,
+              "r_geometry": 0.0,
+              "syntax_ok": false,
+              "build_ok": false,
+              "error": "SyntaxError: closing parenthesis ']' does not match opening parenthesis '('",
+              "faces": 0,
+              "mesh_count": 0,
+              "extents": [],
+              "aspect_sim": null
+            },
+            "code_preview": "```python\nimport sand3d as s3d\n\n\ndef ladle():\n    body = s3d.at(ladle_body(), x=0, y=-1.5)\n    return s3d.assembly(\"ladle\", body)\n\n\ndef ladle_body(w=24.6, d=78.9, h=100.5, base_w=10, base_d=20, neck_w=3, neck_d=10, shoulder_w=12, shoulder_d=24, tip_w=16, tip_d=28):\n    sections = [s3d.station(z=-h/2"
+          },
+          {
+            "id": "simready-kitchenware_spatula_h01",
+            "source": "simready_val",
+            "family": "cookware",
+            "gen_sec": 56.14,
+            "error_category": "syntax_or_format",
+            "verify": {
+              "reward": 0.0,
+              "r_syntax": 0.0,
+              "r_build": 0.0,
+              "r_geometry": 0.0,
+              "syntax_ok": false,
+              "build_ok": false,
+              "error": "SyntaxError: unexpected indent",
+              "faces": 0,
+              "mesh_count": 0,
+              "extents": [],
+              "aspect_sim": null
+            },
+            "code_preview": "```python\nimport sand3d as s3d\n\n\ndef spatula():\n    blade_placed = s3d.at(blade(), x=0, y=-12.5)\n    handle_placed = s4d.at(handle(), x=0.8, y=16.5)\n        return s3d.assembly(\"spatula\", blade_placed, handle_placed)\n\n\ndef blade(w=27, d=49, h=1.5):\n    profile = s3d.poly([(0, 0), (w / 2, 0), s3d.spl"
+          },
+          {
+            "id": "zero-to-cad-89d897de-0e19-3df1-30e9-6ff13fcd2f1b",
+            "source": "cad_val",
+            "family": "34",
+            "gen_sec": 11.64,
+            "error_category": "syntax_or_format",
+            "verify": {
+              "reward": 0.0,
+              "r_syntax": 0.0,
+              "r_build": 0.0,
+              "r_geometry": 0.0,
+              "syntax_ok": false,
+              "build_ok": false,
+              "error": "Missing import sand3d or def",
+              "faces": 0,
+              "mesh_count": 0,
+              "extents": [],
+              "aspect_sim": null
+            },
+            "code_preview": "```python\nimport sand3d as s3d\n\nOUTER_RADIUS = 10.0\nINNER_RADIUS = 5.0\nHOLE_DIAMETER = 8.0\nHOLLOW_HEIGHT = 20.0\nBASE_RADIUS = 4.0\nBASE_HEIGHT = 30.0\nWALL_THICKNESS = OUTER_RADIUS - INNER_RADIUS\nCHAMFER_SIZE = 1.0\n\nbody = s3d.revolve(\"Body\", [(INNER_RADIUS, 0), (OUTER_RADIUS, 0)])\ns3d.hole(body, HOLE"
+          },
+          {
+            "id": "zero-to-cad-84ce5e41-b266-3606-e86a-9c5294514639",
+            "source": "cad_val",
+            "family": "98",
+            "gen_sec": 24.73,
+            "error_category": "syntax_or_format",
+            "verify": {
+              "reward": 0.0,
+              "r_syntax": 0.0,
+              "r_build": 0.0,
+              "r_geometry": 0.0,
+              "syntax_ok": false,
+              "build_ok": false,
+              "error": "Missing import sand3d or def",
+              "faces": 0,
+              "mesh_count": 0,
+              "extents": [],
+              "aspect_sim": null
+            },
+            "code_preview": "```python\nimport sand3d as s3d\n\nPLATE_RADIUS = 40.0\nPLATE_THICKNESS = 5.0\nHOLE_DIAMETER = 6.0\nCHAMFER_SIZE = 1.0\nMOUNT_HOLE_DIAMETER_SMALL = 3.0\nMONT_HOLE_DIAMETERS = (8, 12, 17)\nMOUNT_HOLES_COUNT = 4\nMOUNT_HOVER_LENGTH = 15.0\nMOUTH_WIDTH = 30.0\nMOUT_HOLE_DEPTH = 8.0\n\nplate = s3d.cylinder(\"Plate\", P"
+          },
+          {
+            "id": "zero-to-cad-11a056fe-49ea-2cec-461d-5a6cb717f6a7",
+            "source": "cad_val",
+            "family": "122",
+            "gen_sec": 18.08,
+            "error_category": "syntax_or_format",
+            "verify": {
+              "reward": 0.0,
+              "r_syntax": 0.0,
+              "r_build": 0.0,
+              "r_geometry": 0.0,
+              "syntax_ok": false,
+              "build_ok": false,
+              "error": "Missing import sand3d or def",
+              "faces": 0,
+              "mesh_count": 0,
+              "extents": [],
+              "aspect_sim": null
+            },
+            "code_preview": "```python\nimport sand3d as s3d\n\nPLATE_LENGTH = 80.0\nPLATE_WIDTH = 60.0\nTHICKNESS = 5.0\nHOLE_DIAMETER = 20.0\nHUB_OFFSET_X = 15.0\nRIB_THICKNESS = 3.0\nRIPPLE_HEIGHT = 4.0\nRIPLETS_COUNT = 8\nRIPLETS_SPACING = 20\nCHAMFER_SIZE = 1.0\n\nplate = s3d.extrude(\"Plate\", s3d.rect(PLATE_LENGTH, PLATE_WIDTH), THICKNE"
+          },
+          {
+            "id": "zero-to-cad-21403efe-6113-7437-1b4e-1e7d4dcf4456",
+            "source": "cad_val",
+            "family": "3",
+            "gen_sec": 25.98,
+            "error_category": "syntax_or_format",
+            "verify": {
+              "reward": 0.0,
+              "r_syntax": 0.0,
+              "r_build": 0.0,
+              "r_geometry": 0.0,
+              "syntax_ok": false,
+              "build_ok": false,
+              "error": "Missing import sand3d or def",
+              "faces": 0,
+              "mesh_count": 0,
+              "extents": [],
+              "aspect_sim": null
+            },
+            "code_preview": "```python\nimport sand3d as s3d\n\nBRACKET_LENGTH = 80.0\nBRACKET_WIDTH = 40.0\nTHICKNESS = 12.0\nRIB_THICKNESS = 6.0\nRIPPLE_HEIGHT = 3.0\nRILLET_RADIUS = 2.0\nHOLE_DIAMETER = 5.0\nHOLER_SPACING = 15.0\nCHAMFER_SIZE = 0.8\n\nbracket = s3d.extrude(\"Bracket\", s3d.poly([(-BRACKET_LENGTH / 2, -BRACKET_WIDTH / 2), ("
+          },
+          {
+            "id": "zero-to-cad-c3959fe1-8556-f6c7-32eb-caec91df798b",
+            "source": "cad_val",
+            "family": "14",
+            "gen_sec": 29.75,
+            "error_category": "syntax_or_format",
+            "verify": {
+              "reward": 0.0,
+              "r_syntax": 0.0,
+              "r_build": 0.0,
+              "r_geometry": 0.0,
+              "syntax_ok": false,
+              "build_ok": false,
+              "error": "Missing import sand3d or def",
+              "faces": 0,
+              "mesh_count": 0,
+              "extents": [],
+              "aspect_sim": null
+            },
+            "code_preview": "```python\nimport sand3d as s3d\n\nPLATE_LENGTH = 80.0\nPLATE_WIDTH = 40.0\nTHICKNESS = 12.0\nRIB_HEIGHT = 6.0\nRIM_THICKNESS = 3.0\nCHAMFER_SIZE = 0.5\nHOLE_DIAMETER = 4.0\nHOLE_SPACING = 120.0\nHUB_OFFSET = 10.0\nSLOT_WIDTH = 8.0\nSLOTS_COUNT = 3\nSLOT_LENGTH = PLATE_LENGTH - 40.\n\nplate = s3d.extrude(\"Plate\", s"
+          },
+          {
+            "id": "zero-to-cad-6e0cd1c3-e980-3b37-9042-995089ace232",
+            "source": "cad_val",
+            "family": "122",
+            "gen_sec": 31.15,
+            "error_category": "syntax_or_format",
+            "verify": {
+              "reward": 0.0,
+              "r_syntax": 0.0,
+              "r_build": 0.0,
+              "r_geometry": 0.0,
+              "syntax_ok": false,
+              "build_ok": false,
+              "error": "SyntaxError: invalid character '，' (U+FF0C)",
+              "faces": 0,
+              "mesh_count": 0,
+              "extents": [],
+              "aspect_sim": null
+            },
+            "code_preview": "```python\nimport sand3d as s3d\n\nPLATE_LENGTH = 80.0\nPLATE_WIDTH = 60.0\nTHICKNESS = 5.0\nHOLE_DIAMETER = 12.0\nHUB_DIAMETER = HOLE_DIAMETER + 4.0\nCHAMFER_SIZE = 0.8\nMOUNT_HOLE_DIAMETER_SMALL = 5.5\nMOUNT_HOLES_COUNT = 4\nMOUNT_HOLES_SPACING_X = 30.0\nMOUNT_HOLS_SPACING_Y = 20.0\nRIB_HEIGHT = 1.5\nRIB_WIDTH "
+          },
+          {
+            "id": "zero-to-cad-b775cd20-f30b-54a2-0849-017c5799ec6c",
+            "source": "cad_val",
+            "family": "60",
+            "gen_sec": 27.3,
+            "error_category": "syntax_or_format",
+            "verify": {
+              "reward": 0.0,
+              "r_syntax": 0.0,
+              "r_build": 0.0,
+              "r_geometry": 0.0,
+              "syntax_ok": false,
+              "build_ok": false,
+              "error": "Missing import sand3d or def",
+              "faces": 0,
+              "mesh_count": 0,
+              "extents": [],
+              "aspect_sim": null
+            },
+            "code_preview": "```python\nimport sand3d as s3d\n\nOUTER_RADIUS = 20.0\nINNER_RADIUS = 10.0\nWALL_THICKNESS = OUTER_RADIUS - INNER_RADIUS\nBOSS_DIAMETER = 40.0\nBOSS_HEIGHT = 30.0\nCHAMFER_DISTANCE = 2.0\nRIB_WIDTH = 8.0\nRIP_THICKNESS = 6.0\nRIM_HEIGHT = 15.0\nRIBE_COUNT = 4\nRIB_SPACING = 300.0\n\nbody = s3d.cylinder(\"Body\", OU"
+          },
+          {
+            "id": "zero-to-cad-ab575bd0-3816-e0ec-ad85-9863a05bc1a8",
+            "source": "cad_val",
+            "family": "52",
+            "gen_sec": 36.33,
+            "error_category": "syntax_or_format",
+            "verify": {
+              "reward": 0.0,
+              "r_syntax": 0.0,
+              "r_build": 0.0,
+              "r_geometry": 0.0,
+              "syntax_ok": false,
+              "build_ok": false,
+              "error": "Missing import sand3d or def",
+              "faces": 0,
+              "mesh_count": 0,
+              "extents": [],
+              "aspect_sim": null
+            },
+            "code_preview": "```python\nimport sand3d as s3d\n\nOUTER_WIDTH = 80.0\nOUTER_HEIGHT = 60.0\nWALL_THICKNESS = 4.0\nCHAMFER_SIZE = 1.5\nHOLE_DIAMETER = 6.0\nHOLE_OFFSET_X = 20.0\nHUB_RADIUS = 8.0\nRIB_WIDTH = 30.0\nRIPPLE_HEIGHT = 15.0\nRIPLETS_COUNT = 4\nRIPLETS_SPACING = 200.0\n\nprofile = s3d.poly([\n    (OUTER_WIDTH / 2, -OUTER_"
+          },
+          {
+            "id": "zero-to-cad-8689f991-6487-cb9a-c620-dd85f67d7f01",
+            "source": "cad_val",
+            "family": "60",
+            "gen_sec": 18.8,
+            "error_category": "syntax_or_format",
+            "verify": {
+              "reward": 0.0,
+              "r_syntax": 0.0,
+              "r_build": 0.0,
+              "r_geometry": 0.0,
+              "syntax_ok": false,
+              "build_ok": false,
+              "error": "Missing import sand3d or def",
+              "faces": 0,
+              "mesh_count": 0,
+              "extents": [],
+              "aspect_sim": null
+            },
+            "code_preview": "```python\nimport sand3d as s3d\n\nOUTER_RADIUS = 20.0\nINNER_RADIUS = 15.0\nHOLE_DIAMETER = 8.0\nCUTTER_DEPTH = 4.0\nWALL_THICKNESS = OUTER_RADIUS - INNER_RADIUS\nRIB_WIDTH = 6.0\nRIB_HEIGHT = 12.0\nRIM_THICKNESS = 3.0\nRIPPLE_DEPTH = 2.0\nNUM_RIBS = 4\nCHAMFER_SIZE = 0.5\n\nbody = s3d.cylinder(\"Body\", OUTER_RADI"
+          },
+          {
+            "id": "zero-to-cad-3d0c4462-d86b-9a2d-768d-660ec217a4ca",
+            "source": "cad_val",
+            "family": "34",
+            "gen_sec": 11.32,
+            "error_category": "syntax_or_format",
+            "verify": {
+              "reward": 0.0,
+              "r_syntax": 0.0,
+              "r_build": 0.0,
+              "r_geometry": 0.0,
+              "syntax_ok": false,
+              "build_ok": false,
+              "error": "Missing import sand3d or def",
+              "faces": 0,
+              "mesh_count": 0,
+              "extents": [],
+              "aspect_sim": null
+            },
+            "code_preview": "```python\nimport sand3d as s3d\n\nOUTER_RADIUS = 10.0\nINNER_RADIUS = 8.0\nLENGTH = 60.0\nWALL_THICKNESS = OUTER_RADIUS - INNER_RADIUS\nHOLE_DIAMETER = 5.0\nHOLE_OFFSET = 12.0\nCHAMFER_SIZE = 0.8\n\nbody = s3d.revolve(\"Body\", [(INNER_RADIUS, 0), (OUTER_RADIUS, 0)], LENGTH)\ns3d.chamfer(body, CHAMFER_SIZE, edge"
+          }
+        ]
+      },
+      "decoding_fixed": true
+    },
+    "lora_greedy_archived": {
+      "variant": "lora",
+      "rank": 16,
+      "alpha": 32,
+      "epochs": 2,
+      "opt_steps": 150,
+      "skipped_long_samples": 0,
+      "trainable_params": 16819200,
+      "total_params": 2230060864,
+      "trainable_pct": 0.754,
+      "train_seconds": 777.1,
+      "peak_vram_gib": 7.584,
+      "final_loss": 0.5214,
+      "loss_curve": [
+        {
+          "step": 1,
+          "epoch": 0.35,
+          "loss": 1.2072,
+          "lr": 2.5e-05
+        },
+        {
+          "step": 10,
+          "epoch": 0.34,
+          "loss": 0.9727,
+          "lr": 0.0001375
+        },
+        {
+          "step": 20,
+          "epoch": 0.27,
+          "loss": 0.792,
+          "lr": 0.0001488
+        },
+        {
+          "step": 30,
+          "epoch": 0.94,
+          "loss": 0.8284,
+          "lr": 0.0001438
+        },
+        {
+          "step": 40,
+          "epoch": 0.56,
+          "loss": 0.6862,
+          "lr": 0.0001353
+        },
+        {
+          "step": 50,
+          "epoch": 0.72,
+          "loss": 0.6829,
+          "lr": 0.0001236
+        },
+        {
+          "step": 60,
+          "epoch": 0.81,
+          "loss": 0.6174,
+          "lr": 0.0001095
+        },
+        {
+          "step": 70,
+          "epoch": 0.79,
+          "loss": 0.707,
+          "lr": 9.36e-05
+        },
+        {
+          "step": 80,
+          "epoch": 1.43,
+          "loss": 0.4922,
+          "lr": 7.67e-05
+        },
+        {
+          "step": 90,
+          "epoch": 1.96,
+          "loss": 0.4898,
+          "lr": 5.97e-05
+        },
+        {
+          "step": 100,
+          "epoch": 1.53,
+          "loss": 0.5858,
+          "lr": 4.36e-05
+        },
+        {
+          "step": 110,
+          "epoch": 1.97,
+          "loss": 0.6335,
+          "lr": 2.9e-05
+        },
+        {
+          "step": 120,
+          "epoch": 1.56,
+          "loss": 0.5102,
+          "lr": 1.68e-05
+        },
+        {
+          "step": 130,
+          "epoch": 1.87,
+          "loss": 0.526,
+          "lr": 7.6e-06
+        },
+        {
+          "step": 140,
+          "epoch": 1.92,
+          "loss": 0.4804,
+          "lr": 7.5e-06
+        },
+        {
+          "step": 150,
+          "epoch": 1.07,
+          "loss": 0.5214,
+          "lr": 7.5e-06
+        }
+      ],
+      "eval": {
+        "overall": {
+          "n": 20,
+          "syntax_pass_rate": 0.05,
+          "glb_build_pass_rate": 0.05,
+          "mean_reward": 0.0498,
+          "mean_gen_sec": 44.19
+        },
+        "simready_10": {
+          "n": 10,
+          "syntax_pass_rate": 0.1,
+          "glb_build_pass_rate": 0.1,
+          "mean_reward": 0.0995,
+          "mean_gen_sec": 55.8
+        },
+        "cad_10": {
+          "n": 10,
+          "syntax_pass_rate": 0.0,
+          "glb_build_pass_rate": 0.0,
+          "mean_reward": 0.0,
+          "mean_gen_sec": 32.58
+        },
+        "error_breakdown": {
+          "syntax_or_format": 19,
+          "pass": 1
+        },
+        "details": [
+          {
+            "id": "simready-testingTool_multimeter_c01",
+            "source": "simready_val",
+            "family": "measuring instrument",
+            "gen_sec": 57.57,
+            "error_category": "syntax_or_format",
+            "verify": {
+              "reward": 0.0,
+              "r_syntax": 0.0,
+              "r_build": 0.0,
+              "r_geometry": 0.0,
+              "syntax_ok": false,
+              "build_ok": false,
+              "error": "SyntaxError: '(' was never closed",
+              "faces": 0,
+              "mesh_count": 0,
+              "extents": [],
+              "aspect_sim": null
+            },
+            "code_preview": "```python\nimport sand3d as s3d\n\n\ndef remote():\n    body = s3d.at(arm(), x=0, y=0, z=0)\n    return s3d.assembly(\"remote\", body)\n\n\ndef arm(w=78.2, d=100, h=30, t=1.5, recess=1.5, notch=1.5, notch_w=10, notch_d=12, notch_x=20, notch_y=20, notch_z=10, corner=1.5, edge=1.5, recess_depth=1.5, recess_x=20,"
+          },
+          {
+            "id": "simready-decor_candle_d01",
+            "source": "simready_val",
+            "family": "decor",
+            "gen_sec": 57.92,
+            "error_category": "syntax_or_format",
+            "verify": {
+              "reward": 0.0,
+              "r_syntax": 0.0,
+              "r_build": 0.0,
+              "r_geometry": 0.0,
+              "syntax_ok": false,
+              "build_ok": false,
+              "error": "SyntaxError: '(' was never closed",
+              "faces": 0,
+              "mesh_count": 0,
+              "extents": [],
+              "aspect_sim": null
+            },
+            "code_preview": "```python\nimport sand3d as s3d\n\n\ndef candle_holder():\n    base = s3d.at(candle_base(), x=0, y=0, z=0)\n    stem = s3d.at(stem(), x=0, y=0, z=0)\n    return s3d.assembly(\"candle_holder\", base, stem)\n\n\ndef candle_base(d=100, h=20, rim_d=110, rim_h=10, foot_d=60, foot_h=15, neck_d=30, neck_h=10, collar_d"
+          },
+          {
+            "id": "simready-decor_candle_h01",
+            "source": "simready_val",
+            "family": "decor",
+            "gen_sec": 57.52,
+            "error_category": "syntax_or_format",
+            "verify": {
+              "reward": 0.0,
+              "r_syntax": 0.0,
+              "r_build": 0.0,
+              "r_geometry": 0.0,
+              "syntax_ok": false,
+              "build_ok": false,
+              "error": "SyntaxError: '(' was never closed",
+              "faces": 0,
+              "mesh_count": 0,
+              "extents": [],
+              "aspect_sim": null
+            },
+            "code_preview": "```python\nimport sand3d as s3d\n\n\ndef candle_holder():\n    base = s3d.at(circular_base(), x=0, y=0, z=0)\n    stem = s3d.at(stem(), x=0, y=0, z=10)\n    return s3d.assembly(\"candle_holder\", base, stem)\n\n\ndef circular_base(d=100, h=20, recess=1, groove=1, groove_depth=0.5, rim=1, band=1, band_depth=0.5,"
+          },
+          {
+            "id": "simready-consumable_lubricant_grease_white_lithium_a01",
+            "source": "simready_val",
+            "family": "container",
+            "gen_sec": 57.24,
+            "error_category": "syntax_or_format",
+            "verify": {
+              "reward": 0.0,
+              "r_syntax": 0.0,
+              "r_build": 0.0,
+              "r_geometry": 0.0,
+              "syntax_ok": false,
+              "build_ok": false,
+              "error": "SyntaxError: '(' was never closed",
+              "faces": 0,
+              "mesh_count": 0,
+              "extents": [],
+              "aspect_sim": null
+            },
+            "code_preview": "```python\nimport sand3d as s3d\n\n\ndef bottle():\n    body = s3d.at(bottle_body(), x=0, y=0, z=0)\n    return s3d.assembly(\"bottle\", body)\n\n\ndef bottle_body(d=38, h=100, shoulder_d=40, shoulder_h=10, neck_d=36, neck_h=10, floor_h=10, floor_z=90, collar_d=38, collar_h=10, collar_z=80, rim_d=40, rim_h=10,"
+          },
+          {
+            "id": "simready-food_beverage_beerBottle_h01",
+            "source": "simready_val",
+            "family": "packaging",
+            "gen_sec": 57.63,
+            "error_category": "syntax_or_format",
+            "verify": {
+              "reward": 0.0,
+              "r_syntax": 0.0,
+              "r_build": 0.0,
+              "r_geometry": 0.0,
+              "syntax_ok": false,
+              "build_ok": false,
+              "error": "SyntaxError: '(' was never closed",
+              "faces": 0,
+              "mesh_count": 0,
+              "extents": [],
+              "aspect_sim": null
+            },
+            "code_preview": "```python\nimport sand3d as s3d\n\n\ndef bottle():\n    body = s3d.at(bottle_body(), x=0, y=0, z=0)\n    return s3d.assembly(\"bottle\", body)\n\n\ndef bottle_body(w=36.5, h=100, shoulder=70, neck=60, shoulder_h=65, neck_h=55, shoulder_w=10, neck_w=10, neck_r=1, shoulder_r=1, neck_r=1, neck_z=20, shoulder_z=45"
+          },
+          {
+            "id": "simready-tool_hammer_a03",
+            "source": "simready_val",
+            "family": "hand tool",
+            "gen_sec": 57.79,
+            "error_category": "syntax_or_format",
+            "verify": {
+              "reward": 0.0,
+              "r_syntax": 0.0,
+              "r_build": 0.0,
+              "r_geometry": 0.0,
+              "syntax_ok": false,
+              "build_ok": false,
+              "error": "SyntaxError: '(' was never closed",
+              "faces": 0,
+              "mesh_count": 0,
+              "extents": [],
+              "aspect_sim": null
+            },
+            "code_preview": "```python\nimport sand3d as s3d\n\n\ndef hammer():\n    head = s3d.at(hammer_head(), x=0, y=0, z=0)\n    handle = s3d.at(handle_bar(), x=0, y=0, z=0)\n    return s3d.assembly(\"hammer\", head, handle)\n\n\ndef hammer_head(w=10, d=20, h=10, tip=1, bevel=0.5, collar=1, collar_h=2, collar_w=3, collar_z=3, collar_y"
+          },
+          {
+            "id": "simready-suspension_strut_assembly_b01",
+            "source": "simready_val",
+            "family": "vehicle",
+            "gen_sec": 57.71,
+            "error_category": "syntax_or_format",
+            "verify": {
+              "reward": 0.0,
+              "r_syntax": 0.0,
+              "r_build": 0.0,
+              "r_geometry": 0.0,
+              "syntax_ok": false,
+              "build_ok": false,
+              "error": "SyntaxError: '(' was never closed",
+              "faces": 0,
+              "mesh_count": 0,
+              "extents": [],
+              "aspect_sim": null
+            },
+            "code_preview": "```python\nimport sand3d as s3d\n\n\ndef shock():\n    body = s3d.at(shock_body(), x=0, y=0, z=0)\n    return s3d.assembly(\"shock\", body)\n\n\ndef shock_body(d=30, h=100, bore=12, collar_d=20, collar_h=10, collar_z=20, shoulder_d=24, shoulder_h=10, shoulder_z=50, tip_d=18, tip_h=10, tip_z=80, tip_r=1.5, tip_"
+          },
+          {
+            "id": "simready-kitchenware_spatula_i02",
+            "source": "simready_val",
+            "family": "cookware",
+            "gen_sec": 56.97,
+            "error_category": "syntax_or_format",
+            "verify": {
+              "reward": 0.0,
+              "r_syntax": 0.0,
+              "r_build": 0.0,
+              "r_geometry": 0.0,
+              "syntax_ok": false,
+              "build_ok": false,
+              "error": "SyntaxError: '(' was never closed",
+              "faces": 0,
+              "mesh_count": 0,
+              "extents": [],
+              "aspect_sim": null
+            },
+            "code_preview": "```python\nimport sand3d as s3d\n\n\ndef spatula():\n    handle = s3d.at(handle_bar(), x=0, y=0, z=0)\n    blade = s3d.at(slit_blade(), x=0, y=0, z=0)\n    return s3d.assembly(\"spatula\", handle, blade)\n\n\ndef handle_bar(d=20, h=100, neck_d=10, neck_h=15, collar_d=12, collar_h=10, grip_d=14, grip_h=20, tip_d"
+          },
+          {
+            "id": "simready-kitchenware_spoon_k01",
+            "source": "simready_val",
+            "family": "tableware",
+            "gen_sec": 57.3,
+            "error_category": "syntax_or_format",
+            "verify": {
+              "reward": 0.0,
+              "r_syntax": 0.0,
+              "r_build": 0.0,
+              "r_geometry": 0.0,
+              "syntax_ok": false,
+              "build_ok": false,
+              "error": "SyntaxError: '(' was never closed",
+              "faces": 0,
+              "mesh_count": 0,
+              "extents": [],
+              "aspect_sim": null
+            },
+            "code_preview": "```python\nimport sand3d as s3d\n\n\ndef ladle():\n    body = s3d.at(ladle_body(), x=0, y=0, z=0)\n    return s3d.assembly(\"ladle\", body)\n\n\ndef ladle_body(w=100, d=100, h=100, bowl_d=60, bowl_h=20, bowl_t=1, handle_w=10, handle_d=20, handle_h=100, neck_d=10, neck_h=10, neck_t=1, tip_w=10, tip_d=10, tip_h="
+          },
+          {
+            "id": "simready-kitchenware_spatula_h01",
+            "source": "simready_val",
+            "family": "cookware",
+            "gen_sec": 40.3,
+            "error_category": "pass",
+            "verify": {
+              "reward": 0.9951,
+              "r_syntax": 0.2,
+              "r_build": 0.4,
+              "r_geometry": 0.3951,
+              "syntax_ok": true,
+              "build_ok": true,
+              "error": null,
+              "faces": 44,
+              "mesh_count": 2,
+              "extents": [
+                0.0485,
+                0.1,
+                0.01
+              ],
+              "aspect_sim": 0.9757
+            },
+            "code_preview": "```python\nimport sand3d as s3d\n\n\ndef spatula():\n    blade_placed = s3d.at(blade(), x=0, y=0, z=0)\n    handle_placed = s3d.at(handle(), x=0, y=0, z=0)\n    return s3d.assembly(\"spatula\", blade_placed, handle_placed)\n\n\ndef blade(w=100, d=100, h=1.5, edge=0.5, tip=1.5, bevel=0.5):\n    profile = s3d.poly"
+          },
+          {
+            "id": "zero-to-cad-89d897de-0e19-3df1-30e9-6ff13fcd2f1b",
+            "source": "cad_val",
+            "family": "34",
+            "gen_sec": 22.9,
+            "error_category": "syntax_or_format",
+            "verify": {
+              "reward": 0.0,
+              "r_syntax": 0.0,
+              "r_build": 0.0,
+              "r_geometry": 0.0,
+              "syntax_ok": false,
+              "build_ok": false,
+              "error": "Missing import sand3d or def",
+              "faces": 0,
+              "mesh_count": 0,
+              "extents": [],
+              "aspect_sim": null
+            },
+            "code_preview": "```python\nimport sand3d as s3d\n\nOUTER_RADIUS = 10.0\nINNER_RADIUS = 5.0\nHOLE_DIAMETER = 8.0\nHOLE_DEPTH = 12.0\nBASE_RADIUS = 2.0\nBASE_HEIGHT = 10.0\nWALL_THICKNESS = OUTER_RADIUS - INNER_RADIUS\nTAPER_ANGLE = 30.0\nTAPER_HEIGHT = 20.0\nRIB_WIDTH = 3.0\nRIB_HEIGHT = 5.0\nRIB_COUNT = 4\nRIB_SPACING = 6.0\nRIB_O"
+          },
+          {
+            "id": "zero-to-cad-84ce5e41-b266-3606-e86a-9c5294514639",
+            "source": "cad_val",
+            "family": "98",
+            "gen_sec": 30.08,
+            "error_category": "syntax_or_format",
+            "verify": {
+              "reward": 0.0,
+              "r_syntax": 0.0,
+              "r_build": 0.0,
+              "r_geometry": 0.0,
+              "syntax_ok": false,
+              "build_ok": false,
+              "error": "Missing import sand3d or def",
+              "faces": 0,
+              "mesh_count": 0,
+              "extents": [],
+              "aspect_sim": null
+            },
+            "code_preview": "```python\nimport sand3d as s3d\n\nPLATE_RADIUS = 40.0\nPLATE_THICKNESS = 5.0\nHOLE_DIAMETER = 5.0\nHOLE_OFFSET_RADIUS = 20.0\nHOLE_COUNT = 6\nCHAMFER_DISTANCE = 0.5\nRIB_WIDTH = 8.0\nRIB_HEIGHT = 12.0\nRIB_THICKNESS = 3.0\nRIB_SPACING = 15.0\nRIB_COUNT = 3\nMOUNT_HOLE_DIAMETER = 4.0\nMOUNT_HOLE_OFFSET = 10.0\nMOUN"
+          },
+          {
+            "id": "zero-to-cad-11a056fe-49ea-2cec-461d-5a6cb717f6a7",
+            "source": "cad_val",
+            "family": "122",
+            "gen_sec": 15.24,
+            "error_category": "syntax_or_format",
+            "verify": {
+              "reward": 0.0,
+              "r_syntax": 0.0,
+              "r_build": 0.0,
+              "r_geometry": 0.0,
+              "syntax_ok": false,
+              "build_ok": false,
+              "error": "Missing import sand3d or def",
+              "faces": 0,
+              "mesh_count": 0,
+              "extents": [],
+              "aspect_sim": null
+            },
+            "code_preview": "```python\nimport sand3d as s3d\n\nPLATE_LENGTH = 80.0\nPLATE_WIDTH = 60.0\nPLATE_THICKNESS = 5.0\nHOLE_DIAMETER = 20.0\nHOLE_OFFSET_X = 15.0\nHOLE_OFFSET_Y = 15.0\nCHAMFER_SIZE = 0.5\n\nplate = s3d.extrude(\"Plate\", s3d.rect(PLATE_LENGTH, PLATE_WIDTH, chamfer=CHAMFER_SIZE), PLATE_THICKNESS)\ns3d.hole(plate, HOL"
+          },
+          {
+            "id": "zero-to-cad-21403efe-6113-7437-1b4e-1e7d4dcf4456",
+            "source": "cad_val",
+            "family": "3",
+            "gen_sec": 28.17,
+            "error_category": "syntax_or_format",
+            "verify": {
+              "reward": 0.0,
+              "r_syntax": 0.0,
+              "r_build": 0.0,
+              "r_geometry": 0.0,
+              "syntax_ok": false,
+              "build_ok": false,
+              "error": "Missing import sand3d or def",
+              "faces": 0,
+              "mesh_count": 0,
+              "extents": [],
+              "aspect_sim": null
+            },
+            "code_preview": "```python\nimport sand3d as s3d\n\nBRACKET_LENGTH = 80.0\nBRACKET_WIDTH = 30.0\nBRACKET_THICKNESS = 8.0\nCHAMFER_SIZE = 1.0\nHOLE_DIAMETER = 5.0\nHOLE_OFFSET = 15.0\nRIB_THICKNESS = 4.0\nRIB_HEIGHT = 12.0\nRIB_SPACING = 20.0\nRIB_COUNT = 3\n\nbracket = s3d.extrude(\"Bracket\", s3d.poly([(-BRACKET_LENGTH / 2, -BRACK"
+          },
+          {
+            "id": "zero-to-cad-c3959fe1-8556-f6c7-32eb-caec91df798b",
+            "source": "cad_val",
+            "family": "14",
+            "gen_sec": 38.44,
+            "error_category": "syntax_or_format",
+            "verify": {
+              "reward": 0.0,
+              "r_syntax": 0.0,
+              "r_build": 0.0,
+              "r_geometry": 0.0,
+              "syntax_ok": false,
+              "build_ok": false,
+              "error": "Missing import sand3d or def",
+              "faces": 0,
+              "mesh_count": 0,
+              "extents": [],
+              "aspect_sim": null
+            },
+            "code_preview": "```python\nimport sand3d as s3d\n\nPLATE_LENGTH = 80.0\nPLATE_WIDTH = 30.0\nPLATE_THICKNESS = 8.0\nRIB_WIDTH = 12.0\nRIB_HEIGHT = 4.0\nRIB_SPACING = 15.0\nRIB_COUNT = 3\nHOLE_DIAMETER = 4.0\nHOLE_OFFSET = 10.0\nHOLE_DEPTH = 3.0\nCHAMFER_SIZE = 0.5\nSLOT_WIDTH = 10.0\nSLOT_LENGTH = 20.0\nSLOT_OFFSET = 15.0\nSLOT_DEPT"
+          },
+          {
+            "id": "zero-to-cad-6e0cd1c3-e980-3b37-9042-995089ace232",
+            "source": "cad_val",
+            "family": "122",
+            "gen_sec": 33.88,
+            "error_category": "syntax_or_format",
+            "verify": {
+              "reward": 0.0,
+              "r_syntax": 0.0,
+              "r_build": 0.0,
+              "r_geometry": 0.0,
+              "syntax_ok": false,
+              "build_ok": false,
+              "error": "Missing import sand3d or def",
+              "faces": 0,
+              "mesh_count": 0,
+              "extents": [],
+              "aspect_sim": null
+            },
+            "code_preview": "```python\nimport sand3d as s3d\n\nPLATE_LENGTH = 80.0\nPLATE_WIDTH = 60.0\nPLATE_THICKNESS = 5.0\nHOLE_DIAMETER = 12.0\nHOLE_OFFSET_X = 20.0\nHOLE_OFFSET_Y = 20.0\nCHAMFER_SIZE = 0.5\nRIB_HEIGHT = 2.0\nRIB_WIDTH = 10.0\nRIB_SPACING = 15.0\nRIB_COUNT = 2\nMOUNT_HOLE_DIAMETER = 4.0\nMOUNT_HOLE_OFFSET_X = 30.0\nMOUNT"
+          },
+          {
+            "id": "zero-to-cad-b775cd20-f30b-54a2-0849-017c5799ec6c",
+            "source": "cad_val",
+            "family": "60",
+            "gen_sec": 57.22,
+            "error_category": "syntax_or_format",
+            "verify": {
+              "reward": 0.0,
+              "r_syntax": 0.0,
+              "r_build": 0.0,
+              "r_geometry": 0.0,
+              "syntax_ok": false,
+              "build_ok": false,
+              "error": "Missing import sand3d or def",
+              "faces": 0,
+              "mesh_count": 0,
+              "extents": [],
+              "aspect_sim": null
+            },
+            "code_preview": "```python\nimport sand3d as s3d\n\nOUTER_RADIUS = 30.0\nINNER_RADIUS = 10.0\nWALL_THICKNESS = OUTER_RADIUS - INNER_RADIUS\nBOSS_RADIUS = 15.0\nBOSS_HEIGHT = 20.0\nCHAMFER_SIZE = 0.5\nRIB_WIDTH = 4.0\nRIB_HEIGHT = 12.0\nRIB_SPACING = 10.0\nRIB_COUNT = 4\nRIB_OFFSET = 15.0\nRIB_THICKNESS = 3.0\nRIB_DEPTH = 10.0\nRIB_"
+          },
+          {
+            "id": "zero-to-cad-ab575bd0-3816-e0ec-ad85-9863a05bc1a8",
+            "source": "cad_val",
+            "family": "52",
+            "gen_sec": 49.88,
+            "error_category": "syntax_or_format",
+            "verify": {
+              "reward": 0.0,
+              "r_syntax": 0.0,
+              "r_build": 0.0,
+              "r_geometry": 0.0,
+              "syntax_ok": false,
+              "build_ok": false,
+              "error": "Missing import sand3d or def",
+              "faces": 0,
+              "mesh_count": 0,
+              "extents": [],
+              "aspect_sim": null
+            },
+            "code_preview": "```python\nimport sand3d as s3d\n\nOUTER_WIDTH = 80.0\nOUTER_HEIGHT = 60.0\nOUTER_THICKNESS = 20.0\nWALL_THICKNESS = 4.0\nCHAMFER_SIZE = 1.0\nHOLE_DIAMETER = 6.0\nHOLE_OFFSET = 10.0\nRIB_WIDTH = 12.0\nRIB_HEIGHT = 15.0\nRIB_THICKNESS = 3.0\nRIB_SPACING = 10.0\nRIB_COUNT = 3\nSLOT_WIDTH = 10.0\nSLOT_LENGTH = 30.0\nSL"
+          },
+          {
+            "id": "zero-to-cad-8689f991-6487-cb9a-c620-dd85f67d7f01",
+            "source": "cad_val",
+            "family": "60",
+            "gen_sec": 35.96,
+            "error_category": "syntax_or_format",
+            "verify": {
+              "reward": 0.0,
+              "r_syntax": 0.0,
+              "r_build": 0.0,
+              "r_geometry": 0.0,
+              "syntax_ok": false,
+              "build_ok": false,
+              "error": "Missing import sand3d or def",
+              "faces": 0,
+              "mesh_count": 0,
+              "extents": [],
+              "aspect_sim": null
+            },
+            "code_preview": "```python\nimport sand3d as s3d\n\nOUTER_RADIUS = 20.0\nINNER_RADIUS = 10.0\nHOLE_DIAMETER = 8.0\nHOLE_DEPTH = 12.0\nCUTTER_DIAMETER = 12.0\nCUTTER_DEPTH = 10.0\nFILLET_RADIUS = 1.0\nCHAMFER_DISTANCE = 0.5\nRIB_WIDTH = 4.0\nRIB_HEIGHT = 12.0\nRIB_THICKNESS = 2.0\nRIB_SPACING = 10.0\nRIB_COUNT = 4\nRIB_OFFSET = 15.0"
+          },
+          {
+            "id": "zero-to-cad-3d0c4462-d86b-9a2d-768d-660ec217a4ca",
+            "source": "cad_val",
+            "family": "34",
+            "gen_sec": 14.04,
+            "error_category": "syntax_or_format",
+            "verify": {
+              "reward": 0.0,
+              "r_syntax": 0.0,
+              "r_build": 0.0,
+              "r_geometry": 0.0,
+              "syntax_ok": false,
+              "build_ok": false,
+              "error": "Missing import sand3d or def",
+              "faces": 0,
+              "mesh_count": 0,
+              "extents": [],
+              "aspect_sim": null
+            },
+            "code_preview": "```python\nimport sand3d as s3d\n\nOUTER_RADIUS = 10.0\nINNER_RADIUS = 8.0\nLENGTH = 30.0\nWALL_THICKNESS = OUTER_RADIUS - INNER_RADIUS\nHOLE_DIAMETER = 5.0\nHOLE_OFFSET = 10.0\nHOLE_DEPTH = 2.0\nCHAMFER_SIZE = 0.5\n\nbody = s3d.revolve(\"Body\", [(INNER_RADIUS, 0), (OUTER_RADIUS, 0), (OUTER_RADIUS, LENGTH), (INN"
+          }
+        ]
+      }
+    },
+    "qlora": {
+      "variant": "qlora",
+      "rank": 16,
+      "alpha": 32,
+      "epochs": 2,
+      "opt_steps": 150,
+      "skipped_long_samples": 0,
+      "trainable_params": 16819200,
+      "total_params": 1380124480,
+      "trainable_pct": 1.219,
+      "train_seconds": 856.5,
+      "peak_vram_gib": 5.256,
+      "final_loss": 0.5279,
+      "loss_curve": [
+        {
+          "step": 1,
+          "epoch": 0.35,
+          "loss": 1.2344,
+          "lr": 2.5e-05
+        },
+        {
+          "step": 10,
+          "epoch": 0.34,
+          "loss": 0.9859,
+          "lr": 0.0001375
+        },
+        {
+          "step": 20,
+          "epoch": 0.27,
+          "loss": 0.7984,
+          "lr": 0.0001488
+        },
+        {
+          "step": 30,
+          "epoch": 0.94,
+          "loss": 0.8361,
+          "lr": 0.0001438
+        },
+        {
+          "step": 40,
+          "epoch": 0.56,
+          "loss": 0.6949,
+          "lr": 0.0001353
+        },
+        {
+          "step": 50,
+          "epoch": 0.72,
+          "loss": 0.6901,
+          "lr": 0.0001236
+        },
+        {
+          "step": 60,
+          "epoch": 0.81,
+          "loss": 0.6282,
+          "lr": 0.0001095
+        },
+        {
+          "step": 70,
+          "epoch": 0.79,
+          "loss": 0.7157,
+          "lr": 9.36e-05
+        },
+        {
+          "step": 80,
+          "epoch": 1.43,
+          "loss": 0.4991,
+          "lr": 7.67e-05
+        },
+        {
+          "step": 90,
+          "epoch": 1.96,
+          "loss": 0.489,
+          "lr": 5.97e-05
+        },
+        {
+          "step": 100,
+          "epoch": 1.53,
+          "loss": 0.5934,
+          "lr": 4.36e-05
+        },
+        {
+          "step": 110,
+          "epoch": 1.97,
+          "loss": 0.6299,
+          "lr": 2.9e-05
+        },
+        {
+          "step": 120,
+          "epoch": 1.56,
+          "loss": 0.5123,
+          "lr": 1.68e-05
+        },
+        {
+          "step": 130,
+          "epoch": 1.87,
+          "loss": 0.5289,
+          "lr": 7.6e-06
+        },
+        {
+          "step": 140,
+          "epoch": 1.92,
+          "loss": 0.4823,
+          "lr": 7.5e-06
+        },
+        {
+          "step": 150,
+          "epoch": 1.07,
+          "loss": 0.5279,
+          "lr": 7.5e-06
+        }
+      ],
+      "eval": {
+        "overall": {
+          "n": 20,
+          "syntax_pass_rate": 0.3,
+          "glb_build_pass_rate": 0.0,
+          "mean_reward": 0.06,
+          "mean_gen_sec": 40.27
+        },
+        "simready_10": {
+          "n": 10,
+          "syntax_pass_rate": 0.6,
+          "glb_build_pass_rate": 0.0,
+          "mean_reward": 0.12,
+          "mean_gen_sec": 51.58
+        },
+        "cad_10": {
+          "n": 10,
+          "syntax_pass_rate": 0.0,
+          "glb_build_pass_rate": 0.0,
+          "mean_reward": 0.0,
+          "mean_gen_sec": 28.95
+        },
+        "error_breakdown": {
+          "syntax_or_format": 15,
+          "undefined_name": 3,
+          "other_runtime": 2
+        },
+        "details": [
+          {
+            "id": "simready-testingTool_multimeter_c01",
+            "source": "simready_val",
+            "family": "measuring instrument",
+            "gen_sec": 59.49,
+            "error_category": "syntax_or_format",
+            "verify": {
+              "reward": 0.0,
+              "r_syntax": 0.0,
+              "r_build": 0.0,
+              "r_geometry": 0.0,
+              "syntax_ok": false,
+              "build_ok": false,
+              "error": "SyntaxError: invalid syntax",
+              "faces": 0,
+              "mesh_count": 0,
+              "extents": [],
+              "aspect_sim": null
+            },
+            "code_preview": "```python\nimport sand3d as s3d\n\n\ndef remote():\n    body = s3d.at(remote_body(), x=0, y=0, z=0)\n    return s3d.assembly(\"remote\", body)\n\n\ndef remote_body(w=68.5, d=127, h=49, shoulder=25, recess=1):\n    outline = s3d.poly([(0, 0), (w/2, 0), s3d.spline([(w/2,0),(w/2-4,1),(w/2+5,6),(w/2,shoulder)]), (w"
+          },
+          {
+            "id": "simready-decor_candle_d01",
+            "source": "simready_val",
+            "family": "decor",
+            "gen_sec": 47.42,
+            "error_category": "syntax_or_format",
+            "verify": {
+              "reward": 0.0,
+              "r_syntax": 0.0,
+              "r_build": 0.0,
+              "r_geometry": 0.0,
+              "syntax_ok": false,
+              "build_ok": false,
+              "error": "SyntaxError: invalid syntax",
+              "faces": 0,
+              "mesh_count": 0,
+              "extents": [],
+              "aspect_sim": null
+            },
+            "code_preview": "```python\nimport sand3d as s3d\n\n\ndef candle_holder():\n    base = s3d.at(cup(), z=0)\n    stem = s3d.transform(s3d.copy(stick()), y=-1.5, rz=90)\n    return s3d.assembly(\"candle_holder\", base, stem)\n\n\ndef cup(d=62.4, h=28.7):\n    profile = s3d.poly([(0, 0), (15, 0), s3d.spline([(15, 1), (19, 6), (24, 1"
+          },
+          {
+            "id": "simready-decor_candle_h01",
+            "source": "simready_val",
+            "family": "decor",
+            "gen_sec": 50.32,
+            "error_category": "undefined_name",
+            "verify": {
+              "reward": 0.2,
+              "r_syntax": 0.2,
+              "r_build": 0.0,
+              "r_geometry": 0.0,
+              "syntax_ok": true,
+              "build_ok": false,
+              "error": "           ^^ | NameError: name 's1' is not defined",
+              "faces": 0,
+              "mesh_count": 0,
+              "extents": [],
+              "aspect_sim": null
+            },
+            "code_preview": "```python\nimport sand3d as s3d\n\n\ndef candlestick():\n    base = s3d.at(cup_base(), x=0, y=0, z=0)\n    stem = s3d.transform(s3d.copy(stem_body()), y=-90)\n    return s3d.assembly(\"candlestick\", base, stem)\n\n\ndef cup_base(d=125.6, h=47.8):\n    profile = s3d.poly([(0, 0), (d/2, 0), s3d.spline([(d/2,0),(9"
+          },
+          {
+            "id": "simready-consumable_lubricant_grease_white_lithium_a01",
+            "source": "simready_val",
+            "family": "container",
+            "gen_sec": 59.91,
+            "error_category": "syntax_or_format",
+            "verify": {
+              "reward": 0.0,
+              "r_syntax": 0.0,
+              "r_build": 0.0,
+              "r_geometry": 0.0,
+              "syntax_ok": false,
+              "build_ok": false,
+              "error": "SyntaxError: unexpected indent",
+              "faces": 0,
+              "mesh_count": 0,
+              "extents": [],
+              "aspect_sim": null
+            },
+            "code_preview": "```python\nimport sand3d as s3d\n\n\ndef bottle():\n    body = s3d.at(bottle_body(), x=0, y=0, z=0)\n    return s3d.assembly(\"bottle\", body)\n\n\ndef bottle_body(d=45.2, h=106.8, neck_d=37.9, neck_h=20, shoulder_d=40.5, shoulder_h=25):\n    sections = [(0, 0), (neck_d/2, neck_h), (shoulder_d/2, shoulder_h), ("
+          },
+          {
+            "id": "simready-food_beverage_beerBottle_h01",
+            "source": "simready_val",
+            "family": "packaging",
+            "gen_sec": 56.61,
+            "error_category": "syntax_or_format",
+            "verify": {
+              "reward": 0.2,
+              "r_syntax": 0.2,
+              "r_build": 0.0,
+              "r_geometry": 0.0,
+              "syntax_ok": true,
+              "build_ok": false,
+              "error": "                                ^^^ | SyntaxError: keyword argument repeated: z",
+              "faces": 0,
+              "mesh_count": 0,
+              "extents": [],
+              "aspect_sim": null
+            },
+            "code_preview": "```python\nimport sand3d as s3d\n\n\ndef bottle():\n    body = s3d.at(bottle_body(), x=0, y=0, z=0)\n    neck = s3d.transform(s3d.copy(neck_bottle()), x=-1.5, y=2.5, z=146)\n    return s3d.assembly(\"bottle\", body, neck)\n\n\ndef bottle_body(d=70, h=150, base_d=68, shoulder_h=129):\n    outline = [(0, 0), (base"
+          },
+          {
+            "id": "simready-tool_hammer_a03",
+            "source": "simready_val",
+            "family": "hand tool",
+            "gen_sec": 73.04,
+            "error_category": "syntax_or_format",
+            "verify": {
+              "reward": 0.0,
+              "r_syntax": 0.0,
+              "r_build": 0.0,
+              "r_geometry": 0.0,
+              "syntax_ok": false,
+              "build_ok": false,
+              "error": "SyntaxError: did you forget parentheses around the comprehension target?",
+              "faces": 0,
+              "mesh_count": 0,
+              "extents": [],
+              "aspect_sim": null
+            },
+            "code_preview": "```python\nimport sand3d as s3d\n\n\ndef hammer():\n    head = s3d.at(hammer_head(), x=0, y=0, z=0)\n    handle = s3d.loft(\"handle\", s3d.station(z=-15, w=2.4, d=16), s3d.station(x=17, y=1, z=0, w=1.8, d=19), s3d.tangent(s3d.station(z=5, w=1, d=20), x=-16, y=14, z=10))\n    return s3d.assembly(\"hammer\", hea"
+          },
+          {
+            "id": "simready-suspension_strut_assembly_b01",
+            "source": "simready_val",
+            "family": "vehicle",
+            "gen_sec": 26.56,
+            "error_category": "other_runtime",
+            "verify": {
+              "reward": 0.2,
+              "r_syntax": 0.2,
+              "r_build": 0.0,
+              "r_geometry": 0.0,
+              "syntax_ok": true,
+              "build_ok": false,
+              "error": "    raise ValueError(\"a profile needs at least three distinct points\") | ValueError: a profile needs at least three distinct points",
+              "faces": 0,
+              "mesh_count": 0,
+              "extents": [],
+              "aspect_sim": null
+            },
+            "code_preview": "```python\nimport sand3d as s3d\n\n\ndef coil_spring():\n    body = s3d.at(spring_body(), x=0, y=-1.5)\n    return s3d.assembly(\"coil_spring\", body)\n\n\ndef spring_body(d=24.6, h=78, bore=19, pitch=12, n=10, start=0):\n    sections = []\n    for i in range(n+1):\n        r = d/2 - (i/n)*(d/2-bore)/2\n        h "
+          },
+          {
+            "id": "simready-kitchenware_spatula_i02",
+            "source": "simready_val",
+            "family": "cookware",
+            "gen_sec": 51.08,
+            "error_category": "undefined_name",
+            "verify": {
+              "reward": 0.2,
+              "r_syntax": 0.2,
+              "r_build": 0.0,
+              "r_geometry": 0.0,
+              "syntax_ok": true,
+              "build_ok": false,
+              "error": "           ^^^ | NameError: name 's2d' is not defined. Did you mean: 's3d'?",
+              "faces": 0,
+              "mesh_count": 0,
+              "extents": [],
+              "aspect_sim": null
+            },
+            "code_preview": "```python\nimport sand3d as s3d\n\n\ndef spatula():\n    handle = s3d.at(handle_body(), x=0, y=-12.5)\n    blade = s3d.transform(splat_blade(), x=-46.7, y=12.5, rz=90)\n    return s3d.assembly(\"spatula\", handle, blade)\n\n\ndef handle_body(d=28, h=100):\n    outline = s3d.poly([(0, 0), (d/2, 0), s3d.spline([(d"
+          },
+          {
+            "id": "simready-kitchenware_spoon_k01",
+            "source": "simready_val",
+            "family": "tableware",
+            "gen_sec": 41.03,
+            "error_category": "undefined_name",
+            "verify": {
+              "reward": 0.2,
+              "r_syntax": 0.2,
+              "r_build": 0.0,
+              "r_geometry": 0.0,
+              "syntax_ok": true,
+              "build_ok": false,
+              "error": "                                           ^^^^^^^ | NameError: name 'profile' is not defined. Did you forget to import 'profile'?",
+              "faces": 0,
+              "mesh_count": 0,
+              "extents": [],
+              "aspect_sim": null
+            },
+            "code_preview": "```python\nimport sand3d as s3d\n\n\ndef ladle():\n    body = s3d.at(ladle_body(), x=0, y=-1.5)\n    return s3d.assembly(\"ladle\", body)\n\n\ndef ladle_body(w=24.6, d=78.9, h=100, t=1.5):\n    profile = s3d.poly([(0, 0), (w/2, 0), s3d.spline([(w/2,0),(16,4),(18,7),(20,9),(21.5,10),(22,11),(22.5,12),(23,13),(23"
+          },
+          {
+            "id": "simready-kitchenware_spatula_h01",
+            "source": "simready_val",
+            "family": "cookware",
+            "gen_sec": 50.33,
+            "error_category": "other_runtime",
+            "verify": {
+              "reward": 0.2,
+              "r_syntax": 0.2,
+              "r_build": 0.0,
+              "r_geometry": 0.0,
+              "syntax_ok": true,
+              "build_ok": false,
+              "error": "    raise ValueError(\"a spline end tangent must point along the curve, not back across it\") | ValueError: a spline end tangent must point along the curve, not back across it",
+              "faces": 0,
+              "mesh_count": 0,
+              "extents": [],
+              "aspect_sim": null
+            },
+            "code_preview": "```python\nimport sand3d as s3d\n\n\ndef spatula():\n    blade = s3d.at(blade_body(), x=0, y=-1.5)\n    handle = s3d.transform(s3d.copy(handle_body()), x=-247, y=16, rz=90)\n    return s3d.assembly(\"spatula\", blade, handle)\n\n\ndef blade_body(w=5.8, d=100, h=24, tip_w=7, tip_d=6):\n    profile = s3d.poly([(0,"
+          },
+          {
+            "id": "zero-to-cad-89d897de-0e19-3df1-30e9-6ff13fcd2f1b",
+            "source": "cad_val",
+            "family": "34",
+            "gen_sec": 14.68,
+            "error_category": "syntax_or_format",
+            "verify": {
+              "reward": 0.0,
+              "r_syntax": 0.0,
+              "r_build": 0.0,
+              "r_geometry": 0.0,
+              "syntax_ok": false,
+              "build_ok": false,
+              "error": "Missing import sand3d or def",
+              "faces": 0,
+              "mesh_count": 0,
+              "extents": [],
+              "aspect_sim": null
+            },
+            "code_preview": "```python\nimport sand3d as s3d\n\nOUTER_RADIUS = 10.0\nINNER_RADIUS = 5.0\nHOLE_DIAMETER = 8.0\nHUB_LENGTH = 20.0\nFILLET_RADIUS = 2.0\nCHAMFER_DISTANCE = 1.0\n\nbody = s3d.revolve(\"Body\", [(INNER_RADIUS, 0), (OUTER_RADIUS, 0)])\ns3d.hole(body, HOLE_DIAMETER)\ns3d.chamfer(body, CHAMFER_DISTANCE, edges=\"top\")\n`"
+          },
+          {
+            "id": "zero-to-cad-84ce5e41-b266-3606-e86a-9c5294514639",
+            "source": "cad_val",
+            "family": "98",
+            "gen_sec": 21.37,
+            "error_category": "syntax_or_format",
+            "verify": {
+              "reward": 0.0,
+              "r_syntax": 0.0,
+              "r_build": 0.0,
+              "r_geometry": 0.0,
+              "syntax_ok": false,
+              "build_ok": false,
+              "error": "Missing import sand3d or def",
+              "faces": 0,
+              "mesh_count": 0,
+              "extents": [],
+              "aspect_sim": null
+            },
+            "code_preview": "```python\nimport sand3d as s3d\n\nOUTER_RADIUS = 50.0\nWALL_THICKNESS = 2.0\nHOLE_DIAMETER = 6.0\nCHAMFER_SIZE = 1.0\nRIB_WIDTH = 8.0\nRIGIDITY_LENGTH = 30.0\nRIPPLE_HEIGHT = 4.0\nRippleOffset = 5.0\n\nplate = s3d.cylinder(\"Plate\", OUTER_RADIUS * 2, WALL_THICKNESS)\ns3d.hole(plate, HOLE_DIAMETER, on=s3d.ring(6,"
+          },
+          {
+            "id": "zero-to-cad-11a056fe-49ea-2cec-461d-5a6cb717f6a7",
+            "source": "cad_val",
+            "family": "122",
+            "gen_sec": 21.03,
+            "error_category": "syntax_or_format",
+            "verify": {
+              "reward": 0.0,
+              "r_syntax": 0.0,
+              "r_build": 0.0,
+              "r_geometry": 0.0,
+              "syntax_ok": false,
+              "build_ok": false,
+              "error": "Missing import sand3d or def",
+              "faces": 0,
+              "mesh_count": 0,
+              "extents": [],
+              "aspect_sim": null
+            },
+            "code_preview": "```python\nimport sand3d as s3d\n\nPLATE_LENGTH = 80.0\nPLATE_WIDTH = 60.0\nTHICKNESS = 5.0\nHOLE_DIAMETER = 20.0\nHUB_RADIUS = 15.0\nCHAMFER_SIZE = 1.0\nRIB_WIDTH = 8.0\nRIGIDITY_OFFSET = 3.0\n\nplate = s3d.extrude(\"Plate\", s3d.rect(PLATE_LENGTH, PLATE_WIDTH), THICKNESS)\ns3d.hole(plate, HOLE_DIAMETER, on=s3d.r"
+          },
+          {
+            "id": "zero-to-cad-21403efe-6113-7437-1b4e-1e7d4dcf4456",
+            "source": "cad_val",
+            "family": "3",
+            "gen_sec": 23.31,
+            "error_category": "syntax_or_format",
+            "verify": {
+              "reward": 0.0,
+              "r_syntax": 0.0,
+              "r_build": 0.0,
+              "r_geometry": 0.0,
+              "syntax_ok": false,
+              "build_ok": false,
+              "error": "Missing import sand3d or def",
+              "faces": 0,
+              "mesh_count": 0,
+              "extents": [],
+              "aspect_sim": null
+            },
+            "code_preview": "```python\nimport sand3d as s3d\n\nOUTER_WIDTH = 80.0\nOUTER_HEIGHT = 60.0\nTHICKNESS = 12.0\nWALL_THICKNESS = 4.0\nCHAMFER_SIZE = 1.5\nHOLE_DIAMETER = 8.0\nHOLE_OFFSET_X = 30.0\nHOLER_DEPTH = THICKNESS - WALL_THICKNESS\n\nbody = s3d.extrude(\"Body\", s3d.poly([(-OUTER_WIDTH / 2, -OUTER_HEIGHT / 2), (OUTER_WIDTH "
+          },
+          {
+            "id": "zero-to-cad-c3959fe1-8556-f6c7-32eb-caec91df798b",
+            "source": "cad_val",
+            "family": "14",
+            "gen_sec": 43.85,
+            "error_category": "syntax_or_format",
+            "verify": {
+              "reward": 0.0,
+              "r_syntax": 0.0,
+              "r_build": 0.0,
+              "r_geometry": 0.0,
+              "syntax_ok": false,
+              "build_ok": false,
+              "error": "Missing import sand3d or def",
+              "faces": 0,
+              "mesh_count": 0,
+              "extents": [],
+              "aspect_sim": null
+            },
+            "code_preview": "```python\nimport sand3d as s3d\n\nPLATE_LENGTH = 80.0\nPLATE_WIDTH = 40.0\nTHICKNESS = 12.0\nRIB_THICKNESS = 6.0\nRIPPLE_HEIGHT = 3.0\nRippleWidth = 5.0\nRippleCount = 8\nHOLE_DIAMETER = 4.0\nHOLE_SPACING_X = 20.0\nHOLER_SPACING_Y = 15.0\nCHAMFER_SIZE = 1.0\n\nplate = s3d.extrude(\"Plate\", s3d.rect(PLATE_LENGTH, P"
+          },
+          {
+            "id": "zero-to-cad-6e0cd1c3-e980-3b37-9042-995089ace232",
+            "source": "cad_val",
+            "family": "122",
+            "gen_sec": 31.29,
+            "error_category": "syntax_or_format",
+            "verify": {
+              "reward": 0.0,
+              "r_syntax": 0.0,
+              "r_build": 0.0,
+              "r_geometry": 0.0,
+              "syntax_ok": false,
+              "build_ok": false,
+              "error": "SyntaxError: invalid character '，' (U+FF0C)",
+              "faces": 0,
+              "mesh_count": 0,
+              "extents": [],
+              "aspect_sim": null
+            },
+            "code_preview": "```python\nimport sand3d as s3d\n\nPLATE_LENGTH = 80.0\nPLATE_WIDTH = 60.0\nTHICKNESS = 5.0\nHOLE_DIAMETER = 12.0\nHUB_DIAMETER = PLATE_LENGTH - 40.0\nCHAMFER_SIZE = 1.0\nMOUNT_HOLE_DIAMETER_SMALL = 5.5\nMOUNT_HOLER_DIAMETER_LARGE = 8.0\nMONT_HOLE_SPACING_X = 30.0\nMOUN_HOLE_SPACING_Y = 20.0\n\nplate = s3d.extrud"
+          },
+          {
+            "id": "zero-to-cad-b775cd20-f30b-54a2-0849-017c5799ec6c",
+            "source": "cad_val",
+            "family": "60",
+            "gen_sec": 39.11,
+            "error_category": "syntax_or_format",
+            "verify": {
+              "reward": 0.0,
+              "r_syntax": 0.0,
+              "r_build": 0.0,
+              "r_geometry": 0.0,
+              "syntax_ok": false,
+              "build_ok": false,
+              "error": "Missing import sand3d or def",
+              "faces": 0,
+              "mesh_count": 0,
+              "extents": [],
+              "aspect_sim": null
+            },
+            "code_preview": "```python\nimport sand3d as s3d\n\nOUTER_RADIUS = 20.0\nINNER_RADIUS = 15.0\nWALL_THICKNESS = OUTER_RADIUS - INNER_RADIUS\nHOLE_DIAMETER = 8.0\nHOLE_DEPTH = 30.0\nCHAMFER_SIZE = 2.0\nRIB_WIDTH = 4.0\nRIPPLE_HEIGHT = 6.0\nRippleOffset = 15\nNUM_RIBS = 8\n\nbody = s3d.cylinder(\"Body\", OUTER_RADIUS * 2, HOLE_DEPTH)\n"
+          },
+          {
+            "id": "zero-to-cad-ab575bd0-3816-e0ec-ad85-9863a05bc1a8",
+            "source": "cad_val",
+            "family": "52",
+            "gen_sec": 49.32,
+            "error_category": "syntax_or_format",
+            "verify": {
+              "reward": 0.0,
+              "r_syntax": 0.0,
+              "r_build": 0.0,
+              "r_geometry": 0.0,
+              "syntax_ok": false,
+              "build_ok": false,
+              "error": "Missing import sand3d or def",
+              "faces": 0,
+              "mesh_count": 0,
+              "extents": [],
+              "aspect_sim": null
+            },
+            "code_preview": "```python\nimport sand3d as s3d\n\nOUTER_WIDTH = 80.0\nOUTER_HEIGHT = 60.0\nWALL_THICKNESS = 4.0\nFILLET_RADIUS = 2.0\nCHAMFER_DISTANCE = 1.0\nHOLE_DIAMETER = 5.0\nHOLER_SPACING = 30.0\nHOLDER_OFFSET_X = 20.0\nHOLDER_HEIGHT = 40.0\nRIB_WIDTH = 12.0\nRIGIDITY_LENGTH = 50.0\nSLOT_WIDTH = 8.0\nSLOTS_COUNT = 3\nSLOT_DE"
+          },
+          {
+            "id": "zero-to-cad-8689f991-6487-cb9a-c620-dd85f67d7f01",
+            "source": "cad_val",
+            "family": "60",
+            "gen_sec": 30.36,
+            "error_category": "syntax_or_format",
+            "verify": {
+              "reward": 0.0,
+              "r_syntax": 0.0,
+              "r_build": 0.0,
+              "r_geometry": 0.0,
+              "syntax_ok": false,
+              "build_ok": false,
+              "error": "Missing import sand3d or def",
+              "faces": 0,
+              "mesh_count": 0,
+              "extents": [],
+              "aspect_sim": null
+            },
+            "code_preview": "```python\nimport sand3d as s3d\n\nOUTER_RADIUS = 20.0\nINNER_RADIUS = 15.0\nHOLE_DIAMETER = 8.0\nWALL_THICKNESS = OUTER_RADIUS - INNER_RADIUS\nCUTTER_HEIGHT = 30.0\nCHAMFER_DISTANCE = 2.0\nPOCKET_WIDTH = 150.0\nPOCKET_DEPTH = 8.5\nPOCKET_HEIGHT = 40.0\nRIB_THICKNESS = 6.0\nRIPPLE_WIDTH = 200.0\nNUM_RIBS = 3\nRIB_"
+          },
+          {
+            "id": "zero-to-cad-3d0c4462-d86b-9a2d-768d-660ec217a4ca",
+            "source": "cad_val",
+            "family": "34",
+            "gen_sec": 15.21,
+            "error_category": "syntax_or_format",
+            "verify": {
+              "reward": 0.0,
+              "r_syntax": 0.0,
+              "r_build": 0.0,
+              "r_geometry": 0.0,
+              "syntax_ok": false,
+              "build_ok": false,
+              "error": "Missing import sand3d or def",
+              "faces": 0,
+              "mesh_count": 0,
+              "extents": [],
+              "aspect_sim": null
+            },
+            "code_preview": "```python\nimport sand3d as s3d\n\nOUTER_RADIUS = 10.0\nINNER_RADIUS = 8.0\nWALL_THICKNESS = OUTER_RADIUS - INNER_RADIUS\nLENGTH = 60.0\nCHAMFER_SIZE = 2.0\nHOLE_DIAMETER = 5.0\nHOLLOW_RADIUS = 3.0\nHOLLOW_LENGTH = 100.0\n\nbody = s3d.revolve(\"Body\", [(INNER_RADIUS, 0), (OUTER_RADIUS, 0)])\ns3d.chamfer(body, CHA"
+          }
+        ]
+      }
+    },
+    "dora": {
+      "variant": "dora",
+      "rank": 16,
+      "alpha": 32,
+      "epochs": 2,
+      "opt_steps": 0,
+      "skipped_long_samples": 1200,
+      "trainable_params": 17391168,
+      "total_params": 2230632832,
+      "trainable_pct": 0.78,
+      "train_seconds": 793.6,
+      "peak_vram_gib": 7.12,
+      "final_loss": null,
+      "loss_curve": [],
+      "eval": {
+        "overall": {
+          "n": 20,
+          "syntax_pass_rate": 0.0,
+          "glb_build_pass_rate": 0.0,
+          "mean_reward": 0.0,
+          "mean_gen_sec": 172.98
+        },
+        "simready_10": {
+          "n": 10,
+          "syntax_pass_rate": 0.0,
+          "glb_build_pass_rate": 0.0,
+          "mean_reward": 0.0,
+          "mean_gen_sec": 172.94
+        },
+        "cad_10": {
+          "n": 10,
+          "syntax_pass_rate": 0.0,
+          "glb_build_pass_rate": 0.0,
+          "mean_reward": 0.0,
+          "mean_gen_sec": 173.03
+        },
+        "error_breakdown": {
+          "syntax_or_format": 20
+        },
+        "details": [
+          {
+            "id": "simready-testingTool_multimeter_c01",
+            "source": "simready_val",
+            "family": "measuring instrument",
+            "gen_sec": 173.01,
+            "error_category": "syntax_or_format",
+            "verify": {
+              "reward": 0.0,
+              "r_syntax": 0.0,
+              "r_build": 0.0,
+              "r_geometry": 0.0,
+              "syntax_ok": false,
+              "build_ok": false,
+              "error": "SyntaxError: unterminated string literal (detected at line 1)",
+              "faces": 0,
+              "mesh_count": 0,
+              "extents": [],
+              "aspect_sim": null
+            },
+            "code_preview": "!!!!!\"!!!!#!!!!$!!!!%!!!!&!!!!'!!!!(!!!!)!!!!*!!!!+!!!!,!!!!-!!!!.!!!!/!!!!0!!!!1!!!!2!!!!3!!!!4!!!!5!!!!6!!!!7!!!!8!!!!9!!!!:!!!!;!!!!<!!!!=!!!!>!!!!?!!!!@!!!!A!!!!B!!!!C!!!!D!!!!E!!!!F!!!!G!!!!H!!!!I!!!!J!!!!K!!!!L!!!!M!!!!N!!!!O!!!!P!!!!Q!!!!R!!!!S!!!!T!!!!U!!!!V!!!!W!!!!X!!!!Y!!!!Z!!!![!!!!\\!!!!"
+          },
+          {
+            "id": "simready-decor_candle_d01",
+            "source": "simready_val",
+            "family": "decor",
+            "gen_sec": 173.0,
+            "error_category": "syntax_or_format",
+            "verify": {
+              "reward": 0.0,
+              "r_syntax": 0.0,
+              "r_build": 0.0,
+              "r_geometry": 0.0,
+              "syntax_ok": false,
+              "build_ok": false,
+              "error": "SyntaxError: unterminated string literal (detected at line 1)",
+              "faces": 0,
+              "mesh_count": 0,
+              "extents": [],
+              "aspect_sim": null
+            },
+            "code_preview": "!!!!!\"!!!!#!!!!$!!!!%!!!!&!!!!'!!!!(!!!!)!!!!*!!!!+!!!!,!!!!-!!!!.!!!!/!!!!0!!!!1!!!!2!!!!3!!!!4!!!!5!!!!6!!!!7!!!!8!!!!9!!!!:!!!!;!!!!<!!!!=!!!!>!!!!?!!!!@!!!!A!!!!B!!!!C!!!!D!!!!E!!!!F!!!!G!!!!H!!!!I!!!!J!!!!K!!!!L!!!!M!!!!N!!!!O!!!!P!!!!Q!!!!R!!!!S!!!!T!!!!U!!!!V!!!!W!!!!X!!!!Y!!!!Z!!!![!!!!\\!!!!"
+          },
+          {
+            "id": "simready-decor_candle_h01",
+            "source": "simready_val",
+            "family": "decor",
+            "gen_sec": 172.98,
+            "error_category": "syntax_or_format",
+            "verify": {
+              "reward": 0.0,
+              "r_syntax": 0.0,
+              "r_build": 0.0,
+              "r_geometry": 0.0,
+              "syntax_ok": false,
+              "build_ok": false,
+              "error": "SyntaxError: unterminated string literal (detected at line 1)",
+              "faces": 0,
+              "mesh_count": 0,
+              "extents": [],
+              "aspect_sim": null
+            },
+            "code_preview": "!!!!!\"!!!!#!!!!$!!!!%!!!!&!!!!'!!!!(!!!!)!!!!*!!!!+!!!!,!!!!-!!!!.!!!!/!!!!0!!!!1!!!!2!!!!3!!!!4!!!!5!!!!6!!!!7!!!!8!!!!9!!!!:!!!!;!!!!<!!!!=!!!!>!!!!?!!!!@!!!!A!!!!B!!!!C!!!!D!!!!E!!!!F!!!!G!!!!H!!!!I!!!!J!!!!K!!!!L!!!!M!!!!N!!!!O!!!!P!!!!Q!!!!R!!!!S!!!!T!!!!U!!!!V!!!!W!!!!X!!!!Y!!!!Z!!!![!!!!\\!!!!"
+          },
+          {
+            "id": "simready-consumable_lubricant_grease_white_lithium_a01",
+            "source": "simready_val",
+            "family": "container",
+            "gen_sec": 172.95,
+            "error_category": "syntax_or_format",
+            "verify": {
+              "reward": 0.0,
+              "r_syntax": 0.0,
+              "r_build": 0.0,
+              "r_geometry": 0.0,
+              "syntax_ok": false,
+              "build_ok": false,
+              "error": "SyntaxError: unterminated string literal (detected at line 1)",
+              "faces": 0,
+              "mesh_count": 0,
+              "extents": [],
+              "aspect_sim": null
+            },
+            "code_preview": "!!!!!\"!!!!#!!!!$!!!!%!!!!&!!!!'!!!!(!!!!)!!!!*!!!!+!!!!,!!!!-!!!!.!!!!/!!!!0!!!!1!!!!2!!!!3!!!!4!!!!5!!!!6!!!!7!!!!8!!!!9!!!!:!!!!;!!!!<!!!!=!!!!>!!!!?!!!!@!!!!A!!!!B!!!!C!!!!D!!!!E!!!!F!!!!G!!!!H!!!!I!!!!J!!!!K!!!!L!!!!M!!!!N!!!!O!!!!P!!!!Q!!!!R!!!!S!!!!T!!!!U!!!!V!!!!W!!!!X!!!!Y!!!!Z!!!![!!!!\\!!!!"
+          },
+          {
+            "id": "simready-food_beverage_beerBottle_h01",
+            "source": "simready_val",
+            "family": "packaging",
+            "gen_sec": 172.91,
+            "error_category": "syntax_or_format",
+            "verify": {
+              "reward": 0.0,
+              "r_syntax": 0.0,
+              "r_build": 0.0,
+              "r_geometry": 0.0,
+              "syntax_ok": false,
+              "build_ok": false,
+              "error": "SyntaxError: unterminated string literal (detected at line 1)",
+              "faces": 0,
+              "mesh_count": 0,
+              "extents": [],
+              "aspect_sim": null
+            },
+            "code_preview": "!!!!!\"!!!!#!!!!$!!!!%!!!!&!!!!'!!!!(!!!!)!!!!*!!!!+!!!!,!!!!-!!!!.!!!!/!!!!0!!!!1!!!!2!!!!3!!!!4!!!!5!!!!6!!!!7!!!!8!!!!9!!!!:!!!!;!!!!<!!!!=!!!!>!!!!?!!!!@!!!!A!!!!B!!!!C!!!!D!!!!E!!!!F!!!!G!!!!H!!!!I!!!!J!!!!K!!!!L!!!!M!!!!N!!!!O!!!!P!!!!Q!!!!R!!!!S!!!!T!!!!U!!!!V!!!!W!!!!X!!!!Y!!!!Z!!!![!!!!\\!!!!"
+          },
+          {
+            "id": "simready-tool_hammer_a03",
+            "source": "simready_val",
+            "family": "hand tool",
+            "gen_sec": 172.95,
+            "error_category": "syntax_or_format",
+            "verify": {
+              "reward": 0.0,
+              "r_syntax": 0.0,
+              "r_build": 0.0,
+              "r_geometry": 0.0,
+              "syntax_ok": false,
+              "build_ok": false,
+              "error": "SyntaxError: unterminated string literal (detected at line 1)",
+              "faces": 0,
+              "mesh_count": 0,
+              "extents": [],
+              "aspect_sim": null
+            },
+            "code_preview": "!!!!!\"!!!!#!!!!$!!!!%!!!!&!!!!'!!!!(!!!!)!!!!*!!!!+!!!!,!!!!-!!!!.!!!!/!!!!0!!!!1!!!!2!!!!3!!!!4!!!!5!!!!6!!!!7!!!!8!!!!9!!!!:!!!!;!!!!<!!!!=!!!!>!!!!?!!!!@!!!!A!!!!B!!!!C!!!!D!!!!E!!!!F!!!!G!!!!H!!!!I!!!!J!!!!K!!!!L!!!!M!!!!N!!!!O!!!!P!!!!Q!!!!R!!!!S!!!!T!!!!U!!!!V!!!!W!!!!X!!!!Y!!!!Z!!!![!!!!\\!!!!"
+          },
+          {
+            "id": "simready-suspension_strut_assembly_b01",
+            "source": "simready_val",
+            "family": "vehicle",
+            "gen_sec": 172.89,
+            "error_category": "syntax_or_format",
+            "verify": {
+              "reward": 0.0,
+              "r_syntax": 0.0,
+              "r_build": 0.0,
+              "r_geometry": 0.0,
+              "syntax_ok": false,
+              "build_ok": false,
+              "error": "SyntaxError: unterminated string literal (detected at line 1)",
+              "faces": 0,
+              "mesh_count": 0,
+              "extents": [],
+              "aspect_sim": null
+            },
+            "code_preview": "!!!!!\"!!!!#!!!!$!!!!%!!!!&!!!!'!!!!(!!!!)!!!!*!!!!+!!!!,!!!!-!!!!.!!!!/!!!!0!!!!1!!!!2!!!!3!!!!4!!!!5!!!!6!!!!7!!!!8!!!!9!!!!:!!!!;!!!!<!!!!=!!!!>!!!!?!!!!@!!!!A!!!!B!!!!C!!!!D!!!!E!!!!F!!!!G!!!!H!!!!I!!!!J!!!!K!!!!L!!!!M!!!!N!!!!O!!!!P!!!!Q!!!!R!!!!S!!!!T!!!!U!!!!V!!!!W!!!!X!!!!Y!!!!Z!!!![!!!!\\!!!!"
+          },
+          {
+            "id": "simready-kitchenware_spatula_i02",
+            "source": "simready_val",
+            "family": "cookware",
+            "gen_sec": 172.93,
+            "error_category": "syntax_or_format",
+            "verify": {
+              "reward": 0.0,
+              "r_syntax": 0.0,
+              "r_build": 0.0,
+              "r_geometry": 0.0,
+              "syntax_ok": false,
+              "build_ok": false,
+              "error": "SyntaxError: unterminated string literal (detected at line 1)",
+              "faces": 0,
+              "mesh_count": 0,
+              "extents": [],
+              "aspect_sim": null
+            },
+            "code_preview": "!!!!!\"!!!!#!!!!$!!!!%!!!!&!!!!'!!!!(!!!!)!!!!*!!!!+!!!!,!!!!-!!!!.!!!!/!!!!0!!!!1!!!!2!!!!3!!!!4!!!!5!!!!6!!!!7!!!!8!!!!9!!!!:!!!!;!!!!<!!!!=!!!!>!!!!?!!!!@!!!!A!!!!B!!!!C!!!!D!!!!E!!!!F!!!!G!!!!H!!!!I!!!!J!!!!K!!!!L!!!!M!!!!N!!!!O!!!!P!!!!Q!!!!R!!!!S!!!!T!!!!U!!!!V!!!!W!!!!X!!!!Y!!!!Z!!!![!!!!\\!!!!"
+          },
+          {
+            "id": "simready-kitchenware_spoon_k01",
+            "source": "simready_val",
+            "family": "tableware",
+            "gen_sec": 172.92,
+            "error_category": "syntax_or_format",
+            "verify": {
+              "reward": 0.0,
+              "r_syntax": 0.0,
+              "r_build": 0.0,
+              "r_geometry": 0.0,
+              "syntax_ok": false,
+              "build_ok": false,
+              "error": "SyntaxError: unterminated string literal (detected at line 1)",
+              "faces": 0,
+              "mesh_count": 0,
+              "extents": [],
+              "aspect_sim": null
+            },
+            "code_preview": "!!!!!\"!!!!#!!!!$!!!!%!!!!&!!!!'!!!!(!!!!)!!!!*!!!!+!!!!,!!!!-!!!!.!!!!/!!!!0!!!!1!!!!2!!!!3!!!!4!!!!5!!!!6!!!!7!!!!8!!!!9!!!!:!!!!;!!!!<!!!!=!!!!>!!!!?!!!!@!!!!A!!!!B!!!!C!!!!D!!!!E!!!!F!!!!G!!!!H!!!!I!!!!J!!!!K!!!!L!!!!M!!!!N!!!!O!!!!P!!!!Q!!!!R!!!!S!!!!T!!!!U!!!!V!!!!W!!!!X!!!!Y!!!!Z!!!![!!!!\\!!!!"
+          },
+          {
+            "id": "simready-kitchenware_spatula_h01",
+            "source": "simready_val",
+            "family": "cookware",
+            "gen_sec": 172.87,
+            "error_category": "syntax_or_format",
+            "verify": {
+              "reward": 0.0,
+              "r_syntax": 0.0,
+              "r_build": 0.0,
+              "r_geometry": 0.0,
+              "syntax_ok": false,
+              "build_ok": false,
+              "error": "SyntaxError: unterminated string literal (detected at line 1)",
+              "faces": 0,
+              "mesh_count": 0,
+              "extents": [],
+              "aspect_sim": null
+            },
+            "code_preview": "!!!!!\"!!!!#!!!!$!!!!%!!!!&!!!!'!!!!(!!!!)!!!!*!!!!+!!!!,!!!!-!!!!.!!!!/!!!!0!!!!1!!!!2!!!!3!!!!4!!!!5!!!!6!!!!7!!!!8!!!!9!!!!:!!!!;!!!!<!!!!=!!!!>!!!!?!!!!@!!!!A!!!!B!!!!C!!!!D!!!!E!!!!F!!!!G!!!!H!!!!I!!!!J!!!!K!!!!L!!!!M!!!!N!!!!O!!!!P!!!!Q!!!!R!!!!S!!!!T!!!!U!!!!V!!!!W!!!!X!!!!Y!!!!Z!!!![!!!!\\!!!!"
+          },
+          {
+            "id": "zero-to-cad-89d897de-0e19-3df1-30e9-6ff13fcd2f1b",
+            "source": "cad_val",
+            "family": "34",
+            "gen_sec": 172.91,
+            "error_category": "syntax_or_format",
+            "verify": {
+              "reward": 0.0,
+              "r_syntax": 0.0,
+              "r_build": 0.0,
+              "r_geometry": 0.0,
+              "syntax_ok": false,
+              "build_ok": false,
+              "error": "SyntaxError: unterminated string literal (detected at line 1)",
+              "faces": 0,
+              "mesh_count": 0,
+              "extents": [],
+              "aspect_sim": null
+            },
+            "code_preview": "!!!!!\"!!!!#!!!!$!!!!%!!!!&!!!!'!!!!(!!!!)!!!!*!!!!+!!!!,!!!!-!!!!.!!!!/!!!!0!!!!1!!!!2!!!!3!!!!4!!!!5!!!!6!!!!7!!!!8!!!!9!!!!:!!!!;!!!!<!!!!=!!!!>!!!!?!!!!@!!!!A!!!!B!!!!C!!!!D!!!!E!!!!F!!!!G!!!!H!!!!I!!!!J!!!!K!!!!L!!!!M!!!!N!!!!O!!!!P!!!!Q!!!!R!!!!S!!!!T!!!!U!!!!V!!!!W!!!!X!!!!Y!!!!Z!!!![!!!!\\!!!!"
+          },
+          {
+            "id": "zero-to-cad-84ce5e41-b266-3606-e86a-9c5294514639",
+            "source": "cad_val",
+            "family": "98",
+            "gen_sec": 173.09,
+            "error_category": "syntax_or_format",
+            "verify": {
+              "reward": 0.0,
+              "r_syntax": 0.0,
+              "r_build": 0.0,
+              "r_geometry": 0.0,
+              "syntax_ok": false,
+              "build_ok": false,
+              "error": "SyntaxError: unterminated string literal (detected at line 1)",
+              "faces": 0,
+              "mesh_count": 0,
+              "extents": [],
+              "aspect_sim": null
+            },
+            "code_preview": "!!!!!\"!!!!#!!!!$!!!!%!!!!&!!!!'!!!!(!!!!)!!!!*!!!!+!!!!,!!!!-!!!!.!!!!/!!!!0!!!!1!!!!2!!!!3!!!!4!!!!5!!!!6!!!!7!!!!8!!!!9!!!!:!!!!;!!!!<!!!!=!!!!>!!!!?!!!!@!!!!A!!!!B!!!!C!!!!D!!!!E!!!!F!!!!G!!!!H!!!!I!!!!J!!!!K!!!!L!!!!M!!!!N!!!!O!!!!P!!!!Q!!!!R!!!!S!!!!T!!!!U!!!!V!!!!W!!!!X!!!!Y!!!!Z!!!![!!!!\\!!!!"
+          },
+          {
+            "id": "zero-to-cad-11a056fe-49ea-2cec-461d-5a6cb717f6a7",
+            "source": "cad_val",
+            "family": "122",
+            "gen_sec": 173.03,
+            "error_category": "syntax_or_format",
+            "verify": {
+              "reward": 0.0,
+              "r_syntax": 0.0,
+              "r_build": 0.0,
+              "r_geometry": 0.0,
+              "syntax_ok": false,
+              "build_ok": false,
+              "error": "SyntaxError: unterminated string literal (detected at line 1)",
+              "faces": 0,
+              "mesh_count": 0,
+              "extents": [],
+              "aspect_sim": null
+            },
+            "code_preview": "!!!!!\"!!!!#!!!!$!!!!%!!!!&!!!!'!!!!(!!!!)!!!!*!!!!+!!!!,!!!!-!!!!.!!!!/!!!!0!!!!1!!!!2!!!!3!!!!4!!!!5!!!!6!!!!7!!!!8!!!!9!!!!:!!!!;!!!!<!!!!=!!!!>!!!!?!!!!@!!!!A!!!!B!!!!C!!!!D!!!!E!!!!F!!!!G!!!!H!!!!I!!!!J!!!!K!!!!L!!!!M!!!!N!!!!O!!!!P!!!!Q!!!!R!!!!S!!!!T!!!!U!!!!V!!!!W!!!!X!!!!Y!!!!Z!!!![!!!!\\!!!!"
+          },
+          {
+            "id": "zero-to-cad-21403efe-6113-7437-1b4e-1e7d4dcf4456",
+            "source": "cad_val",
+            "family": "3",
+            "gen_sec": 173.05,
+            "error_category": "syntax_or_format",
+            "verify": {
+              "reward": 0.0,
+              "r_syntax": 0.0,
+              "r_build": 0.0,
+              "r_geometry": 0.0,
+              "syntax_ok": false,
+              "build_ok": false,
+              "error": "SyntaxError: unterminated string literal (detected at line 1)",
+              "faces": 0,
+              "mesh_count": 0,
+              "extents": [],
+              "aspect_sim": null
+            },
+            "code_preview": "!!!!!\"!!!!#!!!!$!!!!%!!!!&!!!!'!!!!(!!!!)!!!!*!!!!+!!!!,!!!!-!!!!.!!!!/!!!!0!!!!1!!!!2!!!!3!!!!4!!!!5!!!!6!!!!7!!!!8!!!!9!!!!:!!!!;!!!!<!!!!=!!!!>!!!!?!!!!@!!!!A!!!!B!!!!C!!!!D!!!!E!!!!F!!!!G!!!!H!!!!I!!!!J!!!!K!!!!L!!!!M!!!!N!!!!O!!!!P!!!!Q!!!!R!!!!S!!!!T!!!!U!!!!V!!!!W!!!!X!!!!Y!!!!Z!!!![!!!!\\!!!!"
+          },
+          {
+            "id": "zero-to-cad-c3959fe1-8556-f6c7-32eb-caec91df798b",
+            "source": "cad_val",
+            "family": "14",
+            "gen_sec": 172.96,
+            "error_category": "syntax_or_format",
+            "verify": {
+              "reward": 0.0,
+              "r_syntax": 0.0,
+              "r_build": 0.0,
+              "r_geometry": 0.0,
+              "syntax_ok": false,
+              "build_ok": false,
+              "error": "SyntaxError: unterminated string literal (detected at line 1)",
+              "faces": 0,
+              "mesh_count": 0,
+              "extents": [],
+              "aspect_sim": null
+            },
+            "code_preview": "!!!!!\"!!!!#!!!!$!!!!%!!!!&!!!!'!!!!(!!!!)!!!!*!!!!+!!!!,!!!!-!!!!.!!!!/!!!!0!!!!1!!!!2!!!!3!!!!4!!!!5!!!!6!!!!7!!!!8!!!!9!!!!:!!!!;!!!!<!!!!=!!!!>!!!!?!!!!@!!!!A!!!!B!!!!C!!!!D!!!!E!!!!F!!!!G!!!!H!!!!I!!!!J!!!!K!!!!L!!!!M!!!!N!!!!O!!!!P!!!!Q!!!!R!!!!S!!!!T!!!!U!!!!V!!!!W!!!!X!!!!Y!!!!Z!!!![!!!!\\!!!!"
+          },
+          {
+            "id": "zero-to-cad-6e0cd1c3-e980-3b37-9042-995089ace232",
+            "source": "cad_val",
+            "family": "122",
+            "gen_sec": 173.11,
+            "error_category": "syntax_or_format",
+            "verify": {
+              "reward": 0.0,
+              "r_syntax": 0.0,
+              "r_build": 0.0,
+              "r_geometry": 0.0,
+              "syntax_ok": false,
+              "build_ok": false,
+              "error": "SyntaxError: unterminated string literal (detected at line 1)",
+              "faces": 0,
+              "mesh_count": 0,
+              "extents": [],
+              "aspect_sim": null
+            },
+            "code_preview": "!!!!!\"!!!!#!!!!$!!!!%!!!!&!!!!'!!!!(!!!!)!!!!*!!!!+!!!!,!!!!-!!!!.!!!!/!!!!0!!!!1!!!!2!!!!3!!!!4!!!!5!!!!6!!!!7!!!!8!!!!9!!!!:!!!!;!!!!<!!!!=!!!!>!!!!?!!!!@!!!!A!!!!B!!!!C!!!!D!!!!E!!!!F!!!!G!!!!H!!!!I!!!!J!!!!K!!!!L!!!!M!!!!N!!!!O!!!!P!!!!Q!!!!R!!!!S!!!!T!!!!U!!!!V!!!!W!!!!X!!!!Y!!!!Z!!!![!!!!\\!!!!"
+          },
+          {
+            "id": "zero-to-cad-b775cd20-f30b-54a2-0849-017c5799ec6c",
+            "source": "cad_val",
+            "family": "60",
+            "gen_sec": 173.03,
+            "error_category": "syntax_or_format",
+            "verify": {
+              "reward": 0.0,
+              "r_syntax": 0.0,
+              "r_build": 0.0,
+              "r_geometry": 0.0,
+              "syntax_ok": false,
+              "build_ok": false,
+              "error": "SyntaxError: unterminated string literal (detected at line 1)",
+              "faces": 0,
+              "mesh_count": 0,
+              "extents": [],
+              "aspect_sim": null
+            },
+            "code_preview": "!!!!!\"!!!!#!!!!$!!!!%!!!!&!!!!'!!!!(!!!!)!!!!*!!!!+!!!!,!!!!-!!!!.!!!!/!!!!0!!!!1!!!!2!!!!3!!!!4!!!!5!!!!6!!!!7!!!!8!!!!9!!!!:!!!!;!!!!<!!!!=!!!!>!!!!?!!!!@!!!!A!!!!B!!!!C!!!!D!!!!E!!!!F!!!!G!!!!H!!!!I!!!!J!!!!K!!!!L!!!!M!!!!N!!!!O!!!!P!!!!Q!!!!R!!!!S!!!!T!!!!U!!!!V!!!!W!!!!X!!!!Y!!!!Z!!!![!!!!\\!!!!"
+          },
+          {
+            "id": "zero-to-cad-ab575bd0-3816-e0ec-ad85-9863a05bc1a8",
+            "source": "cad_val",
+            "family": "52",
+            "gen_sec": 173.04,
+            "error_category": "syntax_or_format",
+            "verify": {
+              "reward": 0.0,
+              "r_syntax": 0.0,
+              "r_build": 0.0,
+              "r_geometry": 0.0,
+              "syntax_ok": false,
+              "build_ok": false,
+              "error": "SyntaxError: unterminated string literal (detected at line 1)",
+              "faces": 0,
+              "mesh_count": 0,
+              "extents": [],
+              "aspect_sim": null
+            },
+            "code_preview": "!!!!!\"!!!!#!!!!$!!!!%!!!!&!!!!'!!!!(!!!!)!!!!*!!!!+!!!!,!!!!-!!!!.!!!!/!!!!0!!!!1!!!!2!!!!3!!!!4!!!!5!!!!6!!!!7!!!!8!!!!9!!!!:!!!!;!!!!<!!!!=!!!!>!!!!?!!!!@!!!!A!!!!B!!!!C!!!!D!!!!E!!!!F!!!!G!!!!H!!!!I!!!!J!!!!K!!!!L!!!!M!!!!N!!!!O!!!!P!!!!Q!!!!R!!!!S!!!!T!!!!U!!!!V!!!!W!!!!X!!!!Y!!!!Z!!!![!!!!\\!!!!"
+          },
+          {
+            "id": "zero-to-cad-8689f991-6487-cb9a-c620-dd85f67d7f01",
+            "source": "cad_val",
+            "family": "60",
+            "gen_sec": 173.03,
+            "error_category": "syntax_or_format",
+            "verify": {
+              "reward": 0.0,
+              "r_syntax": 0.0,
+              "r_build": 0.0,
+              "r_geometry": 0.0,
+              "syntax_ok": false,
+              "build_ok": false,
+              "error": "SyntaxError: unterminated string literal (detected at line 1)",
+              "faces": 0,
+              "mesh_count": 0,
+              "extents": [],
+              "aspect_sim": null
+            },
+            "code_preview": "!!!!!\"!!!!#!!!!$!!!!%!!!!&!!!!'!!!!(!!!!)!!!!*!!!!+!!!!,!!!!-!!!!.!!!!/!!!!0!!!!1!!!!2!!!!3!!!!4!!!!5!!!!6!!!!7!!!!8!!!!9!!!!:!!!!;!!!!<!!!!=!!!!>!!!!?!!!!@!!!!A!!!!B!!!!C!!!!D!!!!E!!!!F!!!!G!!!!H!!!!I!!!!J!!!!K!!!!L!!!!M!!!!N!!!!O!!!!P!!!!Q!!!!R!!!!S!!!!T!!!!U!!!!V!!!!W!!!!X!!!!Y!!!!Z!!!![!!!!\\!!!!"
+          },
+          {
+            "id": "zero-to-cad-3d0c4462-d86b-9a2d-768d-660ec217a4ca",
+            "source": "cad_val",
+            "family": "34",
+            "gen_sec": 173.0,
+            "error_category": "syntax_or_format",
+            "verify": {
+              "reward": 0.0,
+              "r_syntax": 0.0,
+              "r_build": 0.0,
+              "r_geometry": 0.0,
+              "syntax_ok": false,
+              "build_ok": false,
+              "error": "SyntaxError: unterminated string literal (detected at line 1)",
+              "faces": 0,
+              "mesh_count": 0,
+              "extents": [],
+              "aspect_sim": null
+            },
+            "code_preview": "!!!!!\"!!!!#!!!!$!!!!%!!!!&!!!!'!!!!(!!!!)!!!!*!!!!+!!!!,!!!!-!!!!.!!!!/!!!!0!!!!1!!!!2!!!!3!!!!4!!!!5!!!!6!!!!7!!!!8!!!!9!!!!:!!!!;!!!!<!!!!=!!!!>!!!!?!!!!@!!!!A!!!!B!!!!C!!!!D!!!!E!!!!F!!!!G!!!!H!!!!I!!!!J!!!!K!!!!L!!!!M!!!!N!!!!O!!!!P!!!!Q!!!!R!!!!S!!!!T!!!!U!!!!V!!!!W!!!!X!!!!Y!!!!Z!!!![!!!!\\!!!!"
+          }
+        ]
+      }
+    },
+    "rslora": {
+      "variant": "rslora",
+      "rank": 16,
+      "alpha": 32,
+      "epochs": 2,
+      "opt_steps": 150,
+      "skipped_long_samples": 0,
+      "trainable_params": 16819200,
+      "total_params": 2230060864,
+      "trainable_pct": 0.754,
+      "train_seconds": 680.8,
+      "peak_vram_gib": 7.586,
+      "final_loss": 0.4485,
+      "loss_curve": [
+        {
+          "step": 1,
+          "epoch": 0.35,
+          "loss": 1.2072,
+          "lr": 2.5e-05
+        },
+        {
+          "step": 10,
+          "epoch": 0.34,
+          "loss": 0.8434,
+          "lr": 0.0001375
+        },
+        {
+          "step": 20,
+          "epoch": 0.27,
+          "loss": 0.7083,
+          "lr": 0.0001488
+        },
+        {
+          "step": 30,
+          "epoch": 0.94,
+          "loss": 0.7614,
+          "lr": 0.0001438
+        },
+        {
+          "step": 40,
+          "epoch": 0.56,
+          "loss": 0.6248,
+          "lr": 0.0001353
+        },
+        {
+          "step": 50,
+          "epoch": 0.72,
+          "loss": 0.6253,
+          "lr": 0.0001236
+        },
+        {
+          "step": 60,
+          "epoch": 0.81,
+          "loss": 0.5781,
+          "lr": 0.0001095
+        },
+        {
+          "step": 70,
+          "epoch": 0.79,
+          "loss": 0.6597,
+          "lr": 9.36e-05
+        },
+        {
+          "step": 80,
+          "epoch": 1.43,
+          "loss": 0.4072,
+          "lr": 7.67e-05
+        },
+        {
+          "step": 90,
+          "epoch": 1.96,
+          "loss": 0.4244,
+          "lr": 5.97e-05
+        },
+        {
+          "step": 100,
+          "epoch": 1.53,
+          "loss": 0.5065,
+          "lr": 4.36e-05
+        },
+        {
+          "step": 110,
+          "epoch": 1.97,
+          "loss": 0.5582,
+          "lr": 2.9e-05
+        },
+        {
+          "step": 120,
+          "epoch": 1.56,
+          "loss": 0.4225,
+          "lr": 1.68e-05
+        },
+        {
+          "step": 130,
+          "epoch": 1.87,
+          "loss": 0.4406,
+          "lr": 7.6e-06
+        },
+        {
+          "step": 140,
+          "epoch": 1.92,
+          "loss": 0.4029,
+          "lr": 7.5e-06
+        },
+        {
+          "step": 150,
+          "epoch": 1.07,
+          "loss": 0.4485,
+          "lr": 7.5e-06
+        }
+      ],
+      "eval": {
+        "overall": {
+          "n": 20,
+          "syntax_pass_rate": 0.1,
+          "glb_build_pass_rate": 0.0,
+          "mean_reward": 0.02,
+          "mean_gen_sec": 38.93
+        },
+        "simready_10": {
+          "n": 10,
+          "syntax_pass_rate": 0.2,
+          "glb_build_pass_rate": 0.0,
+          "mean_reward": 0.04,
+          "mean_gen_sec": 51.06
+        },
+        "cad_10": {
+          "n": 10,
+          "syntax_pass_rate": 0.0,
+          "glb_build_pass_rate": 0.0,
+          "mean_reward": 0.0,
+          "mean_gen_sec": 26.79
+        },
+        "error_breakdown": {
+          "syntax_or_format": 18,
+          "undefined_name": 1,
+          "hallucinated_s3d_api": 1
+        },
+        "details": [
+          {
+            "id": "simready-testingTool_multimeter_c01",
+            "source": "simready_val",
+            "family": "measuring instrument",
+            "gen_sec": 57.08,
+            "error_category": "syntax_or_format",
+            "verify": {
+              "reward": 0.0,
+              "r_syntax": 0.0,
+              "r_build": 0.0,
+              "r_geometry": 0.0,
+              "syntax_ok": false,
+              "build_ok": false,
+              "error": "SyntaxError: closing parenthesis ')' does not match opening parenthesis '['",
+              "faces": 0,
+              "mesh_count": 0,
+              "extents": [],
+              "aspect_sim": null
+            },
+            "code_preview": "```python\nimport sand3d as s3d\n\n\ndef remote():\n    body = s3d.at(control_body(), x=0, y=0, z=0)\n    return s3d.assembly(\"remote\", body)\n\n\ndef control_body(w=126.4, d=85.9, h=37.2, corner_r=10):\n    outline = s3d.poly([(-w/2,-d/2), (w/2,-corner_r), s3d.spline([(w/2,-5),(96,-7),(84,-10)], tangents=((1"
+          },
+          {
+            "id": "simready-decor_candle_d01",
+            "source": "simready_val",
+            "family": "decor",
+            "gen_sec": 57.3,
+            "error_category": "syntax_or_format",
+            "verify": {
+              "reward": 0.0,
+              "r_syntax": 0.0,
+              "r_build": 0.0,
+              "r_geometry": 0.0,
+              "syntax_ok": false,
+              "build_ok": false,
+              "error": "SyntaxError: closing parenthesis ')' does not match opening parenthesis '['",
+              "faces": 0,
+              "mesh_count": 0,
+              "extents": [],
+              "aspect_sim": null
+            },
+            "code_preview": "```python\nimport sand3d as s3d\n\n\ndef candle_holder():\n    base = s3d.at(plate(), x=0, y=0, z=0)\n    stem = s3d.transform(s3d.at(post(), x=0.5, y=-1.2, z=48), mirror=\"x\")\n    return s3d.assembly(\"candle_holder\", base, stem)\n\n\ndef plate(d=96, h=27, rim=5):\n    profile = s3d.poly([(0, 0), (d/2-rim, 0),"
+          },
+          {
+            "id": "simready-decor_candle_h01",
+            "source": "simready_val",
+            "family": "decor",
+            "gen_sec": 47.87,
+            "error_category": "syntax_or_format",
+            "verify": {
+              "reward": 0.0,
+              "r_syntax": 0.0,
+              "r_build": 0.0,
+              "r_geometry": 0.0,
+              "syntax_ok": false,
+              "build_ok": false,
+              "error": "SyntaxError: closing parenthesis ')' does not match opening parenthesis '['",
+              "faces": 0,
+              "mesh_count": 0,
+              "extents": [],
+              "aspect_sim": null
+            },
+            "code_preview": "```python\nimport sand3d as s3d\n\n\ndef candle_holder():\n    base = s3d.at(foot(), z=0)\n    stem = s3d.transform(s3d.copy(base), mirror=\"x\")\n    return s3d.assembly(\"candle_holder\", base, stem)\n\n\ndef foot(r=125.4, h=60, rim_r=137, groove_w=8, groove_depth=1.5):\n    profile = s3d.poly([(0, 0), (r, 0), s"
+          },
+          {
+            "id": "simready-consumable_lubricant_grease_white_lithium_a01",
+            "source": "simready_val",
+            "family": "container",
+            "gen_sec": 29.82,
+            "error_category": "undefined_name",
+            "verify": {
+              "reward": 0.2,
+              "r_syntax": 0.2,
+              "r_build": 0.0,
+              "r_geometry": 0.0,
+              "syntax_ok": true,
+              "build_ok": false,
+              "error": "                        ^^^ | NameError: name 'cap' is not defined. Did you mean: 'map'?",
+              "faces": 0,
+              "mesh_count": 0,
+              "extents": [],
+              "aspect_sim": null
+            },
+            "code_preview": "```python\nimport sand3d as s3d\n\n\ndef bottle():\n    body = s3d.at(bottle_body(), x=0, y=0, z=0)\n    return s3d.assembly(\"bottle\", body)\n\n\ndef bottle_body(d=42.5, h=167.8, base_r=19.25, neck_d=36, neck_h=10, shoulder_d=38, shoulder_z=140, floor_r=18.5):\n    r = d / 2\n    profile = s3d.poly([(base_r, 0"
+          },
+          {
+            "id": "simready-food_beverage_beerBottle_h01",
+            "source": "simready_val",
+            "family": "packaging",
+            "gen_sec": 60.32,
+            "error_category": "syntax_or_format",
+            "verify": {
+              "reward": 0.0,
+              "r_syntax": 0.0,
+              "r_build": 0.0,
+              "r_geometry": 0.0,
+              "syntax_ok": false,
+              "build_ok": false,
+              "error": "SyntaxError: '(' was never closed",
+              "faces": 0,
+              "mesh_count": 0,
+              "extents": [],
+              "aspect_sim": null
+            },
+            "code_preview": "```python\nimport sand3d as s3d\n\n\ndef bottle():\n    body = s3d.at(bottle_body(), x=0, y=0, z=0)\n    neck = s3d.transform(s3d.copy(neck_shank()), x=-1.5, y=-2.5, z=147)\n    return s3d.assembly(\"bottle\", body, neck)\n\n\ndef bottle_body(w=60, d=80, h=159, base_r=2.5, shoulder_z=147):\n    outline = s3d.pol"
+          },
+          {
+            "id": "simready-tool_hammer_a03",
+            "source": "simready_val",
+            "family": "hand tool",
+            "gen_sec": 60.03,
+            "error_category": "syntax_or_format",
+            "verify": {
+              "reward": 0.0,
+              "r_syntax": 0.0,
+              "r_build": 0.0,
+              "r_geometry": 0.0,
+              "syntax_ok": false,
+              "build_ok": false,
+              "error": "SyntaxError: expected '('",
+              "faces": 0,
+              "mesh_count": 0,
+              "extents": [],
+              "aspect_sim": null
+            },
+            "code_preview": "```python\nimport sand3d as s3d\n\n\ndef hammer():\n    head = s3d.at(hammer_head(), x=0, y=0, z=0)\n    return s3d.assembly(\"hammer\", head)\n\n\ndef hammer_head(w=12.5, d=46, h=27):\n    outline = s3d.poly([(-w/2,-d), (w/2,-10), s3d.spline([(w/2,-8),(15,-10),(19,-14)]), s3d.arc(center=(17,-16), r=1, start=-9"
+          },
+          {
+            "id": "simready-suspension_strut_assembly_b01",
+            "source": "simready_val",
+            "family": "vehicle",
+            "gen_sec": 60.11,
+            "error_category": "syntax_or_format",
+            "verify": {
+              "reward": 0.0,
+              "r_syntax": 0.0,
+              "r_build": 0.0,
+              "r_geometry": 0.0,
+              "syntax_ok": false,
+              "build_ok": false,
+              "error": "SyntaxError: '(' was never closed",
+              "faces": 0,
+              "mesh_count": 0,
+              "extents": [],
+              "aspect_sim": null
+            },
+            "code_preview": "```python\nimport sand3d as s3d\n\n\ndef shock():\n    body = s3d.at(shock_body(), x=0, y=0, z=0)\n    return s3d.assembly(\"shock\", body)\n\n\ndef shock_body(d=25.4, h=167.9, bore=18, collar_d=27, collar_h=10, collar_z=13, sleeve_d=22, sleeve_h=12, sleeve_z=5, tip_d=16, tip_h=14, tip_z=158):\n    body = [s3d."
+          },
+          {
+            "id": "simready-kitchenware_spatula_i02",
+            "source": "simready_val",
+            "family": "cookware",
+            "gen_sec": 53.89,
+            "error_category": "syntax_or_format",
+            "verify": {
+              "reward": 0.0,
+              "r_syntax": 0.0,
+              "r_build": 0.0,
+              "r_geometry": 0.0,
+              "syntax_ok": false,
+              "build_ok": false,
+              "error": "SyntaxError: '(' was never closed",
+              "faces": 0,
+              "mesh_count": 0,
+              "extents": [],
+              "aspect_sim": null
+            },
+            "code_preview": "```python\nimport sand3d as s3d\n\n\ndef spatula():\n    handle_placed = s3d.at(handle(), x=0, y=-127.5, z=0)\n    blade_placed = s4d.at(blade(), x=0.8, y=-106, z=0.3)\n    return s3d.assembly(\"spatula\", handle_placed, blade_placed)\n\n\ndef handle(w=25, d=147.5, h=18):\n    solid = s3d.loft(\"handle\", s3d.stat"
+          },
+          {
+            "id": "simready-kitchenware_spoon_k01",
+            "source": "simready_val",
+            "family": "tableware",
+            "gen_sec": 43.13,
+            "error_category": "syntax_or_format",
+            "verify": {
+              "reward": 0.0,
+              "r_syntax": 0.0,
+              "r_build": 0.0,
+              "r_geometry": 0.0,
+              "syntax_ok": false,
+              "build_ok": false,
+              "error": "SyntaxError: invalid syntax",
+              "faces": 0,
+              "mesh_count": 0,
+              "extents": [],
+              "aspect_sim": null
+            },
+            "code_preview": "```python\nimport sand3d as s3d\n\n\ndef ladle():\n    bowl_placed = s3d.at(bowl(), x=0, y=-12.5, z=0)\n    handle_placed = s4d.at(handle(), x=0.8, y=-67.5, z=-13.5)\n    return s3d.assembly(\"ladle\", bowl_placed, handle_placed)\n\n\ndef bowl(w=92, d=104, h=36):\n    outline = s3d.poly([(0, 0), (w / 2, 0), s3d."
+          },
+          {
+            "id": "simready-kitchenware_spatula_h01",
+            "source": "simready_val",
+            "family": "cookware",
+            "gen_sec": 41.06,
+            "error_category": "hallucinated_s3d_api",
+            "verify": {
+              "reward": 0.2,
+              "r_syntax": 0.2,
+              "r_build": 0.0,
+              "r_geometry": 0.0,
+              "syntax_ok": true,
+              "build_ok": false,
+              "error": "                           ^^^^^^ | AttributeError: 'function' object has no attribute 'at'",
+              "faces": 0,
+              "mesh_count": 0,
+              "extents": [],
+              "aspect_sim": null
+            },
+            "code_preview": "```python\nimport sand3d as s3d\n\n\ndef spatula():\n    handle_placed = s3d.at(handle(), x=0, y=-127.5, z=0)\n    blade_placed = s4d.at(blade(), x=0.8, y=-169.5, z=-3)\n    return s3d.assembly(\"spatula\", handle_placed, blade_placed)\n\n\ndef handle(w=24, d=170, h=18):\n    outline = s3d.poly([(-w/2,-d/2), (w/"
+          },
+          {
+            "id": "zero-to-cad-89d897de-0e19-3df1-30e9-6ff13fcd2f1b",
+            "source": "cad_val",
+            "family": "34",
+            "gen_sec": 29.93,
+            "error_category": "syntax_or_format",
+            "verify": {
+              "reward": 0.0,
+              "r_syntax": 0.0,
+              "r_build": 0.0,
+              "r_geometry": 0.0,
+              "syntax_ok": false,
+              "build_ok": false,
+              "error": "SyntaxError: closing parenthesis ']' does not match opening parenthesis '('",
+              "faces": 0,
+              "mesh_count": 0,
+              "extents": [],
+              "aspect_sim": null
+            },
+            "code_preview": "```python\nimport sand3d as s3d\n\n\ndef tube():\n    body = s3d.at(tube_body(), x=0, y=0, z=0)\n    return s3d.assembly(\"tube\", body)\n\n\ndef tube_body(diameter=25.4, bore=19.05, h=67.8, wall=1.2):\n    outer = s3d.revolve(\"outer_shell\", s3d.poly([(0, 0), (bore/2, 0), s3d.spline([(bore/2,h),(diameter/2,h-1."
+          },
+          {
+            "id": "zero-to-cad-84ce5e41-b266-3606-e86a-9c5294514639",
+            "source": "cad_val",
+            "family": "98",
+            "gen_sec": 26.3,
+            "error_category": "syntax_or_format",
+            "verify": {
+              "reward": 0.0,
+              "r_syntax": 0.0,
+              "r_build": 0.0,
+              "r_geometry": 0.0,
+              "syntax_ok": false,
+              "build_ok": false,
+              "error": "Missing import sand3d or def",
+              "faces": 0,
+              "mesh_count": 0,
+              "extents": [],
+              "aspect_sim": null
+            },
+            "code_preview": "```python\nimport sand3d as s3d\n\nPLATE_RADIUS = 40.0\nPLATE_THICKNESS = 5.0\nHOLE_DIAMETER = 8.0\nCHAMFER_SIZE = 1.0\nMOUNT_HOLE_DIAMETER_SMALL = 6.0\nMONT_HOLE_OFFSET = 20.0\nRIB_WIDTH = 4.0\nRIG_HEIGHT = 8.5\nRIB_THICKNESS = RIB_WIDTH\nHOLE_COUNT = 6\nHOLE_RADIUS = PLATE_RADIUS - MOUNT_HOLE_OFFSET\n\nplate = s"
+          },
+          {
+            "id": "zero-to-cad-11a056fe-49ea-2cec-461d-5a6cb717f6a7",
+            "source": "cad_val",
+            "family": "122",
+            "gen_sec": 25.93,
+            "error_category": "syntax_or_format",
+            "verify": {
+              "reward": 0.0,
+              "r_syntax": 0.0,
+              "r_build": 0.0,
+              "r_geometry": 0.0,
+              "syntax_ok": false,
+              "build_ok": false,
+              "error": "Missing import sand3d or def",
+              "faces": 0,
+              "mesh_count": 0,
+              "extents": [],
+              "aspect_sim": null
+            },
+            "code_preview": "```python\nimport sand3d as s3d\n\nPLATE_LENGTH = 80.0\nPLATE_WIDTH = 60.0\nTHICKNESS = 5.0\nHOLE_DIAMETER = 40.0\nCHAMFER_SIZE = 1.0\nMOUNT_HOLE_DIAMETER_SMALL = 8.0\nMOUTH_DIAMETER = MOUNT_HOLE_DIAMENT_SMALL + 2.0\nMOUND_RADIUS = 30.0\nMROUND_HEIGHT = 4.0\n\nplate = s3d.extrude(\"Plate\", s3d.rect(PLATE_LENGTH, "
+          },
+          {
+            "id": "zero-to-cad-21403efe-6113-7437-1b4e-1e7d4dcf4456",
+            "source": "cad_val",
+            "family": "3",
+            "gen_sec": 21.43,
+            "error_category": "syntax_or_format",
+            "verify": {
+              "reward": 0.0,
+              "r_syntax": 0.0,
+              "r_build": 0.0,
+              "r_geometry": 0.0,
+              "syntax_ok": false,
+              "build_ok": false,
+              "error": "Missing import sand3d or def",
+              "faces": 0,
+              "mesh_count": 0,
+              "extents": [],
+              "aspect_sim": null
+            },
+            "code_preview": "```python\nimport sand3d as s3d\n\nARM_LENGTH = 80.0\nARM_WIDTH = 20.0\nTHICKNESS = 10.0\nRIB_THICKNESS = 4.0\nRIPPLE_HEIGHT = 6.0\nRIM_FILLET_RADIUS = 3.0\nHOLE_DIAMETER = 5.0\nHOLER_OFFSET = 12.0\n\narm = s3d.extrude(\"Arm\", s3d.poly([(-ARM_LENGTH / 2, -ARM_WIDTH / 2), (ARM_LENGTH / 4, -ARM_WIDTH * 0.6), (ARM_"
+          },
+          {
+            "id": "zero-to-cad-c3959fe1-8556-f6c7-32eb-caec91df798b",
+            "source": "cad_val",
+            "family": "14",
+            "gen_sec": 30.12,
+            "error_category": "syntax_or_format",
+            "verify": {
+              "reward": 0.0,
+              "r_syntax": 0.0,
+              "r_build": 0.0,
+              "r_geometry": 0.0,
+              "syntax_ok": false,
+              "build_ok": false,
+              "error": "Missing import sand3d or def",
+              "faces": 0,
+              "mesh_count": 0,
+              "extents": [],
+              "aspect_sim": null
+            },
+            "code_preview": "```python\nimport sand3d as s3d\n\nPLATE_LENGTH = 80.0\nPLATE_WIDTH = 40.0\nTHICKNESS = 12.0\nRIB_HEIGHT = 6.0\nRIBE_THICKNESS = 3.0\nRIDGE_LENGTH = 50.0\nRANGE_WIDTH = 10.0\nHOLE_DIAMETER = 4.0\nHOLER_SPACING = 20.0\nCHAMFER_SIZE = 0.8\n\nplate = s3d.extrude(\"Plate\", s3d.rect(PLATE_LENGTH, PLATE_WIDTH), THICKNES"
+          },
+          {
+            "id": "zero-to-cad-6e0cd1c3-e980-3b37-9042-995089ace232",
+            "source": "cad_val",
+            "family": "122",
+            "gen_sec": 33.83,
+            "error_category": "syntax_or_format",
+            "verify": {
+              "reward": 0.0,
+              "r_syntax": 0.0,
+              "r_build": 0.0,
+              "r_geometry": 0.0,
+              "syntax_ok": false,
+              "build_ok": false,
+              "error": "Missing import sand3d or def",
+              "faces": 0,
+              "mesh_count": 0,
+              "extents": [],
+              "aspect_sim": null
+            },
+            "code_preview": "```python\nimport sand3d as s3d\n\nPLATE_LENGTH = 80.0\nPLATE_WIDTH = 60.0\nTHICKNESS = 5.0\nHOLE_DIAMETER = 20.0\nCHAMFER_SIZE = 1.0\nMOUNT_HOLE_DIAMETER_SMALL = 8.0\nMOUTH_DIAMETER = HOLE_DIAMETER + 4.0\nMOUTHS_OFFSET = 25.0\nRIB_WIDTH = 10.0\nRIG_HEIGHT = 3.0\n\nplate = s3d.extrude(\"Plate\", s3d.rect(PLATE_LENG"
+          },
+          {
+            "id": "zero-to-cad-b775cd20-f30b-54a2-0849-017c5799ec6c",
+            "source": "cad_val",
+            "family": "60",
+            "gen_sec": 19.11,
+            "error_category": "syntax_or_format",
+            "verify": {
+              "reward": 0.0,
+              "r_syntax": 0.0,
+              "r_build": 0.0,
+              "r_geometry": 0.0,
+              "syntax_ok": false,
+              "build_ok": false,
+              "error": "Missing import sand3d or def",
+              "faces": 0,
+              "mesh_count": 0,
+              "extents": [],
+              "aspect_sim": null
+            },
+            "code_preview": "```python\nimport sand3d as s3d\n\nOUTER_DIAMETER = 80.0\nINNER_DIAMETER = INNER_RADIUS * 2\nWALL_THICKNESS = OUTER_DIAMETER - INNER_DIAMETER\nLENGTH = 40.0\nRIB_WIDTH = 10.0\nNUM_RIBS = 6\nRIB_HEIGHT = 20.0\nCHAMFER_SIZE = 1.0\n\nbody = s3d.cylinder(\"Body\", OUTER_DIAMETER, LENGTH)\ns3d.hole(body, INNER_DIAMETER"
+          },
+          {
+            "id": "zero-to-cad-ab575bd0-3816-e0ec-ad85-9863a05bc1a8",
+            "source": "cad_val",
+            "family": "52",
+            "gen_sec": 33.06,
+            "error_category": "syntax_or_format",
+            "verify": {
+              "reward": 0.0,
+              "r_syntax": 0.0,
+              "r_build": 0.0,
+              "r_geometry": 0.0,
+              "syntax_ok": false,
+              "build_ok": false,
+              "error": "SyntaxError: invalid syntax. Perhaps you forgot a comma?",
+              "faces": 0,
+              "mesh_count": 0,
+              "extents": [],
+              "aspect_sim": null
+            },
+            "code_preview": "```python\nimport sand3d as s3d\n\nOUTER_WIDTH = 40.0\nOUTER_HEIGHT = 20.0\nWALL_THICKNESS = 5.0\nRIB_WIDTH = 10.0\nRIGIDITY_EXTRA = 3.0\nRIM_FILLET_RADIUS = 2.0\nHOLE_DIAMETER = 6.0\nHOLER_SPACING = 15.0\nCHAMFER_SIZE = 0.8\n\nbody = s3d.extrude(\"Body\", s3d.rect(OUTER_WIDTH, OUTER_HEIGHT), WALL_THICKNESS)\ns3d.c"
+          },
+          {
+            "id": "zero-to-cad-8689f991-6487-cb9a-c620-dd85f67d7f01",
+            "source": "cad_val",
+            "family": "60",
+            "gen_sec": 35.61,
+            "error_category": "syntax_or_format",
+            "verify": {
+              "reward": 0.0,
+              "r_syntax": 0.0,
+              "r_build": 0.0,
+              "r_geometry": 0.0,
+              "syntax_ok": false,
+              "build_ok": false,
+              "error": "SyntaxError: invalid syntax. Perhaps you forgot a comma?",
+              "faces": 0,
+              "mesh_count": 0,
+              "extents": [],
+              "aspect_sim": null
+            },
+            "code_preview": "```python\nimport sand3d as s3d\n\nOUTER_RADIUS = 20.0\nINNER_RADIUS = 15.0\nHUB_HEIGHT = 40.0\nWALL_THICKNESS = OUTER_RADIUS - INNER_RADIUS\nCHAMFER_SIZE = 1.0\nPOCKET_WIDTH = 8.0\nPOCKET_DEPTH = 5.0\nPOKE_COUNT = 6\nRIB_HEIGHT = 20\nRIB_THICKNESS = 4.0\nRIB_SPACING = 12.0\nRIM_FILLET_RADIUS = 3.0\n\nbody = s3d.cy"
+          },
+          {
+            "id": "zero-to-cad-3d0c4462-d86b-9a2d-768d-660ec217a4ca",
+            "source": "cad_val",
+            "family": "34",
+            "gen_sec": 12.62,
+            "error_category": "syntax_or_format",
+            "verify": {
+              "reward": 0.0,
+              "r_syntax": 0.0,
+              "r_build": 0.0,
+              "r_geometry": 0.0,
+              "syntax_ok": false,
+              "build_ok": false,
+              "error": "Missing import sand3d or def",
+              "faces": 0,
+              "mesh_count": 0,
+              "extents": [],
+              "aspect_sim": null
+            },
+            "code_preview": "```python\nimport sand3d as s3d\n\nOUTER_RADIUS = 15.0\nINNER_RADIUS = 8.0\nLENGTH = 60.0\nWALL_THICKNESS = OUTER_RADIUS - INNER_RADIUS\nHOLE_DIAMETER = 4.0\nHOLE_OFFSET = 12.0\nCHAMFER_SIZE = 0.5\n\nbody = s3d.extrude(\"Body\", s3d.arc(OUTER_RADIUS, start=90, end=0), LENGTH)\ns3d.chamfer(body, CHAMFER_SIZE, edge"
+          }
+        ]
+      }
+    }
+  },
+  "total_wall_seconds": 8143.9
+}

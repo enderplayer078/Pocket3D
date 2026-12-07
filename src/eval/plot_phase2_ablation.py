@@ -81,19 +81,24 @@ def plot_all(res: dict) -> None:
     fig.savefig(FIG_DIR / "phase2_ablation_comparison.png", bbox_inches="tight")
     plt.close(fig)
 
-    # 3. Efficiency Trade-off (Peak VRAM vs Train Time vs GLB Pass Rate)
-    fig, ax = plt.subplots(figsize=(7.6, 4.4), dpi=160)
+    # 3. Efficiency Trade-off (Peak VRAM vs Final SFT Loss — lower is better)
+    fig, ax = plt.subplots(figsize=(7.8, 4.4), dpi=160)
+    offsets = {"qlora": (10, 6), "lora": (-108, 10), "rslora": (-115, -18)}
     for k in [x for x in order if x != "base_untuned"]:
         vram = runs[k]["peak_vram_gib"]
         t_min = runs[k]["train_seconds"] / 60.0
-        glb = runs[k]["eval"]["overall"]["glb_build_pass_rate"] * 100
-        ax.scatter(vram, glb, s=160, color=COLORS[k], edgecolors="#0f172a", linewidth=1.2, zorder=4)
-        ax.annotate(f"{LABELS[k]}\n({t_min:.1f}m, {vram:.1f}G)", (vram, glb), xytext=(8, 4), textcoords="offset points", fontsize=9)
+        fl = runs[k].get("final_loss")
+        if fl is None:
+            continue
+        ax.scatter(vram, fl, s=170, color=COLORS[k], edgecolors="#0f172a", linewidth=1.2, zorder=4)
+        ox, oy = offsets.get(k, (8, 4))
+        ax.annotate(f"{LABELS[k]}\nloss={fl:.4f} · {t_min:.1f}m · {vram:.2f}G", (vram, fl), xytext=(ox, oy), textcoords="offset points", fontsize=9)
     ax.set_xlabel("Peak GPU VRAM (GiB)")
-    ax.set_ylabel("GLB Build Pass Rate (%)")
-    ax.set_title("Adapter Efficiency Trade-off: Peak VRAM vs 3D Build Success")
+    ax.set_ylabel("Final SFT Loss (lower is better)")
+    ax.set_title("Adapter Efficiency Frontier: Peak VRAM vs Final SFT Loss\n(Note: DoRA diverged with NaN in BF16 on Qwen3.5 hybrid layers)")
     ax.grid(alpha=0.25, linestyle="--")
-    ax.set_ylim(-5, 110)
+    ax.set_xlim(4.9, 8.1)
+    ax.set_ylim(0.40, 0.58)
     fig.tight_layout()
     fig.savefig(FIG_DIR / "phase2_vram_speed_tradeoff.png", bbox_inches="tight")
     plt.close(fig)
