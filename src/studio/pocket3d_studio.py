@@ -202,7 +202,8 @@ class Pocket3DStudio:
     ) -> None:
         self.model_dir = Path(model_dir)
         self.vlm = PocketVLM(model_dir=self.model_dir, quantize_bits=quantize_bits)
-        self.rag = AssetRAGRetriever()
+        rag_npz = "simready_wepm4b.npz" if "4b" in self.model_dir.name.lower() else "simready_wepm2b.npz"
+        self.rag = AssetRAGRetriever(npz_name=rag_npz)
 
     def close(self) -> None:
         self.vlm.close()
@@ -381,7 +382,11 @@ def run_benchmark_simready10(
     *,
     model_dir: Path = DEFAULT_GRPO_MLX,
     max_iters: int = 3,
+    max_new_tokens: int = 448,
     limit: int | None = None,
+    out_json: Path | None = None,
+    glb_dir: Path | None = None,
+    render_dir: Path | None = None,
 ) -> dict[str, Any]:
     val_rows = {
         r["id"]: r
@@ -393,8 +398,8 @@ def run_benchmark_simready10(
     }
     target_ids = SIMREADY_10_IDS[:limit] if limit else SIMREADY_10_IDS
 
-    glb_dir = ROOT / "results" / "showcase_assets" / "phase4"
-    render_dir = ROOT / "results" / "figures" / "phase4_renders"
+    glb_dir = glb_dir or (ROOT / "results" / "showcase_assets" / "phase4")
+    render_dir = render_dir or (ROOT / "results" / "figures" / "phase4_renders")
     glb_dir.mkdir(parents=True, exist_ok=True)
     render_dir.mkdir(parents=True, exist_ok=True)
 
@@ -405,7 +410,7 @@ def run_benchmark_simready10(
         load_s = studio.vlm.load_seconds
         print(
             f"Loaded Local Closed-Loop Studio ({model_dir.name}, MLX 4-bit) in {load_s}s | "
-            f"Evaluating {len(target_ids)} held-out SimReady items (max_iters={max_iters})...",
+            f"Evaluating {len(target_ids)} held-out SimReady items (max_iters={max_iters}, max_new_tokens={max_new_tokens})...",
             flush=True,
         )
         for idx, item_id in enumerate(target_ids, 1):
@@ -419,6 +424,7 @@ def run_benchmark_simready10(
                 out_glb_dir=glb_dir,
                 out_render_dir=render_dir,
                 max_iters=max_iters,
+                max_new_tokens=max_new_tokens,
             )
             results.append(res.to_dict())
             p1_tag = f"PASS(R={res.pass1_reward:.2f},C={res.pass1_composite:.2f})" if res.pass1_build_ok else f"FAIL(R={res.pass1_reward:.2f})"
@@ -491,21 +497,26 @@ def run_benchmark_simready10(
         },
         "items": results,
     }
-    if limit is None:
-        out_json = ROOT / "results" / "phase4_closed_loop_results.json"
-        out_json.write_text(json.dumps(payload, indent=2, ensure_ascii=False), encoding="utf-8")
-        print(f"\nSaved full Phase 4 benchmark: {out_json}", flush=True)
-    print("\n=== PHASE 4 LOCAL CLOSED-LOOP SUMMARY ===")
+    if limit is None or out_json is not None:
+        target_json = out_json or (ROOT / "results" / "phase4_closed_loop_results.json")
+        target_json.parent.mkdir(parents=True, exist_ok=True)
+        target_json.write_text(json.dumps(payload, indent=2, ensure_ascii=False), encoding="utf-8")
+        print(f"\nSaved benchmark results: {target_json}", flush=True)
+    print("\n=== LOCAL CLOSED-LOOP SUMMARY ===")
     print(json.dumps(payload["summary"], indent=2), flush=True)
     return payload
 
 
 def main() -> None:
-    ap = argparse.ArgumentParser(description="Pocket3D Phase 4 Local Closed-Loop 3D Studio")
+    ap = argparse.ArgumentParser(description="Pocket3D Local Closed-Loop 3D Studio")
     ap.add_argument("--model-dir", type=Path, default=DEFAULT_GRPO_MLX)
     ap.add_argument("--benchmark-simready10", action="store_true")
     ap.add_argument("--limit", type=int, default=None)
     ap.add_argument("--max-iters", type=int, default=3)
+    ap.add_argument("--max-tokens", type=int, default=448)
+    ap.add_argument("--out-json", type=Path, default=None)
+    ap.add_argument("--glb-dir", type=Path, default=None)
+    ap.add_argument("--render-dir", type=Path, default=None)
     ap.add_argument("--image", type=Path, default=None)
     ap.add_argument("--prompt", type=str, default=None)
     ap.add_argument("--item-id", type=str, default="custom_asset")
@@ -513,7 +524,15 @@ def main() -> None:
     args = ap.parse_args()
 
     if args.benchmark_simready10:
-        run_benchmark_simready10(model_dir=args.model_dir, max_iters=args.max_iters, limit=args.limit)
+        run_benchmark_simready10(
+            model_dir=args.model_dir,
+            max_iters=args.max_iters,
+            max_new_tokens=args.max_tokens,
+            limit=args.limit,
+            out_json=args.out_json,
+            glb_dir=args.glb_dir,
+            render_dir=args.render_dir,
+        )
         return
 
     if not args.prompt and not args.image:
@@ -527,6 +546,7 @@ def main() -> None:
             out_glb_dir=args.out_dir / "glb",
             out_render_dir=args.out_dir / "renders",
             max_iters=args.max_iters,
+            max_new_tokens=args.max_tokens,
         )
         print(json.dumps(res.to_dict(), indent=2, ensure_ascii=False))
 

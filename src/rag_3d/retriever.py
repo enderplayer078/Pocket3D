@@ -26,10 +26,18 @@ class RAGHit:
 class AssetRAGRetriever:
     """Queries the local 120-asset / 22-family 256-d MRL 3D Asset RAG index."""
 
-    def __init__(self, index_dir: Path = INDEX_DIR, data_dir: Path = DATA_DIR) -> None:
+    def __init__(
+        self,
+        index_dir: Path = INDEX_DIR,
+        data_dir: Path = DATA_DIR,
+        npz_name: str = "simready_wepm2b.npz",
+    ) -> None:
         self.index_dir = Path(index_dir)
         self.data_dir = Path(data_dir)
-        npz = np.load(self.index_dir / "simready_wepm2b.npz")
+        npz_path = self.index_dir / npz_name
+        if not npz_path.is_file():
+            npz_path = self.index_dir / "simready_wepm2b.npz"
+        npz = np.load(npz_path)
         self.emb_256 = np.asarray(npz["emb_256"], dtype=np.float32)
         self.meta: list[dict[str, Any]] = json.loads(
             (self.index_dir / "simready_meta.json").read_text(encoding="utf-8")

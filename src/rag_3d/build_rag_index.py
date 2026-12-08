@@ -1,6 +1,7 @@
 """Build Local Multimodal 3D Asset RAG Index using WePM-1.0-2B MRL embeddings (256-d & 2048-d)."""
 from __future__ import annotations
 
+import argparse
 import json
 import sys
 import time
@@ -26,34 +27,43 @@ def l2_norm(mat: np.ndarray) -> np.ndarray:
     return mat / norms
 
 
-def main(n_index: int = 120, n_eval: int = 40) -> None:
+def main(
+    n_index: int = 120,
+    n_eval: int = 40,
+    model_dir: Path | None = None,
+    tag: str = "wepm2b",
+) -> None:
     INDEX_DIR.mkdir(parents=True, exist_ok=True)
     train_rows = [r for r in load_jsonl(DATA_DIR / "train.jsonl") if r.get("render")][:n_index]
     val_rows = [r for r in load_jsonl(DATA_DIR / "validation.jsonl") if r.get("render")][:n_eval]
 
-    print(f"Building 3D Asset RAG: index={len(train_rows)} train renders, eval={len(val_rows)} val queries")
+    print(f"Building 3D Asset RAG ({tag}): index={len(train_rows)} train renders, eval={len(val_rows)} val queries", flush=True)
 
     t_start = time.monotonic()
-    with PocketVLM(quantize_bits=4) as vlm:
+    vlm_kwargs = {"quantize_bits": 4}
+    if model_dir is not None:
+        vlm_kwargs["model_dir"] = Path(model_dir)
+    with PocketVLM(**vlm_kwargs) as vlm:
         train_emb_256, train_emb_2048 = [], []
         for i, r in enumerate(train_rows):
             out = vlm.embed(images=[DATA_DIR / r["render"]], dims=[256, 2048])
             train_emb_256.append(out["embeddings"]["256"])
             train_emb_2048.append(out["embeddings"]["2048"])
             if (i + 1) % 20 == 0 or i + 1 == len(train_rows):
-                print(f"  indexed {i + 1}/{len(train_rows)} ({time.monotonic() - t_start:.1f}s)")
+                print(f"  indexed {i + 1}/{len(train_rows)} ({time.monotonic() - t_start:.1f}s)", flush=True)
 
         mat_256 = l2_norm(np.asarray(train_emb_256, dtype=np.float32))
         mat_2048 = l2_norm(np.asarray(train_emb_2048, dtype=np.float32))
 
         np.savez_compressed(
-            INDEX_DIR / "simready_wepm2b.npz",
+            INDEX_DIR / f"simready_{tag}.npz",
             emb_256=mat_256,
             emb_2048=mat_2048,
         )
-        (INDEX_DIR / "simready_meta.json").write_text(
-            json.dumps(train_rows, indent=2, ensure_ascii=False), encoding="utf-8"
-        )
+        if tag == "wepm2b":
+            (INDEX_DIR / "simready_meta.json").write_text(
+                json.dumps(train_rows, indent=2, ensure_ascii=False), encoding="utf-8"
+            )
 
         # Evaluate cross-modal (text -> 3D render) and visual (val render -> train 3D render) family retrieval
         train_families = [r["family"] for r in train_rows]
@@ -126,15 +136,19 @@ def main(n_index: int = 120, n_eval: int = 40) -> None:
         "total_seconds": round(time.monotonic() - t_start, 2),
         "peak_memory_gib": peak,
     }
-    (INDEX_DIR / "val_nearest_neighbors.json").write_text(
-        json.dumps(nearest_map, indent=2, ensure_ascii=False), encoding="utf-8"
-    )
-    (ROOT / "results" / "rag_3d_benchmark.json").write_text(
-        json.dumps(report, indent=2, ensure_ascii=False), encoding="utf-8"
-    )
-    print("\n=== 3D ASSET RAG BENCHMARK ===")
-    print(json.dumps(report, indent=2))
+    nn_file = INDEX_DIR / ("val_nearest_neighbors.json" if tag == "wepm2b" else f"val_nearest_neighbors_{tag}.json")
+    bench_file = ROOT / "results" / ("rag_3d_benchmark.json" if tag == "wepm2b" else f"rag_3d_benchmark_{tag}.json")
+    nn_file.write_text(json.dumps(nearest_map, indent=2, ensure_ascii=False), encoding="utf-8")
+    bench_file.write_text(json.dumps(report, indent=2, ensure_ascii=False), encoding="utf-8")
+    print(f"\n=== 3D ASSET RAG BENCHMARK ({tag}) ===", flush=True)
+    print(json.dumps(report, indent=2), flush=True)
 
 
 if __name__ == "__main__":
-    main()
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--model-dir", type=Path, default=None)
+    ap.add_argument("--tag", type=str, default="wepm2b")
+    ap.add_argument("--n-index", type=int, default=120)
+    ap.add_argument("--n-eval", type=int, default=40)
+    args = ap.parse_args()
+    main(n_index=args.n_index, n_eval=args.n_eval, model_dir=args.model_dir, tag=args.tag)

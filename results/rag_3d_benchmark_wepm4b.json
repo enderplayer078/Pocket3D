@@ -1,0 +1,14 @@
+{
+  "index_size": 120,
+  "val_queries": 40,
+  "val_queries_in_vocab_family": 34,
+  "unique_families_indexed": 22,
+  "image_to_3d_family_recall_at_1_256d": 0.3824,
+  "image_to_3d_family_recall_at_5_256d": 0.6765,
+  "image_to_3d_family_recall_at_1_2048d": 0.3529,
+  "image_to_3d_family_recall_at_5_2048d": 0.6765,
+  "text_to_3d_family_recall_at_1_256d": 0.5,
+  "text_to_3d_family_recall_at_5_256d": 0.9118,
+  "total_seconds": 493.36,
+  "peak_memory_gib": 3.947
+}
