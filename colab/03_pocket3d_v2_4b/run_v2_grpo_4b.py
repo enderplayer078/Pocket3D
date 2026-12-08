@@ -911,6 +911,65 @@ def prepare_datasets_v2(
     return sft_rows, rl_rows, val_rows
 
 
+def export_local_rag_index(rt: UniModelTransformers, sft_rows: list[dict]) -> dict:
+    """Build a 40x-larger Local 3D Asset RAG index (up to 5,000 curated A+ multi-part items across 4 datasets)
+    on G4/A100 GPU using exact frozen base WePM-4B Mode E (256-d MRL) + compact 128x128 JPEG thumbnails.
+    """
+    from PIL import Image
+
+    rag_dir = OUT_DIR / "rag_5000"
+    thumbs_dir = rag_dir / "thumbs"
+    npz_path = rag_dir / "rag_5000_wepm4b.npz"
+    meta_path = rag_dir / "rag_5000_meta.json"
+    if npz_path.exists() and meta_path.exists():
+        print(f"Local RAG-5000 index already exists ({npz_path.stat().st_size} bytes) — skipping rebuild.", flush=True)
+        return {"rag_size": len(json.loads(meta_path.read_text())), "skipped": True}
+
+    rag_dir.mkdir(parents=True, exist_ok=True)
+    thumbs_dir.mkdir(parents=True, exist_ok=True)
+    print(f"\n================ BONUS STAGE: Building Local 3D Asset RAG ({len(sft_rows)} curated A+ items on GPU) ================", flush=True)
+    t0 = time.monotonic()
+    embs: list[list[float]] = []
+    meta: list[dict] = []
+
+    for i, rec in enumerate(sft_rows, 1):
+        img_p = Path(rec["image_path"])
+        if not img_p.is_file():
+            continue
+        try:
+            vec = embed_image_256d(rt, None, img_p)
+            thumb_name = f"{rec['safe_id']}.jpg"
+            thumb_p = thumbs_dir / thumb_name
+            if not thumb_p.exists():
+                with Image.open(img_p) as im:
+                    im.convert("RGB").thumbnail((128, 128))
+                    im.convert("RGB").save(thumb_p, format="JPEG", quality=75, optimize=True)
+            embs.append(vec)
+            meta.append({
+                "id": rec["id"],
+                "safe_id": rec["safe_id"],
+                "source": rec["source"],
+                "family": rec["family"],
+                "ast_parts": rec["ast_parts"],
+                "f_score": rec["f_score"],
+                "thumb": f"thumbs/{thumb_name}",
+                "program": rec["program"],
+            })
+        except Exception:
+            continue
+        if i % 500 == 0 or i == len(sft_rows):
+            print(f"  [RAG-5000] embedded {len(embs)}/{len(sft_rows)} items ({time.monotonic()-t0:.1f}s)", flush=True)
+
+    mat = np.asarray(embs, dtype=np.float32)
+    if mat.ndim == 2 and mat.shape[0] > 0:
+        mat = mat / (np.linalg.norm(mat, axis=1, keepdims=True) + 1e-12)
+        np.savez_compressed(npz_path, emb_256=mat)
+        meta_path.write_text(json.dumps(meta, ensure_ascii=False), encoding="utf-8")
+    elapsed = round(time.monotonic() - t0, 1)
+    print(f"  [RAG-5000 DONE] {len(meta)} assets -> {npz_path.stat().st_size/1e6:.2f} MB .npz in {elapsed}s!", flush=True)
+    return {"rag_size": len(meta), "seconds": elapsed, "npz_bytes": npz_path.stat().st_size if npz_path.exists() else 0}
+
+
 # ---------------------------------------------------------------------------
 # 5. SFT Loss, GRPO Log-Probs & Clean Nucleus Sampler
 # ---------------------------------------------------------------------------
@@ -1619,6 +1678,7 @@ def main() -> None:
         n_rl_pool=n_rl,
         smoke=args.smoke_test,
     )
+    rag_export = {} if args.smoke_test else export_local_rag_index(rt, sft_rows)
     sft_adp, stage_a = run_stage_a_sft(
         rt, sft_rows, val_rows, epochs=args.sft_epochs, lora_r=args.lora_r, smoke=args.smoke_test
     )
@@ -1641,6 +1701,7 @@ def main() -> None:
         "sft_train_size": len(sft_rows),
         "rl_pool_size": len(rl_rows),
         "val_size": len(val_rows),
+        "rag_5000_export": rag_export,
         "runs": {
             "sft_v2_4b_rslora": stage_a,
             "grpo_v2_4b_visual": stage_b,
