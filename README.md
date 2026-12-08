@@ -24,7 +24,8 @@ Text / 2D Image → 3D Asset RAG (WePM Embedding) → VLM Code-to-3D (SFT / GRPO
 | **Phase 2** | W4–7 | SFT Fine-tuning & LoRA Family Ablations (`LoRA` vs `QLoRA` vs `DoRA` vs `rsLoRA`) on Colab Pro `L4` (`11.58` units) + Merge `rsLoRA → MLX` | ✅ Done |
 | **Phase 3** | W8–12 | Automated 3D Verifier v2 + On-Policy `GRPO` (RLVR) vs Short `rsLoRA` SFT Baseline on Colab Pro `L4` (`6.93` units) + Merge `GRPO → MLX` | ✅ Done |
 | **Phase 4** | W13–14 | End-to-End Local Closed-Loop Studio on MacBook Air M4 (`WePM` E+J Visual Critic + RAG Repair, **`80%` GLB Pass** in `2.80 GiB` RAM) | ✅ Done |
-| **Phase 5** | W15–16 | Interactive Explainer Showcase Web (`web/`, offline Three.js PBR + FSM Statechart + EN/TH) + [Final Report](docs/FINAL_REPORT.md) | ✅ Done |
+| **Phase 5** | W15–16 | Interactive Explainer Showcase Web (`web/`, offline Three.js PBR + FSM Statechart + EN/TH) + [Final Report](docs/FINAL_REPORT.md) | ✅ Done (v1) |
+| **Season 2 (P6–P10)** | W3–16 | `WePM-4B` + Visual-Grounded GRPO v2 · Cross-Model (`7B`) & Cross-Paradigm (`TripoSR/TRELLIS`) · Live Parametric RAG-Remix Studio · Offline Thai Voice-to-3D (`Whisper LoRA`) · Beginner-Friendly Web Showcase v2 → [ROADMAP_V2_EVOLUTION.md](docs/ROADMAP_V2_EVOLUTION.md) | 🧭 Planned |
 
 ---
 
