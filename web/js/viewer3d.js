@@ -10,7 +10,7 @@ import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 const loader = new GLTFLoader();
 const glbCache = new Map();
 
-class StudioViewport {
+export class StudioViewport {
   constructor(containerEl, statusEl) {
     this.container = containerEl;
     this.statusEl = statusEl;
@@ -114,8 +114,9 @@ class StudioViewport {
     });
   }
 
-  async loadGLB(url) {
+  async loadGLB(url, { preserveRotation = false } = {}) {
     const seq = ++this._loadSeq;
+    const prevRotY = preserveRotation ? this.modelRoot.rotation.y : 0;
     // Clear previous model cleanly
     while (this.modelRoot.children.length > 0) {
       this.modelRoot.remove(this.modelRoot.children[0]);
@@ -128,8 +129,10 @@ class StudioViewport {
       return { meshes: 0, faces: 0 };
     }
 
-    this.statusEl.textContent = "Loading 3D mesh...";
-    this.statusEl.style.display = "flex";
+    if (!preserveRotation) {
+      this.statusEl.textContent = "Loading 3D mesh...";
+      this.statusEl.style.display = "flex";
+    }
 
     try {
       let cached = glbCache.get(url);
@@ -137,6 +140,10 @@ class StudioViewport {
         cached = await new Promise((resolve, reject) => {
           loader.load(url, resolve, undefined, reject);
         });
+        if (glbCache.size >= 32) {
+          const oldest = glbCache.keys().next().value;
+          glbCache.delete(oldest);
+        }
         glbCache.set(url, cached);
       }
       if (seq !== this._loadSeq) return { meshes: 0, faces: 0 };
@@ -192,7 +199,7 @@ class StudioViewport {
       clone.position.z -= centerScaled.z;
       clone.position.y -= boxScaled.min.y;
 
-      this.modelRoot.rotation.set(0, 0, 0);
+      this.modelRoot.rotation.set(0, prevRotY, 0);
       this.modelRoot.add(clone);
       this.setMode(this.mode);
       this.statusEl.style.display = "none";

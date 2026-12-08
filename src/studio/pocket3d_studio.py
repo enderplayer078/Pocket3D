@@ -76,6 +76,7 @@ class AttemptRecord:
     critic: dict[str, Any] | None = None
     composite_score: float = 0.0
     code_preview: str = ""
+    full_code: str = ""
 
 
 @dataclass
@@ -319,6 +320,7 @@ class Pocket3DStudio:
                 critic=critic_dict,
                 composite_score=composite,
                 code_preview=extract_python_code(raw_text)[:600],
+                full_code=extract_python_code(raw_text),
             )
             attempts.append(rec)
 

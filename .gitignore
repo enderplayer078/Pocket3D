@@ -5,6 +5,8 @@ models/
 data/raw/
 course_repo/
 Team_Starter_Kit/
+web/assets/live/
+web/assets/rag_thumbs/
 
 # Python
 __pycache__/

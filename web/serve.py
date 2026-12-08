@@ -1,17 +1,24 @@
 #!/usr/bin/env python3
-"""Zero-dependency local HTTP server for Pocket3D Phase 5 Interactive Showcase (100% offline)."""
+"""Local HTTP Server + Phase 8 Live Parametric 3D Studio API for Pocket3D (100% offline)."""
 from __future__ import annotations
 
 import argparse
 import functools
 import http.server
+import json
 import socketserver
+import sys
 from pathlib import Path
+from urllib.parse import urlparse
 
 WEB_DIR = Path(__file__).resolve().parent
+ROOT_DIR = WEB_DIR.parent
+sys.path.insert(0, str(ROOT_DIR / "src"))
+
+from studio.live_backend import LiveStudioBackend  # noqa: E402
 
 
-class QuietHandler(http.server.SimpleHTTPRequestHandler):
+class Pocket3DHandler(http.server.SimpleHTTPRequestHandler):
     extensions_map = {
         **http.server.SimpleHTTPRequestHandler.extensions_map,
         ".js": "application/javascript; charset=utf-8",
@@ -23,25 +30,107 @@ class QuietHandler(http.server.SimpleHTTPRequestHandler):
         ".png": "image/png",
     }
 
+    def __init__(self, *args, backend: LiveStudioBackend, **kwargs) -> None:
+        self.backend = backend
+        super().__init__(*args, **kwargs)
+
     def end_headers(self) -> None:
         self.send_header("Cache-Control", "no-store")
         super().end_headers()
 
+    def _send_json(self, payload: dict, status: int = 200) -> None:
+        body = json.dumps(payload, ensure_ascii=False).encode("utf-8")
+        self.send_response(status)
+        self.send_header("Content-Type", "application/json; charset=utf-8")
+        self.send_header("Content-Length", str(len(body)))
+        self.end_headers()
+        self.wfile.write(body)
+
+    def _read_json_body(self) -> dict:
+        length = int(self.headers.get("Content-Length", "0"))
+        if length <= 0:
+            return {}
+        if length > 20 * 1024 * 1024:
+            raise ValueError("Payload too large (max 20 MB)")
+        raw = self.rfile.read(length)
+        return json.loads(raw.decode("utf-8"))
+
+    def do_GET(self) -> None:
+        parsed = urlparse(self.path)
+        path = parsed.path
+
+        if path == "/api/status":
+            self._send_json(self.backend.get_status())
+            return
+        if path == "/api/presets":
+            self._send_json(self.backend.get_presets())
+            return
+        if path.startswith("/api/jobs/"):
+            job_id = path[len("/api/jobs/") :].strip("/")
+            self._send_json(self.backend.get_job(job_id))
+            return
+
+        super().do_GET()
+
+    def do_POST(self) -> None:
+        parsed = urlparse(self.path)
+        path = parsed.path
+
+        try:
+            body = self._read_json_body()
+        except Exception as exc:
+            self._send_json({"ok": False, "error": f"Invalid JSON body: {exc}"}, status=400)
+            return
+
+        try:
+            if path == "/api/parse-params":
+                self._send_json(self.backend.parse_params(body.get("code", "")))
+                return
+            if path == "/api/rebuild":
+                res = self.backend.rebuild(body.get("code", ""), overrides=body.get("overrides"))
+                self._send_json(res, status=200 if res.get("ok") else 422)
+                return
+            if path == "/api/rag-search":
+                res = self.backend.rag_search(
+                    body.get("query", ""),
+                    top_k=int(body.get("top_k", 8)),
+                    mode=str(body.get("mode", "fast")),
+                )
+                self._send_json(res)
+                return
+            if path == "/api/generate":
+                res = self.backend.start_generate_job(
+                    prompt=str(body.get("prompt", "")),
+                    image_b64=body.get("image_b64"),
+                    model_id=body.get("model_id"),
+                    max_iters=int(body.get("max_iters", 3)),
+                )
+                self._send_json(res, status=200 if res.get("ok") else 400)
+                return
+
+            self._send_json({"ok": False, "error": f"Unknown API endpoint: {path}"}, status=404)
+        except Exception as exc:
+            self._send_json({"ok": False, "error": str(exc)}, status=500)
+
 
 def main() -> None:
-    ap = argparse.ArgumentParser(description="Serve Pocket3D Interactive Showcase locally")
+    ap = argparse.ArgumentParser(description="Serve Pocket3D Interactive Showcase + Phase 8 Live Studio API")
     ap.add_argument("--port", type=int, default=8765)
     ap.add_argument("--host", type=str, default="127.0.0.1")
     args = ap.parse_args()
 
-    handler = functools.partial(QuietHandler, directory=str(WEB_DIR))
+    backend = LiveStudioBackend()
+    handler = functools.partial(Pocket3DHandler, directory=str(WEB_DIR), backend=backend)
     socketserver.ThreadingTCPServer.allow_reuse_address = True
     with socketserver.ThreadingTCPServer((args.host, args.port), handler) as httpd:
-        print(f"Pocket3D Showcase live at http://{args.host}:{args.port}/ (serving {WEB_DIR})", flush=True)
+        print(
+            f"Pocket3D Live Parametric 3D Studio running at http://{args.host}:{args.port}/ (serving {WEB_DIR})",
+            flush=True,
+        )
         try:
             httpd.serve_forever()
         except KeyboardInterrupt:
-            print("\nStopped Pocket3D Showcase server.")
+            print("\nStopped Pocket3D Live Studio server.")
 
 
 if __name__ == "__main__":

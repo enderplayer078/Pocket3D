@@ -1,6 +1,7 @@
 // Main orchestrator for Pocket3D Phase 5 Interactive Showcase
 
 import { applyLanguage } from "./i18n.js";
+import { initLiveStudio } from "./live_studio.js";
 import { initStatechart } from "./statechart.js";
 import { initComparator3D } from "./viewer3d.js";
 import {
@@ -13,6 +14,7 @@ import {
 
 let currentLang = "en";
 let globalData = null;
+let liveController = null;
 let scController = null;
 let cmpController = null;
 
@@ -187,6 +189,7 @@ function initLangSwitch() {
       document.querySelectorAll(".lang-btn").forEach((x) => x.classList.toggle("active", x === b));
       applyLanguage(currentLang);
       if (globalData) renderFailures(globalData);
+      if (liveController) liveController.refreshLanguage();
       if (scController) scController.refreshLanguage();
       if (cmpController) cmpController.refreshLanguage();
     });
@@ -198,6 +201,7 @@ async function boot() {
   globalData = await res.json();
 
   renderHeroSpark(document.getElementById("hero-spark"), globalData.progression_simready10);
+  liveController = initLiveStudio(getLang, openLightbox);
   scController = initStatechart(globalData, getLang, openLightbox);
   cmpController = initComparator3D(globalData, getLang, openLightbox);
 

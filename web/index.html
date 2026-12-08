@@ -36,9 +36,10 @@
       </a>
 
       <nav class="nav-links" aria-label="Primary sections">
-        <a href="#overview" data-i18n="nav_overview">Overview</a>
+        <a href="#how-it-works" data-i18n="nav_how">How It Works</a>
+        <a href="#live-studio" class="nav-link-accent" data-i18n="nav_live">Live Studio</a>
         <a href="#statechart" data-i18n="nav_statechart">Statechart</a>
-        <a href="#studio" data-i18n="nav_studio">3D Studio</a>
+        <a href="#studio" data-i18n="nav_studio">3D Compare</a>
         <a href="#experiments" data-i18n="nav_experiments">Experiments</a>
         <a href="#failures" data-i18n="nav_failures">Failure Log</a>
       </nav>
@@ -78,13 +79,16 @@
             </p>
 
             <div class="hero-actions">
-              <a href="#studio" class="btn btn-primary">
+              <a href="#live-studio" class="btn btn-primary">
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 2L21 7v10l-9 5-9-5V7l9-5z"/><path d="M12 22V12"/></svg>
-                <span data-i18n="cta_studio">Inspect 3D Comparator</span>
+                <span data-i18n="cta_live">Open Live 3D Studio</span>
               </a>
-              <a href="#statechart" class="btn">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="7" height="6" rx="1.5"/><rect x="14" y="14" width="7" height="6" rx="1.5"/><path d="M10 7h4a3 3 0 0 1 3 3v4"/></svg>
-                <span data-i18n="cta_statechart">Step Through Statechart</span>
+              <a href="#how-it-works" class="btn">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v4l2.5 2"/></svg>
+                <span data-i18n="cta_how">How It Works (4 Steps)</span>
+              </a>
+              <a href="#studio" class="btn">
+                <span data-i18n="cta_studio">3D Comparator</span>
               </a>
             </div>
 
@@ -118,20 +122,261 @@
           </div>
           <div class="kpi-cell">
             <div class="kpi-label" data-i18n="kpi3_label">Local 3D Asset RAG (256-d)</div>
-            <div class="kpi-value tabular">85.3%</div>
-            <div class="kpi-delta" data-i18n="kpi3_delta">Text->3D R@5 · 8x smaller than 2048-d</div>
+            <div class="kpi-value tabular">91.2%</div>
+            <div class="kpi-delta" data-i18n="kpi3_delta">WePM-4B: 91.2% Text-&gt;3D R@5 (2B: 85.3%)</div>
           </div>
           <div class="kpi-cell">
             <div class="kpi-label" data-i18n="kpi4_label">Peak Apple Silicon Metal RAM</div>
             <div class="kpi-value tabular">2.80 <span style="font-size:16px;color:var(--ink-muted)">GiB</span></div>
-            <div class="kpi-delta" data-i18n="kpi4_delta">1 model, all 3 modes (G/E/J) · 100% offline</div>
+            <div class="kpi-delta" data-i18n="kpi4_delta">2.80 GiB (2B) / 3.95 GiB (4B) · 100% offline</div>
           </div>
         </div>
       </div>
     </section>
 
     <!-- ============================================================
-         01 / INTERACTIVE ARCHITECTURAL STATECHART (Tinycharts Craft)
+         00 / READABILITY-FIRST 4-STEP WALKTHROUGH & EVOLUTION TIMELINE
+         ============================================================ -->
+    <section id="how-it-works" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="section-kicker" data-i18n="how_kicker">00 / Plain-Language Walkthrough (No AI Background Needed)</div>
+            <h2 class="section-title" data-i18n="how_title">How Pocket3D Works in 4 Simple Steps</h2>
+            <p class="section-lead" data-i18n="how_lead">
+              Most 3D AI tools output a frozen blob of triangles you cannot easily edit. Pocket3D instead works like a digital carpenter: it writes clean, readable CAD recipes so you can tweak every measurement and color live.
+            </p>
+          </div>
+        </div>
+
+        <div class="steps-grid">
+          <article class="step-card">
+            <div class="step-card-head">
+              <span class="step-num tabular">01</span>
+              <span class="tag tag-neutral" data-i18n="how_s1_badge">Step 1 · Input</span>
+            </div>
+            <h3 class="step-card-title" data-i18n="how_s1_title">Show a Picture or Describe It</h3>
+            <p class="step-card-desc" data-i18n="how_s1_desc">Give Pocket3D a 2D photo or short description (like "a red Pokéball" or "a glass bottle"). Think of it like handing a sketch to a workshop craftsperson.</p>
+          </article>
+
+          <article class="step-card">
+            <div class="step-card-head">
+              <span class="step-num tabular">02</span>
+              <span class="tag tag-teal" data-i18n="how_s2_badge">Step 2 · Memory (RAG)</span>
+            </div>
+            <h3 class="step-card-title" data-i18n="how_s2_title">Look Up Similar 3D Blueprints</h3>
+            <p class="step-card-desc" data-i18n="how_s2_desc">Before writing code, the model checks a local shelf of 120 proven 3D recipes (91.2% match on WePM-4B) to borrow reliable shapes and parts.</p>
+          </article>
+
+          <article class="step-card">
+            <div class="step-card-head">
+              <span class="step-num tabular">03</span>
+              <span class="tag tag-indigo" data-i18n="how_s3_badge">Step 3 · Editable Code</span>
+            </div>
+            <h3 class="step-card-title" data-i18n="how_s3_title">Write sand3d Code &amp; Build .glb</h3>
+            <p class="step-card-desc" data-i18n="how_s3_desc">It writes short Python code and compiles a real .glb 3D file via Blender. Because it is code, dragging any slider rebuilds a fresh 3D mesh in ~0.1 seconds.</p>
+          </article>
+
+          <article class="step-card">
+            <div class="step-card-head">
+              <span class="step-num tabular">04</span>
+              <span class="tag tag-emerald" data-i18n="how_s4_badge">Step 4 · Self-Check</span>
+            </div>
+            <h3 class="step-card-title" data-i18n="how_s4_title">Inspect 4 Views &amp; Auto-Fix Bugs</h3>
+            <p class="step-card-desc" data-i18n="how_s4_desc">If the code crashes or misses parts, Pocket3D renders 4 camera angles, inspects its own result with a Visual Critic, and automatically fixes it (lifting pass rate 0% -&gt; 80%).</p>
+          </article>
+        </div>
+
+        <div class="evolution-strip">
+          <div class="evo-header">
+            <span class="mono evo-kicker" data-i18n="evo_title">Project Evolution Timeline (v1 Complete -&gt; Season 2 Live)</span>
+          </div>
+          <div class="evo-grid">
+            <div class="evo-item evo-done">
+              <span class="tag tag-emerald" data-i18n="evo_v1_tag">v1 · Phases 1–5 (Done)</span>
+              <p data-i18n="evo_v1_desc">WePM-2B LoRA Ablations -&gt; GRPO-RLVR (50%) -&gt; Local M4 Closed-Loop (80% in 2.80 GiB RAM) + Offline Web Showcase</p>
+            </div>
+            <div class="evo-item evo-progress">
+              <span class="tag tag-warn" data-i18n="evo_p6_tag">Phase 6 · 4B Upgrade (In Progress)</span>
+              <p data-i18n="evo_p6_desc">WePM-4B Local RAG (91.2%) + 4B Controlled Baseline Done · Colab Pro Visual-GRPO v2.1 Notebook Synced &amp; Ready</p>
+            </div>
+            <div class="evo-item evo-live">
+              <span class="tag tag-teal" data-i18n="evo_p8_tag">Phase 8 · Live Studio (Live Now)</span>
+              <p data-i18n="evo_p8_desc">Warm Blender Worker (~0.1s Rebuild) + Auto-Parsed Parametric Sliders + 120-Asset RAG-Remix + Local M4 AI Generator</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         01 / PHASE 8 LIVE LOCAL PARAMETRIC 3D STUDIO & RAG-REMIX
+         ============================================================ -->
+    <section id="live-studio" class="section section-live">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="section-kicker" data-i18n="live_kicker">01 / Interactive Local Workstation (Phase 8)</div>
+            <h2 class="section-title" data-i18n="live_title">Live Parametric 3D Studio &amp; RAG-Remix</h2>
+            <p class="section-lead" data-i18n="live_lead">
+              Try Pocket3D live right here on your MacBook Air M4: pick any 3D blueprint, drag sliders or swap colors to recompile a real Blender .glb in ~0.1 seconds, remix from 120 local RAG recipes, or generate a brand-new 3D model offline.
+            </p>
+          </div>
+        </div>
+
+        <div id="live-offline-banner" class="live-offline-banner" style="display:none">
+          <span class="tag tag-warn">OFFLINE</span>
+          <span data-i18n="live_offline_msg">Live Studio API is offline. Start the server with `python3 web/serve.py` to unlock instant slider rebuilds, RAG-Remix, and local M4 AI generation.</span>
+        </div>
+
+        <div class="live-shell">
+          <!-- Left Drafting Viewport + Editable Code -->
+          <div class="live-stage-col">
+            <div class="live-stage-topbar">
+              <div class="toolbar-group">
+                <button class="toggle-chip active" data-live-mat="pbr" data-i18n="s3d_pbr">Studio PBR</button>
+                <button class="toggle-chip" data-live-mat="clay" data-i18n="s3d_clay">Clay Audit</button>
+                <button class="toggle-chip" data-live-mat="wire" data-i18n="s3d_wire">Wireframe</button>
+                <button id="live-btn-spin" class="toggle-chip active" data-i18n="s3d_spin">Auto-Spin</button>
+                <button id="live-btn-reset-cam" class="toggle-chip" data-i18n="s3d_reset">Reset View</button>
+              </div>
+              <span id="live-engine-pill" class="tag tag-teal">Connecting...</span>
+            </div>
+
+            <div id="live-stage" class="canvas-stage live-canvas-stage">
+              <div id="live-stage-status" class="canvas-overlay-status">Starting Live 3D Studio...</div>
+              <div class="canvas-corner-hint">Drag to orbit · Scroll to zoom · Sliders rebuild live</div>
+            </div>
+
+            <div class="live-tel-bar">
+              <div class="live-tel-cell">
+                <span class="tel-k">Rebuild</span>
+                <span id="live-tel-ms" class="tel-v tabular">—</span>
+              </div>
+              <div class="live-tel-cell">
+                <span class="tel-k">Meshes</span>
+                <span id="live-tel-meshes" class="tel-v tabular">—</span>
+              </div>
+              <div class="live-tel-cell">
+                <span class="tel-k">Faces</span>
+                <span id="live-tel-faces" class="tel-v tabular">—</span>
+              </div>
+              <div class="live-tel-cell">
+                <span class="tel-k">Size (mm)</span>
+                <span id="live-tel-extents" class="tel-v tabular">—</span>
+              </div>
+            </div>
+
+            <div class="live-stage-actions">
+              <div class="toolbar-group">
+                <button id="live-btn-toggle-code" class="btn btn-sm" data-i18n="live_btn_code">Edit Python Code</button>
+                <button id="live-btn-dl-py" class="btn btn-sm" data-i18n="live_btn_dl_py">Download .py</button>
+              </div>
+              <button id="live-btn-dl-glb" class="btn btn-sm btn-primary" disabled data-i18n="live_btn_dl_glb">Download .glb</button>
+            </div>
+
+            <div id="live-error-box" class="live-error-box" style="display:none"></div>
+
+            <div id="live-code-wrap" class="live-code-wrap">
+              <div class="live-code-head">
+                <span class="mono" style="font-size:11.5px;color:var(--ink-muted)">Editable sand3d Python Recipe (AST Safety Checked)</span>
+                <button id="live-btn-compile-code" class="btn btn-sm btn-primary" data-i18n="live_btn_compile">Compile Edited Code</button>
+              </div>
+              <textarea id="live-code-editor" class="live-code-editor" spellcheck="false" aria-label="Editable sand3d Python code"></textarea>
+            </div>
+          </div>
+
+          <!-- Right Interactive Control Bench (3 Tabs: Tune / RAG-Remix / AI Generate) -->
+          <aside class="live-bench-col">
+            <div class="bench-tabs" role="tablist">
+              <button class="bench-tab-btn active" data-bench-tab="tune" data-i18n="live_tab_tune">1. Tune Sliders</button>
+              <button class="bench-tab-btn" data-bench-tab="rag" data-i18n="live_tab_rag">2. RAG-Remix (120)</button>
+              <button class="bench-tab-btn" data-bench-tab="gen" data-i18n="live_tab_gen">3. AI Generate (M4)</button>
+            </div>
+
+            <!-- TAB 1: Tune Sliders -->
+            <div id="bench-panel-tune" class="bench-panel active">
+              <div class="bench-subhead">
+                <span class="param-section-label" style="margin:0" data-i18n="live_lbl_presets">Pick a 3D Blueprint (Instant Live Rebuild)</span>
+                <button id="live-btn-reset-params" class="btn btn-sm" data-i18n="live_btn_reset_params">Reset Defaults</button>
+              </div>
+              <div id="live-preset-strip" class="preset-strip"></div>
+              <p id="live-preset-desc" class="live-preset-desc"></p>
+              <div id="live-sliders-wrap" class="live-sliders-wrap"></div>
+            </div>
+
+            <!-- TAB 2: RAG-Remix (120 Local Assets) -->
+            <div id="bench-panel-rag" class="bench-panel">
+              <div class="rag-search-row">
+                <input id="live-rag-input" type="text" class="live-input" data-i18n-placeholder="live_rag_placeholder" placeholder="Search 120 3D recipes (e.g. bottle, spatula, candle, hammer)..." />
+                <button id="live-rag-search-btn" class="btn btn-sm btn-primary" data-i18n="live_rag_btn">Search</button>
+              </div>
+              <div class="rag-mode-row">
+                <div class="toolbar-group">
+                  <button class="toggle-chip active" data-rag-mode="fast" data-i18n="live_rag_fast">Instant (&lt;15ms)</button>
+                  <button class="toggle-chip" data-rag-mode="neural" data-i18n="live_rag_neural">Neural Mode E (4B 256-d)</button>
+                </div>
+                <div class="rag-chips">
+                  <button class="rag-chip" data-rag-chip="bottle">Bottle</button>
+                  <button class="rag-chip" data-rag-chip="spatula">Spatula</button>
+                  <button class="rag-chip" data-rag-chip="candle">Candle</button>
+                  <button class="rag-chip" data-rag-chip="hammer">Hammer</button>
+                  <button class="rag-chip" data-rag-chip="ruler">Ruler</button>
+                </div>
+              </div>
+              <div id="live-rag-status" class="live-rag-status"></div>
+              <div id="live-rag-results" class="rag-results-grid"></div>
+            </div>
+
+            <!-- TAB 3: Local M4 AI Generator -->
+            <div id="bench-panel-gen" class="bench-panel">
+              <div class="gen-form">
+                <div class="gen-field">
+                  <label class="param-section-label" for="live-gen-model" data-i18n="live_gen_model_lbl">Local MLX Model (Auto-detects Phase 6 4B-v2)</label>
+                  <select id="live-gen-model" class="live-select"></select>
+                </div>
+
+                <div class="gen-field">
+                  <label class="param-section-label" for="live-gen-prompt" data-i18n="live_gen_prompt_lbl">Describe the 3D object you want</label>
+                  <input id="live-gen-prompt" type="text" class="live-input" data-i18n-placeholder="live_gen_prompt_ph" placeholder="e.g. glass beer bottle, wooden spoon, metal cylinder canister..." />
+                </div>
+
+                <div class="gen-row-2">
+                  <div class="gen-field">
+                    <label class="param-section-label" for="live-gen-iters" data-i18n="live_gen_iters_lbl">Closed-Loop Tries</label>
+                    <select id="live-gen-iters" class="live-select">
+                      <option value="3" selected>3 tries (Closed-Loop + Visual Critic)</option>
+                      <option value="1">1 try (Fast Pass@1)</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="gen-field">
+                  <label class="param-section-label" data-i18n="live_gen_img_lbl">Optional: Drop or pick a 2D reference image</label>
+                  <div id="live-gen-dropzone" class="gen-dropzone">
+                    <input id="live-gen-file" type="file" accept="image/png,image/jpeg,image/webp" hidden />
+                    <span data-i18n="live_gen_img_hint">Click or drag PNG / JPG here (100% local on M4, never leaves your Mac)</span>
+                    <div id="live-gen-img-preview-wrap" class="gen-img-preview-wrap" style="display:none">
+                      <img id="live-gen-img-preview" alt="Uploaded 2D target preview" />
+                      <button id="live-gen-clear-img" type="button" class="btn btn-sm">Remove</button>
+                    </div>
+                  </div>
+                </div>
+
+                <button id="live-gen-start-btn" class="btn btn-primary" style="width:100%;justify-content:center" data-i18n="live_gen_btn">
+                  Generate 3D Locally on MacBook Air M4
+                </button>
+
+                <div id="live-gen-progress" class="gen-progress-card" style="display:none"></div>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         02 / INTERACTIVE ARCHITECTURAL STATECHART (Tinycharts Craft)
          ============================================================ -->
     <section id="statechart" class="section">
       <div class="container">
