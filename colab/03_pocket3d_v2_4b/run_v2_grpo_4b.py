@@ -804,32 +804,50 @@ def prepare_datasets_v2(
     rl_rows: list[dict] = []
 
     def harvest(ds_name: str, src_tag: str, n_sft: int, n_rl: int, f_min: float, req_mp_ratio: float):
-        print(f"[Harvest] {ds_name} -> target SFT={n_sft}, RL={n_rl} (multi-part priority)...", flush=True)
-        mp_target = int((n_sft + n_rl) * req_mp_ratio)
+        print(f"[Harvest] {ds_name} -> target SFT={n_sft}, RL={n_rl} (multi-part priority, f>={f_min})...", flush=True)
+        total_need = n_sft + n_rl
+        mp_target = int(total_need * req_mp_ratio)
         got_mp, got_sp = 0, 0
         bucket: list[dict] = []
+        seen_ids: set[str] = set()
         scanned = 0
-        for row in load_dataset(ds_name, split="train", streaming=True):
-            scanned += 1
-            if len(bucket) >= n_sft + n_rl or scanned > max((n_sft + n_rl) * 18, 2500):
+        max_scan = max(total_need * 28, 10000)
+
+        for attempt in range(3):
+            try:
+                ds_iter = load_dataset(ds_name, split="train", streaming=True)
+                for row in ds_iter:
+                    scanned += 1
+                    if len(bucket) >= total_need or scanned > max_scan:
+                        break
+                    rid = str(row.get("id", ""))
+                    if rid in seen_ids:
+                        continue
+                    prog = row.get("program") or ""
+                    if (row.get("f_score") or 0) < f_min or not is_clean_program(prog, max_chars=1550, max_lines=52):
+                        continue
+                    asm_a, sol_c, _ = count_ast_parts(prog)
+                    is_mp = (asm_a >= 2 or sol_c >= 2)
+                    if is_mp:
+                        if got_mp < mp_target or len(bucket) < total_need:
+                            rec = save_rec(row, src_tag)
+                            if rec:
+                                seen_ids.add(rid)
+                                bucket.append(rec)
+                                got_mp += 1
+                    else:
+                        if got_sp < (total_need - mp_target):
+                            rec = save_rec(row, src_tag)
+                            if rec:
+                                seen_ids.add(rid)
+                                bucket.append(rec)
+                                got_sp += 1
+                    if len(bucket) > 0 and len(bucket) % 500 == 0:
+                        print(f"    ... {ds_name}: {len(bucket)}/{total_need} collected (scanned={scanned})", flush=True)
                 break
-            prog = row.get("program") or ""
-            if (row.get("f_score") or 0) < f_min or not is_clean_program(prog, max_chars=1550, max_lines=52):
-                continue
-            asm_a, sol_c, _ = count_ast_parts(prog)
-            is_mp = (asm_a >= 2 or sol_c >= 2)
-            if is_mp:
-                if got_mp < mp_target or len(bucket) < n_sft + n_rl:
-                    rec = save_rec(row, src_tag)
-                    if rec:
-                        bucket.append(rec)
-                        got_mp += 1
-            else:
-                if got_sp < (n_sft + n_rl - mp_target):
-                    rec = save_rec(row, src_tag)
-                    if rec:
-                        bucket.append(rec)
-                        got_sp += 1
+            except Exception as exc:
+                print(f"  [WARN] Stream interrupted on {ds_name} (attempt {attempt+1}/3, collected={len(bucket)}): {exc}", flush=True)
+                time.sleep(3)
         random.Random(42).shuffle(bucket)
         # Put multi-part items preferentially into RL pool so RL optimizes multi-part visual fidelity!
         mp_items = [r for r in bucket if r["ast_parts"] >= 2]
@@ -1195,10 +1213,10 @@ def evaluate_policy_v2(
 # ---------------------------------------------------------------------------
 # 7. Stage A (Curated Multi-Part rsLoRA SFT) & Stage B (Visual-Grounded GRPO v2)
 # ---------------------------------------------------------------------------
-def build_rslora_config() -> LoraConfig:
+def build_rslora_config(r: int = 32) -> LoraConfig:
     return LoraConfig(
-        r=16,
-        lora_alpha=32,
+        r=r,
+        lora_alpha=r * 2,
         lora_dropout=0.05,
         bias="none",
         use_rslora=True,
@@ -1214,6 +1232,7 @@ def run_stage_a_sft(
     epochs: int = 2,
     grad_accum: int = 8,
     lr: float = 1.2e-4,
+    lora_r: int = 32,
     smoke: bool = False,
 ) -> tuple[Path, dict]:
     sft_adp = OUT_DIR / "adapters" / "sft_v2_4b_rslora"
@@ -1222,11 +1241,11 @@ def run_stage_a_sft(
         print("Stage A checkpoint + eval already exist — resuming directly into Stage B GRPO!", flush=True)
         return sft_adp, json.loads(stage_a_json.read_text())
 
-    print(f"\n================ STAGE A: WePM-4B Multi-Part rsLoRA SFT ({len(sft_rows)} x {epochs} ep) ================", flush=True)
+    print(f"\n================ STAGE A: WePM-4B Multi-Part rsLoRA SFT (r={lora_r}, {len(sft_rows)} x {epochs} ep) ================", flush=True)
     torch.cuda.reset_peak_memory_stats()
     torch.manual_seed(42)
 
-    peft_model = get_peft_model(rt.model, build_rslora_config())
+    peft_model = get_peft_model(rt.model, build_rslora_config(r=lora_r))
     rt.model = peft_model.get_base_model()
     rt.model.gradient_checkpointing_enable(gradient_checkpointing_kwargs={"use_reentrant": False})
 
@@ -1551,27 +1570,60 @@ def run_stage_b_visual_grpo(
 
 
 def main() -> None:
-    ap = argparse.ArgumentParser(description="Pocket3D Phase 6 — WePM-4B Visual-Grounded GRPO v2")
+    ap = argparse.ArgumentParser(description="Pocket3D Phase 6 — WePM-4B Max-Quality Visual-Grounded GRPO v2")
     ap.add_argument("--smoke-test", action="store_true", help="2-3 min Pre-Flight GPU/VRAM/Blender/ModeE/J validation")
+    ap.add_argument("--auto-tier", action="store_true", help="Auto-scale SFT/GRPO/LoRA rank to GPU tier (ULTRA on A100/G4 >=35GB, PRO on L4)")
     ap.add_argument("--sft-epochs", type=int, default=2)
-    ap.add_argument("--grpo-steps", type=int, default=60)
+    ap.add_argument("--grpo-steps", type=int, default=None)
     ap.add_argument("--group-size", type=int, default=4)
+    ap.add_argument("--lora-r", type=int, default=32)
     args = ap.parse_args()
 
     t_all = time.monotonic()
     gpu_name = torch.cuda.get_device_name(0)
     vram_gb = torch.cuda.get_device_properties(0).total_memory / (2**30)
-    print(f"GPU: {gpu_name} ({vram_gb:.1f} GB VRAM) | mode={'SMOKE TEST' if args.smoke_test else 'FULL PHASE 6'}", flush=True)
     if "T4" in gpu_name:
-        raise RuntimeError("Rejecting Tesla T4 (no native BF16 & insufficient VRAM for WePM-4B). Use L4 or A100!")
+        raise RuntimeError("Rejecting Tesla T4 (no native BF16 & insufficient VRAM for WePM-4B). Use A100, G4, or L4!")
+
+    # GPU-Adaptive Max-Quality Tier Selection
+    is_ultra = vram_gb >= 35.0
+    if args.auto_tier or args.grpo_steps is None:
+        if is_ultra:
+            tier = "ULTRA_MAX_QUALITY (A100/G4 >=35GB)"
+            n_sim, n_art, n_obj, n_cad, n_rl = 900, 1300, 2200, 600, 120
+            grpo_steps = args.grpo_steps or 120
+        else:
+            tier = "PRO_BALANCED (L4 24GB)"
+            n_sim, n_art, n_obj, n_cad, n_rl = 600, 600, 900, 300, 80
+            grpo_steps = args.grpo_steps or 80
+    else:
+        tier = "CUSTOM"
+        n_sim, n_art, n_obj, n_cad, n_rl = 500, 450, 500, 150, 60
+        grpo_steps = args.grpo_steps
+
+    print(
+        f"GPU: {gpu_name} ({vram_gb:.1f} GB VRAM) | mode={'SMOKE TEST' if args.smoke_test else tier} | "
+        f"rsLoRA r={args.lora_r} | target SFT={n_sim+n_art+n_obj+n_cad} | GRPO={grpo_steps}xG={args.group_size}",
+        flush=True,
+    )
 
     rt = load_wepm_4b_bf16()
     print(f"Loaded WePocketModel1.0-4B BF16 | alloc={torch.cuda.memory_allocated()/(2**30):.2f} GiB", flush=True)
 
-    sft_rows, rl_rows, val_rows = prepare_datasets_v2(rt, smoke=args.smoke_test)
-    sft_adp, stage_a = run_stage_a_sft(rt, sft_rows, val_rows, epochs=args.sft_epochs, smoke=args.smoke_test)
+    sft_rows, rl_rows, val_rows = prepare_datasets_v2(
+        rt,
+        n_sft_sim=n_sim,
+        n_sft_art=n_art,
+        n_sft_obj=n_obj,
+        n_sft_cad=n_cad,
+        n_rl_pool=n_rl,
+        smoke=args.smoke_test,
+    )
+    sft_adp, stage_a = run_stage_a_sft(
+        rt, sft_rows, val_rows, epochs=args.sft_epochs, lora_r=args.lora_r, smoke=args.smoke_test
+    )
     stage_b = run_stage_b_visual_grpo(
-        rt, sft_adp, rl_rows, val_rows, num_steps=args.grpo_steps, group_size=args.group_size, smoke=args.smoke_test
+        rt, sft_adp, rl_rows, val_rows, num_steps=grpo_steps, group_size=args.group_size, smoke=args.smoke_test
     )
 
     if args.smoke_test:
