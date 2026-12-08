@@ -31,8 +31,48 @@ DATA_CACHE = Path("/content/pocket3d_phase6_data")
 MODEL_DIR = Path("/content/WePocketModel1.0-4B")
 REPO_DIR = Path("/content/WePocketModel")
 OOD_POKEBALL_PATH = Path("/content/ood_pokeball.png")
+DRIVE_SYNC_DIR = Path("/content/drive/MyDrive/Pocket3D_Phase6")
 OUT_DIR.mkdir(parents=True, exist_ok=True)
 DATA_CACHE.mkdir(parents=True, exist_ok=True)
+
+
+def _drive_available() -> bool:
+    return Path("/content/drive/MyDrive").is_dir()
+
+
+def _sync_file_to_drive(local_file: Path, dst_name: str | None = None) -> None:
+    if not _drive_available() or not local_file.is_file():
+        return
+    DRIVE_SYNC_DIR.mkdir(parents=True, exist_ok=True)
+    dst = DRIVE_SYNC_DIR / (dst_name or local_file.name)
+    tmp = DRIVE_SYNC_DIR / f".tmp_{dst.name}"
+    shutil.copy2(local_file, tmp)
+    tmp.replace(dst)
+    print(f"  [DRIVE SYNC OK] {dst.name} ({dst.stat().st_size/1e6:.2f} MB)", flush=True)
+
+
+def _pack_bf16_adapter_to_drive(src_dir: Path, zip_stem: str) -> None:
+    if not _drive_available() or not (src_dir / "adapter_model.safetensors").is_file():
+        return
+    from safetensors.torch import load_file, save_file
+
+    stage_root = Path("/content/p6_bf16_stage")
+    tmp_dir = stage_root / zip_stem
+    if tmp_dir.exists():
+        shutil.rmtree(tmp_dir)
+    tmp_dir.mkdir(parents=True, exist_ok=True)
+    for f in src_dir.iterdir():
+        if f.name == "adapter_model.safetensors":
+            sd = load_file(str(f))
+            save_file({k: v.to(torch.bfloat16) for k, v in sd.items()}, str(tmp_dir / f.name))
+        elif f.is_file():
+            shutil.copy2(f, tmp_dir / f.name)
+    zp = stage_root / f"{zip_stem}.zip"
+    zp.unlink(missing_ok=True)
+    subprocess.run(["zip", "-rq", str(zp), zip_stem], cwd=str(stage_root), check=True)
+    _sync_file_to_drive(zp)
+    shutil.rmtree(tmp_dir, ignore_errors=True)
+    zp.unlink(missing_ok=True)
 
 
 def _sh(cmd: str) -> None:
@@ -967,6 +1007,12 @@ def export_local_rag_index(rt: UniModelTransformers, sft_rows: list[dict]) -> di
         meta_path.write_text(json.dumps(meta, ensure_ascii=False), encoding="utf-8")
     elapsed = round(time.monotonic() - t0, 1)
     print(f"  [RAG-5000 DONE] {len(meta)} assets -> {npz_path.stat().st_size/1e6:.2f} MB .npz in {elapsed}s!", flush=True)
+    if _drive_available():
+        rag_zip = Path("/content/p6_rag_5000_bundle.zip")
+        rag_zip.unlink(missing_ok=True)
+        subprocess.run(["zip", "-rq", str(rag_zip), "rag_5000"], cwd=str(OUT_DIR), check=True)
+        _sync_file_to_drive(rag_zip)
+        rag_zip.unlink(missing_ok=True)
     return {"rag_size": len(meta), "seconds": elapsed, "npz_bytes": npz_path.stat().st_size if npz_path.exists() else 0}
 
 
@@ -1107,7 +1153,7 @@ def sample_completions_batch(
     t0 = time.monotonic()
     tok = rt.processor.tokenizer
     stop_ids = rt._stop_token_ids()
-    eos_pad = stop_ids[0]
+    eos_pad = next(iter(stop_ids))
 
     try:
         emb_b = emb.expand(group_size, -1, -1).contiguous()
@@ -1381,6 +1427,8 @@ def run_stage_a_sft(
         "eval": eval_res,
     }
     stage_a_json.write_text(json.dumps(summary, indent=2, ensure_ascii=False))
+    _sync_file_to_drive(stage_a_json)
+    _pack_bf16_adapter_to_drive(sft_adp, "p6_sft_bf16")
     print(
         f"  [SFT-4B DONE] SimReady10 GLB={eval_res['simready_10']['glb_build_pass_rate']*100:.0f}% "
         f"(multi={eval_res['simready_10']['multipart_glb_count']}) | vis={eval_res['simready_10']['mean_visual_sim_built']:.3f} | "
@@ -1593,7 +1641,13 @@ def run_stage_b_visual_grpo(
                     "proxy_flags_total": proxy_flags_total,
                     "rl_curve": rl_curve,
                 }, indent=2))
-                (OUT_DIR / "grpo_v2_curve_partial.json").write_text(json.dumps(rl_curve, indent=2))
+                curve_p = OUT_DIR / "grpo_v2_curve_partial.json"
+                curve_p.write_text(json.dumps(rl_curve, indent=2))
+                if step % 20 == 0:
+                    _sync_file_to_drive(curve_p)
+                    _pack_bf16_adapter_to_drive(latest_adp_dir / "policy", "p6_grpo_latest_bf16")
+                    if (best_adp_dir / "policy" / "adapter_model.safetensors").is_file():
+                        _pack_bf16_adapter_to_drive(best_adp_dir / "policy", "p6_grpo_best_bf16")
 
     train_sec = round(time.monotonic() - t0, 1)
     peak_vram = round(torch.cuda.max_memory_allocated() / (2**30), 3)
@@ -1710,6 +1764,26 @@ def main() -> None:
     }
     out_json = OUT_DIR / "phase6_v2_4b_results.json"
     out_json.write_text(json.dumps(payload, indent=2, ensure_ascii=False), encoding="utf-8")
+
+    # Real-time final Drive persistence (so zero bytes can ever be lost on idle disconnect!)
+    if _drive_available():
+        _sync_file_to_drive(out_json)
+        _pack_bf16_adapter_to_drive(OUT_DIR / "adapters" / "grpo_v2_4b_visual_final" / "policy", "p6_grpo_final_bf16")
+        if (OUT_DIR / "adapters" / "grpo_v2_4b_visual" / "policy" / "adapter_model.safetensors").is_file():
+            _pack_bf16_adapter_to_drive(OUT_DIR / "adapters" / "grpo_v2_4b_visual" / "policy", "p6_grpo_best_bf16")
+        assets_zip = Path("/content/p6_results_and_assets.zip")
+        assets_zip.unlink(missing_ok=True)
+        subprocess.run(
+            ["zip", "-rq", str(assets_zip), "phase6_v2_4b_results.json", "stage_a_sft_v2_summary.json", "grpo_v2_curve_partial.json", "glb_samples", "renders"],
+            cwd=str(OUT_DIR),
+            check=True,
+        )
+        _sync_file_to_drive(assets_zip)
+        assets_zip.unlink(missing_ok=True)
+        sent = OUT_DIR / "DONE_SENTINEL.txt"
+        sent.write_text(f"DONE {time.strftime('%Y-%m-%d %H:%M:%S')} | wall={payload['total_wall_seconds']}s\n")
+        _sync_file_to_drive(sent)
+
     print("\n============================================================")
     print("PHASE 6 POCKET3D v2 (WePM-4B VISUAL-GROUNDED GRPO) SUCCEEDED!")
     print(f"Saved: {out_json} | Total wall: {payload['total_wall_seconds']/60:.1f} min")
