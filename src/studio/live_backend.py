@@ -522,6 +522,8 @@ class LiveStudioBackend:
 
         init_state = {
             "job_id": job_id,
+            "prompt": prompt.strip() or ("2D Reference Image" if img_path else "3D object"),
+            "created_at": time.strftime("%Y-%m-%d %H:%M:%S"),
             "status": "queued",
             "step": 1,
             "total_steps": 4,
@@ -575,6 +577,11 @@ class LiveStudioBackend:
                     if parsed.get("best_render_path") and Path(parsed["best_render_path"]).is_file():
                         rel_r = Path(parsed["best_render_path"]).relative_to(WEB_DIR)
                         parsed["render_url"] = f"./{rel_r.as_posix()}?t={int(time.time() * 1000)}"
+                    if img_path is not None and img_path.is_file():
+                        rel_i = img_path.relative_to(WEB_DIR)
+                        parsed["input_image_url"] = f"./{rel_i.as_posix()}"
+                    parsed.setdefault("prompt", init_state["prompt"])
+                    parsed.setdefault("created_at", init_state["created_at"])
                 parsed["job_id"] = job_id
                 prog_file.write_text(json.dumps(parsed, ensure_ascii=False), encoding="utf-8")
                 with self._jobs_lock:
@@ -602,3 +609,77 @@ class LiveStudioBackend:
             except Exception:
                 pass
         return entry["state"]
+
+    # ------------------------------------------------------------------ Generated History Gallery
+    def list_history(self) -> dict[str, Any]:
+        items: list[dict[str, Any]] = []
+        if not LIVE_DIR.is_dir():
+            return {"ok": True, "items": items}
+        dirs = sorted(
+            [p for p in LIVE_DIR.glob("gen_*") if p.is_dir()],
+            key=lambda p: p.stat().st_mtime,
+            reverse=True,
+        )
+        for jdir in dirs[:40]:
+            pf = jdir / "progress.json"
+            if not pf.is_file():
+                continue
+            try:
+                data = json.loads(pf.read_text(encoding="utf-8"))
+            except Exception:
+                continue
+            job_id = data.get("job_id") or jdir.name
+            if data.get("status") not in ("done", "error"):
+                continue
+            glb_url = data.get("glb_url")
+            if not glb_url:
+                best_glb = jdir / "glb" / f"{job_id}_best.glb"
+                if best_glb.is_file():
+                    glb_url = f"./{best_glb.relative_to(WEB_DIR).as_posix()}"
+            render_url = data.get("render_url")
+            if not render_url:
+                best_ren = jdir / "renders" / f"{job_id}_best_4view.png"
+                if best_ren.is_file():
+                    render_url = f"./{best_ren.relative_to(WEB_DIR).as_posix()}"
+            input_img = jdir / "input_image.png"
+            input_image_url = f"./{input_img.relative_to(WEB_DIR).as_posix()}" if input_img.is_file() else None
+            created_at = data.get("created_at") or time.strftime("%Y-%m-%d %H:%M", time.localtime(pf.stat().st_mtime))
+            best_att = None
+            atts = data.get("attempts") or []
+            b_idx = int(data.get("best_attempt_idx") or 1)
+            if 1 <= b_idx <= len(atts):
+                best_att = atts[b_idx - 1]
+            items.append(
+                {
+                    "job_id": job_id,
+                    "prompt": data.get("prompt") or ("2D Image Upload" if input_image_url else job_id),
+                    "created_at": created_at,
+                    "model": data.get("model") or "Local MLX",
+                    "status": data.get("status"),
+                    "best_build_ok": bool(data.get("best_build_ok")),
+                    "best_composite": float(data.get("best_composite") or 0.0),
+                    "best_reward": float(data.get("best_reward") or 0.0),
+                    "mesh_count": int((best_att or {}).get("mesh_count") or 0),
+                    "faces": int((best_att or {}).get("faces") or 0),
+                    "total_seconds": float(data.get("total_seconds") or 0.0),
+                    "peak_memory_gib": float(data.get("peak_memory_gib") or 0.0),
+                    "glb_url": glb_url,
+                    "render_url": render_url,
+                    "input_image_url": input_image_url,
+                    "code": data.get("code") or "",
+                    "params": data.get("params") or [],
+                    "attempts": atts,
+                }
+            )
+        return {"ok": True, "items": items}
+
+    def delete_history(self, job_id: str) -> dict[str, Any]:
+        if not re.match(r"^gen_[a-f0-9]{6,16}$", job_id or ""):
+            return {"ok": False, "error": "Invalid job_id"}
+        target = (LIVE_DIR / job_id).resolve()
+        if target.parent != LIVE_DIR.resolve() or not target.is_dir():
+            return {"ok": False, "error": "History item not found"}
+        shutil.rmtree(target)
+        with self._jobs_lock:
+            self._jobs.pop(job_id, None)
+        return {"ok": True, "deleted": job_id}

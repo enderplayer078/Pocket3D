@@ -108,6 +108,8 @@ def cmd_generate(args: argparse.Namespace) -> None:
         "ok": True,
         "step": 4,
         "total_steps": 4,
+        "prompt": args.prompt,
+        "created_at": time.strftime("%Y-%m-%d %H:%M:%S"),
         "stage_en": "Finished local Closed-Loop 3D generation!" if res.best_build_ok else "Finished (no valid .glb built — inspect error trace & edit code).",
         "stage_th": "สร้างโมเดล 3D และตรวจด้วย Visual Critic เสร็จสมบูรณ์!" if res.best_build_ok else "เสร็จสิ้น (ยังคอมไพล์ไม่ผ่าน — ดูข้อความผิดพลาดหรือลองปรับโค้ดด้านล่าง)",
         "model": model_dir.name,

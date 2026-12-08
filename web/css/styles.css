@@ -1458,7 +1458,7 @@ table.ledger-table td.num, table.ledger-table th.num { text-align: right; font-v
 
 .bench-tabs {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   border-bottom: 1px solid var(--rule-hairline);
   background: var(--bg-canvas);
 }
@@ -1467,11 +1467,33 @@ table.ledger-table td.num, table.ledger-table th.num { text-align: right; font-v
   border: none;
   border-bottom: 2px solid transparent;
   background: transparent;
-  padding: 13px 10px;
-  font-size: 13px;
+  padding: 13px 6px;
+  font-size: 12.5px;
   font-weight: 600;
   color: var(--ink-secondary);
   text-align: center;
+  white-space: nowrap;
+}
+
+.tab-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  margin-left: 3px;
+  border-radius: 99px;
+  background: var(--bg-subtle);
+  color: var(--ink-secondary);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 700;
+}
+
+.bench-tab-btn.active .tab-count {
+  background: var(--accent-wash);
+  color: var(--accent);
 }
 
 .bench-tab-btn:hover { color: var(--ink-primary); background: var(--bg-subtle); }
@@ -1901,6 +1923,127 @@ table.ledger-table td.num, table.ledger-table th.num { text-align: right; font-v
   gap: 8px;
   font-size: 12px;
   color: var(--ink-secondary);
+}
+
+/* Persistent Generated History Gallery */
+.history-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.hist-card {
+  border: 1px solid var(--rule-hairline);
+  border-radius: var(--radius-ctrl);
+  background: var(--bg-canvas);
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+.hist-card-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.hist-title-col {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.hist-title {
+  font-size: 13.5px;
+  color: var(--ink-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.hist-meta {
+  font-size: 11px;
+  color: var(--ink-muted);
+}
+
+.hist-del-btn {
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--ink-muted);
+  font-size: 18px;
+  line-height: 1;
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+.hist-del-btn:hover {
+  color: var(--danger);
+  background: var(--danger-wash);
+}
+
+.hist-thumbs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.hist-thumb-slot {
+  position: relative;
+  height: 104px;
+  border-radius: 6px;
+  border: 1px solid var(--rule-hairline);
+  background: #ffffff;
+  overflow: hidden;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hist-thumb-slot img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.hist-thumb-lbl {
+  position: absolute;
+  bottom: 4px;
+  left: 4px;
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: rgba(24, 24, 27, 0.78);
+  color: #ffffff;
+  font-family: var(--font-mono);
+  font-size: 10px;
+}
+
+.hist-thumb-empty {
+  cursor: default;
+  font-size: 11.5px;
+  color: var(--ink-muted);
+}
+
+.hist-status-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.hist-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.hist-actions .btn-primary {
+  flex: 1;
+  justify-content: center;
 }
 
 .lightbox {

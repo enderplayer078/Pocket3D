@@ -65,6 +65,9 @@ class Pocket3DHandler(http.server.SimpleHTTPRequestHandler):
         if path == "/api/presets":
             self._send_json(self.backend.get_presets())
             return
+        if path == "/api/history":
+            self._send_json(self.backend.list_history())
+            return
         if path.startswith("/api/jobs/"):
             job_id = path[len("/api/jobs/") :].strip("/")
             self._send_json(self.backend.get_job(job_id))
@@ -106,6 +109,10 @@ class Pocket3DHandler(http.server.SimpleHTTPRequestHandler):
                     max_iters=int(body.get("max_iters", 3)),
                 )
                 self._send_json(res, status=200 if res.get("ok") else 400)
+                return
+            if path == "/api/history/delete":
+                res = self.backend.delete_history(str(body.get("job_id", "")))
+                self._send_json(res, status=200 if res.get("ok") else 404)
                 return
 
             self._send_json({"ok": False, "error": f"Unknown API endpoint: {path}"}, status=404)

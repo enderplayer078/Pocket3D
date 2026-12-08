@@ -289,9 +289,10 @@
           <!-- Right Interactive Control Bench (3 Tabs: Tune / RAG-Remix / AI Generate) -->
           <aside class="live-bench-col">
             <div class="bench-tabs" role="tablist">
-              <button class="bench-tab-btn active" data-bench-tab="tune" data-i18n="live_tab_tune">1. Tune Sliders</button>
-              <button class="bench-tab-btn" data-bench-tab="rag" data-i18n="live_tab_rag">2. RAG-Remix (120)</button>
-              <button class="bench-tab-btn" data-bench-tab="gen" data-i18n="live_tab_gen">3. AI Generate (M4)</button>
+              <button class="bench-tab-btn active" data-bench-tab="tune" data-i18n="live_tab_tune">1. Sliders</button>
+              <button class="bench-tab-btn" data-bench-tab="rag" data-i18n="live_tab_rag">2. RAG (120)</button>
+              <button class="bench-tab-btn" data-bench-tab="gen" data-i18n="live_tab_gen">3. AI Gen</button>
+              <button class="bench-tab-btn" data-bench-tab="history"><span data-i18n="live_tab_history">4. History</span> <span id="live-history-count" class="tab-count tabular">0</span></button>
             </div>
 
             <!-- TAB 1: Tune Sliders -->
@@ -369,6 +370,16 @@
 
                 <div id="live-gen-progress" class="gen-progress-card" style="display:none"></div>
               </div>
+            </div>
+
+            <!-- TAB 4: Persistent Generated History Gallery -->
+            <div id="bench-panel-history" class="bench-panel">
+              <div class="bench-subhead">
+                <span class="param-section-label" style="margin:0" data-i18n="live_hist_title">Saved Local M4 Generations (Persistent Gallery)</span>
+                <button id="live-btn-refresh-history" class="btn btn-sm" data-i18n="live_hist_refresh">Refresh</button>
+              </div>
+              <p class="live-rag-status" data-i18n="live_hist_desc">Every 3D model generated on your MacBook Air M4 is saved here automatically — click any run to reload its .glb, code, and sliders.</p>
+              <div id="live-history-list" class="history-list"></div>
             </div>
           </aside>
         </div>

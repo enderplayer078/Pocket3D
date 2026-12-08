@@ -43,6 +43,7 @@ export function initLiveStudio(getLang, openLightbox) {
   let ragLastHits = [];
   let uploadedImageB64 = null;
   let activeJobTimer = null;
+  let historyItems = [];
 
   // DOM refs
   const offlineBanner = document.getElementById("live-offline-banner");
@@ -77,6 +78,11 @@ export function initLiveStudio(getLang, openLightbox) {
   const genClearImgBtn = document.getElementById("live-gen-clear-img");
   const genStartBtn = document.getElementById("live-gen-start-btn");
   const genProgressCard = document.getElementById("live-gen-progress");
+
+  // History DOM refs
+  const historyCountEl = document.getElementById("live-history-count");
+  const historyListEl = document.getElementById("live-history-list");
+  const historyRefreshBtn = document.getElementById("live-btn-refresh-history");
 
   function setError(msg) {
     if (!msg) {
@@ -353,6 +359,141 @@ export function initLiveStudio(getLang, openLightbox) {
     if (tabKey === "rag" && ragLastHits.length === 0 && apiOnline) {
       runRagSearch("");
     }
+    if (tabKey === "history" && apiOnline) {
+      fetchHistory();
+    }
+  }
+
+  // ------------------------------------------------------------------ Persistent Generated History
+  async function fetchHistory() {
+    if (!apiOnline) return;
+    try {
+      const resp = await fetch("/api/history");
+      const data = await resp.json();
+      if (data.ok) {
+        historyItems = data.items || [];
+        if (historyCountEl) historyCountEl.textContent = String(historyItems.length);
+        renderHistory();
+      }
+    } catch (err) {
+      console.error("History fetch error:", err);
+    }
+  }
+
+  function renderHistory() {
+    if (!historyListEl) return;
+    const th = getLang() === "th";
+    if (!historyItems.length) {
+      historyListEl.innerHTML = `<div class="live-empty-note" style="padding:16px;border:1px dashed var(--rule-strong);border-radius:8px;text-align:center">
+        ${
+          th
+            ? "ยังไม่มีงานที่ AI ปั้นเก็บไว้ — ลองไปที่แท็บ \"3. AI ปั้นสด\" เพื่อสร้างโมเดลแรกบน M4 ได้เลยครับ"
+            : "No saved AI generations yet — open tab \"3. AI Gen\" to create your first local M4 3D model."
+        }
+      </div>`;
+      return;
+    }
+
+    historyListEl.innerHTML = historyItems
+      .map((item, idx) => {
+        const passTag = item.best_build_ok
+          ? `<span class="tag tag-emerald">PASS · C=${item.best_composite.toFixed(2)} · ${item.mesh_count}m / ${item.faces.toLocaleString()}f</span>`
+          : `<span class="tag tag-warn">FAIL · R=${item.best_reward.toFixed(2)}</span>`;
+        const thumbs = `
+          <div class="hist-thumbs">
+            ${
+              item.input_image_url
+                ? `<div class="hist-thumb-slot" data-hist-lightbox="${escapeHtml(item.input_image_url)}" data-hist-cap="${escapeHtml(item.prompt)} (Input 2D)">
+                    <img src="${escapeHtml(item.input_image_url)}" alt="Input 2D" loading="lazy" />
+                    <span class="hist-thumb-lbl">${th ? "ภาพต้นฉบับ" : "Input 2D"}</span>
+                  </div>`
+                : ""
+            }
+            ${
+              item.render_url
+                ? `<div class="hist-thumb-slot" data-hist-lightbox="${escapeHtml(item.render_url)}" data-hist-cap="${escapeHtml(item.prompt)} (4-View Render)">
+                    <img src="${escapeHtml(item.render_url)}" alt="4-View Render" loading="lazy" />
+                    <span class="hist-thumb-lbl">4-View 3D</span>
+                  </div>`
+                : `<div class="hist-thumb-slot hist-thumb-empty"><span>${th ? "ไม่มีภาพเรนเดอร์" : "No render"}</span></div>`
+            }
+          </div>`;
+
+        return `
+          <article class="hist-card">
+            <div class="hist-card-head">
+              <div class="hist-title-col">
+                <strong class="hist-title" title="${escapeHtml(item.prompt)}">${escapeHtml(item.prompt)}</strong>
+                <span class="mono hist-meta">${escapeHtml(item.model)} · ${escapeHtml(item.created_at)} · ${item.total_seconds.toFixed(1)}s</span>
+              </div>
+              <button class="hist-del-btn" data-hist-del="${escapeHtml(item.job_id)}" title="${th ? "ลบรายการนี้" : "Delete"}">&times;</button>
+            </div>
+            ${thumbs}
+            <div class="hist-status-row">${passTag}</div>
+            <div class="hist-actions">
+              <button class="btn btn-sm btn-primary" data-hist-load="${idx}" ${!item.glb_url && !item.code ? "disabled" : ""}>
+                ${th ? "โหลดขึ้นเวที 3D & สไลเดอร์" : "Load in 3D & Sliders"}
+              </button>
+              ${
+                item.glb_url
+                  ? `<a class="btn btn-sm" href="${escapeHtml(item.glb_url)}" download="${escapeHtml(item.job_id)}.glb">.glb</a>`
+                  : ""
+              }
+            </div>
+          </article>`;
+      })
+      .join("");
+
+    historyListEl.querySelectorAll("[data-hist-lightbox]").forEach((el) => {
+      el.addEventListener("click", () => {
+        openLightbox(el.getAttribute("data-hist-lightbox"), el.getAttribute("data-hist-cap"));
+      });
+    });
+
+    historyListEl.querySelectorAll("[data-hist-load]").forEach((btn) => {
+      btn.addEventListener("click", async () => {
+        const item = historyItems[parseInt(btn.getAttribute("data-hist-load"), 10)];
+        if (!item) return;
+        activePreset = {
+          id: item.job_id,
+          name_en: `History: ${item.prompt}`,
+          name_th: `ประวัติ: ${item.prompt}`,
+          desc_en: `Generated locally with ${item.model} (${item.total_seconds.toFixed(1)}s, C=${item.best_composite.toFixed(2)}). Edit sliders or Python code below!`,
+          desc_th: `สร้างด้วย ${item.model} บนเครื่อง (${item.total_seconds.toFixed(1)} วิ, C=${item.best_composite.toFixed(2)}) — ปรับสไลเดอร์หรือแก้โค้ดต่อได้ทันที!`,
+        };
+        baseCode = item.code || "";
+        currentCode = baseCode;
+        overrides = {};
+        codeEditor.value = baseCode;
+        updatePresetHighlight();
+        updatePresetDesc();
+        renderSliders(item.params || []);
+        setError("");
+        if (item.glb_url) {
+          currentGlbUrl = item.glb_url;
+          btnDownloadGlb.disabled = false;
+          telBuildMs.textContent = `${item.total_seconds.toFixed(1)}s AI`;
+          telMeshes.textContent = String(item.mesh_count || "—");
+          telFaces.textContent = item.faces ? item.faces.toLocaleString() : "—";
+          telExtents.textContent = "Loaded from History";
+          await vp.loadGLB(item.glb_url, { preserveRotation: false });
+        } else if (baseCode) {
+          await runRebuild({ codeToBuild: baseCode, paramOverrides: {}, preserveRotation: false });
+        }
+      });
+    });
+
+    historyListEl.querySelectorAll("[data-hist-del]").forEach((btn) => {
+      btn.addEventListener("click", async () => {
+        const jid = btn.getAttribute("data-hist-del");
+        await fetch("/api/history/delete", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ job_id: jid }),
+        });
+        await fetchHistory();
+      });
+    });
   }
 
   // ------------------------------------------------------------------ RAG-Remix
@@ -586,6 +727,7 @@ export function initLiveStudio(getLang, openLightbox) {
                 await vp.loadGLB(job.glb_url, { preserveRotation: false });
               }
             }
+            fetchHistory();
           }
         } catch (pollErr) {
           console.error("Job poll error:", pollErr);
@@ -718,6 +860,11 @@ export function initLiveStudio(getLang, openLightbox) {
     genPreviewWrap.style.display = "none";
   });
 
+  // History events
+  if (historyRefreshBtn) {
+    historyRefreshBtn.addEventListener("click", fetchHistory);
+  }
+
   // ------------------------------------------------------------------ Initial Boot
   async function connectBackend() {
     try {
@@ -733,6 +880,7 @@ export function initLiveStudio(getLang, openLightbox) {
       const preData = await preResp.json();
       presets = preData.presets || [];
       renderPresets();
+      fetchHistory();
       if (presets.length) {
         await loadRecipe(presets[0]);
       }
@@ -753,6 +901,7 @@ export function initLiveStudio(getLang, openLightbox) {
       renderSliders(currentParams);
       renderRagHits();
       renderModelsDropdown();
+      renderHistory();
     },
   };
 }
