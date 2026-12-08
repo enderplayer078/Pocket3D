@@ -1,0 +1,1554 @@
+{
+  "date": "2026-12-09",
+  "hardware": "MacBook Air M4 16GB (100% Local Apple Silicon MLX 4-bit)",
+  "model": "WePM-4B-MLX-Pocket3D-v2",
+  "split": "SimReady_10",
+  "max_iters": 3,
+  "load_seconds": 9.845,
+  "peak_memory_gib": 4.194,
+  "total_wall_seconds": 1086.22,
+  "summary": {
+    "n_items": 10,
+    "pass1_syntax_rate": 1.0,
+    "closed_loop_syntax_rate": 1.0,
+    "pass1_glb_pass_rate": 0.9,
+    "closed_loop_glb_pass_rate": 1.0,
+    "pass1_glb_count": 9,
+    "closed_loop_glb_count": 10,
+    "pass1_mean_reward": 0.92,
+    "closed_loop_mean_reward": 1.0,
+    "pass1_mean_composite": 0.725,
+    "closed_loop_mean_composite": 0.8402,
+    "proxy_gaming_caught_pass1": 1,
+    "items_improved_by_loop": 4,
+    "early_exit_count": 6,
+    "mean_iterations": 2.1,
+    "mean_latency_seconds": 107.43,
+    "mean_visual_sim_built": 0.7451,
+    "mean_jev_accurate_built": 0.7072
+  },
+  "items": [
+    {
+      "item_id": "simready-testingTool_multimeter_c01",
+      "family": "measuring instrument",
+      "input_image": "/Volumes/A/AI Workshop II/data/sand3d_simready/renders/simready-testingTool_multimeter_c01.png",
+      "rag_top3": [
+        {
+          "id": "objaverse-642acdd2534a4a2a9c6ace41710ba226",
+          "family": "container",
+          "similarity": 0.8137
+        },
+        {
+          "id": "objaverse-4af5757fc76b44d483eb996b82d7cb4e",
+          "family": "electronics",
+          "similarity": 0.7902
+        },
+        {
+          "id": "objaverse-85d9e19e35bf4060a1cdb4cc132bcfa3",
+          "family": "home appliance",
+          "similarity": 0.7864
+        }
+      ],
+      "attempts": [
+        {
+          "attempt": 1,
+          "strategy": "grpo_pass1_fast",
+          "temperature": 0.0,
+          "seed": 42,
+          "gen_seconds": 39.352,
+          "n_tokens": 560,
+          "finish_reason": "eos",
+          "verify": {
+            "reward": 1.0,
+            "r_syntax": 0.2,
+            "r_build": 0.4,
+            "r_geometry": 0.4,
+            "syntax_ok": true,
+            "build_ok": true,
+            "error": null,
+            "entry_used": "device",
+            "s3d_ops_count": 8,
+            "s3d_unique_ops": [
+              "assembly",
+              "at",
+              "cylinder",
+              "extrude",
+              "fillet",
+              "group",
+              "material",
+              "rect"
+            ],
+            "glb_path": "/Volumes/A/AI Workshop II/results/showcase_assets/phase6_4b_v2/simready-testingTool_multimeter_c01_try1.glb",
+            "glb_bytes": 11800,
+            "mesh_count": 1,
+            "vertices": 296,
+            "faces": 588,
+            "extents": [
+              0.07,
+              0.012,
+              0.015
+            ],
+            "bbox_volume": 1.3e-05,
+            "aspect_sim": null,
+            "elapsed_seconds": 2.875
+          },
+          "render_path": "/Volumes/A/AI Workshop II/results/figures/phase6_4b_v2_renders/simready-testingTool_multimeter_c01_try1_4view.png",
+          "render_seconds": 1.559,
+          "critic": {
+            "visual_sim_256d": 0.7567,
+            "p_accurate_multipart": 0.5749,
+            "p_simplified_proxy": 0.3712,
+            "p_broken_mismatch": 0.0539,
+            "verdict": "accurate_multipart",
+            "proxy_gaming_suspected": false,
+            "composite_score": 0.7649,
+            "critic_seconds": 18.747,
+            "repair_advice": "Visual critic passed: silhouette and structural parts align cleanly with target."
+          },
+          "composite_score": 0.7649,
+          "code_preview": "import sand3d as s3d\n\n\ndef device():\n    body_placed = s3d.at(body(), x=10.5, y=10.5)\n    return s3d.assembly(\"device\", body_placed)\n\n\ndef body(w=70, d=15, h=12):\n    solid = s3d.extrude(\"case\", s3d.rect(w=w, d=d), h=h)\n    solid = s3d.fillet(solid, r=1)\n    s3d.material(solid, \"plastic\", color=\"#22262b\")\n    solid = s3d.at(solid, x=0, y=0, z=0)\n    return s3d.group(\"body_group\", solid)\n\n\ndef screen(w=40, d=1.2):\n    solid = s3d.extrude(\"display\", s3d.rect(w=w, d=d), h=d)\n    s3d.material(solid, \"plastic\", color=\"#22262b\")\n    solid = s3d.at(solid, x=0, y=0, z=0)\n    return s3d.group(\"screen_g",
+          "full_code": "import sand3d as s3d\n\n\ndef device():\n    body_placed = s3d.at(body(), x=10.5, y=10.5)\n    return s3d.assembly(\"device\", body_placed)\n\n\ndef body(w=70, d=15, h=12):\n    solid = s3d.extrude(\"case\", s3d.rect(w=w, d=d), h=h)\n    solid = s3d.fillet(solid, r=1)\n    s3d.material(solid, \"plastic\", color=\"#22262b\")\n    solid = s3d.at(solid, x=0, y=0, z=0)\n    return s3d.group(\"body_group\", solid)\n\n\ndef screen(w=40, d=1.2):\n    solid = s3d.extrude(\"display\", s3d.rect(w=w, d=d), h=d)\n    s3d.material(solid, \"plastic\", color=\"#22262b\")\n    solid = s3d.at(solid, x=0, y=0, z=0)\n    return s3d.group(\"screen_group\", solid)\n\n\ndef knob(r=10.5, h=4.5):\n    solid = s3d.cylinder(\"knob\", d=2*r, h=h)\n    s3d.material(solid, \"plastic\", color=\"#22262b\")\n    solid = s3d.at(solid, x=0, y=0, z=0)\n    return s3d.group(\"knob_group\", solid)\n\n\ndef recess(r=10.5, h=1.5):\n    solid = s3d.cylinder(\"underside\", d=2*r, h=h)\n    s3d.material(solid, \"plastic\", color=\"#22262b\")\n    solid = s3d.at(solid, x=0, y=0, z=0)\n    return s3d.group(\"recess_group\", solid)\n\n\ndef hole(d=3.5):\n    solid = s3d.cylinder(\"underside_hole\", d=d, h=d+1)\n    s3d.material(solid, \"plastic\", color=\"#22262b\")\n    solid = s3d.at(solid, x=0, y=0, z=0)\n    return s3d.group(\"underside_hole_group\", solid)"
+        },
+        {
+          "attempt": 2,
+          "strategy": "visual_critic_multipart_refinement",
+          "temperature": 0.35,
+          "seed": 101,
+          "gen_seconds": 76.852,
+          "n_tokens": 587,
+          "finish_reason": "eos",
+          "verify": {
+            "reward": 0.0,
+            "r_syntax": 0.0,
+            "r_build": 0.0,
+            "r_geometry": 0.0,
+            "syntax_ok": false,
+            "build_ok": false,
+            "error": "SyntaxError: expected '(' (line 40)",
+            "entry_used": null,
+            "s3d_ops_count": 0,
+            "s3d_unique_ops": [],
+            "glb_path": null,
+            "glb_bytes": 0,
+            "mesh_count": 0,
+            "vertices": 0,
+            "faces": 0,
+            "extents": [],
+            "bbox_volume": 0.0,
+            "aspect_sim": null,
+            "elapsed_seconds": 0.017
+          },
+          "render_path": null,
+          "render_seconds": 0.0,
+          "critic": null,
+          "composite_score": 0.0,
+          "code_preview": "import sand3d as s3d\n\n\ndef device():\n    body_placed = s3d.at(body(), x=20, y=10)\n    return s3d.assembly(\"device\", body_placed)\n\n\ndef body(w=100, d=30, h=15):\n    solid = s3d.extrude(\"case\", s3d.rect(w=w, d=d), h=h)\n    solid = s3d.fillet(solid, r=h/2)\n    s3d.material(solid, \"plastic\", color=\"#282b2b\")\n    solid = s3d.at(solid, x=0, y=0, z=0)\n    display = s3d.at(screen(), x=0, y=0, z=0)\n    return s3d.group(\"body_group\", solid, display)\n\n\ndef screen(w=70, d=4):\n    solid = s3d.extrude(\"display\", s3d.rect(w=w, d=d), h=d+1)\n    solid = s3d.fillet(solid, r=d/2)\n    s3d.material(solid, \"plastic",
+          "full_code": "import sand3d as s3d\n\n\ndef device():\n    body_placed = s3d.at(body(), x=20, y=10)\n    return s3d.assembly(\"device\", body_placed)\n\n\ndef body(w=100, d=30, h=15):\n    solid = s3d.extrude(\"case\", s3d.rect(w=w, d=d), h=h)\n    solid = s3d.fillet(solid, r=h/2)\n    s3d.material(solid, \"plastic\", color=\"#282b2b\")\n    solid = s3d.at(solid, x=0, y=0, z=0)\n    display = s3d.at(screen(), x=0, y=0, z=0)\n    return s3d.group(\"body_group\", solid, display)\n\n\ndef screen(w=70, d=4):\n    solid = s3d.extrude(\"display\", s3d.rect(w=w, d=d), h=d+1)\n    solid = s3d.fillet(solid, r=d/2)\n    s3d.material(solid, \"plastic\", color=\"#282b2b\")\n    solid = s3d.at(solid, x=0, y=0, z=0)\n    return s3d.group(\"screen_group\", solid)\n\n\ndef knob(r=10):\n    solid = s3d.cylinder(\"knob\", d=2*r, h=r)\n    s3d.material(solid, \"plastic\", color=\"#282b2b\")\n    solid = s3d.at(solid, x=0, y=0, z=0)\n    return s3d.group(\"knob_group\", solid)\n\n\ndef recess(r=10):\n    solid = s3d.cylinder(\"underside\", d=2*r, h=r)\n    s3d.material(solid, \"plastic\", color=\"#282b2b\")\n    solid = s3d.at(solid, x=0, y=0, z=0)\n    return s3d.group(\"recess_group\", solid)\n\n\ndef hole_d=3.5:\n    solid = s3d.cylinder(\"underside_hole\", d=hole_d, h=hole_d+1)\n    s3d.material(solid, \"plastic\", color=\"#282b2b\")\n    solid = s3d.at(solid, x=0, y=0, z=0)\n    return s3d.group(\"underside_hole_group\", solid)"
+        },
+        {
+          "attempt": 3,
+          "strategy": "concise_syntax_recovery",
+          "temperature": 0.55,
+          "seed": 202,
+          "gen_seconds": 45.655,
+          "n_tokens": 478,
+          "finish_reason": "eos",
+          "verify": {
+            "reward": 1.0,
+            "r_syntax": 0.2,
+            "r_build": 0.4,
+            "r_geometry": 0.4,
+            "syntax_ok": true,
+            "build_ok": true,
+            "error": null,
+            "entry_used": "device",
+            "s3d_ops_count": 8,
+            "s3d_unique_ops": [
+              "assembly",
+              "at",
+              "cylinder",
+              "extrude",
+              "fillet",
+              "group",
+              "material",
+              "rect"
+            ],
+            "glb_path": "/Volumes/A/AI Workshop II/results/showcase_assets/phase6_4b_v2/simready-testingTool_multimeter_c01_try3.glb",
+            "glb_bytes": 13060,
+            "mesh_count": 2,
+            "vertices": 320,
+            "faces": 600,
+            "extents": [
+              0.07,
+              0.0155,
+              0.0125
+            ],
+            "bbox_volume": 1.4e-05,
+            "aspect_sim": null,
+            "elapsed_seconds": 3.168
+          },
+          "render_path": "/Volumes/A/AI Workshop II/results/figures/phase6_4b_v2_renders/simready-testingTool_multimeter_c01_try3_4view.png",
+          "render_seconds": 2.087,
+          "critic": {
+            "visual_sim_256d": 0.8755,
+            "p_accurate_multipart": 0.7069,
+            "p_simplified_proxy": 0.2472,
+            "p_broken_mismatch": 0.0459,
+            "verdict": "accurate_multipart",
+            "proxy_gaming_suspected": false,
+            "composite_score": 0.9271,
+            "critic_seconds": 24.814,
+            "repair_advice": "Visual critic passed: silhouette and structural parts align cleanly with target."
+          },
+          "composite_score": 0.9271,
+          "code_preview": "import sand3d as s3d\n\n\ndef device():\n    body_placed = s3d.at(body(), x=17)\n    return s3d.assembly(\"device\", body_placed)\n\n\ndef body(w=70, d=12.5, h=15):\n    solid = s3d.extrude(\"case\", s3d.rect(w=w, d=d), h=h)\n    solid = s3d.fillet(solid, r=1.5)\n    s3d.material(solid, \"plastic\", color=\"#21242b\")\n    screen_placed = s3d.at(screen(), x=0, y=0, z=h-1)\n    return s3d.group(\"body_group\", solid, screen_placed)\n\n\ndef screen(w=45, d=1.5, h=1.5):\n    solid = s3d.extrude(\"display\", s3d.rect(w=w, d=d), h=h)\n    s3d.material(solid, \"plastic\", color=\"#21242b\")\n    return s3d.group(\"screen_group\", solid",
+          "full_code": "import sand3d as s3d\n\n\ndef device():\n    body_placed = s3d.at(body(), x=17)\n    return s3d.assembly(\"device\", body_placed)\n\n\ndef body(w=70, d=12.5, h=15):\n    solid = s3d.extrude(\"case\", s3d.rect(w=w, d=d), h=h)\n    solid = s3d.fillet(solid, r=1.5)\n    s3d.material(solid, \"plastic\", color=\"#21242b\")\n    screen_placed = s3d.at(screen(), x=0, y=0, z=h-1)\n    return s3d.group(\"body_group\", solid, screen_placed)\n\n\ndef screen(w=45, d=1.5, h=1.5):\n    solid = s3d.extrude(\"display\", s3d.rect(w=w, d=d), h=h)\n    s3d.material(solid, \"plastic\", color=\"#21242b\")\n    return s3d.group(\"screen_group\", solid)\n\n\ndef knob(r=10):\n    solid = s3d.cylinder(\"knob\", d=2*r, h=r)\n    solid = s3d.fillet(solid, r=1)\n    s3d.material(solid, \"plastic\", color=\"#21242b\")\n    return s3d.group(\"knob_group\", solid)\n\n\ndef recess(r=10, h=1.5):\n    solid = s3d.cylinder(\"recess\", d=2*r, h=h)\n    s3d.material(solid, \"plastic\", color=\"#21242b\")\n    return s3d.group(\"recess_group\", solid)\n\n\ndef foot(r=1.5, pitch=10):\n    solid = s3d.cylinder(\"foot\", d=r, h=r)\n    s3d.material(solid, \"plastic\", color=\"#21242b\")\n    return s3d.group(\"foot_group\", solid)"
+        }
+      ],
+      "best_attempt_idx": 3,
+      "pass1_build_ok": true,
+      "best_build_ok": true,
+      "pass1_reward": 1.0,
+      "best_reward": 1.0,
+      "pass1_composite": 0.7649,
+      "best_composite": 0.9271,
+      "pass1_proxy_flagged": false,
+      "best_proxy_flagged": false,
+      "improved_by_loop": true,
+      "early_exited": true,
+      "best_glb_path": "/Volumes/A/AI Workshop II/results/showcase_assets/phase6_4b_v2/simready-testingTool_multimeter_c01_best.glb",
+      "best_render_path": "/Volumes/A/AI Workshop II/results/figures/phase6_4b_v2_renders/simready-testingTool_multimeter_c01_best_4view.png",
+      "total_seconds": 217.12
+    },
+    {
+      "item_id": "simready-decor_candle_d01",
+      "family": "decor",
+      "input_image": "/Volumes/A/AI Workshop II/data/sand3d_simready/renders/simready-decor_candle_d01.png",
+      "rag_top3": [
+        {
+          "id": "objaverse-d6fef5d8412f40909ac121090e726f35",
+          "family": "garden or outdoor",
+          "similarity": 0.827
+        },
+        {
+          "id": "objaverse-0b63e924c50d43ac824ba8717b0a9845",
+          "family": "tableware",
+          "similarity": 0.8022
+        },
+        {
+          "id": "objaverse-58717897573c4c31beddd4bacd8bfbd4",
+          "family": "tableware",
+          "similarity": 0.7948
+        }
+      ],
+      "attempts": [
+        {
+          "attempt": 1,
+          "strategy": "grpo_pass1_fast",
+          "temperature": 0.0,
+          "seed": 42,
+          "gen_seconds": 44.58,
+          "n_tokens": 473,
+          "finish_reason": "fence",
+          "verify": {
+            "reward": 1.0,
+            "r_syntax": 0.2,
+            "r_build": 0.4,
+            "r_geometry": 0.4,
+            "syntax_ok": true,
+            "build_ok": true,
+            "error": null,
+            "entry_used": "pedestal",
+            "s3d_ops_count": 5,
+            "s3d_unique_ops": [
+              "assembly",
+              "at",
+              "cylinder",
+              "group",
+              "material"
+            ],
+            "glb_path": "/Volumes/A/AI Workshop II/results/showcase_assets/phase6_4b_v2/simready-decor_candle_d01_try1.glb",
+            "glb_bytes": 14884,
+            "mesh_count": 2,
+            "vertices": 436,
+            "faces": 428,
+            "extents": [
+              0.2,
+              0.109,
+              0.2
+            ],
+            "bbox_volume": 0.00436,
+            "aspect_sim": null,
+            "elapsed_seconds": 1.98
+          },
+          "render_path": "/Volumes/A/AI Workshop II/results/figures/phase6_4b_v2_renders/simready-decor_candle_d01_try1_4view.png",
+          "render_seconds": 1.697,
+          "critic": {
+            "visual_sim_256d": 0.8526,
+            "p_accurate_multipart": 0.8438,
+            "p_simplified_proxy": 0.1164,
+            "p_broken_mismatch": 0.0398,
+            "verdict": "accurate_multipart",
+            "proxy_gaming_suspected": false,
+            "composite_score": 0.946,
+            "critic_seconds": 14.033,
+            "repair_advice": "Visual critic passed: silhouette and structural parts align cleanly with target."
+          },
+          "composite_score": 0.946,
+          "code_preview": "import sand3d as s3d\n\n\ndef pedestal():\n    base_placed = s3d.at(base(), x=1000, y=1000)\n    return s3d.assembly(\"pedestal\", base_placed)\n\n\ndef base(r=100, h=10):\n    solid = s3d.cylinder(\"foot\", d=2*r, h=h)\n    solid = s3d.at(solid, x=0, y=0)\n    s3d.material(solid, \"wood\" if False else \"plastic\", color=\"#b88b3b\")\n    neck = s3d.at(upper_neck(), x=0, y=0, z=h-1)\n    return s3d.group(\"base_group\", solid, neck)\n\n\ndef upper_neck(r=20, h=100):\n    solid = s3d.cylinder(\"stem\", d=2*r, h=h)\n    solid = s3d.at(solid, x=0, y=0)\n    s3d.material(solid, \"wood\" if False else \"plastic\", color=\"#b88b3b\")\n  ",
+          "full_code": "import sand3d as s3d\n\n\ndef pedestal():\n    base_placed = s3d.at(base(), x=1000, y=1000)\n    return s3d.assembly(\"pedestal\", base_placed)\n\n\ndef base(r=100, h=10):\n    solid = s3d.cylinder(\"foot\", d=2*r, h=h)\n    solid = s3d.at(solid, x=0, y=0)\n    s3d.material(solid, \"wood\" if False else \"plastic\", color=\"#b88b3b\")\n    neck = s3d.at(upper_neck(), x=0, y=0, z=h-1)\n    return s3d.group(\"base_group\", solid, neck)\n\n\ndef upper_neck(r=20, h=100):\n    solid = s3d.cylinder(\"stem\", d=2*r, h=h)\n    solid = s3d.at(solid, x=0, y=0)\n    s3d.material(solid, \"wood\" if False else \"plastic\", color=\"#b88b3b\")\n    return s3d.group(\"upper_neck_group\", solid)\n\n\ndef flared_rim(r=40, h=15):\n    solid = s3d.cylinder(\"rim\", d=2*r, h=h)\n    solid = s3d.at(solid, x=0, y=0)\n    s3d.material(solid, \"wood\" if False else \"plastic\", color=\"#b88b3b\")\n    return s3d.group(\"flared_rim_group\", solid)\n\n\ndef crown(r=20, h=10):\n    solid = s3d.cylinder(\"crown\", d=2*r, h=h)\n    solid = s3d.at(solid, x=0, y=0)\n    s3d.material(solid, \"wood\" if False else \"plastic\", color=\"#b88b3b\")\n    return s3d.group(\"crown_group\", solid)"
+        }
+      ],
+      "best_attempt_idx": 1,
+      "pass1_build_ok": true,
+      "best_build_ok": true,
+      "pass1_reward": 1.0,
+      "best_reward": 1.0,
+      "pass1_composite": 0.946,
+      "best_composite": 0.946,
+      "pass1_proxy_flagged": false,
+      "best_proxy_flagged": false,
+      "improved_by_loop": false,
+      "early_exited": true,
+      "best_glb_path": "/Volumes/A/AI Workshop II/results/showcase_assets/phase6_4b_v2/simready-decor_candle_d01_best.glb",
+      "best_render_path": "/Volumes/A/AI Workshop II/results/figures/phase6_4b_v2_renders/simready-decor_candle_d01_best_4view.png",
+      "total_seconds": 67.58
+    },
+    {
+      "item_id": "simready-decor_candle_h01",
+      "family": "decor",
+      "input_image": "/Volumes/A/AI Workshop II/data/sand3d_simready/renders/simready-decor_candle_h01.png",
+      "rag_top3": [
+        {
+          "id": "objaverse-d6fef5d8412f40909ac121090e726f35",
+          "family": "garden or outdoor",
+          "similarity": 0.8161
+        },
+        {
+          "id": "objaverse-0b63e924c50d43ac824ba8717b0a9845",
+          "family": "tableware",
+          "similarity": 0.7744
+        },
+        {
+          "id": "objaverse-ea75e27e7b604962b5cacdee53c71620",
+          "family": "lighting",
+          "similarity": 0.7737
+        }
+      ],
+      "attempts": [
+        {
+          "attempt": 1,
+          "strategy": "grpo_pass1_fast",
+          "temperature": 0.0,
+          "seed": 42,
+          "gen_seconds": 35.624,
+          "n_tokens": 413,
+          "finish_reason": "eos",
+          "verify": {
+            "reward": 1.0,
+            "r_syntax": 0.2,
+            "r_build": 0.4,
+            "r_geometry": 0.4,
+            "syntax_ok": true,
+            "build_ok": true,
+            "error": null,
+            "entry_used": "pedestal",
+            "s3d_ops_count": 5,
+            "s3d_unique_ops": [
+              "assembly",
+              "at",
+              "cylinder",
+              "group",
+              "material"
+            ],
+            "glb_path": "/Volumes/A/AI Workshop II/results/showcase_assets/phase6_4b_v2/simready-decor_candle_h01_try1.glb",
+            "glb_bytes": 18440,
+            "mesh_count": 3,
+            "vertices": 568,
+            "faces": 556,
+            "extents": [
+              0.2,
+              0.118,
+              0.2
+            ],
+            "bbox_volume": 0.00472,
+            "aspect_sim": null,
+            "elapsed_seconds": 1.975
+          },
+          "render_path": "/Volumes/A/AI Workshop II/results/figures/phase6_4b_v2_renders/simready-decor_candle_h01_try1_4view.png",
+          "render_seconds": 1.62,
+          "critic": {
+            "visual_sim_256d": 0.868,
+            "p_accurate_multipart": 0.8379,
+            "p_simplified_proxy": 0.125,
+            "p_broken_mismatch": 0.0371,
+            "verdict": "accurate_multipart",
+            "proxy_gaming_suspected": false,
+            "composite_score": 0.9548,
+            "critic_seconds": 13.4,
+            "repair_advice": "Visual critic passed: silhouette and structural parts align cleanly with target."
+          },
+          "composite_score": 0.9548,
+          "code_preview": "import sand3d as s3d\n\n\ndef pedestal():\n    base_placed = s3d.at(base(), x=1000, y=1000)\n    return s3d.assembly(\"pedestal\", base_placed)\n\n\ndef base(r=100, h=10):\n    solid = s3d.cylinder(\"foot\", d=2*r, h=h)\n    solid = s3d.at(solid, x=0, y=0, z=0)\n    s3d.material(solid, \"wood\" if False else \"plastic\", color=\"#8b6b4b\")\n    stem = s3d.at(turned_stem(), x=0, y=0, z=h-1)\n    return s3d.group(\"base_group\", solid, stem)\n\n\ndef turned_stem(r=15, h=100):\n    solid = s3d.cylinder(\"stem\", d=2*r, h=h)\n    solid = s3d.at(solid, x=0, y=0, z=0)\n    s3d.material(solid, \"wood\" if False else \"plastic\", color=\"",
+          "full_code": "import sand3d as s3d\n\n\ndef pedestal():\n    base_placed = s3d.at(base(), x=1000, y=1000)\n    return s3d.assembly(\"pedestal\", base_placed)\n\n\ndef base(r=100, h=10):\n    solid = s3d.cylinder(\"foot\", d=2*r, h=h)\n    solid = s3d.at(solid, x=0, y=0, z=0)\n    s3d.material(solid, \"wood\" if False else \"plastic\", color=\"#8b6b4b\")\n    stem = s3d.at(turned_stem(), x=0, y=0, z=h-1)\n    return s3d.group(\"base_group\", solid, stem)\n\n\ndef turned_stem(r=15, h=100):\n    solid = s3d.cylinder(\"stem\", d=2*r, h=h)\n    solid = s3d.at(solid, x=0, y=0, z=0)\n    s3d.material(solid, \"wood\" if False else \"plastic\", color=\"#8b6b4b\")\n    cap = s3d.at(crown(), x=0, y=0, z=h-1)\n    return s3d.group(\"turned_stem_group\", solid, cap)\n\n\ndef crown(r=15, h=10):\n    solid = s3d.cylinder(\"crown\", d=2*r, h=h)\n    solid = s3d.at(solid, x=0, y=0, z=0)\n    s3d.material(solid, \"wood\" if False else \"plastic\", color=\"#8b6b4b\")\n    return s3d.group(\"crown_group\", solid)"
+        }
+      ],
+      "best_attempt_idx": 1,
+      "pass1_build_ok": true,
+      "best_build_ok": true,
+      "pass1_reward": 1.0,
+      "best_reward": 1.0,
+      "pass1_composite": 0.9548,
+      "best_composite": 0.9548,
+      "pass1_proxy_flagged": false,
+      "best_proxy_flagged": false,
+      "improved_by_loop": false,
+      "early_exited": true,
+      "best_glb_path": "/Volumes/A/AI Workshop II/results/showcase_assets/phase6_4b_v2/simready-decor_candle_h01_best.glb",
+      "best_render_path": "/Volumes/A/AI Workshop II/results/figures/phase6_4b_v2_renders/simready-decor_candle_h01_best_4view.png",
+      "total_seconds": 56.38
+    },
+    {
+      "item_id": "simready-consumable_lubricant_grease_white_lithium_a01",
+      "family": "container",
+      "input_image": "/Volumes/A/AI Workshop II/data/sand3d_simready/renders/simready-consumable_lubricant_grease_white_lithium_a01.png",
+      "rag_top3": [
+        {
+          "id": "objaverse-4857c41d57a04e5ebc5b33463070295f",
+          "family": "packaging",
+          "similarity": 0.888
+        },
+        {
+          "id": "objaverse-363889a835534d758fed0f9c70c86ddb",
+          "family": "packaging",
+          "similarity": 0.8871
+        },
+        {
+          "id": "simready-paint_container_spraycan_a02",
+          "family": "packaging",
+          "similarity": 0.8608
+        }
+      ],
+      "attempts": [
+        {
+          "attempt": 1,
+          "strategy": "grpo_pass1_fast",
+          "temperature": 0.0,
+          "seed": 42,
+          "gen_seconds": 24.959,
+          "n_tokens": 286,
+          "finish_reason": "eos",
+          "verify": {
+            "reward": 1.0,
+            "r_syntax": 0.2,
+            "r_build": 0.4,
+            "r_geometry": 0.4,
+            "syntax_ok": true,
+            "build_ok": true,
+            "error": null,
+            "entry_used": "container",
+            "s3d_ops_count": 5,
+            "s3d_unique_ops": [
+              "assembly",
+              "at",
+              "cylinder",
+              "group",
+              "material"
+            ],
+            "glb_path": "/Volumes/A/AI Workshop II/results/showcase_assets/phase6_4b_v2/simready-consumable_lubricant_grease_white_lithium_a01_try1.glb",
+            "glb_bytes": 15512,
+            "mesh_count": 2,
+            "vertices": 512,
+            "faces": 504,
+            "extents": [
+              0.2,
+              0.184,
+              0.2
+            ],
+            "bbox_volume": 0.00736,
+            "aspect_sim": null,
+            "elapsed_seconds": 2.213
+          },
+          "render_path": "/Volumes/A/AI Workshop II/results/figures/phase6_4b_v2_renders/simready-consumable_lubricant_grease_white_lithium_a01_try1_4view.png",
+          "render_seconds": 1.661,
+          "critic": {
+            "visual_sim_256d": 0.7602,
+            "p_accurate_multipart": 0.6703,
+            "p_simplified_proxy": 0.2872,
+            "p_broken_mismatch": 0.0425,
+            "verdict": "accurate_multipart",
+            "proxy_gaming_suspected": false,
+            "composite_score": 0.841,
+            "critic_seconds": 14.312,
+            "repair_advice": "Visual critic passed: silhouette and structural parts align cleanly with target."
+          },
+          "composite_score": 0.841,
+          "code_preview": "import sand3d as s3d\n\n\ndef container():\n    body_placed = s3d.at(body(), x=100, y=100)\n    return s3d.assembly(\"container\", body_placed)\n\n\ndef body(r=100, h=180):\n    solid = s3d.cylinder(\"body\", d=2*r, h=h)\n    s3d.material(solid, \"plastic\", color=\"#b8bfc4\")\n    cap = s3d.at(band(), x=0, y=0, z=h-1)\n    return s3d.group(\"body_group\", solid, cap)\n\n\ndef band(r=100, h=5):\n    solid = s3d.cylinder(\"band\", d=2*r, h=h)\n    s3d.material(solid, \"plastic\", color=\"#b8bfc4\")\n    return s3d.group(\"band_group\", solid)\n\n\ndef cap(r=80, h=20):\n    solid = s3d.cylinder(\"cap\", d=2*r, h=h)\n    s3d.material(soli",
+          "full_code": "import sand3d as s3d\n\n\ndef container():\n    body_placed = s3d.at(body(), x=100, y=100)\n    return s3d.assembly(\"container\", body_placed)\n\n\ndef body(r=100, h=180):\n    solid = s3d.cylinder(\"body\", d=2*r, h=h)\n    s3d.material(solid, \"plastic\", color=\"#b8bfc4\")\n    cap = s3d.at(band(), x=0, y=0, z=h-1)\n    return s3d.group(\"body_group\", solid, cap)\n\n\ndef band(r=100, h=5):\n    solid = s3d.cylinder(\"band\", d=2*r, h=h)\n    s3d.material(solid, \"plastic\", color=\"#b8bfc4\")\n    return s3d.group(\"band_group\", solid)\n\n\ndef cap(r=80, h=20):\n    solid = s3d.cylinder(\"cap\", d=2*r, h=h)\n    s3d.material(solid, \"plastic\", color=\"#b8bfc4\")\n    return s3d.group(\"cap_group\", solid)"
+        }
+      ],
+      "best_attempt_idx": 1,
+      "pass1_build_ok": true,
+      "best_build_ok": true,
+      "pass1_reward": 1.0,
+      "best_reward": 1.0,
+      "pass1_composite": 0.841,
+      "best_composite": 0.841,
+      "pass1_proxy_flagged": false,
+      "best_proxy_flagged": false,
+      "improved_by_loop": false,
+      "early_exited": true,
+      "best_glb_path": "/Volumes/A/AI Workshop II/results/showcase_assets/phase6_4b_v2/simready-consumable_lubricant_grease_white_lithium_a01_best.glb",
+      "best_render_path": "/Volumes/A/AI Workshop II/results/figures/phase6_4b_v2_renders/simready-consumable_lubricant_grease_white_lithium_a01_best_4view.png",
+      "total_seconds": 45.95
+    },
+    {
+      "item_id": "simready-food_beverage_beerBottle_h01",
+      "family": "packaging",
+      "input_image": "/Volumes/A/AI Workshop II/data/sand3d_simready/renders/simready-food_beverage_beerBottle_h01.png",
+      "rag_top3": [
+        {
+          "id": "simready-food_beverage_ginBottle_c01",
+          "family": "packaging",
+          "similarity": 0.8685
+        },
+        {
+          "id": "simready-food_beverage_champagneBottle_a01",
+          "family": "packaging",
+          "similarity": 0.8582
+        },
+        {
+          "id": "simready-food_beverage_vodkaBottle_b01",
+          "family": "packaging",
+          "similarity": 0.8563
+        }
+      ],
+      "attempts": [
+        {
+          "attempt": 1,
+          "strategy": "grpo_pass1_fast",
+          "temperature": 0.0,
+          "seed": 42,
+          "gen_seconds": 24.139,
+          "n_tokens": 265,
+          "finish_reason": "fence",
+          "verify": {
+            "reward": 1.0,
+            "r_syntax": 0.2,
+            "r_build": 0.4,
+            "r_geometry": 0.4,
+            "syntax_ok": true,
+            "build_ok": true,
+            "error": null,
+            "entry_used": "bottle",
+            "s3d_ops_count": 5,
+            "s3d_unique_ops": [
+              "assembly",
+              "at",
+              "cylinder",
+              "group",
+              "material"
+            ],
+            "glb_path": "/Volumes/A/AI Workshop II/results/showcase_assets/phase6_4b_v2/simready-food_beverage_beerBottle_h01_try1.glb",
+            "glb_bytes": 13664,
+            "mesh_count": 2,
+            "vertices": 392,
+            "faces": 384,
+            "extents": [
+              0.08,
+              0.109,
+              0.08
+            ],
+            "bbox_volume": 0.000697,
+            "aspect_sim": null,
+            "elapsed_seconds": 1.907
+          },
+          "render_path": "/Volumes/A/AI Workshop II/results/figures/phase6_4b_v2_renders/simready-food_beverage_beerBottle_h01_try1_4view.png",
+          "render_seconds": 1.432,
+          "critic": {
+            "visual_sim_256d": 0.7388,
+            "p_accurate_multipart": 0.724,
+            "p_simplified_proxy": 0.2388,
+            "p_broken_mismatch": 0.0372,
+            "verdict": "accurate_multipart",
+            "proxy_gaming_suspected": false,
+            "composite_score": 0.8402,
+            "critic_seconds": 13.987,
+            "repair_advice": "Visual critic passed: silhouette and structural parts align cleanly with target."
+          },
+          "composite_score": 0.8402,
+          "code_preview": "import sand3d as s3d\n\n\ndef bottle():\n    body_placed = s3d.at(body(), x=10.5, y=10.5)\n    return s3d.assembly(\"bottle\", body_placed)\n\n\ndef body(r=40, h=100):\n    solid = s3d.cylinder(\"body\", d=2*r, h=h)\n    solid = s3d.at(solid, x=0, y=0, z=0)\n    s3d.material(solid, \"glass\", color=\"#204000\")\n    neck = s3d.at(cap(), x=0, y=0, z=h-1)\n    return s3d.group(\"body_group\", solid, neck)\n\n\ndef cap(r=12, h=10):\n    solid = s3d.cylinder(\"cap\", d=2*r, h=h)\n    solid = s3d.at(solid, x=0, y=0, z=0)\n    s3d.material(solid, \"glass\", color=\"#204000\")\n    return s3d.group(\"cap_group\", solid)",
+          "full_code": "import sand3d as s3d\n\n\ndef bottle():\n    body_placed = s3d.at(body(), x=10.5, y=10.5)\n    return s3d.assembly(\"bottle\", body_placed)\n\n\ndef body(r=40, h=100):\n    solid = s3d.cylinder(\"body\", d=2*r, h=h)\n    solid = s3d.at(solid, x=0, y=0, z=0)\n    s3d.material(solid, \"glass\", color=\"#204000\")\n    neck = s3d.at(cap(), x=0, y=0, z=h-1)\n    return s3d.group(\"body_group\", solid, neck)\n\n\ndef cap(r=12, h=10):\n    solid = s3d.cylinder(\"cap\", d=2*r, h=h)\n    solid = s3d.at(solid, x=0, y=0, z=0)\n    s3d.material(solid, \"glass\", color=\"#204000\")\n    return s3d.group(\"cap_group\", solid)"
+        }
+      ],
+      "best_attempt_idx": 1,
+      "pass1_build_ok": true,
+      "best_build_ok": true,
+      "pass1_reward": 1.0,
+      "best_reward": 1.0,
+      "pass1_composite": 0.8402,
+      "best_composite": 0.8402,
+      "pass1_proxy_flagged": false,
+      "best_proxy_flagged": false,
+      "improved_by_loop": false,
+      "early_exited": true,
+      "best_glb_path": "/Volumes/A/AI Workshop II/results/showcase_assets/phase6_4b_v2/simready-food_beverage_beerBottle_h01_best.glb",
+      "best_render_path": "/Volumes/A/AI Workshop II/results/figures/phase6_4b_v2_renders/simready-food_beverage_beerBottle_h01_best_4view.png",
+      "total_seconds": 44.25
+    },
+    {
+      "item_id": "simready-tool_hammer_a03",
+      "family": "hand tool",
+      "input_image": "/Volumes/A/AI Workshop II/data/sand3d_simready/renders/simready-tool_hammer_a03.png",
+      "rag_top3": [
+        {
+          "id": "simready-handTool_hammer_sledge_b01",
+          "family": "hand tool",
+          "similarity": 0.8757
+        },
+        {
+          "id": "simready-handTool_hammer_softFace_a01",
+          "family": "hand tool",
+          "similarity": 0.8638
+        },
+        {
+          "id": "simready-handTool_hammer_deadBlow_a01",
+          "family": "hand tool",
+          "similarity": 0.8501
+        }
+      ],
+      "attempts": [
+        {
+          "attempt": 1,
+          "strategy": "grpo_pass1_fast",
+          "temperature": 0.0,
+          "seed": 42,
+          "gen_seconds": 24.375,
+          "n_tokens": 262,
+          "finish_reason": "eos",
+          "verify": {
+            "reward": 1.0,
+            "r_syntax": 0.2,
+            "r_build": 0.4,
+            "r_geometry": 0.4,
+            "syntax_ok": true,
+            "build_ok": true,
+            "error": null,
+            "entry_used": "hammer",
+            "s3d_ops_count": 7,
+            "s3d_unique_ops": [
+              "assembly",
+              "at",
+              "cylinder",
+              "extrude",
+              "group",
+              "material",
+              "rect"
+            ],
+            "glb_path": "/Volumes/A/AI Workshop II/results/showcase_assets/phase6_4b_v2/simready-tool_hammer_a03_try1.glb",
+            "glb_bytes": 8056,
+            "mesh_count": 2,
+            "vertices": 204,
+            "faces": 188,
+            "extents": [
+              0.205,
+              0.04,
+              0.04
+            ],
+            "bbox_volume": 0.000328,
+            "aspect_sim": null,
+            "elapsed_seconds": 1.85
+          },
+          "render_path": "/Volumes/A/AI Workshop II/results/figures/phase6_4b_v2_renders/simready-tool_hammer_a03_try1_4view.png",
+          "render_seconds": 1.504,
+          "critic": {
+            "visual_sim_256d": 0.6172,
+            "p_accurate_multipart": 0.6764,
+            "p_simplified_proxy": 0.2932,
+            "p_broken_mismatch": 0.0304,
+            "verdict": "accurate_multipart",
+            "proxy_gaming_suspected": false,
+            "composite_score": 0.7472,
+            "critic_seconds": 14.397,
+            "repair_advice": "Visual critic passed: silhouette and structural parts align cleanly with target."
+          },
+          "composite_score": 0.7472,
+          "code_preview": "import sand3d as s3d\n\n\ndef hammer():\n    grip = s3d.at(handle(), x=1000)\n    return s3d.assembly(\"hammer\", grip)\n\n\ndef handle(r=20, length=200):\n    grip = s3d.cylinder(\"grip\", d=2*r, h=length)\n    grip = s3d.at(grip, x=0, z=0, ry=90)\n    s3d.material(grip, \"plastic\", color=\"#24262b\")\n    head = s3d.at(hammer_head(), x=0, y=0, z=0)\n    return s3d.group(\"handle\", grip, head)\n\n\ndef hammer_head(r=20, length=10):\n    head = s3d.extrude(\"head\", s3d.rect(w=length, d=r), h=r)\n    head = s3d.at(head, x=0, y=0, z=0)\n    s3d.material(head, \"steel\", color=\"#888b8f\")\n    return s3d.group(\"hammer_head\", he",
+          "full_code": "import sand3d as s3d\n\n\ndef hammer():\n    grip = s3d.at(handle(), x=1000)\n    return s3d.assembly(\"hammer\", grip)\n\n\ndef handle(r=20, length=200):\n    grip = s3d.cylinder(\"grip\", d=2*r, h=length)\n    grip = s3d.at(grip, x=0, z=0, ry=90)\n    s3d.material(grip, \"plastic\", color=\"#24262b\")\n    head = s3d.at(hammer_head(), x=0, y=0, z=0)\n    return s3d.group(\"handle\", grip, head)\n\n\ndef hammer_head(r=20, length=10):\n    head = s3d.extrude(\"head\", s3d.rect(w=length, d=r), h=r)\n    head = s3d.at(head, x=0, y=0, z=0)\n    s3d.material(head, \"steel\", color=\"#888b8f\")\n    return s3d.group(\"hammer_head\", head)"
+        },
+        {
+          "attempt": 2,
+          "strategy": "visual_critic_multipart_refinement",
+          "temperature": 0.35,
+          "seed": 101,
+          "gen_seconds": 31.426,
+          "n_tokens": 299,
+          "finish_reason": "eos",
+          "verify": {
+            "reward": 1.0,
+            "r_syntax": 0.2,
+            "r_build": 0.4,
+            "r_geometry": 0.4,
+            "syntax_ok": true,
+            "build_ok": true,
+            "error": null,
+            "entry_used": "hammer",
+            "s3d_ops_count": 8,
+            "s3d_unique_ops": [
+              "assembly",
+              "at",
+              "chamfer",
+              "cylinder",
+              "extrude",
+              "group",
+              "material",
+              "rect"
+            ],
+            "glb_path": "/Volumes/A/AI Workshop II/results/showcase_assets/phase6_4b_v2/simready-tool_hammer_a03_try2.glb",
+            "glb_bytes": 13432,
+            "mesh_count": 2,
+            "vertices": 384,
+            "faces": 368,
+            "extents": [
+              0.041,
+              0.2308,
+              0.041
+            ],
+            "bbox_volume": 0.000387,
+            "aspect_sim": null,
+            "elapsed_seconds": 2.132
+          },
+          "render_path": "/Volumes/A/AI Workshop II/results/figures/phase6_4b_v2_renders/simready-tool_hammer_a03_try2_4view.png",
+          "render_seconds": 1.254,
+          "critic": {
+            "visual_sim_256d": 0.6064,
+            "p_accurate_multipart": 0.66,
+            "p_simplified_proxy": 0.3069,
+            "p_broken_mismatch": 0.0331,
+            "verdict": "accurate_multipart",
+            "proxy_gaming_suspected": false,
+            "composite_score": 0.7359,
+            "critic_seconds": 13.508,
+            "repair_advice": "Visual critic passed: silhouette and structural parts align cleanly with target."
+          },
+          "composite_score": 0.7359,
+          "code_preview": "import sand3d as s3d\n\n\ndef hammer():\n    grip = s3d.at(handle(), x=160, y=10)\n    return s3d.assembly(\"hammer\", grip)\n\n\ndef handle(r=20.5, length=200, bevel=1.5):\n    solid = s3d.cylinder(\"grip\", d=2*r, h=length)\n    solid = s3d.chamfer(solid, d=bevel, edges=\"all\")\n    solid = s3d.at(solid, x=0, y=0, z=r)\n    s3d.material(solid, \"plastic\", color=\"#242424\")\n    head = s3d.at(heel(), x=0, y=0, z=0)\n    return s3d.group(\"handle\", solid, head)\n\n\ndef heel(r=20.5, length=12):\n    solid = s3d.extrude(\"heel\", s3d.rect(w=length, d=r), h=r, both=True)\n    solid = s3d.at(solid, x=0, y=0, z=0)\n    s3d.mat",
+          "full_code": "import sand3d as s3d\n\n\ndef hammer():\n    grip = s3d.at(handle(), x=160, y=10)\n    return s3d.assembly(\"hammer\", grip)\n\n\ndef handle(r=20.5, length=200, bevel=1.5):\n    solid = s3d.cylinder(\"grip\", d=2*r, h=length)\n    solid = s3d.chamfer(solid, d=bevel, edges=\"all\")\n    solid = s3d.at(solid, x=0, y=0, z=r)\n    s3d.material(solid, \"plastic\", color=\"#242424\")\n    head = s3d.at(heel(), x=0, y=0, z=0)\n    return s3d.group(\"handle\", solid, head)\n\n\ndef heel(r=20.5, length=12):\n    solid = s3d.extrude(\"heel\", s3d.rect(w=length, d=r), h=r, both=True)\n    solid = s3d.at(solid, x=0, y=0, z=0)\n    s3d.material(solid, \"steel\", color=\"#888b8d\")\n    return s3d.group(\"heel\", solid)"
+        },
+        {
+          "attempt": 3,
+          "strategy": "visual_rag_refinement",
+          "temperature": 0.55,
+          "seed": 202,
+          "gen_seconds": 15.782,
+          "n_tokens": 111,
+          "finish_reason": "eos",
+          "verify": {
+            "reward": 1.0,
+            "r_syntax": 0.2,
+            "r_build": 0.4,
+            "r_geometry": 0.4,
+            "syntax_ok": true,
+            "build_ok": true,
+            "error": null,
+            "entry_used": "handle",
+            "s3d_ops_count": 4,
+            "s3d_unique_ops": [
+              "at",
+              "cylinder",
+              "group",
+              "material"
+            ],
+            "glb_path": "/Volumes/A/AI Workshop II/results/showcase_assets/phase6_4b_v2/simready-tool_hammer_a03_try3.glb",
+            "glb_bytes": 6072,
+            "mesh_count": 1,
+            "vertices": 164,
+            "faces": 160,
+            "extents": [
+              0.034,
+              0.42,
+              0.034
+            ],
+            "bbox_volume": 0.000484,
+            "aspect_sim": null,
+            "elapsed_seconds": 1.999
+          },
+          "render_path": "/Volumes/A/AI Workshop II/results/figures/phase6_4b_v2_renders/simready-tool_hammer_a03_try3_4view.png",
+          "render_seconds": 1.789,
+          "critic": {
+            "visual_sim_256d": 0.6209,
+            "p_accurate_multipart": 0.411,
+            "p_simplified_proxy": 0.5403,
+            "p_broken_mismatch": 0.0487,
+            "verdict": "simplified_proxy",
+            "proxy_gaming_suspected": true,
+            "composite_score": 0.6333,
+            "critic_seconds": 13.656,
+            "repair_advice": "Visual critic flagged a simplified single-part proxy (meshes=1, P(proxy)=0.54, vis_sim=0.62). Add the missing distinct sub-parts (e.g., separate head/neck/blade/rim + body/handle) as separate meshes in `s3d.assembly(...)`."
+          },
+          "composite_score": 0.6333,
+          "code_preview": "import sand3d as s3d\n\n\ndef handle(d=34, length=420):\n    shaft = s3d.cylinder(\"shaft\", d=d, h=length)\n    shaft = s3d.at(shaft, x=0, y=0, z=0)\n    s3d.material(shaft, \"plastic\", color=\"#26282c\", roughness=0.35)\n    return s3d.group(\"handle\", shaft)",
+          "full_code": "import sand3d as s3d\n\n\ndef handle(d=34, length=420):\n    shaft = s3d.cylinder(\"shaft\", d=d, h=length)\n    shaft = s3d.at(shaft, x=0, y=0, z=0)\n    s3d.material(shaft, \"plastic\", color=\"#26282c\", roughness=0.35)\n    return s3d.group(\"handle\", shaft)"
+        }
+      ],
+      "best_attempt_idx": 1,
+      "pass1_build_ok": true,
+      "best_build_ok": true,
+      "pass1_reward": 1.0,
+      "best_reward": 1.0,
+      "pass1_composite": 0.7472,
+      "best_composite": 0.7472,
+      "pass1_proxy_flagged": false,
+      "best_proxy_flagged": false,
+      "improved_by_loop": false,
+      "early_exited": false,
+      "best_glb_path": "/Volumes/A/AI Workshop II/results/showcase_assets/phase6_4b_v2/simready-tool_hammer_a03_best.glb",
+      "best_render_path": "/Volumes/A/AI Workshop II/results/figures/phase6_4b_v2_renders/simready-tool_hammer_a03_best_4view.png",
+      "total_seconds": 126.59
+    },
+    {
+      "item_id": "simready-suspension_strut_assembly_b01",
+      "family": "vehicle",
+      "input_image": "/Volumes/A/AI Workshop II/data/sand3d_simready/renders/simready-suspension_strut_assembly_b01.png",
+      "rag_top3": [
+        {
+          "id": "objaverse-40f37bd61b24446cb2ec7149de1d8517",
+          "family": "fastener or hardware",
+          "similarity": 0.7838
+        },
+        {
+          "id": "simready-drivetrain_axle_shaft_b01",
+          "family": "machine or industrial",
+          "similarity": 0.7684
+        },
+        {
+          "id": "simready-suspension_control_arm_rearward_left_a01",
+          "family": "vehicle",
+          "similarity": 0.7646
+        }
+      ],
+      "attempts": [
+        {
+          "attempt": 1,
+          "strategy": "grpo_pass1_fast",
+          "temperature": 0.0,
+          "seed": 42,
+          "gen_seconds": 34.488,
+          "n_tokens": 399,
+          "finish_reason": "eos",
+          "verify": {
+            "reward": 1.0,
+            "r_syntax": 0.2,
+            "r_build": 0.4,
+            "r_geometry": 0.4,
+            "syntax_ok": true,
+            "build_ok": true,
+            "error": null,
+            "entry_used": "shock_absorber",
+            "s3d_ops_count": 6,
+            "s3d_unique_ops": [
+              "assembly",
+              "at",
+              "cylinder",
+              "group",
+              "material",
+              "wire"
+            ],
+            "glb_path": "/Volumes/A/AI Workshop II/results/showcase_assets/phase6_4b_v2/simready-suspension_strut_assembly_b01_try1.glb",
+            "glb_bytes": 11792,
+            "mesh_count": 2,
+            "vertices": 316,
+            "faces": 308,
+            "extents": [
+              0.942,
+              0.23,
+              0.06
+            ],
+            "bbox_volume": 0.012992,
+            "aspect_sim": null,
+            "elapsed_seconds": 1.949
+          },
+          "render_path": "/Volumes/A/AI Workshop II/results/figures/phase6_4b_v2_renders/simready-suspension_strut_assembly_b01_try1_4view.png",
+          "render_seconds": 1.515,
+          "critic": {
+            "visual_sim_256d": 0.6477,
+            "p_accurate_multipart": 0.3951,
+            "p_simplified_proxy": 0.5174,
+            "p_broken_mismatch": 0.0875,
+            "verdict": "simplified_proxy",
+            "proxy_gaming_suspected": true,
+            "composite_score": 0.6972,
+            "critic_seconds": 12.512,
+            "repair_advice": "Visual critic flagged a simplified single-part proxy (meshes=2, P(proxy)=0.52, vis_sim=0.65). Add the missing distinct sub-parts (e.g., separate head/neck/blade/rim + body/handle) as separate meshes in `s3d.assembly(...)`."
+          },
+          "composite_score": 0.6972,
+          "code_preview": "import sand3d as s3d\n\n\ndef shock_absorber():\n    body = s3d.at(body_part(), x=1000)\n    return s3d.assembly(\"shock_absorber\", body)\n\n\ndef body_part(r=30, h=1000):\n    solid = s3d.cylinder(\"body\", d=2*r, h=h-2*r)\n    solid = s3d.at(solid, x=0, z=0, ry=90)\n    s3d.material(solid, \"painted_metal\", color=\"#777b80\")\n    coil = s3d.at(spring_coil(), x=0, z=0, ry=90)\n    return s3d.group(\"body\", solid, coil)\n\n\ndef spring_coil(r=30, wire=4, pitch=40, h=200):\n    solid = s3d.wire(\"coil\", path=[(0,0,0),(0,0,h)], d=wire, fillet=wire)\n    solid = s3d.at(solid, x=0, z=0, ry=90)\n    s3d.material(solid, \"ste",
+          "full_code": "import sand3d as s3d\n\n\ndef shock_absorber():\n    body = s3d.at(body_part(), x=1000)\n    return s3d.assembly(\"shock_absorber\", body)\n\n\ndef body_part(r=30, h=1000):\n    solid = s3d.cylinder(\"body\", d=2*r, h=h-2*r)\n    solid = s3d.at(solid, x=0, z=0, ry=90)\n    s3d.material(solid, \"painted_metal\", color=\"#777b80\")\n    coil = s3d.at(spring_coil(), x=0, z=0, ry=90)\n    return s3d.group(\"body\", solid, coil)\n\n\ndef spring_coil(r=30, wire=4, pitch=40, h=200):\n    solid = s3d.wire(\"coil\", path=[(0,0,0),(0,0,h)], d=wire, fillet=wire)\n    solid = s3d.at(solid, x=0, z=0, ry=90)\n    s3d.material(solid, \"steel\", color=\"#222428\")\n    return s3d.group(\"spring_coil\", solid)\n\n\ndef end_block(r=30, h=20):\n    solid = s3d.cylinder(\"end_block\", d=2*r, h=h)\n    solid = s3d.at(solid, x=0, z=0, ry=90)\n    s3d.material(solid, \"painted_metal\", color=\"#777b80\")\n    return s3d.group(\"end_block\", solid)"
+        },
+        {
+          "attempt": 2,
+          "strategy": "visual_critic_multipart_refinement",
+          "temperature": 0.35,
+          "seed": 101,
+          "gen_seconds": 43.116,
+          "n_tokens": 545,
+          "finish_reason": "fence",
+          "verify": {
+            "reward": 0.2,
+            "r_syntax": 0.2,
+            "r_build": 0.0,
+            "r_geometry": 0.0,
+            "syntax_ok": true,
+            "build_ok": false,
+            "error": "  File \"/Volumes/A/AI Workshop II/.venvs/sand3d-bpy/lib/python3.13/site-packages/sand3d/_guard.py\", line 165, in begin |     raise ValueError(f\"{verb}: {gone[1]}\" if gone else f\"{verb}: an object given was removed from the scene\") | ValueError: copy: 'coil_wire' was used up by join(core, ...) on line 26; a tool is consumed by the boolean. To keep it, pass s3d.copy(coil_wire) to join instead.",
+            "entry_used": null,
+            "s3d_ops_count": 8,
+            "s3d_unique_ops": [
+              "assembly",
+              "at",
+              "copy",
+              "cylinder",
+              "group",
+              "join",
+              "material",
+              "wire"
+            ],
+            "glb_path": null,
+            "glb_bytes": 0,
+            "mesh_count": 0,
+            "vertices": 0,
+            "faces": 0,
+            "extents": [],
+            "bbox_volume": 0.0,
+            "aspect_sim": null,
+            "elapsed_seconds": 2.002
+          },
+          "render_path": null,
+          "render_seconds": 0.0,
+          "critic": null,
+          "composite_score": 0.09,
+          "code_preview": "import sand3d as s3d\n\n\ndef shock_absorber():\n    body_placed = s3d.at(body(), x=34.5, y=34.5, z=34.5)\n    return s3d.assembly(\"shock_absorber\", body_placed)\n\n\ndef body(r=22, h=100):\n    solid = s3d.cylinder(\"body\", d=2*r, h=h)\n    solid = s3d.at(solid, x=0, y=0, z=0)\n    s3d.material(solid, \"aluminium\", color=\"#888b8e\")\n    coil = s3d.at(spring(), x=0, y=0, z=0)\n    return s3d.group(\"body_group\", solid, coil)\n\n\ndef spring(outer_d=30, inner_d=20, pitch=15, h=30):\n    wire = s3d.wire(\"wire\", path=[(0,0,0),(0,0,h-outer_d+1)], d=inner_d)\n    core = s3d.cylinder(\"core\", d=inner_d, h=h-outer_d+1)\n  ",
+          "full_code": "import sand3d as s3d\n\n\ndef shock_absorber():\n    body_placed = s3d.at(body(), x=34.5, y=34.5, z=34.5)\n    return s3d.assembly(\"shock_absorber\", body_placed)\n\n\ndef body(r=22, h=100):\n    solid = s3d.cylinder(\"body\", d=2*r, h=h)\n    solid = s3d.at(solid, x=0, y=0, z=0)\n    s3d.material(solid, \"aluminium\", color=\"#888b8e\")\n    coil = s3d.at(spring(), x=0, y=0, z=0)\n    return s3d.group(\"body_group\", solid, coil)\n\n\ndef spring(outer_d=30, inner_d=20, pitch=15, h=30):\n    wire = s3d.wire(\"wire\", path=[(0,0,0),(0,0,h-outer_d+1)], d=inner_d)\n    core = s3d.cylinder(\"core\", d=inner_d, h=h-outer_d+1)\n    core = s3d.at(core, x=0, y=0, z=0)\n    s3d.material(core, \"aluminium\", color=\"#888b8e\")\n    wire = s3d.at(s3d.cylinder(\"coil_wire\", d=outer_d-2, h=pitch), x=0, y=0, z=0)\n    pitch = pitch-1\n    for i in range(6):\n        wire = s3d.at(s3d.copy(wire), x=0, y=0, z=i*pitch+1)\n        core = s3d.join(core, wire)\n    s3d.material(core, \"aluminium\", color=\"#888b8e\")\n    return s3d.group(\"spring_group\", core)\n\n\ndef end_block(r=20, h=10):\n    solid = s3d.cylinder(\"end_block\", d=2*r, h=h)\n    solid = s3d.at(solid, x=0, y=0, z=0)\n    s3d.material(solid, \"aluminium\", color=\"#888b8e\")\n    return s3d.group(\"end_block_group\", solid)"
+        },
+        {
+          "attempt": 3,
+          "strategy": "concise_syntax_recovery",
+          "temperature": 0.55,
+          "seed": 202,
+          "gen_seconds": 45.314,
+          "n_tokens": 465,
+          "finish_reason": "eos",
+          "verify": {
+            "reward": 0.2,
+            "r_syntax": 0.2,
+            "r_build": 0.0,
+            "r_geometry": 0.0,
+            "syntax_ok": true,
+            "build_ok": false,
+            "error": "    solid = s3d.wire(\"wire\", path=s3d.helix(d=2*r, pitch=pitch, h=length), d=wire) |                                                                   ^^^^^^ | NameError: name 'length' is not defined",
+            "entry_used": null,
+            "s3d_ops_count": 7,
+            "s3d_unique_ops": [
+              "assembly",
+              "at",
+              "cylinder",
+              "group",
+              "helix",
+              "material",
+              "wire"
+            ],
+            "glb_path": null,
+            "glb_bytes": 0,
+            "mesh_count": 0,
+            "vertices": 0,
+            "faces": 0,
+            "extents": [],
+            "bbox_volume": 0.0,
+            "aspect_sim": null,
+            "elapsed_seconds": 1.838
+          },
+          "render_path": null,
+          "render_seconds": 0.0,
+          "critic": null,
+          "composite_score": 0.09,
+          "code_preview": "import sand3d as s3d\n\n\ndef shock_absorber():\n    body_placed = s3d.at(body(), x=1092)\n    return s3d.assembly(\"shock_absorber\", body_placed)\n\n\ndef body(r=30, length=150):\n    solid = s3d.cylinder(\"body\", d=2*r, h=length)\n    solid = s3d.at(solid, x=0, z=0)\n    s3d.material(solid, \"painted_metal\", color=\"#777b80\")\n    coil_placed = s3d.at(coil(), x=0, z=0)\n    return s3d.group(\"body_group\", solid, coil_placed)\n\n\ndef coil(r=30, wire=1.5, pitch=11):\n    solid = s3d.wire(\"wire\", path=s3d.helix(d=2*r, pitch=pitch, h=length), d=wire)\n    solid = s3d.at(solid, x=0, z=0)\n    s3d.material(solid, \"rubbe",
+          "full_code": "import sand3d as s3d\n\n\ndef shock_absorber():\n    body_placed = s3d.at(body(), x=1092)\n    return s3d.assembly(\"shock_absorber\", body_placed)\n\n\ndef body(r=30, length=150):\n    solid = s3d.cylinder(\"body\", d=2*r, h=length)\n    solid = s3d.at(solid, x=0, z=0)\n    s3d.material(solid, \"painted_metal\", color=\"#777b80\")\n    coil_placed = s3d.at(coil(), x=0, z=0)\n    return s3d.group(\"body_group\", solid, coil_placed)\n\n\ndef coil(r=30, wire=1.5, pitch=11):\n    solid = s3d.wire(\"wire\", path=s3d.helix(d=2*r, pitch=pitch, h=length), d=wire)\n    solid = s3d.at(solid, x=0, z=0)\n    s3d.material(solid, \"rubber\", color=\"#202227\")\n    return s3d.group(\"coil_group\", solid)\n\n\ndef end_block(r=30, length=10):\n    solid = s3d.cylinder(\"end_block\", d=2*r, h=length)\n    solid = s3d.at(solid, x=0, z=0)\n    s3d.material(solid, \"painted_metal\", color=\"#777b80\")\n    return s3d.group(\"end_block_group\", solid)\n\n\ndef base_plate(r=30, length=10):\n    solid = s3d.cylinder(\"base_plate\", d=2*r, h=length)\n    solid = s3d.at(solid, x=0, z=0)\n    s3d.material(solid, \"painted_metal\", color=\"#777b80\")\n    return s3d.group(\"base_plate_group\", solid)"
+        }
+      ],
+      "best_attempt_idx": 1,
+      "pass1_build_ok": true,
+      "best_build_ok": true,
+      "pass1_reward": 1.0,
+      "best_reward": 1.0,
+      "pass1_composite": 0.6972,
+      "best_composite": 0.6972,
+      "pass1_proxy_flagged": true,
+      "best_proxy_flagged": true,
+      "improved_by_loop": false,
+      "early_exited": false,
+      "best_glb_path": "/Volumes/A/AI Workshop II/results/showcase_assets/phase6_4b_v2/simready-suspension_strut_assembly_b01_best.glb",
+      "best_render_path": "/Volumes/A/AI Workshop II/results/figures/phase6_4b_v2_renders/simready-suspension_strut_assembly_b01_best_4view.png",
+      "total_seconds": 147.46
+    },
+    {
+      "item_id": "simready-kitchenware_spatula_i02",
+      "family": "cookware",
+      "input_image": "/Volumes/A/AI Workshop II/data/sand3d_simready/renders/simready-kitchenware_spatula_i02.png",
+      "rag_top3": [
+        {
+          "id": "simready-utensil_spatula_silicone_c01",
+          "family": "cookware",
+          "similarity": 0.8823
+        },
+        {
+          "id": "simready-utensil_spatula_wooden_a01",
+          "family": "cookware",
+          "similarity": 0.8787
+        },
+        {
+          "id": "simready-kitchenware_knife_b01",
+          "family": "hand tool",
+          "similarity": 0.8458
+        }
+      ],
+      "attempts": [
+        {
+          "attempt": 1,
+          "strategy": "grpo_pass1_fast",
+          "temperature": 0.0,
+          "seed": 42,
+          "gen_seconds": 28.913,
+          "n_tokens": 311,
+          "finish_reason": "eos",
+          "verify": {
+            "reward": 1.0,
+            "r_syntax": 0.2,
+            "r_build": 0.4,
+            "r_geometry": 0.4,
+            "syntax_ok": true,
+            "build_ok": true,
+            "error": null,
+            "entry_used": "spatula",
+            "s3d_ops_count": 9,
+            "s3d_unique_ops": [
+              "assembly",
+              "at",
+              "cylinder",
+              "extrude",
+              "grid",
+              "group",
+              "material",
+              "pocket",
+              "rect"
+            ],
+            "glb_path": "/Volumes/A/AI Workshop II/results/showcase_assets/phase6_4b_v2/simready-kitchenware_spatula_i02_try1.glb",
+            "glb_bytes": 9328,
+            "mesh_count": 2,
+            "vertices": 252,
+            "faces": 212,
+            "extents": [
+              0.1,
+              0.115,
+              0.03
+            ],
+            "bbox_volume": 0.000345,
+            "aspect_sim": null,
+            "elapsed_seconds": 1.985
+          },
+          "render_path": "/Volumes/A/AI Workshop II/results/figures/phase6_4b_v2_renders/simready-kitchenware_spatula_i02_try1_4view.png",
+          "render_seconds": 1.507,
+          "critic": {
+            "visual_sim_256d": 0.504,
+            "p_accurate_multipart": 0.4778,
+            "p_simplified_proxy": 0.4778,
+            "p_broken_mismatch": 0.0444,
+            "verdict": "accurate_multipart",
+            "proxy_gaming_suspected": false,
+            "composite_score": 0.6221,
+            "critic_seconds": 22.142,
+            "repair_advice": "Visual critic passed: silhouette and structural parts align cleanly with target."
+          },
+          "composite_score": 0.6221,
+          "code_preview": "import sand3d as s3d\n\n\ndef spatula():\n    handle_placed = s3d.at(handle(), x=10.5, y=10.5)\n    return s3d.assembly(\"spatula\", handle_placed)\n\n\ndef handle(r=15, length=100):\n    solid = s3d.cylinder(\"grip\", d=2*r, h=length)\n    solid = s3d.at(solid, x=0, y=0, z=r)\n    s3d.material(solid, \"rubber\")\n    metal = s3d.at(blade(), x=0, y=0, z=0)\n    return s3d.group(\"handle_group\", solid, metal)\n\n\ndef blade(w=100, h=10, slot=10):\n    solid = s3d.extrude(\"metal\", s3d.rect(w=w, d=h), h=0.5)\n    solid = s3d.at(solid, x=0, y=0, z=0)\n    s3d.pocket(solid, s3d.rect(w=slot, d=h+1), depth=0.5, on=s3d.grid(nx",
+          "full_code": "import sand3d as s3d\n\n\ndef spatula():\n    handle_placed = s3d.at(handle(), x=10.5, y=10.5)\n    return s3d.assembly(\"spatula\", handle_placed)\n\n\ndef handle(r=15, length=100):\n    solid = s3d.cylinder(\"grip\", d=2*r, h=length)\n    solid = s3d.at(solid, x=0, y=0, z=r)\n    s3d.material(solid, \"rubber\")\n    metal = s3d.at(blade(), x=0, y=0, z=0)\n    return s3d.group(\"handle_group\", solid, metal)\n\n\ndef blade(w=100, h=10, slot=10):\n    solid = s3d.extrude(\"metal\", s3d.rect(w=w, d=h), h=0.5)\n    solid = s3d.at(solid, x=0, y=0, z=0)\n    s3d.pocket(solid, s3d.rect(w=slot, d=h+1), depth=0.5, on=s3d.grid(nx=3, px=slot+1))\n    s3d.material(solid, \"aluminium\")\n    return s3d.group(\"blade_group\", solid)"
+        },
+        {
+          "attempt": 2,
+          "strategy": "visual_critic_multipart_refinement",
+          "temperature": 0.35,
+          "seed": 101,
+          "gen_seconds": 24.23,
+          "n_tokens": 235,
+          "finish_reason": "eos",
+          "verify": {
+            "reward": 1.0,
+            "r_syntax": 0.2,
+            "r_build": 0.4,
+            "r_geometry": 0.4,
+            "syntax_ok": true,
+            "build_ok": true,
+            "error": null,
+            "entry_used": "spatula",
+            "s3d_ops_count": 7,
+            "s3d_unique_ops": [
+              "assembly",
+              "at",
+              "cylinder",
+              "extrude",
+              "group",
+              "material",
+              "rect"
+            ],
+            "glb_path": "/Volumes/A/AI Workshop II/results/showcase_assets/phase6_4b_v2/simready-kitchenware_spatula_i02_try2.glb",
+            "glb_bytes": 7068,
+            "mesh_count": 2,
+            "vertices": 172,
+            "faces": 156,
+            "extents": [
+              0.1,
+              0.0735,
+              0.027
+            ],
+            "bbox_volume": 0.000198,
+            "aspect_sim": null,
+            "elapsed_seconds": 1.998
+          },
+          "render_path": "/Volumes/A/AI Workshop II/results/figures/phase6_4b_v2_renders/simready-kitchenware_spatula_i02_try2_4view.png",
+          "render_seconds": 1.359,
+          "critic": {
+            "visual_sim_256d": 0.5079,
+            "p_accurate_multipart": 0.641,
+            "p_simplified_proxy": 0.3136,
+            "p_broken_mismatch": 0.0454,
+            "verdict": "accurate_multipart",
+            "proxy_gaming_suspected": false,
+            "composite_score": 0.6655,
+            "critic_seconds": 13.905,
+            "repair_advice": "Visual critic passed: silhouette and structural parts align cleanly with target."
+          },
+          "composite_score": 0.6655,
+          "code_preview": "import sand3d as s3d\n\n\ndef spatula():\n    grip = s3d.at(handle(), x=31.8, y=11.5)\n    return s3d.assembly(\"spatula\", grip)\n\n\ndef handle(r=13.5, length=60):\n    grip = s3d.cylinder(\"grip\", d=2*r, h=length)\n    grip = s3d.at(grip, x=0, y=0, z=r)\n    s3d.material(grip, \"rubber\")\n    metal = s3d.at(plate(), x=0, y=0, z=0)\n    return s3d.group(\"handle\", grip, metal)\n\n\ndef plate(w=100, d=10, h=1):\n    metal = s3d.extrude(\"metal\", s3d.rect(w=w, d=d), h=h)\n    s3d.material(metal, \"aluminium\")\n    return s3d.group(\"plate\", metal)",
+          "full_code": "import sand3d as s3d\n\n\ndef spatula():\n    grip = s3d.at(handle(), x=31.8, y=11.5)\n    return s3d.assembly(\"spatula\", grip)\n\n\ndef handle(r=13.5, length=60):\n    grip = s3d.cylinder(\"grip\", d=2*r, h=length)\n    grip = s3d.at(grip, x=0, y=0, z=r)\n    s3d.material(grip, \"rubber\")\n    metal = s3d.at(plate(), x=0, y=0, z=0)\n    return s3d.group(\"handle\", grip, metal)\n\n\ndef plate(w=100, d=10, h=1):\n    metal = s3d.extrude(\"metal\", s3d.rect(w=w, d=d), h=h)\n    s3d.material(metal, \"aluminium\")\n    return s3d.group(\"plate\", metal)"
+        },
+        {
+          "attempt": 3,
+          "strategy": "visual_rag_refinement",
+          "temperature": 0.55,
+          "seed": 202,
+          "gen_seconds": 27.141,
+          "n_tokens": 284,
+          "finish_reason": "eos",
+          "verify": {
+            "reward": 1.0,
+            "r_syntax": 0.2,
+            "r_build": 0.4,
+            "r_geometry": 0.4,
+            "syntax_ok": true,
+            "build_ok": true,
+            "error": null,
+            "entry_used": "spatula",
+            "s3d_ops_count": 6,
+            "s3d_unique_ops": [
+              "assembly",
+              "at",
+              "extrude",
+              "group",
+              "material",
+              "rect"
+            ],
+            "glb_path": "/Volumes/A/AI Workshop II/results/showcase_assets/phase6_4b_v2/simready-kitchenware_spatula_i02_try3.glb",
+            "glb_bytes": 3204,
+            "mesh_count": 2,
+            "vertices": 48,
+            "faces": 24,
+            "extents": [
+              0.0537,
+              0.0119,
+              0.2926
+            ],
+            "bbox_volume": 0.000187,
+            "aspect_sim": null,
+            "elapsed_seconds": 1.912
+          },
+          "render_path": "/Volumes/A/AI Workshop II/results/figures/phase6_4b_v2_renders/simready-kitchenware_spatula_i02_try3_4view.png",
+          "render_seconds": 1.562,
+          "critic": {
+            "visual_sim_256d": 0.661,
+            "p_accurate_multipart": 0.7403,
+            "p_simplified_proxy": 0.1783,
+            "p_broken_mismatch": 0.0815,
+            "verdict": "accurate_multipart",
+            "proxy_gaming_suspected": false,
+            "composite_score": 0.7924,
+            "critic_seconds": 12.285,
+            "repair_advice": "Visual critic passed: silhouette and structural parts align cleanly with target."
+          },
+          "composite_score": 0.7924,
+          "code_preview": "import sand3d as s3d\n\n\ndef spatula():\n    grip_placed = s3d.at(grip(), x=20.16, y=71.6, z=2.9)\n    return s3d.assembly(\"spatula\", grip_placed)\n\n\ndef grip(w=18.5, d=190, h=9):\n    solid = s3d.extrude(\"grip\", s3d.rect(w=w, d=d), h=h)\n    s3d.material(solid, kind=\"rubber\", color=\"#55585a\")\n    plate_placed = s3d.at(plate(), x=0, y=-144.3, z=-2.9)\n    return s3d.group(\"grip_group\", solid, plate_placed)\n\n\ndef plate(w=53.68, d=106.6, h=14.74, mid=7.4):\n    solid = s3d.extrude(\"plate\", s3d.rect(w=w, d=d), h=mid)\n    s3d.material(solid, kind=\"aluminium\", color=\"#b8bfc4\")\n    return s3d.group(\"plate_gr",
+          "full_code": "import sand3d as s3d\n\n\ndef spatula():\n    grip_placed = s3d.at(grip(), x=20.16, y=71.6, z=2.9)\n    return s3d.assembly(\"spatula\", grip_placed)\n\n\ndef grip(w=18.5, d=190, h=9):\n    solid = s3d.extrude(\"grip\", s3d.rect(w=w, d=d), h=h)\n    s3d.material(solid, kind=\"rubber\", color=\"#55585a\")\n    plate_placed = s3d.at(plate(), x=0, y=-144.3, z=-2.9)\n    return s3d.group(\"grip_group\", solid, plate_placed)\n\n\ndef plate(w=53.68, d=106.6, h=14.74, mid=7.4):\n    solid = s3d.extrude(\"plate\", s3d.rect(w=w, d=d), h=mid)\n    s3d.material(solid, kind=\"aluminium\", color=\"#b8bfc4\")\n    return s3d.group(\"plate_group\", solid)"
+        }
+      ],
+      "best_attempt_idx": 3,
+      "pass1_build_ok": true,
+      "best_build_ok": true,
+      "pass1_reward": 1.0,
+      "best_reward": 1.0,
+      "pass1_composite": 0.6221,
+      "best_composite": 0.7924,
+      "pass1_proxy_flagged": false,
+      "best_proxy_flagged": false,
+      "improved_by_loop": true,
+      "early_exited": false,
+      "best_glb_path": "/Volumes/A/AI Workshop II/results/showcase_assets/phase6_4b_v2/simready-kitchenware_spatula_i02_best.glb",
+      "best_render_path": "/Volumes/A/AI Workshop II/results/figures/phase6_4b_v2_renders/simready-kitchenware_spatula_i02_best_4view.png",
+      "total_seconds": 143.73
+    },
+    {
+      "item_id": "simready-kitchenware_spoon_k01",
+      "family": "tableware",
+      "input_image": "/Volumes/A/AI Workshop II/data/sand3d_simready/renders/simready-kitchenware_spoon_k01.png",
+      "rag_top3": [
+        {
+          "id": "objaverse-15e368152d2b4e469ab6d33732d31994",
+          "family": "tableware",
+          "similarity": 0.8986
+        },
+        {
+          "id": "objaverse-4004e25c4add422e9c0a2e4c094aecd0",
+          "family": "tableware",
+          "similarity": 0.8935
+        },
+        {
+          "id": "objaverse-590860231989457a8a98e767b6d1218f",
+          "family": "tableware",
+          "similarity": 0.891
+        }
+      ],
+      "attempts": [
+        {
+          "attempt": 1,
+          "strategy": "grpo_pass1_fast",
+          "temperature": 0.0,
+          "seed": 42,
+          "gen_seconds": 23.783,
+          "n_tokens": 309,
+          "finish_reason": "eos",
+          "verify": {
+            "reward": 1.0,
+            "r_syntax": 0.2,
+            "r_build": 0.4,
+            "r_geometry": 0.4,
+            "syntax_ok": true,
+            "build_ok": true,
+            "error": null,
+            "entry_used": "spoon",
+            "s3d_ops_count": 8,
+            "s3d_unique_ops": [
+              "assembly",
+              "at",
+              "group",
+              "loft",
+              "material",
+              "poly",
+              "revolve",
+              "station"
+            ],
+            "glb_path": "/Volumes/A/AI Workshop II/results/showcase_assets/phase6_4b_v2/simready-kitchenware_spoon_k01_try1.glb",
+            "glb_bytes": 20976,
+            "mesh_count": 2,
+            "vertices": 642,
+            "faces": 636,
+            "extents": [
+              0.2,
+              0.1,
+              0.2
+            ],
+            "bbox_volume": 0.004,
+            "aspect_sim": null,
+            "elapsed_seconds": 1.854
+          },
+          "render_path": "/Volumes/A/AI Workshop II/results/figures/phase6_4b_v2_renders/simready-kitchenware_spoon_k01_try1_4view.png",
+          "render_seconds": 1.218,
+          "critic": {
+            "visual_sim_256d": 0.6129,
+            "p_accurate_multipart": 0.6863,
+            "p_simplified_proxy": 0.2688,
+            "p_broken_mismatch": 0.0449,
+            "verdict": "accurate_multipart",
+            "proxy_gaming_suspected": false,
+            "composite_score": 0.7468,
+            "critic_seconds": 12.251,
+            "repair_advice": "Visual critic passed: silhouette and structural parts align cleanly with target."
+          },
+          "composite_score": 0.7468,
+          "code_preview": "import sand3d as s3d\n\n\ndef spoon():\n    bowl_placed = s3d.at(bowl(), x=100)\n    return s3d.assembly(\"spoon\", bowl_placed)\n\n\ndef bowl(r=100, h=15):\n    profile = s3d.poly([(0, 0), (r, h), (r, h-1)])\n    solid = s3d.revolve(\"bowl\", profile)\n    solid = s3d.at(solid, x=0, y=0, z=0)\n    s3d.material(solid, \"aluminium\", color=\"#b8bfc4\")\n    grip = s3d.at(handle(), x=0, y=0, z=0)\n    return s3d.group(\"bowl_group\", solid, grip)\n\n\ndef handle(w=10, h=100):\n    solid = s3d.loft(\"grip\", s3d.station(z=0, w=10, d=10), s3d.station(z=h, w=10, d=10))\n    solid = s3d.at(solid, x=0, y=0, z=0)\n    s3d.material(s",
+          "full_code": "import sand3d as s3d\n\n\ndef spoon():\n    bowl_placed = s3d.at(bowl(), x=100)\n    return s3d.assembly(\"spoon\", bowl_placed)\n\n\ndef bowl(r=100, h=15):\n    profile = s3d.poly([(0, 0), (r, h), (r, h-1)])\n    solid = s3d.revolve(\"bowl\", profile)\n    solid = s3d.at(solid, x=0, y=0, z=0)\n    s3d.material(solid, \"aluminium\", color=\"#b8bfc4\")\n    grip = s3d.at(handle(), x=0, y=0, z=0)\n    return s3d.group(\"bowl_group\", solid, grip)\n\n\ndef handle(w=10, h=100):\n    solid = s3d.loft(\"grip\", s3d.station(z=0, w=10, d=10), s3d.station(z=h, w=10, d=10))\n    solid = s3d.at(solid, x=0, y=0, z=0)\n    s3d.material(solid, \"aluminium\", color=\"#b8bfc4\")\n    return s3d.group(\"handle_group\", solid)"
+        },
+        {
+          "attempt": 2,
+          "strategy": "visual_critic_multipart_refinement",
+          "temperature": 0.35,
+          "seed": 101,
+          "gen_seconds": 25.509,
+          "n_tokens": 319,
+          "finish_reason": "eos",
+          "verify": {
+            "reward": 1.0,
+            "r_syntax": 0.2,
+            "r_build": 0.4,
+            "r_geometry": 0.4,
+            "syntax_ok": true,
+            "build_ok": true,
+            "error": null,
+            "entry_used": "spoon",
+            "s3d_ops_count": 8,
+            "s3d_unique_ops": [
+              "assembly",
+              "at",
+              "extrude",
+              "group",
+              "material",
+              "poly",
+              "rect",
+              "revolve"
+            ],
+            "glb_path": "/Volumes/A/AI Workshop II/results/showcase_assets/phase6_4b_v2/simready-kitchenware_spoon_k01_try2.glb",
+            "glb_bytes": 13968,
+            "mesh_count": 2,
+            "vertices": 410,
+            "faces": 396,
+            "extents": [
+              0.09,
+              0.01,
+              0.09
+            ],
+            "bbox_volume": 8.1e-05,
+            "aspect_sim": null,
+            "elapsed_seconds": 1.846
+          },
+          "render_path": "/Volumes/A/AI Workshop II/results/figures/phase6_4b_v2_renders/simready-kitchenware_spoon_k01_try2_4view.png",
+          "render_seconds": 1.489,
+          "critic": {
+            "visual_sim_256d": 0.6253,
+            "p_accurate_multipart": 0.7273,
+            "p_simplified_proxy": 0.2297,
+            "p_broken_mismatch": 0.043,
+            "verdict": "accurate_multipart",
+            "proxy_gaming_suspected": false,
+            "composite_score": 0.7654,
+            "critic_seconds": 12.055,
+            "repair_advice": "Visual critic passed: silhouette and structural parts align cleanly with target."
+          },
+          "composite_score": 0.7654,
+          "code_preview": "import sand3d as s3d\n\n\ndef spoon():\n    bowl_placed = s3d.at(bowl(), x=10.5, y=10.5, z=10.5)\n    return s3d.assembly(\"spoon\", bowl_placed)\n\n\ndef bowl(r=45, h=5, floor=1.5):\n    profile = s3d.poly([(0, floor), (r, floor), (r, h-1), (r-1, h-1)])\n    solid = s3d.revolve(\"bowl_wall\", profile)\n    solid = s3d.at(solid, x=0, y=0, z=0)\n    s3d.material(solid, \"aluminium\", color=\"#b8bfc4\")\n    grip = s3d.at(handle(), x=0, y=0, z=0)\n    return s3d.group(\"bowl_group\", solid, grip)\n\n\ndef handle(w=10, h=1.5):\n    solid = s3d.extrude(\"grip\", s3d.rect(w=w, d=h), h=w, both=True)\n    solid = s3d.at(solid, x=0",
+          "full_code": "import sand3d as s3d\n\n\ndef spoon():\n    bowl_placed = s3d.at(bowl(), x=10.5, y=10.5, z=10.5)\n    return s3d.assembly(\"spoon\", bowl_placed)\n\n\ndef bowl(r=45, h=5, floor=1.5):\n    profile = s3d.poly([(0, floor), (r, floor), (r, h-1), (r-1, h-1)])\n    solid = s3d.revolve(\"bowl_wall\", profile)\n    solid = s3d.at(solid, x=0, y=0, z=0)\n    s3d.material(solid, \"aluminium\", color=\"#b8bfc4\")\n    grip = s3d.at(handle(), x=0, y=0, z=0)\n    return s3d.group(\"bowl_group\", solid, grip)\n\n\ndef handle(w=10, h=1.5):\n    solid = s3d.extrude(\"grip\", s3d.rect(w=w, d=h), h=w, both=True)\n    solid = s3d.at(solid, x=0, y=0, z=0)\n    s3d.material(solid, \"aluminium\", color=\"#b8bfc4\")\n    return s3d.group(\"handle_group\", solid)"
+        },
+        {
+          "attempt": 3,
+          "strategy": "visual_rag_refinement",
+          "temperature": 0.55,
+          "seed": 202,
+          "gen_seconds": 50.242,
+          "n_tokens": 553,
+          "finish_reason": "eos",
+          "verify": {
+            "reward": 0.2,
+            "r_syntax": 0.2,
+            "r_build": 0.0,
+            "r_geometry": 0.0,
+            "syntax_ok": true,
+            "build_ok": false,
+            "error": "  File \"/Volumes/A/AI Workshop II/.venvs/sand3d-bpy/lib/python3.13/site-packages/sand3d/profile.py\", line 566, in _phantom |     raise ValueError(\"a spline end tangent must point along the curve, not back across it\") | ValueError: a spline end tangent must point along the curve, not back across it",
+            "entry_used": null,
+            "s3d_ops_count": 12,
+            "s3d_unique_ops": [
+              "assembly",
+              "at",
+              "box",
+              "cut",
+              "extrude",
+              "group",
+              "intersect",
+              "material",
+              "rect",
+              "scale",
+              "sphere",
+              "spline"
+            ],
+            "glb_path": null,
+            "glb_bytes": 0,
+            "mesh_count": 0,
+            "vertices": 0,
+            "faces": 0,
+            "extents": [],
+            "bbox_volume": 0.0,
+            "aspect_sim": null,
+            "elapsed_seconds": 1.976
+          },
+          "render_path": null,
+          "render_seconds": 0.0,
+          "critic": null,
+          "composite_score": 0.09,
+          "code_preview": "import sand3d as s3d\n\n\ndef spoon():\n    bowl_placed = s3d.at(bowl(), x=0.9342, y=85.4, z=-11.8)\n    handle_placed = s3d.at(handle(), x=0.9342, y=-3.6, z=-4.8)\n    return s3d.assembly(\"spoon\", bowl_placed, handle_placed)\n\n\ndef bowl(w=37.29, d=66, h=7.6, t=2.4):\n    outer = s3d.scale(s3d.sphere(\"bowl\", d=w), s=(1, d/w, 2*h/w))\n    trim = s3d.box(\"rim_plane\", w=w*2, d=d*2, h=h)\n    outer = s3d.intersect(outer, trim)\n    inner = s3d.scale(s3d.sphere(\"hollow\", d=w), s=(1.04, d/w*1.04, 2*h/w))\n    inner = s3d.at(inner, z=t)\n    outer = s3d.cut(outer, inner)\n    s3d.material(outer, \"steel\", color=\"#a",
+          "full_code": "import sand3d as s3d\n\n\ndef spoon():\n    bowl_placed = s3d.at(bowl(), x=0.9342, y=85.4, z=-11.8)\n    handle_placed = s3d.at(handle(), x=0.9342, y=-3.6, z=-4.8)\n    return s3d.assembly(\"spoon\", bowl_placed, handle_placed)\n\n\ndef bowl(w=37.29, d=66, h=7.6, t=2.4):\n    outer = s3d.scale(s3d.sphere(\"bowl\", d=w), s=(1, d/w, 2*h/w))\n    trim = s3d.box(\"rim_plane\", w=w*2, d=d*2, h=h)\n    outer = s3d.intersect(outer, trim)\n    inner = s3d.scale(s3d.sphere(\"hollow\", d=w), s=(1.04, d/w*1.04, 2*h/w))\n    inner = s3d.at(inner, z=t)\n    outer = s3d.cut(outer, inner)\n    s3d.material(outer, \"steel\", color=\"#a0a0a0\")\n    return s3d.group(\"bowl_group\", outer)\n\n\ndef handle(h=1.15, width=8):\n    plan = s3d.spline([(-100, width-1), (-50, width-0.85), (0, width-0.6), (50, h+0.5), (100, h+1)], tangents=((0, -0.15), (0, 0.25)))\n    top = s3d.extrude(\"top\", s3d.rect(w=h, d=width), h=width, both=True)\n    top = s3d.at(top, y=width/2-0.05)\n    plan = s3d.extrude(\"plan\", s3d.rect(w=width-1, d=h), h=h+1, both=True)\n    plan = s3d.at(plan, y=width/2-0.05)\n    solid = s3d.intersect(top, plan)\n    s3d.material(solid, \"steel\", color=\"#a0a0a0\")\n    return s3d.group(\"handle_group\", solid)"
+        }
+      ],
+      "best_attempt_idx": 2,
+      "pass1_build_ok": true,
+      "best_build_ok": true,
+      "pass1_reward": 1.0,
+      "best_reward": 1.0,
+      "pass1_composite": 0.7468,
+      "best_composite": 0.7654,
+      "pass1_proxy_flagged": false,
+      "best_proxy_flagged": false,
+      "improved_by_loop": true,
+      "early_exited": false,
+      "best_glb_path": "/Volumes/A/AI Workshop II/results/showcase_assets/phase6_4b_v2/simready-kitchenware_spoon_k01_best.glb",
+      "best_render_path": "/Volumes/A/AI Workshop II/results/figures/phase6_4b_v2_renders/simready-kitchenware_spoon_k01_best_4view.png",
+      "total_seconds": 134.85
+    },
+    {
+      "item_id": "simready-kitchenware_spatula_h01",
+      "family": "cookware",
+      "input_image": "/Volumes/A/AI Workshop II/data/sand3d_simready/renders/simready-kitchenware_spatula_h01.png",
+      "rag_top3": [
+        {
+          "id": "objaverse-a7daa7926b16453fb5be6231fea1ca33",
+          "family": "tableware",
+          "similarity": 0.8721
+        },
+        {
+          "id": "simready-instrument_spatula_a01",
+          "family": "medical or personal care",
+          "similarity": 0.8687
+        },
+        {
+          "id": "simready-kitchenware_knife_b01",
+          "family": "hand tool",
+          "similarity": 0.8685
+        }
+      ],
+      "attempts": [
+        {
+          "attempt": 1,
+          "strategy": "grpo_pass1_fast",
+          "temperature": 0.0,
+          "seed": 42,
+          "gen_seconds": 25.445,
+          "n_tokens": 292,
+          "finish_reason": "eos",
+          "verify": {
+            "reward": 0.2,
+            "r_syntax": 0.2,
+            "r_build": 0.0,
+            "r_geometry": 0.0,
+            "syntax_ok": true,
+            "build_ok": false,
+            "error": null,
+            "entry_used": "spatula",
+            "s3d_ops_count": 6,
+            "s3d_unique_ops": [
+              "assembly",
+              "at",
+              "extrude",
+              "group",
+              "material",
+              "rect"
+            ],
+            "glb_path": "/Volumes/A/AI Workshop II/results/showcase_assets/phase6_4b_v2/simready-kitchenware_spatula_h01_try1.glb",
+            "glb_bytes": 3024,
+            "mesh_count": 2,
+            "vertices": 48,
+            "faces": 24,
+            "extents": [
+              0.01,
+              0.01,
+              0.0015
+            ],
+            "bbox_volume": 0.0,
+            "aspect_sim": null,
+            "elapsed_seconds": 1.814
+          },
+          "render_path": null,
+          "render_seconds": 0.0,
+          "critic": null,
+          "composite_score": 0.09,
+          "code_preview": "import sand3d as s3d\n\n\ndef spatula():\n    blade_placed = s3d.at(blade(), x=10.5, y=10.5)\n    return s3d.assembly(\"spatula\", blade_placed)\n\n\ndef blade(w=10, h=1.5):\n    solid = s3d.extrude(\"blade\", s3d.rect(w=w, d=h), h=w, both=True)\n    solid = s3d.at(solid, x=0, y=0, z=0)\n    s3d.material(solid, \"aluminium\", color=\"#b8bfc4\")\n    grip = s3d.at(handle(), x=0, y=0, z=0)\n    return s3d.group(\"blade_group\", solid, grip)\n\n\ndef handle(w=10, d=1.5, h=1.5):\n    solid = s3d.extrude(\"grip\", s3d.rect(w=w, d=d), h=h)\n    solid = s3d.at(solid, x=0, y=0, z=0)\n    s3d.material(solid, \"plastic\", color=\"#20222",
+          "full_code": "import sand3d as s3d\n\n\ndef spatula():\n    blade_placed = s3d.at(blade(), x=10.5, y=10.5)\n    return s3d.assembly(\"spatula\", blade_placed)\n\n\ndef blade(w=10, h=1.5):\n    solid = s3d.extrude(\"blade\", s3d.rect(w=w, d=h), h=w, both=True)\n    solid = s3d.at(solid, x=0, y=0, z=0)\n    s3d.material(solid, \"aluminium\", color=\"#b8bfc4\")\n    grip = s3d.at(handle(), x=0, y=0, z=0)\n    return s3d.group(\"blade_group\", solid, grip)\n\n\ndef handle(w=10, d=1.5, h=1.5):\n    solid = s3d.extrude(\"grip\", s3d.rect(w=w, d=d), h=h)\n    solid = s3d.at(solid, x=0, y=0, z=0)\n    s3d.material(solid, \"plastic\", color=\"#202228\")\n    return s3d.group(\"handle_group\", solid)"
+        },
+        {
+          "attempt": 2,
+          "strategy": "error_guided_rag_repair",
+          "temperature": 0.35,
+          "seed": 101,
+          "gen_seconds": 32.449,
+          "n_tokens": 347,
+          "finish_reason": "eos",
+          "verify": {
+            "reward": 1.0,
+            "r_syntax": 0.2,
+            "r_build": 0.4,
+            "r_geometry": 0.4,
+            "syntax_ok": true,
+            "build_ok": true,
+            "error": null,
+            "entry_used": "spatula",
+            "s3d_ops_count": 6,
+            "s3d_unique_ops": [
+              "assembly",
+              "at",
+              "body",
+              "box",
+              "group",
+              "material"
+            ],
+            "glb_path": "/Volumes/A/AI Workshop II/results/showcase_assets/phase6_4b_v2/simready-kitchenware_spatula_h01_try2.glb",
+            "glb_bytes": 21184,
+            "mesh_count": 2,
+            "vertices": 600,
+            "faces": 776,
+            "extents": [
+              0.0183,
+              0.0041,
+              0.183
+            ],
+            "bbox_volume": 1.4e-05,
+            "aspect_sim": null,
+            "elapsed_seconds": 1.871
+          },
+          "render_path": "/Volumes/A/AI Workshop II/results/figures/phase6_4b_v2_renders/simready-kitchenware_spatula_h01_try2_4view.png",
+          "render_seconds": 1.425,
+          "critic": {
+            "visual_sim_256d": 0.8052,
+            "p_accurate_multipart": 0.7497,
+            "p_simplified_proxy": 0.1987,
+            "p_broken_mismatch": 0.0516,
+            "verdict": "accurate_multipart",
+            "proxy_gaming_suspected": false,
+            "composite_score": 0.8909,
+            "critic_seconds": 23.285,
+            "repair_advice": "Visual critic passed: silhouette and structural parts align cleanly with target."
+          },
+          "composite_score": 0.8909,
+          "code_preview": "import sand3d as s3d\n\n\ndef spatula():\n    handle = s3d.at(gold_handle(), y=70.84, z=-2.03)\n    blade = s3d.at(dark_blade(), y=-18.16, z=-0.6)\n    return s3d.assembly(\"spatula\", handle, blade)\n\n\ndef gold_handle(w=18.29, d=94, h=4.06, end_w=14, shoulder=8):\n    plan = [(-d/2, end_w), (-d/2+shoulder, w), (d/2-shoulder, w), (d/2, end_w)]\n    top = [(-d/2, h), (d/2, h-0.4)]\n    bottom = [(y, h-z) for y, z in top]\n    solid = s3d.body(\"gold\", plan=plan, top=top, bottom=bottom, n=5.6)\n    s3d.material(solid, \"plastic\", color=\"#efd58b\")\n    return s3d.group(\"gold_handle\", solid)\n\n\ndef dark_blade(w=18.",
+          "full_code": "import sand3d as s3d\n\n\ndef spatula():\n    handle = s3d.at(gold_handle(), y=70.84, z=-2.03)\n    blade = s3d.at(dark_blade(), y=-18.16, z=-0.6)\n    return s3d.assembly(\"spatula\", handle, blade)\n\n\ndef gold_handle(w=18.29, d=94, h=4.06, end_w=14, shoulder=8):\n    plan = [(-d/2, end_w), (-d/2+shoulder, w), (d/2-shoulder, w), (d/2, end_w)]\n    top = [(-d/2, h), (d/2, h-0.4)]\n    bottom = [(y, h-z) for y, z in top]\n    solid = s3d.body(\"gold\", plan=plan, top=top, bottom=bottom, n=5.6)\n    s3d.material(solid, \"plastic\", color=\"#efd58b\")\n    return s3d.group(\"gold_handle\", solid)\n\n\ndef dark_blade(w=18.29, d=94, h=1.03):\n    solid = s3d.box(\"dark\", w=w, d=d, h=h)\n    s3d.material(solid, \"plastic\", color=\"#262b2b\")\n    return s3d.group(\"dark_blade\", solid)"
+        }
+      ],
+      "best_attempt_idx": 2,
+      "pass1_build_ok": false,
+      "best_build_ok": true,
+      "pass1_reward": 0.2,
+      "best_reward": 1.0,
+      "pass1_composite": 0.09,
+      "best_composite": 0.8909,
+      "pass1_proxy_flagged": false,
+      "best_proxy_flagged": false,
+      "improved_by_loop": true,
+      "early_exited": true,
+      "best_glb_path": "/Volumes/A/AI Workshop II/results/showcase_assets/phase6_4b_v2/simready-kitchenware_spatula_h01_best.glb",
+      "best_render_path": "/Volumes/A/AI Workshop II/results/figures/phase6_4b_v2_renders/simready-kitchenware_spatula_h01_best_4view.png",
+      "total_seconds": 90.43
+    }
+  ]
+}

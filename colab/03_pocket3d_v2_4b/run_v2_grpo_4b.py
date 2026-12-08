@@ -1482,9 +1482,9 @@ def run_stage_b_visual_grpo(
         skipped_zero_var = int(st.get("skipped_zero_var", 0))
         proxy_flags_total = int(st.get("proxy_flags_total", 0))
         start_step = int(st.get("last_step", 0)) + 1
-        if start_step <= num_steps:
+        if start_step > 1:
             init_policy_dir = latest_adp_dir / "policy"
-            print(f"  [RESUME] Resuming Stage B GRPO from step {start_step}/{num_steps} (best_ma={best_ma:.3f})!", flush=True)
+            print(f"  [RESUME] Loaded Stage B GRPO policy from step {start_step - 1}/{num_steps} (best_ma={best_ma:.3f})!", flush=True)
 
     # Dual adapters on single shared 4B BF16 backbone: `policy` (trainable) + `ref` (frozen KL anchor)
     peft_model = PeftModel.from_pretrained(rt.model, str(init_policy_dir), adapter_name="policy", is_trainable=True)

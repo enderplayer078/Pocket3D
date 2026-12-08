@@ -7,6 +7,8 @@ course_repo/
 Team_Starter_Kit/
 web/assets/live/
 web/assets/rag_thumbs/
+results/phase6_artifacts/
+data/rag_index/rag_5000/
 
 # Python
 __pycache__/

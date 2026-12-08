@@ -1,0 +1,2036 @@
+[
+  {
+    "step": 1,
+    "prompt_id": "articraft-rec_screwin_light_bulb_with_socket_1133767168964c759d80f38c82f0a414",
+    "gt_meshes": 4,
+    "mean_reward": 0.7219,
+    "ma10_reward": 0.7219,
+    "max_reward": 0.9764,
+    "glb_pass_rate": 0.75,
+    "multipart_rate": 0.75,
+    "mean_visual_sim": 0.8005,
+    "kl_div": 0.00083,
+    "proxy_flags": 0,
+    "render_engines": [
+      "CYCLES"
+    ],
+    "updated": true
+  },
+  {
+    "step": 2,
+    "prompt_id": "objaverse-3d06c24185114769bce9b329858ccd54",
+    "gt_meshes": 1,
+    "mean_reward": 0.4469,
+    "ma10_reward": 0.5844,
+    "max_reward": 0.8782,
+    "glb_pass_rate": 0.5,
+    "multipart_rate": 0.0,
+    "mean_visual_sim": 0.7169,
+    "kl_div": 0.00274,
+    "proxy_flags": 0,
+    "render_engines": [
+      "CYCLES"
+    ],
+    "updated": true
+  },
+  {
+    "step": 3,
+    "prompt_id": "objaverse-60c4d916d8974aeab4623c936694fad5",
+    "gt_meshes": 1,
+    "mean_reward": 0.9535,
+    "ma10_reward": 0.7074,
+    "max_reward": 0.9923,
+    "glb_pass_rate": 1.0,
+    "multipart_rate": 0.25,
+    "mean_visual_sim": 0.8711,
+    "kl_div": 0.00179,
+    "proxy_flags": 0,
+    "render_engines": [
+      "CYCLES"
+    ],
+    "updated": true
+  },
+  {
+    "step": 4,
+    "prompt_id": "simready-disinfectant_b01",
+    "gt_meshes": 3,
+    "mean_reward": 0.9899,
+    "ma10_reward": 0.778,
+    "max_reward": 0.9988,
+    "glb_pass_rate": 1.0,
+    "multipart_rate": 1.0,
+    "mean_visual_sim": 0.8936,
+    "kl_div": 0.01025,
+    "proxy_flags": 0,
+    "render_engines": [
+      "CYCLES"
+    ],
+    "updated": true
+  },
+  {
+    "step": 5,
+    "prompt_id": "simready-kitchenware_knife_x01",
+    "gt_meshes": 2,
+    "mean_reward": 0.7597,
+    "ma10_reward": 0.7744,
+    "max_reward": 0.7903,
+    "glb_pass_rate": 1.0,
+    "multipart_rate": 1.0,
+    "mean_visual_sim": 0.6639,
+    "kl_div": 0.00581,
+    "proxy_flags": 0,
+    "render_engines": [
+      "CYCLES"
+    ],
+    "updated": true
+  },
+  {
+    "step": 6,
+    "prompt_id": "simready-food_beverage_bottledWater_n01",
+    "gt_meshes": 3,
+    "mean_reward": 0.9424,
+    "ma10_reward": 0.8024,
+    "max_reward": 0.9991,
+    "glb_pass_rate": 1.0,
+    "multipart_rate": 1.0,
+    "mean_visual_sim": 0.8269,
+    "kl_div": 0.00649,
+    "proxy_flags": 0,
+    "render_engines": [
+      "CYCLES"
+    ],
+    "updated": true
+  },
+  {
+    "step": 7,
+    "prompt_id": "objaverse-6f80c1e3d78f48ffb4e1420575de841f",
+    "gt_meshes": 3,
+    "mean_reward": 0.6233,
+    "ma10_reward": 0.7768,
+    "max_reward": 0.8087,
+    "glb_pass_rate": 0.75,
+    "multipart_rate": 0.75,
+    "mean_visual_sim": 0.6763,
+    "kl_div": 0.01392,
+    "proxy_flags": 0,
+    "render_engines": [
+      "CYCLES"
+    ],
+    "updated": true
+  },
+  {
+    "step": 8,
+    "prompt_id": "objaverse-53ca0316e8794e5a83f3a20532a3e13a",
+    "gt_meshes": 3,
+    "mean_reward": 0.5164,
+    "ma10_reward": 0.7442,
+    "max_reward": 0.7739,
+    "glb_pass_rate": 0.75,
+    "multipart_rate": 0.5,
+    "mean_visual_sim": 0.6231,
+    "kl_div": 0.01036,
+    "proxy_flags": 1,
+    "render_engines": [
+      "CYCLES"
+    ],
+    "updated": true
+  },
+  {
+    "step": 9,
+    "prompt_id": "objaverse-5a82c01f6d284e3089b8c0069cb8773f",
+    "gt_meshes": 2,
+    "mean_reward": 0.72,
+    "ma10_reward": 0.7415,
+    "max_reward": 0.8566,
+    "glb_pass_rate": 1.0,
+    "multipart_rate": 0.25,
+    "mean_visual_sim": 0.6978,
+    "kl_div": 0.02212,
+    "proxy_flags": 2,
+    "render_engines": [
+      "CYCLES"
+    ],
+    "updated": true
+  },
+  {
+    "step": 10,
+    "prompt_id": "articraft-rec_single_pitch_axis_module_9641c1ce795b45528d5e6e4be69d5a20",
+    "gt_meshes": 4,
+    "mean_reward": 0.9013,
+    "ma10_reward": 0.7575,
+    "max_reward": 0.9885,
+    "glb_pass_rate": 1.0,
+    "multipart_rate": 0.75,
+    "mean_visual_sim": 0.8148,
+    "kl_div": 0.01263,
+    "proxy_flags": 0,
+    "render_engines": [
+      "CYCLES"
+    ],
+    "updated": true
+  },
+  {
+    "step": 11,
+    "prompt_id": "simready-container_jar_glass_red_a01",
+    "gt_meshes": 2,
+    "mean_reward": 0.7185,
+    "ma10_reward": 0.7572,
+    "max_reward": 0.9995,
+    "glb_pass_rate": 0.75,
+    "multipart_rate": 0.75,
+    "mean_visual_sim": 0.8463,
+    "kl_div": 0.01798,
+    "proxy_flags": 0,
+    "render_engines": [
+      "CYCLES"
+    ],
+    "updated": true
+  },
+  {
+    "step": 12,
+    "prompt_id": "articraft-rec_single_revolute_hinge_57cc1fb05393440db86096e6e32ac3af",
+    "gt_meshes": 3,
+    "mean_reward": 0.14,
+    "ma10_reward": 0.7265,
+    "max_reward": 0.14,
+    "glb_pass_rate": 0.0,
+    "multipart_rate": 0.0,
+    "mean_visual_sim": 0.0,
+    "kl_div": 0.0,
+    "proxy_flags": 0,
+    "render_engines": [],
+    "updated": false
+  },
+  {
+    "step": 13,
+    "prompt_id": "simready-medicine_c01",
+    "gt_meshes": 2,
+    "mean_reward": 0.9061,
+    "ma10_reward": 0.7218,
+    "max_reward": 0.9695,
+    "glb_pass_rate": 1.0,
+    "multipart_rate": 1.0,
+    "mean_visual_sim": 0.7912,
+    "kl_div": 0.01515,
+    "proxy_flags": 0,
+    "render_engines": [
+      "CYCLES"
+    ],
+    "updated": true
+  },
+  {
+    "step": 14,
+    "prompt_id": "objaverse-277868a954594720a7babca6f738a9e1",
+    "gt_meshes": 4,
+    "mean_reward": 0.8491,
+    "ma10_reward": 0.7077,
+    "max_reward": 0.9999,
+    "glb_pass_rate": 1.0,
+    "multipart_rate": 0.5,
+    "mean_visual_sim": 0.7823,
+    "kl_div": 0.04037,
+    "proxy_flags": 0,
+    "render_engines": [
+      "CYCLES"
+    ],
+    "updated": true
+  },
+  {
+    "step": 15,
+    "prompt_id": "simready-consumable_additive_dpf_cleaner_a01",
+    "gt_meshes": 2,
+    "mean_reward": 0.9905,
+    "ma10_reward": 0.7308,
+    "max_reward": 1.0,
+    "glb_pass_rate": 1.0,
+    "multipart_rate": 1.0,
+    "mean_visual_sim": 0.8996,
+    "kl_div": 0.02779,
+    "proxy_flags": 0,
+    "render_engines": [
+      "CYCLES"
+    ],
+    "updated": true
+  },
+  {
+    "step": 16,
+    "prompt_id": "articraft-rec_swivel_bar_stool_f4fe2d5bfd374b929d470fab67fcc788",
+    "gt_meshes": 3,
+    "mean_reward": 0.9279,
+    "ma10_reward": 0.7293,
+    "max_reward": 0.999,
+    "glb_pass_rate": 1.0,
+    "multipart_rate": 1.0,
+    "mean_visual_sim": 0.8275,
+    "kl_div": 0.02561,
+    "proxy_flags": 0,
+    "render_engines": [
+      "CYCLES"
+    ],
+    "updated": true
+  },
+  {
+    "step": 17,
+    "prompt_id": "objaverse-3edba40101b14ed79c3777c976f6cc04",
+    "gt_meshes": 3,
+    "mean_reward": 0.3891,
+    "ma10_reward": 0.7059,
+    "max_reward": 0.737,
+    "glb_pass_rate": 0.5,
+    "multipart_rate": 0.0,
+    "mean_visual_sim": 0.6913,
+    "kl_div": 0.03234,
+    "proxy_flags": 2,
+    "render_engines": [
+      "CYCLES"
+    ],
+    "updated": true
+  },
+  {
+    "step": 18,
+    "prompt_id": "objaverse-016957e17edb48edae14c59b005c2ad3",
+    "gt_meshes": 2,
+    "mean_reward": 0.7439,
+    "ma10_reward": 0.7287,
+    "max_reward": 0.9647,
+    "glb_pass_rate": 0.75,
+    "multipart_rate": 0.75,
+    "mean_visual_sim": 0.852,
+    "kl_div": 0.02719,
+    "proxy_flags": 0,
+    "render_engines": [
+      "CYCLES"
+    ],
+    "updated": true
+  },
+  {
+    "step": 19,
+    "prompt_id": "simready-kitchenware_knife_s01",
+    "gt_meshes": 3,
+    "mean_reward": 0.8455,
+    "ma10_reward": 0.7412,
+    "max_reward": 0.9038,
+    "glb_pass_rate": 1.0,
+    "multipart_rate": 1.0,
+    "mean_visual_sim": 0.7365,
+    "kl_div": 0.03556,
+    "proxy_flags": 0,
+    "render_engines": [
+      "CYCLES"
+    ],
+    "updated": true
+  },
+  {
+    "step": 20,
+    "prompt_id": "simready-instrument_dilator_a01",
+    "gt_meshes": 3,
+    "mean_reward": 0.73,
+    "ma10_reward": 0.7241,
+    "max_reward": 0.9747,
+    "glb_pass_rate": 0.75,
+    "multipart_rate": 0.75,
+    "mean_visual_sim": 0.8118,
+    "kl_div": 0.03447,
+    "proxy_flags": 0,
+    "render_engines": [
+      "CYCLES"
+    ],
+    "updated": true
+  },
+  {
+    "step": 21,
+    "prompt_id": "simready-food_produce_pear_e01",
+    "gt_meshes": 2,
+    "mean_reward": 0.5957,
+    "ma10_reward": 0.7118,
+    "max_reward": 0.8188,
+    "glb_pass_rate": 0.75,
+    "multipart_rate": 0.0,
+    "mean_visual_sim": 0.7737,
+    "kl_div": 0.03659,
+    "proxy_flags": 3,
+    "render_engines": [
+      "CYCLES"
+    ],
+    "updated": true
+  },
+  {
+    "step": 22,
+    "prompt_id": "simready-paint_supplies_brush_a12",
+    "gt_meshes": 2,
+    "mean_reward": 0.8907,
+    "ma10_reward": 0.7869,
+    "max_reward": 0.9176,
+    "glb_pass_rate": 1.0,
+    "multipart_rate": 1.0,
+    "mean_visual_sim": 0.7817,
+    "kl_div": 0.03124,
+    "proxy_flags": 0,
+    "render_engines": [
+      "CYCLES"
+    ],
+    "updated": true
+  },
+  {
+    "step": 23,
+    "prompt_id": "simready-blinds_window_4m_open_a02",
+    "gt_meshes": 2,
+    "mean_reward": 0.318,
+    "ma10_reward": 0.7281,
+    "max_reward": 0.8522,
+    "glb_pass_rate": 0.25,
+    "multipart_rate": 0.25,
+    "mean_visual_sim": 0.7598,
+    "kl_div": 0.00952,
+    "proxy_flags": 0,
+    "render_engines": [
+      "CYCLES"
+    ],
+    "updated": true
+  },
+  {
+    "step": 24,
+    "prompt_id": "simready-fixture_trashBin_wallMounted_a01",
+    "gt_meshes": 1,
+    "mean_reward": 0.988,
+    "ma10_reward": 0.7419,
+    "max_reward": 0.9999,
+    "glb_pass_rate": 1.0,
+    "multipart_rate": 0.25,
+    "mean_visual_sim": 0.8898,
+    "kl_div": 0.03793,
+    "proxy_flags": 0,
+    "render_engines": [
+      "CYCLES"
+    ],
+    "updated": true
+  },
+  {
+    "step": 25,
+    "prompt_id": "simready-food_produce_apple_f01",
+    "gt_meshes": 1,
+    "mean_reward": 0.14,
+    "ma10_reward": 0.6569,
+    "max_reward": 0.14,
+    "glb_pass_rate": 0.0,
+    "multipart_rate": 0.0,
+    "mean_visual_sim": 0.0,
+    "kl_div": 0.0,
+    "proxy_flags": 0,
+    "render_engines": [],
+    "updated": false
+  },
+  {
+    "step": 26,
+    "prompt_id": "articraft-rec_vane_array_with_independent_pivots_bb30b34906cb436c87d61e21b183fbbf",
+    "gt_meshes": 5,
+    "mean_reward": 0.3332,
+    "ma10_reward": 0.5974,
+    "max_reward": 0.9128,
+    "glb_pass_rate": 0.25,
+    "multipart_rate": 0.25,
+    "mean_visual_sim": 0.7988,
+    "kl_div": 0.03765,
+    "proxy_flags": 0,
+    "render_engines": [
+      "CYCLES"
+    ],
+    "updated": true
+  },
+  {
+    "step": 27,
+    "prompt_id": "objaverse-060af65df71e4ed589989a7d8a093978",
+    "gt_meshes": 4,
+    "mean_reward": 0.7816,
+    "ma10_reward": 0.6367,
+    "max_reward": 0.8338,
+    "glb_pass_rate": 1.0,
+    "multipart_rate": 1.0,
+    "mean_visual_sim": 0.6734,
+    "kl_div": 0.03989,
+    "proxy_flags": 0,
+    "render_engines": [
+      "CYCLES"
+    ],
+    "updated": true
+  },
+  {
+    "step": 28,
+    "prompt_id": "simready-food_processed_jam_b02",
+    "gt_meshes": 2,
+    "mean_reward": 0.8353,
+    "ma10_reward": 0.6458,
+    "max_reward": 0.9332,
+    "glb_pass_rate": 1.0,
+    "multipart_rate": 1.0,
+    "mean_visual_sim": 0.7268,
+    "kl_div": 0.07541,
+    "proxy_flags": 0,
+    "render_engines": [
+      "CYCLES"
+    ],
+    "updated": true
+  },
+  {
+    "step": 29,
+    "prompt_id": "articraft-rec_single_prismatic_slider_9cc7bd2d7d9c4811a9c88c0d6cc6295f",
+    "gt_meshes": 5,
+    "mean_reward": 0.5026,
+    "ma10_reward": 0.6115,
+    "max_reward": 0.9652,
+    "glb_pass_rate": 0.5,
+    "multipart_rate": 0.5,
+    "mean_visual_sim": 0.8372,
+    "kl_div": 0.03486,
+    "proxy_flags": 0,
+    "render_engines": [
+      "CYCLES"
+    ],
+    "updated": true
+  },
+  {
+    "step": 30,
+    "prompt_id": "articraft-rec_air_conditioning_machine_e515286f629c468dabdd1fdd9e4fead5",
+    "gt_meshes": 3,
+    "mean_reward": 0.7743,
+    "ma10_reward": 0.6159,
+    "max_reward": 1.0,
+    "glb_pass_rate": 0.75,
+    "multipart_rate": 0.75,
+    "mean_visual_sim": 0.9361,
+    "kl_div": 0.03677,
+    "proxy_flags": 0,
+    "render_engines": [
+      "CYCLES"
+    ],
+    "updated": true
+  },
+  {
+    "step": 31,
+    "prompt_id": "simready-disinfectant_c01",
+    "gt_meshes": 2,
+    "mean_reward": 0.9049,
+    "ma10_reward": 0.6469,
+    "max_reward": 1.0,
+    "glb_pass_rate": 1.0,
+    "multipart_rate": 1.0,
+    "mean_visual_sim": 0.8173,
+    "kl_div": 0.05793,
+    "proxy_flags": 0,
+    "render_engines": [
+      "CYCLES"
+    ],
+    "updated": true
+  },
+  {
+    "step": 32,
+    "prompt_id": "articraft-rec_screwcap_bottle_d600e96f619a4959b657f7f1d41e474b",
+    "gt_meshes": 2,
+    "mean_reward": 0.3409,
+    "ma10_reward": 0.5919,
+    "max_reward": 0.9438,
+    "glb_pass_rate": 0.25,
+    "multipart_rate": 0.25,
+    "mean_visual_sim": 0.8308,
+    "kl_div": 0.05726,
+    "proxy_flags": 0,
+    "render_engines": [
+      "CYCLES"
+    ],
+    "updated": true
+  },
+  {
+    "step": 33,
+    "prompt_id": "simready-food_condiment_ketchup_a01",
+    "gt_meshes": 2,
+    "mean_reward": 0.8496,
+    "ma10_reward": 0.645,
+    "max_reward": 0.9595,
+    "glb_pass_rate": 1.0,
+    "multipart_rate": 0.75,
+    "mean_visual_sim": 0.7735,
+    "kl_div": 0.05804,
+    "proxy_flags": 1,
+    "render_engines": [
+      "CYCLES"
+    ],
+    "updated": true
+  },
+  {
+    "step": 34,
+    "prompt_id": "simready-food_produce_sweetPotato_f01",
+    "gt_meshes": 1,
+    "mean_reward": 0.655,
+    "ma10_reward": 0.6117,
+    "max_reward": 0.9327,
+    "glb_pass_rate": 0.75,
+    "multipart_rate": 0.0,
+    "mean_visual_sim": 0.7249,
+    "kl_div": 0.04525,
+    "proxy_flags": 0,
+    "render_engines": [
+      "CYCLES"
+    ],
+    "updated": true
+  },
+  {
+    "step": 35,
+    "prompt_id": "simready-instrument_stripper_a01",
+    "gt_meshes": 2,
+    "mean_reward": 0.7374,
+    "ma10_reward": 0.6715,
+    "max_reward": 0.8368,
+    "glb_pass_rate": 1.0,
+    "multipart_rate": 1.0,
+    "mean_visual_sim": 0.6457,
+    "kl_div": 0.02879,
+    "proxy_flags": 0,
+    "render_engines": [
+      "CYCLES"
+    ],
+    "updated": true
+  },
+  {
+    "step": 36,
+    "prompt_id": "articraft-rec_single_prismatic_slider_0001",
+    "gt_meshes": 4,
+    "mean_reward": 0.5322,
+    "ma10_reward": 0.6914,
+    "max_reward": 0.9999,
+    "glb_pass_rate": 0.5,
+    "multipart_rate": 0.5,
+    "mean_visual_sim": 0.9294,
+    "kl_div": 0.03417,
+    "proxy_flags": 0,
+    "render_engines": [
+      "CYCLES"
+    ],
+    "updated": true
+  },
+  {
+    "step": 37,
+    "prompt_id": "simready-consumable_lubricant_grease_red_tacky_a01",
+    "gt_meshes": 3,
+    "mean_reward": 0.6909,
+    "ma10_reward": 0.6823,
+    "max_reward": 0.9938,
+    "glb_pass_rate": 0.75,
+    "multipart_rate": 0.75,
+    "mean_visual_sim": 0.7623,
+    "kl_div": 0.07648,
+    "proxy_flags": 0,
+    "render_engines": [
+      "CYCLES"
+    ],
+    "updated": true
+  },
+  {
+    "step": 38,
+    "prompt_id": "articraft-rec_vane_array_with_independent_pivots_c36bcd9bbdb644a9abed70d8e4028c87",
+    "gt_meshes": 14,
+    "mean_reward": 0.7286,
+    "ma10_reward": 0.6716,
+    "max_reward": 0.9818,
+    "glb_pass_rate": 0.75,
+    "multipart_rate": 0.75,
+    "mean_visual_sim": 0.8101,
+    "kl_div": 0.03647,
+    "proxy_flags": 0,
+    "render_engines": [
+      "CYCLES"
+    ],
+    "updated": true
+  },
+  {
+    "step": 39,
+    "prompt_id": "articraft-rec_single_yaw_axis_module_4b133c32a3554d6993a2fc0d8b70b233",
+    "gt_meshes": 2,
+    "mean_reward": 0.7358,
+    "ma10_reward": 0.695,
+    "max_reward": 0.9973,
+    "glb_pass_rate": 0.75,
+    "multipart_rate": 0.75,
+    "mean_visual_sim": 0.8782,
+    "kl_div": 0.0448,
+    "proxy_flags": 0,
+    "render_engines": [
+      "CYCLES"
+    ],
+    "updated": true
+  },
+  {
+    "step": 40,
+    "prompt_id": "objaverse-f1b71bc8830d4774a224a3cb472313d0",
+    "gt_meshes": 3,
+    "mean_reward": 0.305,
+    "ma10_reward": 0.648,
+    "max_reward": 1.0,
+    "glb_pass_rate": 0.25,
+    "multipart_rate": 0.25,
+    "mean_visual_sim": 0.9393,
+    "kl_div": 0.0672,
+    "proxy_flags": 0,
+    "render_engines": [
+      "CYCLES"
+    ],
+    "updated": true
+  },
+  {
+    "step": 41,
+    "prompt_id": "articraft-rec_retractable_utility_knife_2ac43441a04647d7b2adce59bd6662f2",
+    "gt_meshes": 2,
+    "mean_reward": 0.4669,
+    "ma10_reward": 0.6042,
+    "max_reward": 0.8967,
+    "glb_pass_rate": 0.5,
+    "multipart_rate": 0.5,
+    "mean_visual_sim": 0.7632,
+    "kl_div": 0.05967,
+    "proxy_flags": 0,
+    "render_engines": [
+      "CYCLES"
+    ],
+    "updated": true
+  },
+  {
+    "step": 42,
+    "prompt_id": "objaverse-dc8c32fa179a4f618f66dd45b9013fed",
+    "gt_meshes": 3,
+    "mean_reward": 0.2342,
+    "ma10_reward": 0.5936,
+    "max_reward": 0.8569,
+    "glb_pass_rate": 0.25,
+    "multipart_rate": 0.25,
+    "mean_visual_sim": 0.7444,
+    "kl_div": 0.05435,
+    "proxy_flags": 0,
+    "render_engines": [
+      "CYCLES"
+    ],
+    "updated": true
+  },
+  {
+    "step": 43,
+    "prompt_id": "objaverse-5b0dc6df49374923801a4ba395113528",
+    "gt_meshes": 3,
+    "mean_reward": 0.6223,
+    "ma10_reward": 0.5708,
+    "max_reward": 0.8645,
+    "glb_pass_rate": 0.75,
+    "multipart_rate": 0.5,
+    "mean_visual_sim": 0.743,
+    "kl_div": 0.04266,
+    "proxy_flags": 0,
+    "render_engines": [
+      "CYCLES"
+    ],
+    "updated": true
+  },
+  {
+    "step": 44,
+    "prompt_id": "simready-stationery_marker_alcohol_prussianBlue_a01",
+    "gt_meshes": 2,
+    "mean_reward": 0.8583,
+    "ma10_reward": 0.5912,
+    "max_reward": 0.9745,
+    "glb_pass_rate": 1.0,
+    "multipart_rate": 1.0,
+    "mean_visual_sim": 0.7478,
+    "kl_div": 0.04073,
+    "proxy_flags": 0,
+    "render_engines": [
+      "CYCLES"
+    ],
+    "updated": true
+  },
+  {
+    "step": 45,
+    "prompt_id": "simready-food_prepared_cake_i01",
+    "gt_meshes": 18,
+    "mean_reward": 0.5815,
+    "ma10_reward": 0.5756,
+    "max_reward": 0.8322,
+    "glb_pass_rate": 0.75,
+    "multipart_rate": 0.5,
+    "mean_visual_sim": 0.6678,
+    "kl_div": 0.0752,
+    "proxy_flags": 1,
+    "render_engines": [
+      "CYCLES"
+    ],
+    "updated": true
+  },
+  {
+    "step": 46,
+    "prompt_id": "objaverse-3b63634ae4724ea9a54c66deae4cd67f",
+    "gt_meshes": 2,
+    "mean_reward": 0.7283,
+    "ma10_reward": 0.5952,
+    "max_reward": 0.7603,
+    "glb_pass_rate": 1.0,
+    "multipart_rate": 0.0,
+    "mean_visual_sim": 0.7466,
+    "kl_div": 0.05895,
+    "proxy_flags": 3,
+    "render_engines": [
+      "CYCLES"
+    ],
+    "updated": true
+  },
+  {
+    "step": 47,
+    "prompt_id": "articraft-rec_single_yaw_axis_module_4834aa6a8480417799d647b94a49554b",
+    "gt_meshes": 2,
+    "mean_reward": 0.7835,
+    "ma10_reward": 0.6044,
+    "max_reward": 0.999,
+    "glb_pass_rate": 0.75,
+    "multipart_rate": 0.75,
+    "mean_visual_sim": 0.9076,
+    "kl_div": 0.04246,
+    "proxy_flags": 0,
+    "render_engines": [
+      "CYCLES"
+    ],
+    "updated": true
+  },
+  {
+    "step": 48,
+    "prompt_id": "articraft-rec_ceiling_light_fixture_20be8b7ef86e44749c9d7f623109ffcf",
+    "gt_meshes": 2,
+    "mean_reward": 0.3067,
+    "ma10_reward": 0.5623,
+    "max_reward": 0.8068,
+    "glb_pass_rate": 0.25,
+    "multipart_rate": 0.0,
+    "mean_visual_sim": 0.7908,
+    "kl_div": 0.04703,
+    "proxy_flags": 0,
+    "render_engines": [
+      "CYCLES"
+    ],
+    "updated": true
+  },
+  {
+    "step": 49,
+    "prompt_id": "objaverse-eccbf93e97b445ef903affe4d99d3f78",
+    "gt_meshes": 4,
+    "mean_reward": 0.4456,
+    "ma10_reward": 0.5332,
+    "max_reward": 0.8041,
+    "glb_pass_rate": 0.5,
+    "multipart_rate": 0.0,
+    "mean_visual_sim": 0.7422,
+    "kl_div": 0.07271,
+    "proxy_flags": 0,
+    "render_engines": [
+      "CYCLES"
+    ],
+    "updated": true
+  },
+  {
+    "step": 50,
+    "prompt_id": "simready-consumable_resin_metalRepair_a01",
+    "gt_meshes": 2,
+    "mean_reward": 0.9763,
+    "ma10_reward": 0.6004,
+    "max_reward": 0.9999,
+    "glb_pass_rate": 1.0,
+    "multipart_rate": 1.0,
+    "mean_visual_sim": 0.892,
+    "kl_div": 0.10407,
+    "proxy_flags": 0,
+    "render_engines": [
+      "CYCLES"
+    ],
+    "updated": true
+  },
+  {
+    "step": 51,
+    "prompt_id": "simready-food_produce_banana_d01",
+    "gt_meshes": 2,
+    "mean_reward": 0.5034,
+    "ma10_reward": 0.604,
+    "max_reward": 0.7633,
+    "glb_pass_rate": 0.75,
+    "multipart_rate": 0.25,
+    "mean_visual_sim": 0.6524,
+    "kl_div": 0.0497,
+    "proxy_flags": 2,
+    "render_engines": [
+      "CYCLES"
+    ],
+    "updated": true
+  },
+  {
+    "step": 52,
+    "prompt_id": "objaverse-310ffc6fef734483a0fce38ed2606a90",
+    "gt_meshes": 1,
+    "mean_reward": 0.5524,
+    "ma10_reward": 0.6358,
+    "max_reward": 0.9901,
+    "glb_pass_rate": 0.5,
+    "multipart_rate": 0.0,
+    "mean_visual_sim": 0.8819,
+    "kl_div": 0.06277,
+    "proxy_flags": 0,
+    "render_engines": [
+      "CYCLES"
+    ],
+    "updated": true
+  },
+  {
+    "step": 53,
+    "prompt_id": "articraft-rec_threejoint_prismatic_chain_b437584cf6ad40b88a8f80acbd679827",
+    "gt_meshes": 3,
+    "mean_reward": 0.5593,
+    "ma10_reward": 0.6295,
+    "max_reward": 0.9801,
+    "glb_pass_rate": 0.5,
+    "multipart_rate": 0.5,
+    "mean_visual_sim": 0.8803,
+    "kl_div": 0.04124,
+    "proxy_flags": 0,
+    "render_engines": [
+      "CYCLES"
+    ],
+    "updated": true
+  },
+  {
+    "step": 54,
+    "prompt_id": "objaverse-555015c91e54400bbbbc53a5cbe97a5e",
+    "gt_meshes": 2,
+    "mean_reward": 0.4323,
+    "ma10_reward": 0.5869,
+    "max_reward": 0.8047,
+    "glb_pass_rate": 0.5,
+    "multipart_rate": 0.25,
+    "mean_visual_sim": 0.7194,
+    "kl_div": 0.07543,
+    "proxy_flags": 0,
+    "render_engines": [
+      "CYCLES"
+    ],
+    "updated": true
+  },
+  {
+    "step": 55,
+    "prompt_id": "simready-food_beverage_bottledDrink_e01",
+    "gt_meshes": 2,
+    "mean_reward": 0.4571,
+    "ma10_reward": 0.5745,
+    "max_reward": 0.8206,
+    "glb_pass_rate": 0.5,
+    "multipart_rate": 0.5,
+    "mean_visual_sim": 0.676,
+    "kl_div": 0.09996,
+    "proxy_flags": 0,
+    "render_engines": [
+      "CYCLES"
+    ],
+    "updated": true
+  },
+  {
+    "step": 56,
+    "prompt_id": "simready-food_produce_banana_l01",
+    "gt_meshes": 2,
+    "mean_reward": 0.6045,
+    "ma10_reward": 0.5621,
+    "max_reward": 0.8606,
+    "glb_pass_rate": 0.75,
+    "multipart_rate": 0.5,
+    "mean_visual_sim": 0.7021,
+    "kl_div": 0.05498,
+    "proxy_flags": 1,
+    "render_engines": [
+      "CYCLES"
+    ],
+    "updated": true
+  },
+  {
+    "step": 57,
+    "prompt_id": "articraft-rec_lazy_susan_d9758f17eb4044798bf1157addd21e77",
+    "gt_meshes": 4,
+    "mean_reward": 0.5363,
+    "ma10_reward": 0.5374,
+    "max_reward": 0.9587,
+    "glb_pass_rate": 0.5,
+    "multipart_rate": 0.5,
+    "mean_visual_sim": 0.8187,
+    "kl_div": 0.07632,
+    "proxy_flags": 0,
+    "render_engines": [
+      "CYCLES"
+    ],
+    "updated": true
+  },
+  {
+    "step": 58,
+    "prompt_id": "articraft-rec_single_yaw_axis_module_27d95005521744e6afba7af8265e81b4",
+    "gt_meshes": 2,
+    "mean_reward": 0.9371,
+    "ma10_reward": 0.6004,
+    "max_reward": 0.9858,
+    "glb_pass_rate": 1.0,
+    "multipart_rate": 1.0,
+    "mean_visual_sim": 0.8332,
+    "kl_div": 0.08701,
+    "proxy_flags": 0,
+    "render_engines": [
+      "CYCLES"
+    ],
+    "updated": true
+  },
+  {
+    "step": 59,
+    "prompt_id": "simready-utensil_fork_wooden_b01",
+    "gt_meshes": 1,
+    "mean_reward": 0.656,
+    "ma10_reward": 0.6215,
+    "max_reward": 0.8639,
+    "glb_pass_rate": 0.75,
+    "multipart_rate": 0.0,
+    "mean_visual_sim": 0.7184,
+    "kl_div": 0.09877,
+    "proxy_flags": 0,
+    "render_engines": [
+      "CYCLES"
+    ],
+    "updated": true
+  },
+  {
+    "step": 60,
+    "prompt_id": "simready-medicine_c02",
+    "gt_meshes": 2,
+    "mean_reward": 0.7605,
+    "ma10_reward": 0.5999,
+    "max_reward": 0.9997,
+    "glb_pass_rate": 0.75,
+    "multipart_rate": 0.75,
+    "mean_visual_sim": 0.8603,
+    "kl_div": 0.07632,
+    "proxy_flags": 0,
+    "render_engines": [
+      "CYCLES"
+    ],
+    "updated": true
+  },
+  {
+    "step": 61,
+    "prompt_id": "objaverse-19b4f62c819d4c6b917d99b621c8e50b",
+    "gt_meshes": 2,
+    "mean_reward": 0.6806,
+    "ma10_reward": 0.6176,
+    "max_reward": 0.8928,
+    "glb_pass_rate": 0.75,
+    "multipart_rate": 0.5,
+    "mean_visual_sim": 0.7771,
+    "kl_div": 0.06626,
+    "proxy_flags": 0,
+    "render_engines": [
+      "CYCLES"
+    ],
+    "updated": true
+  },
+  {
+    "step": 62,
+    "prompt_id": "simready-food_beverage_coffeeCup_a02",
+    "gt_meshes": 2,
+    "mean_reward": 0.9169,
+    "ma10_reward": 0.6541,
+    "max_reward": 0.9981,
+    "glb_pass_rate": 1.0,
+    "multipart_rate": 0.75,
+    "mean_visual_sim": 0.8202,
+    "kl_div": 0.08831,
+    "proxy_flags": 0,
+    "render_engines": [
+      "CYCLES"
+    ],
+    "updated": true
+  },
+  {
+    "step": 63,
+    "prompt_id": "articraft-rec_wall_thermostat_with_articulated_controls_4a732971a537472dbaceaef0c1133dbf",
+    "gt_meshes": 5,
+    "mean_reward": 0.9169,
+    "ma10_reward": 0.6898,
+    "max_reward": 0.9715,
+    "glb_pass_rate": 1.0,
+    "multipart_rate": 1.0,
+    "mean_visual_sim": 0.8028,
+    "kl_div": 0.05881,
+    "proxy_flags": 0,
+    "render_engines": [
+      "CYCLES"
+    ],
+    "updated": true
+  },
+  {
+    "step": 64,
+    "prompt_id": "simready-structure_wall_column_a01",
+    "gt_meshes": 2,
+    "mean_reward": 0.7791,
+    "ma10_reward": 0.7245,
+    "max_reward": 0.9999,
+    "glb_pass_rate": 0.75,
+    "multipart_rate": 0.75,
+    "mean_visual_sim": 0.8851,
+    "kl_div": 0.06021,
+    "proxy_flags": 0,
+    "render_engines": [
+      "CYCLES"
+    ],
+    "updated": true
+  },
+  {
+    "step": 65,
+    "prompt_id": "articraft-rec_lazy_susan_be701e44d43244d2af8d34bab341f1e3",
+    "gt_meshes": 2,
+    "mean_reward": 0.8063,
+    "ma10_reward": 0.7594,
+    "max_reward": 0.9204,
+    "glb_pass_rate": 1.0,
+    "multipart_rate": 0.5,
+    "mean_visual_sim": 0.7505,
+    "kl_div": 0.10668,
+    "proxy_flags": 1,
+    "render_engines": [
+      "CYCLES"
+    ],
+    "updated": true
+  },
+  {
+    "step": 66,
+    "prompt_id": "simready-food_beverage_can_e01",
+    "gt_meshes": 3,
+    "mean_reward": 0.5017,
+    "ma10_reward": 0.7491,
+    "max_reward": 0.8678,
+    "glb_pass_rate": 0.5,
+    "multipart_rate": 0.5,
+    "mean_visual_sim": 0.7526,
+    "kl_div": 0.09532,
+    "proxy_flags": 0,
+    "render_engines": [
+      "CYCLES"
+    ],
+    "updated": true
+  },
+  {
+    "step": 67,
+    "prompt_id": "articraft-rec_single_yaw_axis_module_3c019a5b4d024463a2ad380beca9d8e4",
+    "gt_meshes": 6,
+    "mean_reward": 0.9849,
+    "ma10_reward": 0.794,
+    "max_reward": 0.9996,
+    "glb_pass_rate": 1.0,
+    "multipart_rate": 1.0,
+    "mean_visual_sim": 0.8943,
+    "kl_div": 0.07785,
+    "proxy_flags": 0,
+    "render_engines": [
+      "CYCLES"
+    ],
+    "updated": true
+  },
+  {
+    "step": 68,
+    "prompt_id": "simready-food_produce_tomato_g01",
+    "gt_meshes": 7,
+    "mean_reward": 0.5083,
+    "ma10_reward": 0.7511,
+    "max_reward": 0.9177,
+    "glb_pass_rate": 0.5,
+    "multipart_rate": 0.5,
+    "mean_visual_sim": 0.7676,
+    "kl_div": 0.07452,
+    "proxy_flags": 0,
+    "render_engines": [
+      "CYCLES"
+    ],
+    "updated": true
+  },
+  {
+    "step": 69,
+    "prompt_id": "simready-kitchenware_knife_c01",
+    "gt_meshes": 2,
+    "mean_reward": 0.5753,
+    "ma10_reward": 0.7431,
+    "max_reward": 0.8207,
+    "glb_pass_rate": 0.75,
+    "multipart_rate": 0.75,
+    "mean_visual_sim": 0.6147,
+    "kl_div": 0.09933,
+    "proxy_flags": 0,
+    "render_engines": [
+      "CYCLES"
+    ],
+    "updated": true
+  },
+  {
+    "step": 70,
+    "prompt_id": "simready-food_processed_milk_c01",
+    "gt_meshes": 3,
+    "mean_reward": 0.9775,
+    "ma10_reward": 0.7648,
+    "max_reward": 0.9999,
+    "glb_pass_rate": 1.0,
+    "multipart_rate": 1.0,
+    "mean_visual_sim": 0.8684,
+    "kl_div": 0.07333,
+    "proxy_flags": 0,
+    "render_engines": [
+      "CYCLES"
+    ],
+    "updated": true
+  },
+  {
+    "step": 71,
+    "prompt_id": "simready-bandage_medical_a01",
+    "gt_meshes": 2,
+    "mean_reward": 0.5537,
+    "ma10_reward": 0.7521,
+    "max_reward": 0.9746,
+    "glb_pass_rate": 0.5,
+    "multipart_rate": 0.5,
+    "mean_visual_sim": 0.8498,
+    "kl_div": 0.04071,
+    "proxy_flags": 0,
+    "render_engines": [
+      "CYCLES"
+    ],
+    "updated": true
+  },
+  {
+    "step": 72,
+    "prompt_id": "simready-box_paper_office_dark_green_a01",
+    "gt_meshes": 2,
+    "mean_reward": 0.3448,
+    "ma10_reward": 0.6949,
+    "max_reward": 0.9591,
+    "glb_pass_rate": 0.25,
+    "multipart_rate": 0.25,
+    "mean_visual_sim": 0.8414,
+    "kl_div": 0.01773,
+    "proxy_flags": 0,
+    "render_engines": [
+      "CYCLES"
+    ],
+    "updated": true
+  },
+  {
+    "step": 73,
+    "prompt_id": "simready-consumable_absorbent_pad_stack_a01",
+    "gt_meshes": 2,
+    "mean_reward": 0.5148,
+    "ma10_reward": 0.6547,
+    "max_reward": 0.9265,
+    "glb_pass_rate": 0.5,
+    "multipart_rate": 0.25,
+    "mean_visual_sim": 0.8103,
+    "kl_div": 0.06691,
+    "proxy_flags": 0,
+    "render_engines": [
+      "CYCLES"
+    ],
+    "updated": true
+  },
+  {
+    "step": 74,
+    "prompt_id": "objaverse-98afca033fe64a9bb9230550f83dd6d8",
+    "gt_meshes": 2,
+    "mean_reward": 0.2935,
+    "ma10_reward": 0.6061,
+    "max_reward": 0.8939,
+    "glb_pass_rate": 0.25,
+    "multipart_rate": 0.0,
+    "mean_visual_sim": 0.8496,
+    "kl_div": 0.10576,
+    "proxy_flags": 0,
+    "render_engines": [
+      "CYCLES"
+    ],
+    "updated": true
+  },
+  {
+    "step": 75,
+    "prompt_id": "objaverse-9c781a983038412ab46aab11c3a2c73c",
+    "gt_meshes": 2,
+    "mean_reward": 0.6648,
+    "ma10_reward": 0.5919,
+    "max_reward": 0.8481,
+    "glb_pass_rate": 0.75,
+    "multipart_rate": 0.75,
+    "mean_visual_sim": 0.7334,
+    "kl_div": 0.07995,
+    "proxy_flags": 0,
+    "render_engines": [
+      "CYCLES"
+    ],
+    "updated": true
+  },
+  {
+    "step": 76,
+    "prompt_id": "articraft-rec_single_revolute_hinge_f024d2a10e03485caf0815f548fad29d",
+    "gt_meshes": 3,
+    "mean_reward": 0.6639,
+    "ma10_reward": 0.6081,
+    "max_reward": 0.8908,
+    "glb_pass_rate": 0.75,
+    "multipart_rate": 0.75,
+    "mean_visual_sim": 0.7301,
+    "kl_div": 0.07928,
+    "proxy_flags": 0,
+    "render_engines": [
+      "CYCLES"
+    ],
+    "updated": true
+  },
+  {
+    "step": 77,
+    "prompt_id": "objaverse-072696d78d9447148ce7261f14ba7473",
+    "gt_meshes": 2,
+    "mean_reward": 0.8201,
+    "ma10_reward": 0.5917,
+    "max_reward": 0.9099,
+    "glb_pass_rate": 1.0,
+    "multipart_rate": 0.5,
+    "mean_visual_sim": 0.7815,
+    "kl_div": 0.06433,
+    "proxy_flags": 2,
+    "render_engines": [
+      "CYCLES"
+    ],
+    "updated": true
+  },
+  {
+    "step": 78,
+    "prompt_id": "simready-misc_toy_pongPaddle_bat_a01",
+    "gt_meshes": 2,
+    "mean_reward": 0.4367,
+    "ma10_reward": 0.5845,
+    "max_reward": 0.8043,
+    "glb_pass_rate": 0.5,
+    "multipart_rate": 0.5,
+    "mean_visual_sim": 0.6317,
+    "kl_div": 0.09272,
+    "proxy_flags": 0,
+    "render_engines": [
+      "CYCLES"
+    ],
+    "updated": true
+  },
+  {
+    "step": 79,
+    "prompt_id": "objaverse-c74d6013132840448b1741c1a30ba028",
+    "gt_meshes": 1,
+    "mean_reward": 0.105,
+    "ma10_reward": 0.5375,
+    "max_reward": 0.14,
+    "glb_pass_rate": 0.0,
+    "multipart_rate": 0.0,
+    "mean_visual_sim": 0.0,
+    "kl_div": 0.04704,
+    "proxy_flags": 0,
+    "render_engines": [],
+    "updated": true
+  },
+  {
+    "step": 80,
+    "prompt_id": "simready-kitchenware_mug_i01",
+    "gt_meshes": 2,
+    "mean_reward": 0.7025,
+    "ma10_reward": 0.51,
+    "max_reward": 0.9781,
+    "glb_pass_rate": 0.75,
+    "multipart_rate": 0.75,
+    "mean_visual_sim": 0.7786,
+    "kl_div": 0.11524,
+    "proxy_flags": 0,
+    "render_engines": [
+      "CYCLES"
+    ],
+    "updated": true
+  },
+  {
+    "step": 81,
+    "prompt_id": "objaverse-2eebb3c40a04433ea4f4ee970087cd91",
+    "gt_meshes": 3,
+    "mean_reward": 0.8024,
+    "ma10_reward": 0.5348,
+    "max_reward": 0.8446,
+    "glb_pass_rate": 1.0,
+    "multipart_rate": 1.0,
+    "mean_visual_sim": 0.6979,
+    "kl_div": 0.0421,
+    "proxy_flags": 0,
+    "render_engines": [
+      "CYCLES"
+    ],
+    "updated": true
+  },
+  {
+    "step": 82,
+    "prompt_id": "simready-paint_supplies_brush_a09",
+    "gt_meshes": 3,
+    "mean_reward": 0.6182,
+    "ma10_reward": 0.5622,
+    "max_reward": 0.9174,
+    "glb_pass_rate": 0.75,
+    "multipart_rate": 0.75,
+    "mean_visual_sim": 0.688,
+    "kl_div": 0.12468,
+    "proxy_flags": 0,
+    "render_engines": [
+      "CYCLES"
+    ],
+    "updated": true
+  },
+  {
+    "step": 83,
+    "prompt_id": "simready-blinds_window_4m_closed_a03",
+    "gt_meshes": 4,
+    "mean_reward": 0.4566,
+    "ma10_reward": 0.5564,
+    "max_reward": 0.8938,
+    "glb_pass_rate": 0.5,
+    "multipart_rate": 0.5,
+    "mean_visual_sim": 0.6808,
+    "kl_div": 0.04348,
+    "proxy_flags": 0,
+    "render_engines": [
+      "CYCLES"
+    ],
+    "updated": true
+  },
+  {
+    "step": 84,
+    "prompt_id": "objaverse-f0fc2453308a46ce913c9e52a1fccd3f",
+    "gt_meshes": 3,
+    "mean_reward": 0.7813,
+    "ma10_reward": 0.6051,
+    "max_reward": 0.866,
+    "glb_pass_rate": 1.0,
+    "multipart_rate": 1.0,
+    "mean_visual_sim": 0.694,
+    "kl_div": 0.08887,
+    "proxy_flags": 0,
+    "render_engines": [
+      "CYCLES"
+    ],
+    "updated": true
+  },
+  {
+    "step": 85,
+    "prompt_id": "objaverse-3c08e3949c96463cabcfd26eee2e80fe",
+    "gt_meshes": 3,
+    "mean_reward": 0.8275,
+    "ma10_reward": 0.6214,
+    "max_reward": 0.9544,
+    "glb_pass_rate": 1.0,
+    "multipart_rate": 0.75,
+    "mean_visual_sim": 0.7494,
+    "kl_div": 0.10595,
+    "proxy_flags": 0,
+    "render_engines": [
+      "CYCLES"
+    ],
+    "updated": true
+  },
+  {
+    "step": 86,
+    "prompt_id": "articraft-rec_single_prismatic_slider_581e5cba5b53428b998305a332580db7",
+    "gt_meshes": 5,
+    "mean_reward": 0.6524,
+    "ma10_reward": 0.6203,
+    "max_reward": 0.8781,
+    "glb_pass_rate": 0.75,
+    "multipart_rate": 0.75,
+    "mean_visual_sim": 0.7217,
+    "kl_div": 0.0889,
+    "proxy_flags": 0,
+    "render_engines": [
+      "CYCLES"
+    ],
+    "updated": true
+  },
+  {
+    "step": 87,
+    "prompt_id": "objaverse-3d642481dbbb4745adee847029f934fc",
+    "gt_meshes": 6,
+    "mean_reward": 0.4285,
+    "ma10_reward": 0.5811,
+    "max_reward": 0.8262,
+    "glb_pass_rate": 0.5,
+    "multipart_rate": 0.5,
+    "mean_visual_sim": 0.6605,
+    "kl_div": 0.07767,
+    "proxy_flags": 0,
+    "render_engines": [
+      "CYCLES"
+    ],
+    "updated": true
+  },
+  {
+    "step": 88,
+    "prompt_id": "articraft-rec_single_revolute_hinge_909f3fde959843b99dbbb58c900e892c",
+    "gt_meshes": 2,
+    "mean_reward": 0.9477,
+    "ma10_reward": 0.6322,
+    "max_reward": 0.9975,
+    "glb_pass_rate": 1.0,
+    "multipart_rate": 1.0,
+    "mean_visual_sim": 0.8475,
+    "kl_div": 0.09666,
+    "proxy_flags": 0,
+    "render_engines": [
+      "CYCLES"
+    ],
+    "updated": true
+  },
+  {
+    "step": 89,
+    "prompt_id": "objaverse-9cd61226d8d64d549df0c9974d4460ab",
+    "gt_meshes": 4,
+    "mean_reward": 0.8939,
+    "ma10_reward": 0.7111,
+    "max_reward": 0.9354,
+    "glb_pass_rate": 1.0,
+    "multipart_rate": 1.0,
+    "mean_visual_sim": 0.7802,
+    "kl_div": 0.10456,
+    "proxy_flags": 0,
+    "render_engines": [
+      "CYCLES"
+    ],
+    "updated": true
+  },
+  {
+    "step": 90,
+    "prompt_id": "objaverse-039f7ee9129844108d52779125c826b6",
+    "gt_meshes": 7,
+    "mean_reward": 0.466,
+    "ma10_reward": 0.6874,
+    "max_reward": 0.8389,
+    "glb_pass_rate": 0.5,
+    "multipart_rate": 0.5,
+    "mean_visual_sim": 0.6954,
+    "kl_div": 0.13356,
+    "proxy_flags": 0,
+    "render_engines": [
+      "CYCLES"
+    ],
+    "updated": true
+  },
+  {
+    "step": 91,
+    "prompt_id": "objaverse-3da5e6d19fd1427f9a16f910863c8d66",
+    "gt_meshes": 4,
+    "mean_reward": 0.9084,
+    "ma10_reward": 0.698,
+    "max_reward": 0.9893,
+    "glb_pass_rate": 1.0,
+    "multipart_rate": 1.0,
+    "mean_visual_sim": 0.7942,
+    "kl_div": 0.0956,
+    "proxy_flags": 0,
+    "render_engines": [
+      "CYCLES"
+    ],
+    "updated": true
+  },
+  {
+    "step": 92,
+    "prompt_id": "objaverse-000bb73b0f654ec3980c2051e07764dd",
+    "gt_meshes": 4,
+    "mean_reward": 0.6547,
+    "ma10_reward": 0.7017,
+    "max_reward": 0.8474,
+    "glb_pass_rate": 0.75,
+    "multipart_rate": 0.75,
+    "mean_visual_sim": 0.73,
+    "kl_div": 0.12069,
+    "proxy_flags": 0,
+    "render_engines": [
+      "CYCLES"
+    ],
+    "updated": true
+  },
+  {
+    "step": 93,
+    "prompt_id": "simready-kitchenware_pan_b01",
+    "gt_meshes": 2,
+    "mean_reward": 0.395,
+    "ma10_reward": 0.6955,
+    "max_reward": 0.6526,
+    "glb_pass_rate": 0.5,
+    "multipart_rate": 0.5,
+    "mean_visual_sim": 0.561,
+    "kl_div": 0.11698,
+    "proxy_flags": 0,
+    "render_engines": [
+      "CYCLES"
+    ],
+    "updated": true
+  },
+  {
+    "step": 94,
+    "prompt_id": "articraft-rec_single_yaw_axis_module_9dbc3f6e755e4a54b2549a6b9e0c0059",
+    "gt_meshes": 3,
+    "mean_reward": 0.7456,
+    "ma10_reward": 0.692,
+    "max_reward": 0.9982,
+    "glb_pass_rate": 0.75,
+    "multipart_rate": 0.75,
+    "mean_visual_sim": 0.8456,
+    "kl_div": 0.10785,
+    "proxy_flags": 0,
+    "render_engines": [
+      "CYCLES"
+    ],
+    "updated": true
+  },
+  {
+    "step": 95,
+    "prompt_id": "objaverse-511c4dabf208409a8e9dd6c64336330f",
+    "gt_meshes": 3,
+    "mean_reward": 0.8102,
+    "ma10_reward": 0.6902,
+    "max_reward": 0.874,
+    "glb_pass_rate": 1.0,
+    "multipart_rate": 1.0,
+    "mean_visual_sim": 0.7043,
+    "kl_div": 0.095,
+    "proxy_flags": 0,
+    "render_engines": [
+      "CYCLES"
+    ],
+    "updated": true
+  },
+  {
+    "step": 96,
+    "prompt_id": "articraft-rec_sewing_box_with_simple_hinged_lid_f31a36d32035434097bbe4491e83a259",
+    "gt_meshes": 7,
+    "mean_reward": 0.7148,
+    "ma10_reward": 0.6965,
+    "max_reward": 0.9998,
+    "glb_pass_rate": 0.75,
+    "multipart_rate": 0.75,
+    "mean_visual_sim": 0.7931,
+    "kl_div": 0.07215,
+    "proxy_flags": 0,
+    "render_engines": [
+      "CYCLES"
+    ],
+    "updated": true
+  },
+  {
+    "step": 97,
+    "prompt_id": "articraft-rec_camera_lens_cd105cd0e015443abb0bbd2508558072",
+    "gt_meshes": 5,
+    "mean_reward": 0.8764,
+    "ma10_reward": 0.7413,
+    "max_reward": 0.9443,
+    "glb_pass_rate": 1.0,
+    "multipart_rate": 0.75,
+    "mean_visual_sim": 0.7826,
+    "kl_div": 0.10205,
+    "proxy_flags": 0,
+    "render_engines": [
+      "CYCLES"
+    ],
+    "updated": true
+  },
+  {
+    "step": 98,
+    "prompt_id": "simready-food_canned_fruit_a02",
+    "gt_meshes": 2,
+    "mean_reward": 0.9164,
+    "ma10_reward": 0.7381,
+    "max_reward": 0.952,
+    "glb_pass_rate": 1.0,
+    "multipart_rate": 1.0,
+    "mean_visual_sim": 0.8052,
+    "kl_div": 0.13633,
+    "proxy_flags": 0,
+    "render_engines": [
+      "CYCLES"
+    ],
+    "updated": true
+  },
+  {
+    "step": 99,
+    "prompt_id": "simready-misc_glass_vase_a01",
+    "gt_meshes": 1,
+    "mean_reward": 0.8945,
+    "ma10_reward": 0.7382,
+    "max_reward": 0.9833,
+    "glb_pass_rate": 1.0,
+    "multipart_rate": 0.25,
+    "mean_visual_sim": 0.7853,
+    "kl_div": 0.14773,
+    "proxy_flags": 0,
+    "render_engines": [
+      "CYCLES"
+    ],
+    "updated": true
+  },
+  {
+    "step": 100,
+    "prompt_id": "objaverse-0edef2d76cd34eb38ab0095ed5aefb43",
+    "gt_meshes": 3,
+    "mean_reward": 0.459,
+    "ma10_reward": 0.7375,
+    "max_reward": 0.8808,
+    "glb_pass_rate": 0.5,
+    "multipart_rate": 0.5,
+    "mean_visual_sim": 0.7398,
+    "kl_div": 0.13024,
+    "proxy_flags": 0,
+    "render_engines": [
+      "CYCLES"
+    ],
+    "updated": true
+  },
+  {
+    "step": 101,
+    "prompt_id": "objaverse-40190261dee14648b9fa5eb8c555916e",
+    "gt_meshes": 3,
+    "mean_reward": 0.9163,
+    "ma10_reward": 0.7383,
+    "max_reward": 0.9991,
+    "glb_pass_rate": 1.0,
+    "multipart_rate": 0.75,
+    "mean_visual_sim": 0.8417,
+    "kl_div": 0.06569,
+    "proxy_flags": 1,
+    "render_engines": [
+      "CYCLES"
+    ],
+    "updated": true
+  },
+  {
+    "step": 102,
+    "prompt_id": "simready-box_cardboard_d02",
+    "gt_meshes": 2,
+    "mean_reward": 0.7183,
+    "ma10_reward": 0.7446,
+    "max_reward": 0.9998,
+    "glb_pass_rate": 0.75,
+    "multipart_rate": 0.75,
+    "mean_visual_sim": 0.8407,
+    "kl_div": 0.08005,
+    "proxy_flags": 0,
+    "render_engines": [
+      "CYCLES"
+    ],
+    "updated": true
+  },
+  {
+    "step": 103,
+    "prompt_id": "articraft-rec_single_prismatic_slider_e64da460f84b4a4ea93c51f9b0b4dd50",
+    "gt_meshes": 5,
+    "mean_reward": 0.9334,
+    "ma10_reward": 0.7985,
+    "max_reward": 0.9787,
+    "glb_pass_rate": 1.0,
+    "multipart_rate": 1.0,
+    "mean_visual_sim": 0.823,
+    "kl_div": 0.09631,
+    "proxy_flags": 0,
+    "render_engines": [
+      "CYCLES"
+    ],
+    "updated": true
+  },
+  {
+    "step": 104,
+    "prompt_id": "articraft-rec_radial_arm_with_sliding_carriage_35570a16939f472da7e713e6594eebd9",
+    "gt_meshes": 4,
+    "mean_reward": 0.9739,
+    "ma10_reward": 0.8213,
+    "max_reward": 0.9943,
+    "glb_pass_rate": 1.0,
+    "multipart_rate": 1.0,
+    "mean_visual_sim": 0.8585,
+    "kl_div": 0.08473,
+    "proxy_flags": 0,
+    "render_engines": [
+      "CYCLES"
+    ],
+    "updated": true
+  },
+  {
+    "step": 105,
+    "prompt_id": "simready-food_produce_banana_k01",
+    "gt_meshes": 2,
+    "mean_reward": 0.5407,
+    "ma10_reward": 0.7944,
+    "max_reward": 0.7816,
+    "glb_pass_rate": 0.75,
+    "multipart_rate": 0.25,
+    "mean_visual_sim": 0.6742,
+    "kl_div": 0.13551,
+    "proxy_flags": 2,
+    "render_engines": [
+      "CYCLES"
+    ],
+    "updated": true
+  },
+  {
+    "step": 106,
+    "prompt_id": "articraft-rec_stove_top_f7da97f628904aa888527754f31c17d0",
+    "gt_meshes": 10,
+    "mean_reward": 0.9548,
+    "ma10_reward": 0.8184,
+    "max_reward": 0.9957,
+    "glb_pass_rate": 1.0,
+    "multipart_rate": 1.0,
+    "mean_visual_sim": 0.8491,
+    "kl_div": 0.10249,
+    "proxy_flags": 0,
+    "render_engines": [
+      "CYCLES"
+    ],
+    "updated": true
+  },
+  {
+    "step": 107,
+    "prompt_id": "objaverse-1bf2bf7383d34e45aa5ac504c85e572c",
+    "gt_meshes": 2,
+    "mean_reward": 0.3036,
+    "ma10_reward": 0.7611,
+    "max_reward": 0.7944,
+    "glb_pass_rate": 0.25,
+    "multipart_rate": 0.25,
+    "mean_visual_sim": 0.6937,
+    "kl_div": 0.10601,
+    "proxy_flags": 0,
+    "render_engines": [
+      "CYCLES"
+    ],
+    "updated": true
+  },
+  {
+    "step": 108,
+    "prompt_id": "objaverse-12ed6b6952004af1b069b306349e1daf",
+    "gt_meshes": 1,
+    "mean_reward": 0.8515,
+    "ma10_reward": 0.7546,
+    "max_reward": 0.9638,
+    "glb_pass_rate": 1.0,
+    "multipart_rate": 1.0,
+    "mean_visual_sim": 0.7438,
+    "kl_div": 0.13914,
+    "proxy_flags": 0,
+    "render_engines": [
+      "CYCLES"
+    ],
+    "updated": true
+  },
+  {
+    "step": 109,
+    "prompt_id": "simready-food_beverage_ginBottle_b01",
+    "gt_meshes": 2,
+    "mean_reward": 0.9154,
+    "ma10_reward": 0.7567,
+    "max_reward": 0.9999,
+    "glb_pass_rate": 1.0,
+    "multipart_rate": 1.0,
+    "mean_visual_sim": 0.8329,
+    "kl_div": 0.0924,
+    "proxy_flags": 0,
+    "render_engines": [
+      "CYCLES"
+    ],
+    "updated": true
+  },
+  {
+    "step": 110,
+    "prompt_id": "objaverse-a1ba860df1404e06bcdfca0c482320eb",
+    "gt_meshes": 2,
+    "mean_reward": 0.6438,
+    "ma10_reward": 0.7752,
+    "max_reward": 0.8618,
+    "glb_pass_rate": 0.75,
+    "multipart_rate": 0.75,
+    "mean_visual_sim": 0.7025,
+    "kl_div": 0.11677,
+    "proxy_flags": 0,
+    "render_engines": [
+      "CYCLES"
+    ],
+    "updated": true
+  },
+  {
+    "step": 111,
+    "prompt_id": "simready-misc_tape_refill_a01",
+    "gt_meshes": 1,
+    "mean_reward": 0.7014,
+    "ma10_reward": 0.7537,
+    "max_reward": 0.9178,
+    "glb_pass_rate": 0.75,
+    "multipart_rate": 0.5,
+    "mean_visual_sim": 0.7777,
+    "kl_div": 0.14097,
+    "proxy_flags": 0,
+    "render_engines": [
+      "CYCLES"
+    ],
+    "updated": true
+  },
+  {
+    "step": 112,
+    "prompt_id": "simready-handTool_extension_bar_a01",
+    "gt_meshes": 3,
+    "mean_reward": 0.8547,
+    "ma10_reward": 0.7673,
+    "max_reward": 0.9364,
+    "glb_pass_rate": 1.0,
+    "multipart_rate": 1.0,
+    "mean_visual_sim": 0.7433,
+    "kl_div": 0.11234,
+    "proxy_flags": 0,
+    "render_engines": [
+      "CYCLES"
+    ],
+    "updated": true
+  },
+  {
+    "step": 113,
+    "prompt_id": "simready-kitchenware_knife_l01",
+    "gt_meshes": 2,
+    "mean_reward": 0.2929,
+    "ma10_reward": 0.7033,
+    "max_reward": 0.7515,
+    "glb_pass_rate": 0.25,
+    "multipart_rate": 0.25,
+    "mean_visual_sim": 0.6854,
+    "kl_div": 0.15715,
+    "proxy_flags": 0,
+    "render_engines": [
+      "CYCLES"
+    ],
+    "updated": true
+  },
+  {
+    "step": 114,
+    "prompt_id": "simready-stationery_pencil_watercolor_burntSienna_a01",
+    "gt_meshes": 2,
+    "mean_reward": 0.8007,
+    "ma10_reward": 0.6859,
+    "max_reward": 0.94,
+    "glb_pass_rate": 1.0,
+    "multipart_rate": 1.0,
+    "mean_visual_sim": 0.7095,
+    "kl_div": 0.12086,
+    "proxy_flags": 0,
+    "render_engines": [
+      "CYCLES"
+    ],
+    "updated": true
+  },
+  {
+    "step": 115,
+    "prompt_id": "objaverse-f87535ec6d9a475db58965aa46ba6979",
+    "gt_meshes": 2,
+    "mean_reward": 0.5099,
+    "ma10_reward": 0.6829,
+    "max_reward": 0.8883,
+    "glb_pass_rate": 0.5,
+    "multipart_rate": 0.5,
+    "mean_visual_sim": 0.7754,
+    "kl_div": 0.09511,
+    "proxy_flags": 0,
+    "render_engines": [
+      "CYCLES"
+    ],
+    "updated": true
+  },
+  {
+    "step": 116,
+    "prompt_id": "simready-cleaning_sponge_b01",
+    "gt_meshes": 2,
+    "mean_reward": 0.7254,
+    "ma10_reward": 0.6599,
+    "max_reward": 0.9974,
+    "glb_pass_rate": 0.75,
+    "multipart_rate": 0.75,
+    "mean_visual_sim": 0.8084,
+    "kl_div": 0.12225,
+    "proxy_flags": 0,
+    "render_engines": [
+      "CYCLES"
+    ],
+    "updated": true
+  },
+  {
+    "step": 117,
+    "prompt_id": "simready-utensil_spatula_silicone_b01",
+    "gt_meshes": 3,
+    "mean_reward": 0.5885,
+    "ma10_reward": 0.6884,
+    "max_reward": 0.87,
+    "glb_pass_rate": 0.75,
+    "multipart_rate": 0.75,
+    "mean_visual_sim": 0.6784,
+    "kl_div": 0.14837,
+    "proxy_flags": 0,
+    "render_engines": [
+      "CYCLES"
+    ],
+    "updated": true
+  },
+  {
+    "step": 118,
+    "prompt_id": "articraft-rec_vane_array_with_independent_pivots_66909f4f02d24c9abd09935147fb7799",
+    "gt_meshes": 10,
+    "mean_reward": 0.7554,
+    "ma10_reward": 0.6788,
+    "max_reward": 0.9985,
+    "glb_pass_rate": 0.75,
+    "multipart_rate": 0.75,
+    "mean_visual_sim": 0.8505,
+    "kl_div": 0.12767,
+    "proxy_flags": 0,
+    "render_engines": [
+      "CYCLES"
+    ],
+    "updated": true
+  },
+  {
+    "step": 119,
+    "prompt_id": "articraft-rec_screwin_light_bulb_with_socket_1133767168964c759d80f38c82f0a414",
+    "gt_meshes": 4,
+    "mean_reward": 0.6505,
+    "ma10_reward": 0.6523,
+    "max_reward": 0.9595,
+    "glb_pass_rate": 0.75,
+    "multipart_rate": 0.75,
+    "mean_visual_sim": 0.7709,
+    "kl_div": 0.12844,
+    "proxy_flags": 0,
+    "render_engines": [
+      "CYCLES"
+    ],
+    "updated": true
+  },
+  {
+    "step": 120,
+    "prompt_id": "objaverse-3d06c24185114769bce9b329858ccd54",
+    "gt_meshes": 1,
+    "mean_reward": 0.6824,
+    "ma10_reward": 0.6562,
+    "max_reward": 0.9188,
+    "glb_pass_rate": 0.75,
+    "multipart_rate": 0.0,
+    "mean_visual_sim": 0.7538,
+    "kl_div": 0.13291,
+    "proxy_flags": 0,
+    "render_engines": [
+      "CYCLES"
+    ],
+    "updated": true
+  }
+]

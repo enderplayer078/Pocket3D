@@ -1,0 +1,57 @@
+{
+  "rag_index": "rag_5000_wepm4b.npz",
+  "rag_count": 3613,
+  "models": {
+    "WePocketModel1.0-4B-MLX": {
+      "peak_memory_gib": 3.949,
+      "mode_e_cos_vs_base": 1.0,
+      "rag_top1": {
+        "id": "simready-food_beverage_ginBottle_c01",
+        "family": "packaging",
+        "sim": 0.9649,
+        "source": "simready_train"
+      },
+      "mode_j_verdict": "accurate_multipart",
+      "mode_j_probs": {
+        "accurate_multipart": 0.9476,
+        "simplified_proxy": 0.03,
+        "broken_mismatch": 0.0224
+      },
+      "mode_g_preview": "```python\nimport sand3d as s3d\n\n# Create a new scene\nscene = s3d.Scene()\n\n# Define the bottle's dimensions\nbottle_height = 100\nbottle_width "
+    },
+    "WePM-4B-MLX-Pocket3D-SFT": {
+      "peak_memory_gib": 3.949,
+      "mode_e_cos_vs_base": 0.8629,
+      "rag_top1": {
+        "id": "simready-food_beverage_ginBottle_c01",
+        "family": "packaging",
+        "sim": 0.8801,
+        "source": "simready_train"
+      },
+      "mode_j_verdict": "accurate_multipart",
+      "mode_j_probs": {
+        "accurate_multipart": 0.949,
+        "simplified_proxy": 0.0332,
+        "broken_mismatch": 0.0178
+      },
+      "mode_g_preview": "```python\nimport sand3d as s3d\n\n\ndef bottle():\n    body = s3d.at(bottle_body(), z=0)\n    return s3d.group(\"bottle\", body)\n\n\ndef bottle_body("
+    },
+    "WePM-4B-MLX-Pocket3D-v2": {
+      "peak_memory_gib": 3.949,
+      "mode_e_cos_vs_base": 0.8499,
+      "rag_top1": {
+        "id": "simready-food_beverage_ginBottle_c01",
+        "family": "packaging",
+        "sim": 0.8685,
+        "source": "simready_train"
+      },
+      "mode_j_verdict": "accurate_multipart",
+      "mode_j_probs": {
+        "accurate_multipart": 0.9177,
+        "simplified_proxy": 0.0546,
+        "broken_mismatch": 0.0277
+      },
+      "mode_g_preview": "```python\nimport sand3d as s3d\n\n\ndef bottle():\n    body_placed = s3d.at(body(), x=10.5, y=10.5)\n    return s3d.group(\"bottle\", body_placed)\n"
+    }
+  }
+}

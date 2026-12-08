@@ -1,7 +1,7 @@
 {
   "project": "Pocket3D",
   "course": "CP412704 Artificial Intelligence Workshop II (KKU 2026s2)",
-  "updated": "2026-12-08",
+  "updated": "2026-12-09",
   "hardware": {
     "local": "MacBook Air M4 16GB RAM (External SSD /Volumes/A)",
     "cloud": "Google Colab Pro (T4 / L4 / A100 + High-RAM via google-colab-cli)"
@@ -1156,6 +1156,295 @@
       "mean_latency_seconds": 103.94,
       "mean_visual_sim_built": 0.8022,
       "mean_jev_accurate_built": 0.5806
+    }
+  },
+  "phase6_pocket3d_v2_4b": {
+    "gpu": "NVIDIA A100-SXM4-80GB",
+    "base_model": "tencent/WePocketModel1.0-4B",
+    "sft_train_size": 3613,
+    "rl_pool_size": 118,
+    "val_size": 26,
+    "total_wall_seconds": 12763.4,
+    "rag_5000_export": {
+      "rag_size": 3613,
+      "seconds": 443.2,
+      "npz_bytes": 2906484
+    },
+    "cloud_sft_v2_4b_rslora": {
+      "train_seconds": 3301.2,
+      "peak_vram_gib": 11.122,
+      "final_loss": 0.3734,
+      "eval": {
+        "overall": {
+          "n": 26,
+          "syntax_pass_rate": 0.8846,
+          "glb_build_pass_rate": 0.7692,
+          "glb_build_count": 20,
+          "multipart_glb_count": 9,
+          "proxy_collapse_count": 1,
+          "mean_reward": 0.725,
+          "mean_visual_sim_built": 0.8363,
+          "mean_jev_acc_built": 0.4504,
+          "mean_jev_proxy_built": 0.4069,
+          "mean_mesh_count_built": 1.75,
+          "mean_tokens": 405.9,
+          "mean_gen_sec": 42.86
+        },
+        "simready_10": {
+          "n": 10,
+          "syntax_pass_rate": 0.8,
+          "glb_build_pass_rate": 0.6,
+          "glb_build_count": 6,
+          "multipart_glb_count": 5,
+          "proxy_collapse_count": 1,
+          "mean_reward": 0.5784,
+          "mean_visual_sim_built": 0.8467,
+          "mean_jev_acc_built": 0.5293,
+          "mean_jev_proxy_built": 0.2284,
+          "mean_mesh_count_built": 2.33,
+          "mean_tokens": 475.4,
+          "mean_gen_sec": 50.4
+        },
+        "cad_10": {
+          "n": 10,
+          "syntax_pass_rate": 0.9,
+          "glb_build_pass_rate": 0.9,
+          "glb_build_count": 9,
+          "multipart_glb_count": 0,
+          "proxy_collapse_count": 0,
+          "mean_reward": 0.8721,
+          "mean_visual_sim_built": 0.8776,
+          "mean_jev_acc_built": 0.4149,
+          "mean_jev_proxy_built": 0.5451,
+          "mean_mesh_count_built": 1.0,
+          "mean_tokens": 335.8,
+          "mean_gen_sec": 35.36
+        },
+        "ood_6": {
+          "n": 6,
+          "syntax_pass_rate": 1.0,
+          "glb_build_pass_rate": 0.8333,
+          "glb_build_count": 5,
+          "multipart_glb_count": 4,
+          "proxy_collapse_count": 0,
+          "mean_reward": 0.7244,
+          "mean_visual_sim_built": 0.7496,
+          "mean_jev_acc_built": 0.4197,
+          "mean_jev_proxy_built": 0.3723,
+          "mean_mesh_count_built": 2.4,
+          "mean_tokens": 406.8,
+          "mean_gen_sec": 42.8
+        },
+        "error_breakdown": {
+          "pass": 20,
+          "hallucinated_s3d_api": 1,
+          "syntax_or_format": 4,
+          "wrong_api_args": 1
+        }
+      }
+    },
+    "cloud_grpo_v2_4b_visual": {
+      "train_seconds": 6540.4,
+      "peak_vram_gib": 11.408,
+      "eval": {
+        "overall": {
+          "n": 26,
+          "syntax_pass_rate": 1.0,
+          "glb_build_pass_rate": 0.8846,
+          "glb_build_count": 23,
+          "multipart_glb_count": 14,
+          "proxy_collapse_count": 0,
+          "mean_reward": 0.7991,
+          "mean_visual_sim_built": 0.7873,
+          "mean_jev_acc_built": 0.3666,
+          "mean_jev_proxy_built": 0.5109,
+          "mean_mesh_count_built": 1.7,
+          "mean_tokens": 313.4,
+          "mean_gen_sec": 33.17
+        },
+        "simready_10": {
+          "n": 10,
+          "syntax_pass_rate": 1.0,
+          "glb_build_pass_rate": 0.9,
+          "glb_build_count": 9,
+          "multipart_glb_count": 9,
+          "proxy_collapse_count": 0,
+          "mean_reward": 0.7908,
+          "mean_visual_sim_built": 0.7637,
+          "mean_jev_acc_built": 0.3681,
+          "mean_jev_proxy_built": 0.5038,
+          "mean_mesh_count_built": 2.22,
+          "mean_tokens": 340.4,
+          "mean_gen_sec": 35.98
+        },
+        "cad_10": {
+          "n": 10,
+          "syntax_pass_rate": 1.0,
+          "glb_build_pass_rate": 0.9,
+          "glb_build_count": 9,
+          "multipart_glb_count": 0,
+          "proxy_collapse_count": 0,
+          "mean_reward": 0.8643,
+          "mean_visual_sim_built": 0.8502,
+          "mean_jev_acc_built": 0.3559,
+          "mean_jev_proxy_built": 0.579,
+          "mean_mesh_count_built": 1.0,
+          "mean_tokens": 237.2,
+          "mean_gen_sec": 25.04
+        },
+        "ood_6": {
+          "n": 6,
+          "syntax_pass_rate": 1.0,
+          "glb_build_pass_rate": 0.8333,
+          "glb_build_count": 5,
+          "multipart_glb_count": 5,
+          "proxy_collapse_count": 0,
+          "mean_reward": 0.7043,
+          "mean_visual_sim_built": 0.7166,
+          "mean_jev_acc_built": 0.3831,
+          "mean_jev_proxy_built": 0.4012,
+          "mean_mesh_count_built": 2.0,
+          "mean_tokens": 395.3,
+          "mean_gen_sec": 42.01
+        },
+        "error_breakdown": {
+          "pass": 23,
+          "syntax_or_format": 1,
+          "other_runtime": 1,
+          "undefined_name": 1
+        }
+      }
+    },
+    "local_4b_base_closed_loop": {
+      "model": "WePocketModel1.0-4B-MLX",
+      "peak_memory_gib": 4.39,
+      "summary": {
+        "n_items": 10,
+        "pass1_syntax_rate": 0.5,
+        "closed_loop_syntax_rate": 1.0,
+        "pass1_glb_pass_rate": 0.0,
+        "closed_loop_glb_pass_rate": 0.2,
+        "pass1_glb_count": 0,
+        "closed_loop_glb_count": 2,
+        "pass1_mean_reward": 0.1,
+        "closed_loop_mean_reward": 0.3563,
+        "pass1_mean_composite": 0.045,
+        "closed_loop_mean_composite": 0.2148,
+        "proxy_gaming_caught_pass1": 0,
+        "items_improved_by_loop": 6,
+        "early_exit_count": 1,
+        "mean_iterations": 2.9,
+        "mean_latency_seconds": 102.72,
+        "mean_visual_sim_built": 0.7229,
+        "mean_jev_accurate_built": 0.2956
+      }
+    },
+    "local_4b_sft_closed_loop": {
+      "model": "WePM-4B-MLX-Pocket3D-SFT",
+      "peak_memory_gib": 4.208,
+      "total_wall_seconds": 928.98,
+      "summary": {
+        "n_items": 10,
+        "pass1_syntax_rate": 0.8,
+        "closed_loop_syntax_rate": 1.0,
+        "pass1_glb_pass_rate": 0.7,
+        "closed_loop_glb_pass_rate": 1.0,
+        "pass1_glb_count": 7,
+        "closed_loop_glb_count": 10,
+        "pass1_mean_reward": 0.72,
+        "closed_loop_mean_reward": 1.0,
+        "pass1_mean_composite": 0.6484,
+        "closed_loop_mean_composite": 0.9256,
+        "proxy_gaming_caught_pass1": 0,
+        "items_improved_by_loop": 4,
+        "early_exit_count": 10,
+        "mean_iterations": 1.5,
+        "mean_latency_seconds": 91.73,
+        "mean_visual_sim_built": 0.8572,
+        "mean_jev_accurate_built": 0.7781
+      }
+    },
+    "local_4b_grpo_closed_loop": {
+      "model": "WePM-4B-MLX-Pocket3D-v2",
+      "peak_memory_gib": 4.194,
+      "total_wall_seconds": 1086.22,
+      "summary": {
+        "n_items": 10,
+        "pass1_syntax_rate": 1.0,
+        "closed_loop_syntax_rate": 1.0,
+        "pass1_glb_pass_rate": 0.9,
+        "closed_loop_glb_pass_rate": 1.0,
+        "pass1_glb_count": 9,
+        "closed_loop_glb_count": 10,
+        "pass1_mean_reward": 0.92,
+        "closed_loop_mean_reward": 1.0,
+        "pass1_mean_composite": 0.725,
+        "closed_loop_mean_composite": 0.8402,
+        "proxy_gaming_caught_pass1": 1,
+        "items_improved_by_loop": 4,
+        "early_exit_count": 6,
+        "mean_iterations": 2.1,
+        "mean_latency_seconds": 107.43,
+        "mean_visual_sim_built": 0.7451,
+        "mean_jev_accurate_built": 0.7072
+      }
+    },
+    "local_4b_3mode_audit": {
+      "rag_index": "rag_5000_wepm4b.npz",
+      "rag_count": 3613,
+      "models": {
+        "WePocketModel1.0-4B-MLX": {
+          "peak_memory_gib": 3.949,
+          "mode_e_cos_vs_base": 1.0,
+          "rag_top1": {
+            "id": "simready-food_beverage_ginBottle_c01",
+            "family": "packaging",
+            "sim": 0.9649,
+            "source": "simready_train"
+          },
+          "mode_j_verdict": "accurate_multipart",
+          "mode_j_probs": {
+            "accurate_multipart": 0.9476,
+            "simplified_proxy": 0.03,
+            "broken_mismatch": 0.0224
+          },
+          "mode_g_preview": "```python\nimport sand3d as s3d\n\n# Create a new scene\nscene = s3d.Scene()\n\n# Define the bottle's dimensions\nbottle_height = 100\nbottle_width "
+        },
+        "WePM-4B-MLX-Pocket3D-SFT": {
+          "peak_memory_gib": 3.949,
+          "mode_e_cos_vs_base": 0.8629,
+          "rag_top1": {
+            "id": "simready-food_beverage_ginBottle_c01",
+            "family": "packaging",
+            "sim": 0.8801,
+            "source": "simready_train"
+          },
+          "mode_j_verdict": "accurate_multipart",
+          "mode_j_probs": {
+            "accurate_multipart": 0.949,
+            "simplified_proxy": 0.0332,
+            "broken_mismatch": 0.0178
+          },
+          "mode_g_preview": "```python\nimport sand3d as s3d\n\n\ndef bottle():\n    body = s3d.at(bottle_body(), z=0)\n    return s3d.group(\"bottle\", body)\n\n\ndef bottle_body("
+        },
+        "WePM-4B-MLX-Pocket3D-v2": {
+          "peak_memory_gib": 3.949,
+          "mode_e_cos_vs_base": 0.8499,
+          "rag_top1": {
+            "id": "simready-food_beverage_ginBottle_c01",
+            "family": "packaging",
+            "sim": 0.8685,
+            "source": "simready_train"
+          },
+          "mode_j_verdict": "accurate_multipart",
+          "mode_j_probs": {
+            "accurate_multipart": 0.9177,
+            "simplified_proxy": 0.0546,
+            "broken_mismatch": 0.0277
+          },
+          "mode_g_preview": "```python\nimport sand3d as s3d\n\n\ndef bottle():\n    body_placed = s3d.at(body(), x=10.5, y=10.5)\n    return s3d.group(\"bottle\", body_placed)\n"
+        }
+      }
     }
   }
 }

@@ -1,0 +1,155 @@
+{
+  "item_id": "ood_pokeball_4b_sft",
+  "family": "spherical pokeball with red top hemisphere, white bottom hemisphere, dark center band, and round front button",
+  "input_image": "/Volumes/A/AI Workshop II/colab/03_pocket3d_v2_4b/ood_pokeball.png",
+  "rag_top3": [
+    {
+      "id": "objaverse-1aeebe8094684ceca3329560f527c164",
+      "family": "medical or personal care",
+      "similarity": 0.724
+    },
+    {
+      "id": "objaverse-b9e951cc1d4a4b2e95984f73ccbbe169",
+      "family": "food and drink",
+      "similarity": 0.7146
+    },
+    {
+      "id": "objaverse-cfdbc2a701d1456faad2fa2f42617ffa",
+      "family": "stationery",
+      "similarity": 0.7125
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "strategy": "grpo_pass1_fast",
+      "temperature": 0.0,
+      "seed": 42,
+      "gen_seconds": 40.935,
+      "n_tokens": 517,
+      "finish_reason": "eos",
+      "verify": {
+        "reward": 1.0,
+        "r_syntax": 0.2,
+        "r_build": 0.4,
+        "r_geometry": 0.4,
+        "syntax_ok": true,
+        "build_ok": true,
+        "error": null,
+        "entry_used": "pokeball",
+        "s3d_ops_count": 6,
+        "s3d_unique_ops": [
+          "assembly",
+          "at",
+          "cylinder",
+          "group",
+          "material",
+          "sphere"
+        ],
+        "glb_path": "/Volumes/A/AI Workshop II/results/showcase_assets/phase6_4b_sft_pokeball/glb/ood_pokeball_4b_sft_try1.glb",
+        "glb_bytes": 73048,
+        "mesh_count": 6,
+        "vertices": 2292,
+        "faces": 4120,
+        "extents": [
+          0.038,
+          0.04,
+          0.076
+        ],
+        "bbox_volume": 0.000116,
+        "aspect_sim": null,
+        "elapsed_seconds": 1.948
+      },
+      "render_path": "/Volumes/A/AI Workshop II/results/showcase_assets/phase6_4b_sft_pokeball/renders/ood_pokeball_4b_sft_try1_4view.png",
+      "render_seconds": 1.335,
+      "critic": {
+        "visual_sim_256d": 0.6292,
+        "p_accurate_multipart": 0.4533,
+        "p_simplified_proxy": 0.4143,
+        "p_broken_mismatch": 0.1324,
+        "verdict": "accurate_multipart",
+        "proxy_gaming_suspected": false,
+        "composite_score": 0.6995,
+        "critic_seconds": 13.228,
+        "repair_advice": "Visual critic passed: silhouette and structural parts align cleanly with target."
+      },
+      "composite_score": 0.6995,
+      "code_preview": "import sand3d as s3d\n\n\ndef pokeball():\n    body = s3d.at(ball_body(), x=0, y=0, z=0)\n    return s3d.assembly(\"pokeball\", body)\n\n\ndef ball_body(d=38, h=38, band_z=17, button_d=12, button_z=17):\n    body = s3d.sphere(\"ball\", d=d)\n    s3d.material(body, kind=\"plastic\", color=\"#ff0000\", roughness=0.38)\n    lower = s3d.at(s3d.sphere(\"lower\", d=d), y=-d/2, z=band_z, rx=90)\n    s3d.material(lower, kind=\"plastic\", color=\"#ffffff\", roughness=0.38)\n    band = s3d.at(collar(), y=0, z=band_z)\n    button = s3d.at(front_button(), y=0, z=button_z)\n    return s3d.group(\"ball_body\", body, lower, band, button)\n",
+      "full_code": "import sand3d as s3d\n\n\ndef pokeball():\n    body = s3d.at(ball_body(), x=0, y=0, z=0)\n    return s3d.assembly(\"pokeball\", body)\n\n\ndef ball_body(d=38, h=38, band_z=17, button_d=12, button_z=17):\n    body = s3d.sphere(\"ball\", d=d)\n    s3d.material(body, kind=\"plastic\", color=\"#ff0000\", roughness=0.38)\n    lower = s3d.at(s3d.sphere(\"lower\", d=d), y=-d/2, z=band_z, rx=90)\n    s3d.material(lower, kind=\"plastic\", color=\"#ffffff\", roughness=0.38)\n    band = s3d.at(collar(), y=0, z=band_z)\n    button = s3d.at(front_button(), y=0, z=button_z)\n    return s3d.group(\"ball_body\", body, lower, band, button)\n\n\ndef collar(d=20, h=2, inner_d=16, inner_h=1.5):\n    band = s3d.cylinder(\"collar\", d=d, h=h)\n    s3d.material(band, kind=\"plastic\", color=\"#777777\", roughness=0.38)\n    inner = s3d.cylinder(\"inner\", d=inner_d, h=inner_h)\n    s3d.material(inner, kind=\"plastic\", color=\"#ffffff\", roughness=0.38)\n    return s3d.group(\"collar\", band, inner)\n\n\ndef front_button(d=12, h=12, inner_d=8, inner_h=8):\n    button = s3d.cylinder(\"button\", d=d, h=h)\n    s3d.material(button, kind=\"plastic\", color=\"#ffffff\", roughness=0.38)\n    inner = s3d.cylinder(\"inner\", d=inner_d, h=inner_h)\n    s3d.material(inner, kind=\"plastic\", color=\"#ffffff\", roughness=0.38)\n    return s3d.group(\"front_button\", button, inner)"
+    },
+    {
+      "attempt": 2,
+      "strategy": "visual_critic_multipart_refinement",
+      "temperature": 0.35,
+      "seed": 101,
+      "gen_seconds": 43.2,
+      "n_tokens": 535,
+      "finish_reason": "eos",
+      "verify": {
+        "reward": 1.0,
+        "r_syntax": 0.2,
+        "r_build": 0.4,
+        "r_geometry": 0.4,
+        "syntax_ok": true,
+        "build_ok": true,
+        "error": null,
+        "entry_used": "pokeball",
+        "s3d_ops_count": 9,
+        "s3d_unique_ops": [
+          "Frame",
+          "assembly",
+          "at",
+          "cylinder",
+          "group",
+          "join",
+          "material",
+          "sphere",
+          "split"
+        ],
+        "glb_path": "/Volumes/A/AI Workshop II/results/showcase_assets/phase6_4b_sft_pokeball/glb/ood_pokeball_4b_sft_try2.glb",
+        "glb_bytes": 57316,
+        "mesh_count": 4,
+        "vertices": 1624,
+        "faces": 2512,
+        "extents": [
+          0.038,
+          0.038,
+          0.038
+        ],
+        "bbox_volume": 5.5e-05,
+        "aspect_sim": null,
+        "elapsed_seconds": 3.893
+      },
+      "render_path": "/Volumes/A/AI Workshop II/results/showcase_assets/phase6_4b_sft_pokeball/renders/ood_pokeball_4b_sft_try2_4view.png",
+      "render_seconds": 2.194,
+      "critic": {
+        "visual_sim_256d": 0.7352,
+        "p_accurate_multipart": 0.7644,
+        "p_simplified_proxy": 0.2018,
+        "p_broken_mismatch": 0.0338,
+        "verdict": "accurate_multipart",
+        "proxy_gaming_suspected": false,
+        "composite_score": 0.8479,
+        "critic_seconds": 13.932,
+        "repair_advice": "Visual critic passed: silhouette and structural parts align cleanly with target."
+      },
+      "composite_score": 0.8479,
+      "code_preview": "import sand3d as s3d\n\n\ndef pokeball():\n    body = s3d.at(ball_body(), x=0, y=0, z=0)\n    return s3d.assembly(\"pokeball\", body)\n\n\ndef ball_body(d=38, h=38, band_z=13, band_h=3, button_d=10, button_z=13):\n    lower = s3d.sphere(\"lower\", d=d)\n    lower = s3d.split(lower, s3d.Frame(origin=(0, 0, band_z)), keep=\"below\")\n    lower = s3d.at(lower, z=0)\n    upper = s3d.at(s3d.sphere(\"upper\", d=d), z=h-band_z)\n    upper = s3d.split(upper, s3d.Frame(origin=(0, 0, band_z)), keep=\"above\")\n    upper = s3d.at(upper, z=0)\n    band = s3d.cylinder(\"band\", d=d, h=band_h)\n    band = s3d.at(band, z=band_z)\n    bo",
+      "full_code": "import sand3d as s3d\n\n\ndef pokeball():\n    body = s3d.at(ball_body(), x=0, y=0, z=0)\n    return s3d.assembly(\"pokeball\", body)\n\n\ndef ball_body(d=38, h=38, band_z=13, band_h=3, button_d=10, button_z=13):\n    lower = s3d.sphere(\"lower\", d=d)\n    lower = s3d.split(lower, s3d.Frame(origin=(0, 0, band_z)), keep=\"below\")\n    lower = s3d.at(lower, z=0)\n    upper = s3d.at(s3d.sphere(\"upper\", d=d), z=h-band_z)\n    upper = s3d.split(upper, s3d.Frame(origin=(0, 0, band_z)), keep=\"above\")\n    upper = s3d.at(upper, z=0)\n    band = s3d.cylinder(\"band\", d=d, h=band_h)\n    band = s3d.at(band, z=band_z)\n    body = s3d.join(lower, band, upper)\n    s3d.material(body, \"plastic\", color=\"#ff0000\")\n    button = s3d.at(front_button(), x=0, y=0, z=button_z)\n    return s3d.group(\"ball_body\", body, button)\n\n\ndef front_button(d=10, h=10, rim_d=12, rim_h=2, collar_d=14, collar_h=2):\n    collar = s3d.cylinder(\"collar\", d=collar_d, h=collar_h)\n    rim = s3d.cylinder(\"rim\", d=rim_d, h=rim_h)\n    rim = s3d.at(rim, z=collar_h/2)\n    button = s3d.cylinder(\"button\", d=d, h=h)\n    button = s3d.at(button, z=collar_h)\n    s3d.material(collar, \"plastic\", color=\"#808080\")\n    s3d.material(rim, \"plastic\", color=\"#ffffff\")\n    s3d.material(button, \"plastic\", color=\"#ffffff\")\n    return s3d.group(\"front_button\", collar, rim, button)"
+    }
+  ],
+  "best_attempt_idx": 2,
+  "pass1_build_ok": true,
+  "best_build_ok": true,
+  "pass1_reward": 1.0,
+  "best_reward": 1.0,
+  "pass1_composite": 0.6995,
+  "best_composite": 0.8479,
+  "pass1_proxy_flagged": false,
+  "best_proxy_flagged": false,
+  "improved_by_loop": true,
+  "early_exited": true,
+  "best_glb_path": "/Volumes/A/AI Workshop II/results/showcase_assets/phase6_4b_sft_pokeball/glb/ood_pokeball_4b_sft_best.glb",
+  "best_render_path": "/Volumes/A/AI Workshop II/results/showcase_assets/phase6_4b_sft_pokeball/renders/ood_pokeball_4b_sft_best_4view.png",
+  "total_seconds": 122.04
+}

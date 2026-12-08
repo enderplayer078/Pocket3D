@@ -28,7 +28,7 @@ def _write_progress(path: Path | None, payload: dict) -> None:
 
 def cmd_rag_neural(args: argparse.Namespace) -> None:
     model_dir = Path(args.model_dir)
-    npz_name = "simready_wepm4b.npz" if "4b" in model_dir.name.lower() else "simready_wepm2b.npz"
+    npz_name = "auto_4b" if "4b" in model_dir.name.lower() else "simready_wepm2b.npz"
     ret = AssetRAGRetriever(npz_name=npz_name)
     t0 = time.monotonic()
     with PocketVLM(model_dir=model_dir, quantize_bits=4) as vlm:
@@ -38,13 +38,15 @@ def cmd_rag_neural(args: argparse.Namespace) -> None:
         "ok": True,
         "mode": "neural_256d",
         "model": model_dir.name,
-        "index": npz_name,
+        "index": ret.index_name,
+        "total_indexed": len(ret.meta),
         "elapsed_s": round(time.monotonic() - t0, 2),
         "peak_memory_gib": peak_gib,
         "hits": [
             {
                 "id": h.id,
                 "family": h.family,
+                "source": h.source,
                 "similarity": h.similarity,
                 "render_path": h.render_path,
                 "code": h.code,
@@ -161,7 +163,7 @@ def main() -> None:
     p_gen.add_argument("--out-dir", required=True)
     p_gen.add_argument("--progress-file", default=None)
     p_gen.add_argument("--max-iters", type=int, default=3)
-    p_gen.add_argument("--max-tokens", type=int, default=480)
+    p_gen.add_argument("--max-tokens", type=int, default=640)
 
     args = ap.parse_args()
     if args.cmd == "rag":

@@ -25,7 +25,9 @@ Text / 2D Image → 3D Asset RAG (WePM Embedding) → VLM Code-to-3D (SFT / GRPO
 | **Phase 3** | W8–12 | Automated 3D Verifier v2 + On-Policy `GRPO` (RLVR) vs Short `rsLoRA` SFT Baseline on Colab Pro `L4` (`6.93` units) + Merge `GRPO → MLX` | ✅ Done |
 | **Phase 4** | W13–14 | End-to-End Local Closed-Loop Studio on MacBook Air M4 (`WePM` E+J Visual Critic + RAG Repair, **`80%` GLB Pass** in `2.80 GiB` RAM) | ✅ Done |
 | **Phase 5** | W15–16 | Interactive Explainer Showcase Web (`web/`, offline Three.js PBR + FSM Statechart + EN/TH) + [Final Report](docs/FINAL_REPORT.md) | ✅ Done (v1) |
-| **Season 2 (P6–P10)** | W3–16 | `WePM-4B` + Visual-Grounded GRPO v2 · Cross-Model (`7B`) & Cross-Paradigm (`TripoSR/TRELLIS`) · Live Parametric RAG-Remix Studio · Offline Thai Voice-to-3D (`Whisper LoRA`) · Beginner-Friendly Web Showcase v2 → [ROADMAP_V2_EVOLUTION.md](docs/ROADMAP_V2_EVOLUTION.md) | 🧭 Planned |
+| **Phase 6 (v2)** | Season 2 | `WePM-4B` Multi-Domain SFT (`3,613`) + Visual-GRPO v2 (`480` CYCLES rollouts on A100) + `RAG-3613` + **`100%` (`10/10`) Local M4 Closed-Loop** → [E05](docs/experiments/E05_phase6_pocket3d_v2_4b.md) | ✅ Done (v2!) |
+| **Phase 8 (v2)** | Season 2 | Live Local Parametric 3D Studio (`~0.1s` Warm Blender) + `RAG-3613` Remix + `4B-SFT`/`4B-GRPO` Generator + Persistent History Gallery + 4-Step Guide | ✅ Live |
+| **Phase 7, 9, 10** | Season 2 | Cross-Model/Cross-Paradigm Benchmarks (`Qwen2.5-VL-7B`, `TripoSR/TRELLIS`) · Offline Thai Voice-to-3D (`Whisper LoRA`) · Full Showcase v2 → [ROADMAP_V2_EVOLUTION.md](docs/ROADMAP_V2_EVOLUTION.md) | 🧭 Next |
 
 ---
 
@@ -92,9 +94,28 @@ Text / 2D Image → 3D Asset RAG (WePM Embedding) → VLM Code-to-3D (SFT / GRPO
 ![Phase 4 Progression Across Phases](results/figures/phase4_progression_across_phases.png)
 ![Phase 4 Visual Critic and Loop](results/figures/phase4_visual_critic_and_loop.png)
 
+### Phase 6: Pocket3D v2 (`WePM-4B` Multi-Domain SFT + Visual-GRPO v2 + `RAG-3613` + Local M4 `100%` Closed-Loop)
+*(Detailed report: [docs/experiments/E05_phase6_pocket3d_v2_4b.md](docs/experiments/E05_phase6_pocket3d_v2_4b.md) · Colab Pro `A100-80GB` `212.7m` + 100% Local M4 MLX 4-bit `< 4.21 GiB`)*
+
+| Model / System | Runtime | Pass@1 `.glb` | Closed-Loop `.glb` (`k≤3`) | Mean Reward | Composite Visual (`C`) | Visual Sim (`Mode E`) | Peak RAM |
+| :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| `WePM-4B-Base` (Untuned) | Local M4 | 0.0% (`0/10`) | 20.0% (`2/10`) | `0.356` | `0.219` | `0.722` | 4.39 GiB |
+| `WePM-4B-SFT` (`rsLoRA r=32`, `3,613` multi-domain) | Colab A100 | 60.0% (`6/10`) | 60.0% (`6/10`) | `0.578` | – | **`0.847`** | 11.12 GiB |
+| `WePM-4B-GRPO-v2` (`480` live `CYCLES` rollouts) | Colab A100 | **90.0%** (`9/10`) | **90.0%** (`9/10`) | `0.791` | – | `0.764` | 11.41 GiB |
+| **`WePM-4B-GRPO-v2` Local Closed-Loop** | **Local M4** | **90.0%** (`9/10`) | **100.0%** (`10/10`) | **`1.000`** | `0.840` | `0.745` | **4.19 GiB** |
+| **`WePM-4B-SFT` Local Closed-Loop** 🏆 | **Local M4** | 70.0% (`7/10`) | **100.0%** (`10/10`) | **`1.000`** | **`0.926`** | **`0.857`** | **4.21 GiB** |
+
+- **Multi-Domain `26`-Asset Cloud Eval:** `CAD-10` jumped `0% → 90%` (`9/10`), `MultiPart-OOD-6` hit `83.3%` (`5/6`), `Overall-26` hit **`88.5%` (`23/26`)** with **`100%` syntax pass**.
+- **Best-Paper Scientific Discovery:** Honest visual inspection exposed **2nd-Order "2-Primitive Conservative Collapse"** starting at GRPO Step 80 (`vis 0.847 → 0.764`, `-28%` token length); pairing Stage A **`WePM-4B-SFT`** with **Local M4 Verifier-Guided Closed-Loop Repair** achieved **`100%` (`10/10`)** pass, **`C=0.926`**, **`vis=0.857`**, `0` proxy flags, `10/10` early exits, and faster latency (`91.7s` vs `107.4s`), plus a 4-mesh glossy red sphere OOD Pokéball (`C=0.848`)!
+
+![Phase 6 Scaling and Visual Audit](results/figures/phase6_scaling_2b_vs_4b.png)
+![Phase 6 GRPO v2 Dynamics](results/figures/phase6_grpo_v2_dynamics.png)
+![Phase 6 Multi-Domain and Local M4](results/figures/phase6_domain_breakdown_26.png)
+
 ---
 
 ## Weekly Lab Log
+- **Season 2 / Phase 6 & 8 (2026-12-09):** Completed **Phase 6 (`Pocket3D v2: WePM-4B`)** end-to-end on Colab Pro `A100-80GB` (`212.7m`, `0` active sessions, `499.74` units left) + 100% offline Apple Silicon M4 deployment (`3.95–4.21 GiB` Peak Metal RAM): harvested `3,613` multi-domain A+ recipes + built **`RAG-3613`**, merged BOTH `WePM-4B-MLX-Pocket3D-SFT` and `WePM-4B-MLX-Pocket3D-v2` with verified 3-Mode (`G/E/J`) retention, hit **`90%` Cloud Pass@1** (`CAD-10 90%`, `Overall-26 88.5%`), proved **`100%` (`10/10`) Local M4 Closed-Loop Pass** (`4B-SFT` Pareto-dominating `4B-GRPO-v2` at `C=0.926`, `vis=0.857`, `0` proxy flags, `91.7s` + 4-mesh OOD Pokéball `C=0.848`), and upgraded **Phase 8 Live Parametric 3D Studio** (`http://127.0.0.1:8765/`) to **`3,613` RAG-Remix + 4B-SFT/4B-GRPO + Persistent History Gallery**. See [E05_phase6_pocket3d_v2_4b.md](docs/experiments/E05_phase6_pocket3d_v2_4b.md).
 - **Week 02 / Phase 5 (2026-12-08):** Completed **Interactive Explainer Showcase Website (`web/`)** & **[Final Technical Report](docs/FINAL_REPORT.md)** — 100% offline-ready (`python3 web/serve.py --port 8765`), featuring an executable hand-inked architectural Statechart driven by real Phase 4 traces, dual synchronized Three.js PBR `.glb` Comparator (`10` assets / `28` variants including Ground Truth, LoRA, SFT, GRPO, and Closed-Loop), interactive data-driven SVG charts (`metrics.json`), `EN / ไทย` instant toggle, Honest Failure Log, and verified live browser QA across `1440px` desktop & `390px` mobile (`0` console errors, `0` horizontal overflow).
 - **Week 02 / Phase 4 (2026-12-08):** Built and benchmarked **End-to-End Local Closed-Loop Pocket3D Studio** (`src/studio/pocket3d_studio.py` + `visual_critic.py` + `rag_3d/retriever.py`) running **100% offline on MacBook Air M4** in a single `2.795 GiB` 4-bit MLX model (`WePM-2B-MLX-Pocket3D-GRPO`, verified 3-mode retention across G/E/J). On matched `SimReady 10`, Closed-Loop (`k ≤ 3`) boosted executable `.glb` build pass from **`30% → 80%` (`8/10`)** (surpassing Cloud L4 BF16 GRPO's `50%` single-pass!), mean reward **`0.300 → 0.820`**, composite visual-semantic score **`0.257 → 0.661`**, improved `7/10` items, and caught + refined single-loft proxy gaming on `spatula_h01` (`proxy: 1 → 0`, `1 → 2` meshes). See [E04_phase4_closed_loop_studio.md](docs/experiments/E04_phase4_closed_loop_studio.md).
 - **Week 02 / Phase 3 (2026-12-08):** Completed **On-Policy GRPO-RLVR vs Short-Program `rsLoRA` SFT Baseline** on Colab Pro `NVIDIA L4` (`6.93` compute units spent, `572.89` remaining): `GRPO-RLVR` (`50` steps × `G=4` parallel live `sand3d->GLB` rollouts, `β_KL=0.04`) boosted held-out `SimReady10` `.glb` build pass **2.5× (`20% → 50%`)** and mean reward **`+75.8%` (`0.295 → 0.518`)** with `0` explicit reward-hack flags and `0` runtime crashes. Visual audit of 4-view Blender renders uncovered subtle single-loft structural mode collapse (geometry-only proxy gaming) — directly motivating Phase 4's Local Visual Critic (`WePM` JEV). Merged `GRPO` (`186` layers) to `WePM-2B-MLX-Pocket3D-GRPO` and verified 100% local M4 MLX 4-bit `.glb` generation (`2.543 GiB` Peak Metal RAM, `R=1.000`). See [E03_phase3_grpo_rlvr.md](docs/experiments/E03_phase3_grpo_rlvr.md).

@@ -1,0 +1,1246 @@
+{
+  "stage": "Stage A: WePM-4B Curated Multi-Part rsLoRA SFT",
+  "train_samples": 3613,
+  "epochs": 2,
+  "opt_steps": 593,
+  "trainable_params": 60948480,
+  "train_seconds": 3301.2,
+  "peak_vram_gib": 11.122,
+  "final_loss": 0.3734,
+  "loss_curve": [
+    {
+      "step": 1,
+      "epoch": 0.0,
+      "loss": 1.1607
+    },
+    {
+      "step": 25,
+      "epoch": 0.06,
+      "loss": 0.6757
+    },
+    {
+      "step": 50,
+      "epoch": 0.11,
+      "loss": 0.7035
+    },
+    {
+      "step": 75,
+      "epoch": 0.17,
+      "loss": 0.684
+    },
+    {
+      "step": 100,
+      "epoch": 0.22,
+      "loss": 0.628
+    },
+    {
+      "step": 125,
+      "epoch": 0.28,
+      "loss": 0.6487
+    },
+    {
+      "step": 150,
+      "epoch": 0.33,
+      "loss": 0.6692
+    },
+    {
+      "step": 175,
+      "epoch": 0.39,
+      "loss": 0.5557
+    },
+    {
+      "step": 200,
+      "epoch": 0.44,
+      "loss": 0.5753
+    },
+    {
+      "step": 225,
+      "epoch": 0.5,
+      "loss": 0.5954
+    },
+    {
+      "step": 250,
+      "epoch": 0.55,
+      "loss": 0.5058
+    },
+    {
+      "step": 275,
+      "epoch": 0.61,
+      "loss": 0.539
+    },
+    {
+      "step": 300,
+      "epoch": 1.66,
+      "loss": 0.4027
+    },
+    {
+      "step": 325,
+      "epoch": 1.72,
+      "loss": 0.4253
+    },
+    {
+      "step": 350,
+      "epoch": 1.77,
+      "loss": 0.3784
+    },
+    {
+      "step": 375,
+      "epoch": 1.83,
+      "loss": 0.5244
+    },
+    {
+      "step": 400,
+      "epoch": 1.89,
+      "loss": 0.4882
+    },
+    {
+      "step": 425,
+      "epoch": 1.94,
+      "loss": 0.4054
+    },
+    {
+      "step": 450,
+      "epoch": 2.0,
+      "loss": 0.397
+    },
+    {
+      "step": 475,
+      "epoch": 2.05,
+      "loss": 0.351
+    },
+    {
+      "step": 500,
+      "epoch": 2.11,
+      "loss": 0.4843
+    },
+    {
+      "step": 525,
+      "epoch": 2.16,
+      "loss": 0.2612
+    },
+    {
+      "step": 550,
+      "epoch": 2.22,
+      "loss": 0.4649
+    },
+    {
+      "step": 575,
+      "epoch": 2.27,
+      "loss": 0.3734
+    }
+  ],
+  "eval": {
+    "overall": {
+      "n": 26,
+      "syntax_pass_rate": 0.8846,
+      "glb_build_pass_rate": 0.7692,
+      "glb_build_count": 20,
+      "multipart_glb_count": 9,
+      "proxy_collapse_count": 1,
+      "mean_reward": 0.725,
+      "mean_visual_sim_built": 0.8363,
+      "mean_jev_acc_built": 0.4504,
+      "mean_jev_proxy_built": 0.4069,
+      "mean_mesh_count_built": 1.75,
+      "mean_tokens": 405.9,
+      "mean_gen_sec": 42.86
+    },
+    "simready_10": {
+      "n": 10,
+      "syntax_pass_rate": 0.8,
+      "glb_build_pass_rate": 0.6,
+      "glb_build_count": 6,
+      "multipart_glb_count": 5,
+      "proxy_collapse_count": 1,
+      "mean_reward": 0.5784,
+      "mean_visual_sim_built": 0.8467,
+      "mean_jev_acc_built": 0.5293,
+      "mean_jev_proxy_built": 0.2284,
+      "mean_mesh_count_built": 2.33,
+      "mean_tokens": 475.4,
+      "mean_gen_sec": 50.4
+    },
+    "cad_10": {
+      "n": 10,
+      "syntax_pass_rate": 0.9,
+      "glb_build_pass_rate": 0.9,
+      "glb_build_count": 9,
+      "multipart_glb_count": 0,
+      "proxy_collapse_count": 0,
+      "mean_reward": 0.8721,
+      "mean_visual_sim_built": 0.8776,
+      "mean_jev_acc_built": 0.4149,
+      "mean_jev_proxy_built": 0.5451,
+      "mean_mesh_count_built": 1.0,
+      "mean_tokens": 335.8,
+      "mean_gen_sec": 35.36
+    },
+    "ood_6": {
+      "n": 6,
+      "syntax_pass_rate": 1.0,
+      "glb_build_pass_rate": 0.8333,
+      "glb_build_count": 5,
+      "multipart_glb_count": 4,
+      "proxy_collapse_count": 0,
+      "mean_reward": 0.7244,
+      "mean_visual_sim_built": 0.7496,
+      "mean_jev_acc_built": 0.4197,
+      "mean_jev_proxy_built": 0.3723,
+      "mean_mesh_count_built": 2.4,
+      "mean_tokens": 406.8,
+      "mean_gen_sec": 42.8
+    },
+    "error_breakdown": {
+      "pass": 20,
+      "hallucinated_s3d_api": 1,
+      "syntax_or_format": 4,
+      "wrong_api_args": 1
+    },
+    "details": [
+      {
+        "id": "simready-testingTool_multimeter_c01",
+        "source": "simready_val",
+        "family": "measuring instrument",
+        "gen_sec": 65.68,
+        "n_tokens": 617,
+        "error_category": "pass",
+        "verify": {
+          "reward": 0.9914,
+          "r1_fence": 0.06,
+          "r2_ast": 0.08,
+          "r3_build": 0.22,
+          "r4_multipart": 0.16,
+          "r5_visual": 0.38,
+          "r6_aspect": 0.0914,
+          "syntax_ok": true,
+          "build_ok": true,
+          "proxy_collapse_flag": false,
+          "error": null,
+          "s3d_ops": 12,
+          "solid_op_calls": 4,
+          "max_fn_params": 7,
+          "faces": 1988,
+          "mesh_count": 4,
+          "extents": [
+            0.1,
+            0.0264,
+            0.095
+          ],
+          "aspect_sim": 0.957,
+          "visual_sim_256d": 0.9058,
+          "render_ok": true,
+          "render_engine": "CYCLES",
+          "render_path": "/content/pocket3d_phase6_out/renders/sft_v2_4b_rslora/simready-testingTool_multimeter_c01_2view.png"
+        },
+        "jev": {
+          "p_accurate": 0.3599,
+          "p_proxy": 0.5488,
+          "p_broken": 0.0913
+        },
+        "code_preview": "import sand3d as s3d\n\n\ndef dial_display():\n    body = s3d.at(case(), x=10.2, y=10.2, z=0.2)\n    return s3d.assembly(\"dial_display\", body)\n\n\ndef case(w=100, d=61.5, h=26.4, r=10, edge=1.2, recess=2.5, bore=4.5):\n    body = s3d.extrude(\"case\", s3d.rect(w=w, d=d, r=r), h=h)\n    body = s3d.fillet(body, r=edge, edges=\"top bottom\")\n    body = s3d.pocket(body, s3d.rect(w=w-2*recess, d=d-2*recess, r=r-recess), depth=recess, on=body.face(\"top\"))\n    body = s3d.hole(body, d=bore, on=s3d.grid(nx=2, ny=2, px=d-2*recess, py=d-2*recess))\n    s3d.material(body, \"plastic\", color=\"#292b2a\")\n    display = s3d.at(screen(), x=0, y=-31.5, z=10.2)\n    knob = s3d.at(dial(), x=0, y=26.5, z=10.2)\n    return s3d.grou"
+      },
+      {
+        "id": "simready-decor_candle_d01",
+        "source": "simready_val",
+        "family": "decor",
+        "gen_sec": 40.09,
+        "n_tokens": 378,
+        "error_category": "pass",
+        "verify": {
+          "reward": 0.995,
+          "r1_fence": 0.06,
+          "r2_ast": 0.08,
+          "r3_build": 0.22,
+          "r4_multipart": 0.16,
+          "r5_visual": 0.3766,
+          "r6_aspect": 0.0984,
+          "syntax_ok": true,
+          "build_ok": true,
+          "proxy_collapse_flag": false,
+          "error": null,
+          "s3d_ops": 8,
+          "solid_op_calls": 3,
+          "max_fn_params": 5,
+          "faces": 1240,
+          "mesh_count": 3,
+          "extents": [
+            0.15,
+            0.13,
+            0.15
+          ],
+          "aspect_sim": 0.9919,
+          "visual_sim_256d": 0.8768,
+          "render_ok": true,
+          "render_engine": "CYCLES",
+          "render_path": "/content/pocket3d_phase6_out/renders/sft_v2_4b_rslora/simready-decor_candle_d01_2view.png"
+        },
+        "jev": {
+          "p_accurate": 0.9323,
+          "p_proxy": 0.0386,
+          "p_broken": 0.029
+        },
+        "code_preview": "import sand3d as s3d\n\n\ndef pedestal():\n    base = s3d.at(dish(), x=0, y=0, z=0)\n    stem = s3d.at(shaft(), x=0, y=0, z=20)\n    return s3d.assembly(\"pedestal\", base, stem)\n\n\ndef dish(d=150, h=20, neck_d=20, neck_z=18):\n    profile = s3d.poly([(0, 0), (d/2, 0), (d/2, 4), (40, 6), (28, 10), (neck_d/2, h), (0, h)])\n    base = s3d.revolve(\"rounded_dish\", profile)\n    s3d.material(base, \"painted_metal\", color=\"#a8925e\")\n    neck = s3d.at(shaft(), x=0, y=0, z=neck_z)\n    return s3d.group(\"dish\", base, neck)\n\n\ndef shaft(d=20, h=100, collar_d=40, collar_h=18, collar_z=92):\n    stem = s3d.cylinder(\"stem\", d=d, h=h-collar_z)\n    collar = s3d.at(s3d.cylinder(\"collar\", d=collar_d, h=collar_h), z=collar_z"
+      },
+      {
+        "id": "simready-decor_candle_h01",
+        "source": "simready_val",
+        "family": "decor",
+        "gen_sec": 68.11,
+        "n_tokens": 640,
+        "error_category": "hallucinated_s3d_api",
+        "verify": {
+          "reward": 0.08,
+          "r1_fence": 0.0,
+          "r2_ast": 0.08,
+          "r3_build": 0.0,
+          "r4_multipart": 0.0,
+          "r5_visual": 0.0,
+          "r6_aspect": 0.0,
+          "syntax_ok": true,
+          "build_ok": false,
+          "proxy_collapse_flag": false,
+          "error": "           ^^^^^^ | AttributeError: 'NoneType' object has no attribute 'get'",
+          "s3d_ops": 6,
+          "solid_op_calls": 3,
+          "max_fn_params": 3,
+          "faces": 0,
+          "mesh_count": 0,
+          "extents": [],
+          "aspect_sim": null,
+          "visual_sim_256d": null,
+          "render_ok": false,
+          "render_engine": "NONE",
+          "render_path": null
+        },
+        "jev": null,
+        "code_preview": "import sand3d as s3d\n\n\ndef pedestal():\n    foot_placed = s3d.at(foot(), x=1.1, y=0.2, z=0)\n    stem_placed = s3d.at(stem(), x=1.1, y=0.2, z=100)\n    return s3d.assembly(\"pedestal\", foot_placed, stem_placed)\n\n\ndef foot(r=60, h=102, neck=20):\n    profile = s3d.poly([(0, 0), (54, 0), (59, 3), (r, 7), (r, 16), (59, 20), (56, 24), (53, 28), (49, 32), (43, 38), (33, 49), (25, 60), (neck, 74), (neck, h), (0, h)])\n    solid = s3d.revolve(\"foot\", profile)\n    s3d.material(solid, \"brass\", color=\"#998660\", roughness=0.65)\n    return s3d.group(\"foot_group\", solid)\n\n\ndef stem(r=20, h=150, neck=12):\n    profile = s3d.poly([(0, 0), (r, 0), (r, 12), (24, 20), (22, 30), (18, 45), (16, 60), (14, 70), (13, 80)"
+      },
+      {
+        "id": "simready-consumable_lubricant_grease_white_lithium_a01",
+        "source": "simready_val",
+        "family": "container",
+        "gen_sec": 45.34,
+        "n_tokens": 425,
+        "error_category": "pass",
+        "verify": {
+          "reward": 1.0,
+          "r1_fence": 0.06,
+          "r2_ast": 0.08,
+          "r3_build": 0.22,
+          "r4_multipart": 0.16,
+          "r5_visual": 0.38,
+          "r6_aspect": 0.1,
+          "syntax_ok": true,
+          "build_ok": true,
+          "proxy_collapse_flag": false,
+          "error": null,
+          "s3d_ops": 6,
+          "solid_op_calls": 2,
+          "max_fn_params": 7,
+          "faces": 1248,
+          "mesh_count": 2,
+          "extents": [
+            0.0589,
+            0.185,
+            0.0588
+          ],
+          "aspect_sim": 0.9998,
+          "visual_sim_256d": 0.9491,
+          "render_ok": true,
+          "render_engine": "CYCLES",
+          "render_path": "/content/pocket3d_phase6_out/renders/sft_v2_4b_rslora/simready-consumable_lubricant_grease_white_lithium_a01_2view.png"
+        },
+        "jev": {
+          "p_accurate": 0.8773,
+          "p_proxy": 0.1048,
+          "p_broken": 0.0179
+        },
+        "code_preview": "import sand3d as s3d\n\n\ndef bottle():\n    body = s3d.at(bottle_body(), z=0)\n    return s3d.assembly(\"bottle\", body)\n\n\ndef bottle_body(d=55, h=150, neck_d=48, neck_z=145, lip_d=58.86, lip_h=2, lip_z=143):\n    r = d / 2\n    nr = neck_d / 2\n    lip_r = lip_d / 2\n    profile = s3d.poly([(0, 0), (r, 0), (r, neck_z-lip_h), (lip_r, neck_z-lip_h), (lip_r, neck_z), (nr, neck_z), (nr, h), (0, h)])\n    body = s3d.revolve(\"body\", profile)\n    s3d.material(body, \"plastic\", color=\"#b8bdc0\")\n    cap = s3d.at(stepped_cap(), z=h-0.5)\n    return s3d.group(\"bottle_body\", body, cap)\n\n\ndef stepped_cap(d=50, h=35.5, top_d=46, top_h=16, shoulder_d=48, shoulder_h=6):\n    r = d / 2\n    tr = top_d / 2\n    sr = shoulde"
+      },
+      {
+        "id": "simready-food_beverage_beerBottle_h01",
+        "source": "simready_val",
+        "family": "packaging",
+        "gen_sec": 22.71,
+        "n_tokens": 215,
+        "error_category": "pass",
+        "verify": {
+          "reward": 0.8263,
+          "r1_fence": 0.06,
+          "r2_ast": 0.08,
+          "r3_build": 0.22,
+          "r4_multipart": 0.02,
+          "r5_visual": 0.3469,
+          "r6_aspect": 0.0994,
+          "syntax_ok": true,
+          "build_ok": true,
+          "proxy_collapse_flag": true,
+          "error": null,
+          "s3d_ops": 6,
+          "solid_op_calls": 1,
+          "max_fn_params": 7,
+          "faces": 816,
+          "mesh_count": 1,
+          "extents": [
+            0.0518,
+            0.169,
+            0.0518
+          ],
+          "aspect_sim": 0.9972,
+          "visual_sim_256d": 0.8486,
+          "render_ok": true,
+          "render_engine": "CYCLES",
+          "render_path": "/content/pocket3d_phase6_out/renders/sft_v2_4b_rslora/simready-food_beverage_beerBottle_h01_2view.png"
+        },
+        "jev": {
+          "p_accurate": 0.6635,
+          "p_proxy": 0.3014,
+          "p_broken": 0.035
+        },
+        "code_preview": "import sand3d as s3d\n\n\ndef bottle():\n    body = s3d.at(bottle_body(), z=0)\n    return s3d.assembly(\"bottle\", body)\n\n\ndef bottle_body(r=25.9, h=160, neck_r=10, neck_z=138, shoulder_z=147, neck_h=22, lip=1):\n    outline = s3d.poly([(0, lip), (r-lip, lip), (r, 0), (r, shoulder_z), (neck_r, shoulder_z+lip), (neck_r, shoulder_z+neck_h), (neck_r+lip, h), (0, h)])\n    body = s3d.revolve(\"glass_body\", outline)\n    s3d.material(body, \"glass\", color=\"#3d5028\", roughness=0.3)\n    return s3d.group(\"bottle_body\", body)"
+      },
+      {
+        "id": "simready-tool_hammer_a03",
+        "source": "simready_val",
+        "family": "hand tool",
+        "gen_sec": 47.11,
+        "n_tokens": 447,
+        "error_category": "pass",
+        "verify": {
+          "reward": 0.8416,
+          "r1_fence": 0.06,
+          "r2_ast": 0.08,
+          "r3_build": 0.22,
+          "r4_multipart": 0.16,
+          "r5_visual": 0.2253,
+          "r6_aspect": 0.0963,
+          "syntax_ok": true,
+          "build_ok": true,
+          "proxy_collapse_flag": false,
+          "error": null,
+          "s3d_ops": 9,
+          "solid_op_calls": 2,
+          "max_fn_params": 5,
+          "faces": 320,
+          "mesh_count": 2,
+          "extents": [
+            0.045,
+            0.06,
+            0.438
+          ],
+          "aspect_sim": 0.9814,
+          "visual_sim_256d": 0.7334,
+          "render_ok": true,
+          "render_engine": "CYCLES",
+          "render_path": "/content/pocket3d_phase6_out/renders/sft_v2_4b_rslora/simready-tool_hammer_a03_2view.png"
+        },
+        "jev": {
+          "p_accurate": 0.3359,
+          "p_proxy": 0.3359,
+          "p_broken": 0.3281
+        },
+        "code_preview": "import sand3d as s3d\n\n\ndef claw_hammer():\n    grip = s3d.at(handle(), x=2.5, y=-137.5, z=0.1)\n    head = s3d.at(claw_head(), x=2.5, y=105.5, z=10.1)\n    return s3d.assembly(\"claw_hammer\", grip, head)\n\n\ndef handle(diameter=25.4, length=400, bevel=2, hole_d=10, hole_y=137.5):\n    grip = s3d.cylinder(\"grip\", d=diameter, h=length)\n    grip = s3d.chamfer(grip, d=bevel, edges=\"top bottom\")\n    grip = s3d.hole(grip, d=hole_d, on=(0, hole_y))\n    grip = s3d.at(grip, y=-length/2, z=diameter/2, rx=-90)\n    s3d.material(grip, \"painted_metal\", color=\"#3e4042\")\n    return s3d.group(\"handle\", grip)\n\n\ndef claw_head(w=45, d=60, h=25, bevel=3):\n    outline = s3d.poly([(-w/2, -d/2), (w/2, -d/2), (w/2, d/2), ("
+      },
+      {
+        "id": "simready-suspension_strut_assembly_b01",
+        "source": "simready_val",
+        "family": "vehicle",
+        "gen_sec": 47.68,
+        "n_tokens": 454,
+        "error_category": "pass",
+        "verify": {
+          "reward": 0.8792,
+          "r1_fence": 0.06,
+          "r2_ast": 0.08,
+          "r3_build": 0.22,
+          "r4_multipart": 0.16,
+          "r5_visual": 0.2599,
+          "r6_aspect": 0.0993,
+          "syntax_ok": true,
+          "build_ok": true,
+          "proxy_collapse_flag": false,
+          "error": null,
+          "s3d_ops": 10,
+          "solid_op_calls": 2,
+          "max_fn_params": 7,
+          "faces": 21316,
+          "mesh_count": 2,
+          "extents": [
+            0.06,
+            0.06,
+            0.2953
+          ],
+          "aspect_sim": 0.9963,
+          "visual_sim_256d": 0.7662,
+          "render_ok": true,
+          "render_engine": "CYCLES",
+          "render_path": "/content/pocket3d_phase6_out/renders/sft_v2_4b_rslora/simready-suspension_strut_assembly_b01_2view.png"
+        },
+        "jev": {
+          "p_accurate": 0.007,
+          "p_proxy": 0.0409,
+          "p_broken": 0.952
+        },
+        "code_preview": "import sand3d as s3d\n\n\ndef coil_spring_shock():\n    body = s3d.at(shock_body(), x=104.2, y=101.3, z=101.3)\n    return s3d.assembly(\"coil_spring_shock\", body)\n\n\ndef shock_body(diameter=44, length=260, shoulder=10, neck=30, collar_d=40, collar_h=12, collar_y=19.7):\n    r = diameter / 2\n    profile = s3d.poly([(0, 0), (r, 0), (r, shoulder), (neck, length-shoulder), (neck, length), (0, length)])\n    body = s3d.revolve(\"body\", profile)\n    body = s3d.at(body, rx=-90, y=-length/2, z=r)\n    collar = s3d.at(s3d.cylinder(\"collar\", d=collar_d, h=collar_h), y=collar_y, z=r)\n    body = s3d.join(body, collar)\n    s3d.material(body, kind=\"steel\", color=\"#77797a\")\n    spring = s3d.at(coil_spring(), y=-101."
+      },
+      {
+        "id": "simready-kitchenware_spatula_i02",
+        "source": "simready_val",
+        "family": "cookware",
+        "gen_sec": 67.87,
+        "n_tokens": 640,
+        "error_category": "syntax_or_format",
+        "verify": {
+          "reward": 0.0,
+          "r1_fence": 0.0,
+          "r2_ast": 0.0,
+          "r3_build": 0.0,
+          "r4_multipart": 0.0,
+          "r5_visual": 0.0,
+          "r6_aspect": 0.0,
+          "syntax_ok": false,
+          "build_ok": false,
+          "proxy_collapse_flag": false,
+          "error": "SyntaxError: unterminated string literal (detected at line 30)",
+          "s3d_ops": 0,
+          "solid_op_calls": 0,
+          "max_fn_params": 0,
+          "faces": 0,
+          "mesh_count": 0,
+          "extents": [],
+          "aspect_sim": null,
+          "visual_sim_256d": null,
+          "render_ok": false,
+          "render_engine": "NONE",
+          "render_path": null
+        },
+        "jev": null,
+        "code_preview": "import sand3d as s3d\n\n\ndef spatula():\n    handle_placed = s3d.at(handle(), x=10.5, y=-120.5, z=0.3)\n    shaft_placed = s3d.at(shaft(), x=10.5, y=10, z=11.3)\n    return s3d.assembly(\"spatula\", handle_placed, shaft_placed)\n\n\ndef handle(w=24, d=160, h=24, end_d=13, shoulder=10):\n    solid = s3d.loft(\"grip\", s3d.station(z=0, w=w, d=end_d, n=2.4), s3d.station(z=shoulder, w=w, d=end_d, n=2.4), s3d.station(z=d/2, w=w, d=h, n=3.2), s3d.station(z=d-shoulder, w=w, d=end_d, n=2.4), s3d.station(z=d, w=end_d, d=end_d, n=2.4))\n    solid = s3d.at(solid, rx=-90, y=-d/2, z=h/2)\n    s3d.material(solid, \"rubber\", color=\"#393b3a\")\n    return s3d.group(\"handle_group\", solid)\n\n\ndef shaft(w=12, d=120, h=12):\n    s"
+      },
+      {
+        "id": "simready-kitchenware_spoon_k01",
+        "source": "simready_val",
+        "family": "tableware",
+        "gen_sec": 61.53,
+        "n_tokens": 580,
+        "error_category": "wrong_api_args",
+        "verify": {
+          "reward": 0.14,
+          "r1_fence": 0.06,
+          "r2_ast": 0.08,
+          "r3_build": 0.0,
+          "r4_multipart": 0.0,
+          "r5_visual": 0.0,
+          "r6_aspect": 0.0,
+          "syntax_ok": true,
+          "build_ok": false,
+          "proxy_collapse_flag": false,
+          "error": "                    f\"not a closed profile\") | TypeError: body: plan is (y, width) points or an open spline of them, read along the length — not a closed profile",
+          "s3d_ops": 10,
+          "solid_op_calls": 1,
+          "max_fn_params": 4,
+          "faces": 0,
+          "mesh_count": 0,
+          "extents": [],
+          "aspect_sim": null,
+          "visual_sim_256d": null,
+          "render_ok": false,
+          "render_engine": "NONE",
+          "render_path": null
+        },
+        "jev": null,
+        "code_preview": "import sand3d as s3d\n\n\ndef spoon():\n    bowl_placed = s3d.at(bowl(), x=10.5, y=112.5, z=2.5)\n    return s3d.assembly(\"spoon\", bowl_placed)\n\n\ndef bowl(w=100, d=140, h=33, t=3):\n    profile = s3d.poly([(0, 0), (15, 0), s3d.spline([(15, 0), (20, 3), (30, 10), (40, 18), (w/2, h-t)]), (w/2, h), (0, h)])\n    skin = s3d.revolve(\"bowl\", profile)\n    skin = s3d.scale(skin, s=(1, d/w, 1))\n    skin = s3d.shell(skin, t=t, open=\"top\")\n    s3d.material(skin, \"steel\", color=\"#b8b8b8\")\n    shaft = s3d.at(handle(), x=0, y=-312.5, z=12.5)\n    return s3d.group(\"bowl_group\", skin, shaft)\n\n\ndef handle(w=15, d=350, h=15):\n    plan = s3d.spline([(-d/2, w/2), (-150, 10), (-100, 6), (0, 6), (100, 10), (150, 13), (d/"
+      },
+      {
+        "id": "simready-kitchenware_spatula_h01",
+        "source": "simready_val",
+        "family": "cookware",
+        "gen_sec": 37.89,
+        "n_tokens": 358,
+        "error_category": "syntax_or_format",
+        "verify": {
+          "reward": 0.03,
+          "r1_fence": 0.06,
+          "r2_ast": 0.0,
+          "r3_build": 0.0,
+          "r4_multipart": 0.0,
+          "r5_visual": 0.0,
+          "r6_aspect": 0.0,
+          "syntax_ok": false,
+          "build_ok": false,
+          "proxy_collapse_flag": false,
+          "error": "SyntaxError: invalid syntax. Maybe you meant '==' or ':=' instead of '='?",
+          "s3d_ops": 0,
+          "solid_op_calls": 0,
+          "max_fn_params": 0,
+          "faces": 0,
+          "mesh_count": 0,
+          "extents": [],
+          "aspect_sim": null,
+          "visual_sim_256d": null,
+          "render_ok": false,
+          "render_engine": "NONE",
+          "render_path": null
+        },
+        "jev": null,
+        "code_preview": "import sand3d as s3d\n\n\ndef spatula():\n    handle = s3d.at(grip(), x=30.5, y=-102.5, z=0.1)\n    return s3d.assembly(\"spatula\", handle)\n\n\ndef grip(w=105.5, d=18, h=10.9, r=3):\n    solid = s3d.extrude(\"grip\", s3d.rect(w=w, d=d, r=r), h=h)\n    s3d.material(solid, \"plastic\", color=\"#282b2e\")\n    blade = s3d.at(tongue(), x=0, y=102.5, z=0)\n    return s3d.group(\"grip\", solid, blade)\n\n\ndef tongue(w=105.5, d=162.5, h=2.5, r=10):\n    solid = s3d.extrude(\"tongue\", s3d.poly([(-w/2, -d/2), (w/2, -d/2), (w/2, d/2-r), s3d.spline([(w/2, d/2-r), (w/2-r, d/2), (0, d/2), (-w/2+r, d/2), (-w/2, d/2-r)]), h=h])\n    s3d.material(solid, \"steel\", color=\"#b8bdc3\")\n    return s3d.group(\"tongue\", solid)"
+      },
+      {
+        "id": "zero-to-cad-89d897de-0e19-3df1-30e9-6ff13fcd2f1b",
+        "source": "cad_val",
+        "family": "mechanical CAD part",
+        "gen_sec": 34.72,
+        "n_tokens": 325,
+        "error_category": "pass",
+        "verify": {
+          "reward": 0.9493,
+          "r1_fence": 0.06,
+          "r2_ast": 0.08,
+          "r3_build": 0.22,
+          "r4_multipart": 0.16,
+          "r5_visual": 0.3465,
+          "r6_aspect": 0.0828,
+          "syntax_ok": true,
+          "build_ok": true,
+          "proxy_collapse_flag": false,
+          "error": null,
+          "s3d_ops": 1,
+          "solid_op_calls": 1,
+          "max_fn_params": 0,
+          "faces": 1280,
+          "mesh_count": 1,
+          "extents": [
+            0.16,
+            0.08,
+            0.16
+          ],
+          "aspect_sim": 0.9141,
+          "visual_sim_256d": 0.8483,
+          "render_ok": true,
+          "render_engine": "CYCLES",
+          "render_path": "/content/pocket3d_phase6_out/renders/sft_v2_4b_rslora/zero-to-cad-89d897de-0e19-3df1-30e9-6ff13fcd2f1b_2view.png"
+        },
+        "jev": {
+          "p_accurate": 0.4378,
+          "p_proxy": 0.5364,
+          "p_broken": 0.0259
+        },
+        "code_preview": "import sand3d as s3d\n\nOUTER_RADIUS = 15.0\nINNER_RADIUS = 10.0\nLENGTH = 80.0\nWALL_THICKNESS = 2.0\nBASE_HEIGHT = 12.0\nBASE_RADIUS = 8.0\nMOUNT_HOLE_DIA = 4.0\nMOUNT_HOLE_OFFSET = 6.0\nCHAMFER = 0.5\n\nINNER_Z = BASE_HEIGHT\nOUTER_Z = LENGTH\nINNER_RADIUS_Z = INNER_Z\nOUTER_RADIUS_Z = OUTER_Z\nTAPER = (OUTER_RADIUS - INNER_RADIUS) / (OUTER_Z - INNER_RADIUS_Z)\nMOUNT_RADIUS = INNER_RADIUS + MOUNT_HOLE_OFFSET\nMOUNT_Z = LENGTH / 2\nMOUNT_DEPTH = WALL_THICKNESS + 0.5\nMOUNT_HOLE_DEPTH = MOUNT_DEPTH * 0.8\nMOUNT_HOLE_CENTER_Z = MOUNT_Z - MOUNT_HOLE_DEPTH / 2\n\nbody = s3d.revolve(\"TaperedBody\", [(INNER_RADIUS_Z, 0), (OUTER_RADIUS_Z, 0), (OUTER_RADIUS_Z, OUTER_Z), (INNER_RADIUS_Z, INNER_Z), (INNER_RADIUS_Z, LENGTH)"
+      },
+      {
+        "id": "zero-to-cad-84ce5e41-b266-3606-e86a-9c5294514639",
+        "source": "cad_val",
+        "family": "mechanical CAD part",
+        "gen_sec": 28.08,
+        "n_tokens": 264,
+        "error_category": "pass",
+        "verify": {
+          "reward": 0.9987,
+          "r1_fence": 0.06,
+          "r2_ast": 0.08,
+          "r3_build": 0.22,
+          "r4_multipart": 0.16,
+          "r5_visual": 0.38,
+          "r6_aspect": 0.0987,
+          "syntax_ok": true,
+          "build_ok": true,
+          "proxy_collapse_flag": false,
+          "error": null,
+          "s3d_ops": 7,
+          "solid_op_calls": 2,
+          "max_fn_params": 0,
+          "faces": 1868,
+          "mesh_count": 1,
+          "extents": [
+            0.1,
+            0.008,
+            0.06
+          ],
+          "aspect_sim": 0.9936,
+          "visual_sim_256d": 0.9112,
+          "render_ok": true,
+          "render_engine": "CYCLES",
+          "render_path": "/content/pocket3d_phase6_out/renders/sft_v2_4b_rslora/zero-to-cad-84ce5e41-b266-3606-e86a-9c5294514639_2view.png"
+        },
+        "jev": {
+          "p_accurate": 0.4568,
+          "p_proxy": 0.475,
+          "p_broken": 0.0682
+        },
+        "code_preview": "import sand3d as s3d\n\nPLATE_RADIUS = 30.0\nPLATE_THICKNESS = 8.0\nTAB_WIDTH = 12.0\nTAB_LENGTH = 40.0\nCENTRAL_HOLE_DIA = 10.0\nMOUNT_HOLE_DIA = 4.0\nMOUNT_HOLE_COUNT = 6\nMOUNT_HOLE_RADIUS = 20.0\nEDGE_CHAMFER = 1.0\nFILLET_RADIUS = 2.0\n\nplate = s3d.cylinder(\"Plate\", 2 * PLATE_RADIUS, PLATE_THICKNESS)\ntab = s3d.at(s3d.box(\"Tab\", TAB_LENGTH, TAB_WIDTH, PLATE_THICKNESS), x=-PLATE_RADIUS - TAB_LENGTH / 2)\ns3d.join(plate, tab)\ns3d.hole(plate, CENTRAL_HOLE_DIA)\ns3d.hole(plate, MOUNT_HOLE_DIA, on=s3d.ring(MOUNT_HOLE_COUNT, MOUNT_HOLE_RADIUS))\ns3d.chamfer(plate, EDGE_CHAMFER, edges=\"all\", angle=30)"
+      },
+      {
+        "id": "zero-to-cad-11a056fe-49ea-2cec-461d-5a6cb717f6a7",
+        "source": "cad_val",
+        "family": "mechanical CAD part",
+        "gen_sec": 21.4,
+        "n_tokens": 204,
+        "error_category": "pass",
+        "verify": {
+          "reward": 0.9999,
+          "r1_fence": 0.06,
+          "r2_ast": 0.08,
+          "r3_build": 0.22,
+          "r4_multipart": 0.16,
+          "r5_visual": 0.38,
+          "r6_aspect": 0.0999,
+          "syntax_ok": true,
+          "build_ok": true,
+          "proxy_collapse_flag": false,
+          "error": null,
+          "s3d_ops": 4,
+          "solid_op_calls": 1,
+          "max_fn_params": 0,
+          "faces": 584,
+          "mesh_count": 1,
+          "extents": [
+            0.08,
+            0.005,
+            0.06
+          ],
+          "aspect_sim": 0.9995,
+          "visual_sim_256d": 0.9447,
+          "render_ok": true,
+          "render_engine": "CYCLES",
+          "render_path": "/content/pocket3d_phase6_out/renders/sft_v2_4b_rslora/zero-to-cad-11a056fe-49ea-2cec-461d-5a6cb717f6a7_2view.png"
+        },
+        "jev": {
+          "p_accurate": 0.4859,
+          "p_proxy": 0.4637,
+          "p_broken": 0.0504
+        },
+        "code_preview": "import sand3d as s3d\n\nPLATE_LENGTH = 80.0\nPLATE_WIDTH = 60.0\nPLATE_THICKNESS = 5.0\nCENTRAL_HOLE_DIAMETER = 20.0\nMOUNT_HOLE_DIAMETER = 6.0\nMOUNT_HOLE_OFFSET = 10.0\nCHAMFER_SIZE = 0.5\n\nplate = s3d.extrude(\"Plate\", s3d.rect(PLATE_LENGTH, PLATE_WIDTH, chamfer=CHAMFER_SIZE), PLATE_THICKNESS)\ns3d.hole(plate, CENTRAL_HOLE_DIAMETER)\ns3d.hole(plate, MOUNT_HOLE_DIAMETER, on=s3d.grid(2, 2, PLATE_LENGTH - 2 * MOUNT_HOLE_OFFSET, PLATE_WIDTH - 2 * MOUNT_HOLE_OFFSET))"
+      },
+      {
+        "id": "zero-to-cad-21403efe-6113-7437-1b4e-1e7d4dcf4456",
+        "source": "cad_val",
+        "family": "mechanical CAD part",
+        "gen_sec": 42.28,
+        "n_tokens": 406,
+        "error_category": "pass",
+        "verify": {
+          "reward": 0.9032,
+          "r1_fence": 0.06,
+          "r2_ast": 0.08,
+          "r3_build": 0.22,
+          "r4_multipart": 0.16,
+          "r5_visual": 0.2838,
+          "r6_aspect": 0.0994,
+          "syntax_ok": true,
+          "build_ok": true,
+          "proxy_collapse_flag": false,
+          "error": null,
+          "s3d_ops": 6,
+          "solid_op_calls": 1,
+          "max_fn_params": 0,
+          "faces": 992,
+          "mesh_count": 1,
+          "extents": [
+            0.08,
+            0.01,
+            0.06
+          ],
+          "aspect_sim": 0.9972,
+          "visual_sim_256d": 0.7889,
+          "render_ok": true,
+          "render_engine": "CYCLES",
+          "render_path": "/content/pocket3d_phase6_out/renders/sft_v2_4b_rslora/zero-to-cad-21403efe-6113-7437-1b4e-1e7d4dcf4456_2view.png"
+        },
+        "jev": {
+          "p_accurate": 0.2065,
+          "p_proxy": 0.7582,
+          "p_broken": 0.0353
+        },
+        "code_preview": "import sand3d as s3d\n\nOUTER_WIDTH = 80.0\nOUTER_HEIGHT = 60.0\nTHICKNESS = 10.0\nINNER_WIDTH = 40.0\nINNER_HEIGHT = 30.0\nINNER_DEPTH = 5.0\nFILLET_RADIUS = 5.0\nHOLE_DIAMETER = 6.0\nHOLE_DEPTH = 8.0\nHOLE_OFFSET_X = 15.0\nHOLE_OFFSET_Y = 15.0\nCHAMFER_DISTANCE = 1.0\n\nbase = s3d.extrude(\"L arm\", s3d.poly([(-OUTER_WIDTH / 2, -OUTER_HEIGHT / 2), (OUTER_WIDTH / 2, -OUTER_HEIGHT / 2), (OUTER_WIDTH / 2, OUTER_HEIGHT / 2 - INNER_HEIGHT), (OUTER_WIDTH / 2 - INNER_WIDTH, OUTER_HEIGHT / 2 - INNER_HEIGHT), (OUTER_WIDTH / 2 - INNER_WIDTH, OUTER_HEIGHT / 2), (-OUTER_WIDTH / 2, OUTER_HEIGHT / 2)]), THICKNESS)\ns3d.fillet(base, FILLET_RADIUS, edges=\"all\")\ns3d.pocket(base, s3d.rect(INNER_WIDTH, INNER_HEIGHT), depth=IN"
+      },
+      {
+        "id": "zero-to-cad-c3959fe1-8556-f6c7-32eb-caec91df798b",
+        "source": "cad_val",
+        "family": "mechanical CAD part",
+        "gen_sec": 33.29,
+        "n_tokens": 316,
+        "error_category": "pass",
+        "verify": {
+          "reward": 0.9996,
+          "r1_fence": 0.06,
+          "r2_ast": 0.08,
+          "r3_build": 0.22,
+          "r4_multipart": 0.16,
+          "r5_visual": 0.38,
+          "r6_aspect": 0.0996,
+          "syntax_ok": true,
+          "build_ok": true,
+          "proxy_collapse_flag": false,
+          "error": null,
+          "s3d_ops": 6,
+          "solid_op_calls": 1,
+          "max_fn_params": 0,
+          "faces": 788,
+          "mesh_count": 1,
+          "extents": [
+            0.08,
+            0.008,
+            0.04
+          ],
+          "aspect_sim": 0.9982,
+          "visual_sim_256d": 0.9143,
+          "render_ok": true,
+          "render_engine": "CYCLES",
+          "render_path": "/content/pocket3d_phase6_out/renders/sft_v2_4b_rslora/zero-to-cad-c3959fe1-8556-f6c7-32eb-caec91df798b_2view.png"
+        },
+        "jev": {
+          "p_accurate": 0.2262,
+          "p_proxy": 0.7244,
+          "p_broken": 0.0495
+        },
+        "code_preview": "import sand3d as s3d\n\nPLATE_LENGTH = 80.0\nPLATE_WIDTH = 40.0\nPLATE_THICKNESS = 8.0\nCORNER_FILLET_RADIUS = 2.0\nCHAMFER_DISTANCE = 1.0\nHOLE_DIAMETER = 4.0\nHOLE_SPACING_X = 12.0\nHOLE_SPACING_Y = 12.0\nHOLE_COLS = 3\nHOLE_ROWS = 2\nPOCKET_LENGTH = 30.0\nPOCKET_WIDTH = 20.0\nPOCKET_DEPTH = 4.0\nPOCKET_OFFSET_X = 10.0\nPOCKET_OFFSET_Y = 10.0\n\nplate = s3d.extrude(\"Plate\", s3d.rect(PLATE_LENGTH, PLATE_WIDTH, r=CORNER_FILLET_RADIUS), PLATE_THICKNESS)\ns3d.chamfer(plate, CHAMFER_DISTANCE, edges=\"top\")\ns3d.hole(plate, HOLE_DIAMETER, on=s3d.grid(HOLE_COLS, HOLE_ROWS, HOLE_SPACING_X, HOLE_SPACING_Y))\ns3d.pocket(plate, s3d.rect(POCKET_LENGTH, POCKET_WIDTH), depth=POCKET_DEPTH, on=plate.face(\"top\").move(x=POCKET_O"
+      },
+      {
+        "id": "zero-to-cad-6e0cd1c3-e980-3b37-9042-995089ace232",
+        "source": "cad_val",
+        "family": "mechanical CAD part",
+        "gen_sec": 30.89,
+        "n_tokens": 292,
+        "error_category": "pass",
+        "verify": {
+          "reward": 0.9991,
+          "r1_fence": 0.06,
+          "r2_ast": 0.08,
+          "r3_build": 0.22,
+          "r4_multipart": 0.16,
+          "r5_visual": 0.38,
+          "r6_aspect": 0.0991,
+          "syntax_ok": true,
+          "build_ok": true,
+          "proxy_collapse_flag": false,
+          "error": null,
+          "s3d_ops": 7,
+          "solid_op_calls": 2,
+          "max_fn_params": 0,
+          "faces": 592,
+          "mesh_count": 1,
+          "extents": [
+            0.08,
+            0.005,
+            0.072
+          ],
+          "aspect_sim": 0.9955,
+          "visual_sim_256d": 0.9521,
+          "render_ok": true,
+          "render_engine": "CYCLES",
+          "render_path": "/content/pocket3d_phase6_out/renders/sft_v2_4b_rslora/zero-to-cad-6e0cd1c3-e980-3b37-9042-995089ace232_2view.png"
+        },
+        "jev": {
+          "p_accurate": 0.4198,
+          "p_proxy": 0.5183,
+          "p_broken": 0.0619
+        },
+        "code_preview": "import sand3d as s3d\n\nPLATE_LENGTH = 80.0\nPLATE_WIDTH = 60.0\nPLATE_THICKNESS = 5.0\nCENTRAL_HOLE_DIAMETER = 20.0\nMOUNT_HOLE_DIAMETER = 8.0\nMOUNT_HOLE_OFFSET = 10.0\nEDGE_CHAMFER = 1.0\nRIB_WIDTH = 8.0\nRIB_HEIGHT = 12.0\nRIB_THICKNESS = 4.0\n\nplate = s3d.extrude(\"Plate\", s3d.rect(PLATE_LENGTH, PLATE_WIDTH, chamfer=EDGE_CHAMFER), PLATE_THICKNESS)\ns3d.hole(plate, CENTRAL_HOLE_DIAMETER)\ns3d.hole(plate, MOUNT_HOLE_DIAMETER, on=s3d.grid(2, 2, PLATE_LENGTH - 2 * MOUNT_HOLE_OFFSET, PLATE_WIDTH - 2 * MOUNT_HOLE_OFFSET))\nrib = s3d.at(s3d.box(\"Rib\", RIB_WIDTH, RIB_HEIGHT, RIB_THICKNESS), y=PLATE_WIDTH / 2 + RIB_HEIGHT / 2, z=0)\ns3d.join(plate, rib)"
+      },
+      {
+        "id": "zero-to-cad-b775cd20-f30b-54a2-0849-017c5799ec6c",
+        "source": "cad_val",
+        "family": "mechanical CAD part",
+        "gen_sec": 22.34,
+        "n_tokens": 211,
+        "error_category": "pass",
+        "verify": {
+          "reward": 0.9649,
+          "r1_fence": 0.06,
+          "r2_ast": 0.08,
+          "r3_build": 0.22,
+          "r4_multipart": 0.16,
+          "r5_visual": 0.3453,
+          "r6_aspect": 0.0996,
+          "syntax_ok": true,
+          "build_ok": true,
+          "proxy_collapse_flag": false,
+          "error": null,
+          "s3d_ops": 7,
+          "solid_op_calls": 2,
+          "max_fn_params": 0,
+          "faces": 880,
+          "mesh_count": 1,
+          "extents": [
+            0.062,
+            0.04,
+            0.06
+          ],
+          "aspect_sim": 0.998,
+          "visual_sim_256d": 0.8471,
+          "render_ok": true,
+          "render_engine": "CYCLES",
+          "render_path": "/content/pocket3d_phase6_out/renders/sft_v2_4b_rslora/zero-to-cad-b775cd20-f30b-54a2-0849-017c5799ec6c_2view.png"
+        },
+        "jev": {
+          "p_accurate": 0.5423,
+          "p_proxy": 0.4357,
+          "p_broken": 0.022
+        },
+        "code_preview": "import sand3d as s3d\n\nOUTER_RADIUS = 30.0\nINNER_RADIUS = 15.0\nHEIGHT = 40.0\nRIB_WIDTH = 6.0\nRIB_HEIGHT = 12.0\nRIB_THICKNESS = 4.0\nRIB_COUNT = 6\nRIB_RADIUS = OUTER_RADIUS - RIB_THICKNESS / 2.0\nCHAMFER = 1.0\n\nbody = s3d.cylinder(\"Body\", OUTER_RADIUS * 2, HEIGHT)\ns3d.hole(body, INNER_RADIUS * 2)\nribs = s3d.at(s3d.box(\"Rib\", RIB_WIDTH, RIB_HEIGHT, RIB_THICKNESS), on=s3d.ring(RIB_COUNT, RIB_RADIUS), z=0)\ns3d.join(body, ribs)\ns3d.chamfer(body, CHAMFER, edges=\"top\")"
+      },
+      {
+        "id": "zero-to-cad-ab575bd0-3816-e0ec-ad85-9863a05bc1a8",
+        "source": "cad_val",
+        "family": "mechanical CAD part",
+        "gen_sec": 67.05,
+        "n_tokens": 640,
+        "error_category": "syntax_or_format",
+        "verify": {
+          "reward": 0.0,
+          "r1_fence": 0.0,
+          "r2_ast": 0.0,
+          "r3_build": 0.0,
+          "r4_multipart": 0.0,
+          "r5_visual": 0.0,
+          "r6_aspect": 0.0,
+          "syntax_ok": false,
+          "build_ok": false,
+          "proxy_collapse_flag": false,
+          "error": "SyntaxError: '(' was never closed",
+          "s3d_ops": 0,
+          "solid_op_calls": 0,
+          "max_fn_params": 0,
+          "faces": 0,
+          "mesh_count": 0,
+          "extents": [],
+          "aspect_sim": null,
+          "visual_sim_256d": null,
+          "render_ok": false,
+          "render_engine": "NONE",
+          "render_path": null
+        },
+        "jev": null,
+        "code_preview": "import sand3d as s3d\n\nCHANNEL_LENGTH = 80.0\nCHANNEL_WIDTH = 30.0\nCHANNEL_HEIGHT = 40.0\nWALL_THICKNESS = 4.0\nRIB_THICKNESS = 3.0\nRIB_HEIGHT = 20.0\nRIB_SPACING = 12.0\nRIB_COUNT = int((CHANNEL_LENGTH - 2 * WALL_THICKNESS) // RIB_SPACING) + 1\nMOUNT_HOLE_DIAMETER = 6.0\nMOUNT_HOLE_OFFSET = 10.0\nMOUNT_HOLE_DEPTH = 8.0\nCHAMFER_SIZE = 1.0\nFILLET_RADIUS = 0.8\n\nchannel = s3d.extrude(\"Channel\", s3d.poly([(-CHANNEL_LENGTH / 2, -CHANNEL_WIDTH / 2), (CHANNEL_LENGTH / 2, -CHANNEL_WIDTH / 2), (CHANNEL_LENGTH / 2, CHANNEL_WIDTH / 2 - RIB_HEIGHT), (CHANNEL_LENGTH / 2 - RIB_THICKNESS, CHANNEL_WIDTH / 2 - RIB_HEIGHT), (CHANNEL_LENGTH / 2 - RIB_THICKNESS, CHANNEL_WIDTH / 2), (CHANNEL_LENGTH / 2, CHANNEL_WIDTH / 2"
+      },
+      {
+        "id": "zero-to-cad-8689f991-6487-cb9a-c620-dd85f67d7f01",
+        "source": "cad_val",
+        "family": "mechanical CAD part",
+        "gen_sec": 29.56,
+        "n_tokens": 282,
+        "error_category": "pass",
+        "verify": {
+          "reward": 0.9496,
+          "r1_fence": 0.06,
+          "r2_ast": 0.08,
+          "r3_build": 0.22,
+          "r4_multipart": 0.16,
+          "r5_visual": 0.3349,
+          "r6_aspect": 0.0947,
+          "syntax_ok": true,
+          "build_ok": true,
+          "proxy_collapse_flag": false,
+          "error": null,
+          "s3d_ops": 7,
+          "solid_op_calls": 2,
+          "max_fn_params": 0,
+          "faces": 542,
+          "mesh_count": 1,
+          "extents": [
+            0.05,
+            0.06,
+            0.05
+          ],
+          "aspect_sim": 0.9734,
+          "visual_sim_256d": 0.8373,
+          "render_ok": true,
+          "render_engine": "CYCLES",
+          "render_path": "/content/pocket3d_phase6_out/renders/sft_v2_4b_rslora/zero-to-cad-8689f991-6487-cb9a-c620-dd85f67d7f01_2view.png"
+        },
+        "jev": {
+          "p_accurate": 0.5828,
+          "p_proxy": 0.3974,
+          "p_broken": 0.0198
+        },
+        "code_preview": "import sand3d as s3d\n\nOUTER_RADIUS = 20.0\nINNER_RADIUS = 10.0\nHEIGHT = 60.0\nRIB_WIDTH = 4.0\nRIB_HEIGHT = 12.0\nRIB_THICKNESS = 6.0\nRIB_COUNT = 4\nRIB_BASE_Z = 5.0\nCHAMFER = 1.0\nHOLE_DIAMETER = 6.0\nHOLE_DEPTH = 15.0\nHOLE_OFFSET = 12.0\nHOLE_ROWS = 2\nHOLE_COLS = 3\nHOLE_SPACING_X = 15.0\nHOLE_SPACING_Y = 12.0\n\nbody = s3d.cylinder(\"Body\", OUTER_RADIUS * 2, HEIGHT)\ns3d.hole(body, INNER_RADIUS * 2)\nribs = s3d.at(s3d.box(\"Rib\", RIB_WIDTH, RIB_HEIGHT, RIB_THICKNESS), on=s3d.ring(RIB_COUNT, OUTER_RADIUS + RIB_THICKNESS / 2), z=RIB_BASE_Z)\ns3d.join(body, ribs)\ns3d.chamfer(body, CHAMFER, edges=\"top\")"
+      },
+      {
+        "id": "zero-to-cad-3d0c4462-d86b-9a2d-768d-660ec217a4ca",
+        "source": "cad_val",
+        "family": "mechanical CAD part",
+        "gen_sec": 44.0,
+        "n_tokens": 418,
+        "error_category": "pass",
+        "verify": {
+          "reward": 0.9568,
+          "r1_fence": 0.06,
+          "r2_ast": 0.08,
+          "r3_build": 0.22,
+          "r4_multipart": 0.16,
+          "r5_visual": 0.3528,
+          "r6_aspect": 0.084,
+          "syntax_ok": true,
+          "build_ok": true,
+          "proxy_collapse_flag": false,
+          "error": null,
+          "s3d_ops": 7,
+          "solid_op_calls": 3,
+          "max_fn_params": 0,
+          "faces": 978,
+          "mesh_count": 1,
+          "extents": [
+            0.048,
+            0.08,
+            0.04
+          ],
+          "aspect_sim": 0.92,
+          "visual_sim_256d": 0.8542,
+          "render_ok": true,
+          "render_engine": "CYCLES",
+          "render_path": "/content/pocket3d_phase6_out/renders/sft_v2_4b_rslora/zero-to-cad-3d0c4462-d86b-9a2d-768d-660ec217a4ca_2view.png"
+        },
+        "jev": {
+          "p_accurate": 0.3763,
+          "p_proxy": 0.5967,
+          "p_broken": 0.027
+        },
+        "code_preview": "import sand3d as s3d\n\nOUTER_RADIUS = 20.0\nINNER_RADIUS = 15.0\nLENGTH = 80.0\nWALL_THICKNESS = OUTER_RADIUS - INNER_RADIUS\nFLANGE_WIDTH = 10.0\nFLANGE_THICKNESS = 5.0\nFLANGE_LENGTH = LENGTH * 0.6\nMOUNTING_HOLE_DIAMETER = 4.0\nMOUNTING_HOLE_SPACING = 30.0\nMOUNTING_HOLE_OFFSET = 10.0\nCHAMFER_SIZE = 1.0\nRIB_HEIGHT = 2.0\nRIB_WIDTH = 6.0\nRIB_LENGTH = LENGTH * 0.4\n\nINNER_CUT_RADIUS = INNER_RADIUS - WALL_THICKNESS\nINNER_CUT_LENGTH = LENGTH - 2 * MOUNTING_HOLE_OFFSET\nINNER_CUT_OFFSET = MOUNTING_HOLE_SPACING / 2\nINNER_CUT_CENTER_X = MOUNTING_HOLE_OFFSET + INNER_CUT_OFFSET\nINNER_CUT_CENTER_Y = FLANGE_THICKNESS / 2\n\nbody = s3d.cylinder(\"Body\", 2 * OUTER_RADIUS, LENGTH)\ns3d.hole(body, 2 * INNER_RADIUS)\nflan"
+      },
+      {
+        "id": "articraft-rec_single_roll_axis_module_be743e52697e4f059c66857452b120e4",
+        "source": "ood_val",
+        "family": "single roll axis module",
+        "gen_sec": 51.12,
+        "n_tokens": 489,
+        "error_category": "pass",
+        "verify": {
+          "reward": 0.9795,
+          "r1_fence": 0.06,
+          "r2_ast": 0.08,
+          "r3_build": 0.22,
+          "r4_multipart": 0.16,
+          "r5_visual": 0.361,
+          "r6_aspect": 0.0985,
+          "syntax_ok": true,
+          "build_ok": true,
+          "proxy_collapse_flag": false,
+          "error": null,
+          "s3d_ops": 10,
+          "solid_op_calls": 4,
+          "max_fn_params": 6,
+          "faces": 1218,
+          "mesh_count": 3,
+          "extents": [
+            0.1,
+            0.168,
+            0.1
+          ],
+          "aspect_sim": 0.9927,
+          "visual_sim_256d": 0.862,
+          "render_ok": true,
+          "render_engine": "CYCLES",
+          "render_path": "/content/pocket3d_phase6_out/renders/sft_v2_4b_rslora/articraft-rec_single_roll_axis_module_be743e52697e4f059c66857452b120e4_2view.png"
+        },
+        "jev": {
+          "p_accurate": 0.9073,
+          "p_proxy": 0.0751,
+          "p_broken": 0.0177
+        },
+        "code_preview": "import sand3d as s3d\n\n\ndef roll_axis():\n    base = s3d.at(foot(), x=10.5, y=10.5, z=0)\n    post = s3d.at(upright(), x=10.5, y=10.5, z=15)\n    return s3d.assembly(\"roll_axis\", base, post)\n\n\ndef foot(w=100, d=100, h=15, r=6):\n    base = s3d.extrude(\"foot\", s3d.rect(w=w, d=d, r=r), h=h)\n    s3d.material(base, \"plastic\", color=\"#3d444c\")\n    return s3d.group(\"foot\", base)\n\n\ndef upright(w=65, d=65, h=100, r=4, shoulder=10, shoulder_h=12):\n    post = s3d.extrude(\"post\", s3d.rect(w=w, d=d, r=r), h=h)\n    s3d.fillet(post, r=shoulder, edges=\"top\")\n    s3d.material(post, \"plastic\", color=\"#3d444c\")\n    roll = s3d.at(cylindrical_roll(), x=0, y=0, z=h-shoulder_h)\n    return s3d.group(\"upright\", post, ro"
+      },
+      {
+        "id": "articraft-rec_single_roll_axis_module_f231d3c77a4e4616bcc2907aa71ff0e1",
+        "source": "ood_val",
+        "family": "single roll axis module",
+        "gen_sec": 56.95,
+        "n_tokens": 540,
+        "error_category": "syntax_or_format",
+        "verify": {
+          "reward": 0.14,
+          "r1_fence": 0.06,
+          "r2_ast": 0.08,
+          "r3_build": 0.0,
+          "r4_multipart": 0.0,
+          "r5_visual": 0.0,
+          "r6_aspect": 0.0,
+          "syntax_ok": true,
+          "build_ok": false,
+          "proxy_collapse_flag": false,
+          "error": "                                                                                                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ | SyntaxError: keyword argument repeated: on",
+          "s3d_ops": 10,
+          "solid_op_calls": 3,
+          "max_fn_params": 7,
+          "faces": 0,
+          "mesh_count": 0,
+          "extents": [],
+          "aspect_sim": null,
+          "visual_sim_256d": null,
+          "render_ok": false,
+          "render_engine": "NONE",
+          "render_path": null
+        },
+        "jev": null,
+        "code_preview": "import sand3d as s3d\n\n\ndef roll_axis():\n    base = s3d.at(base_plate(), x=100, y=-100, z=0)\n    return s3d.assembly(\"roll_axis\", base)\n\n\ndef base_plate(w=200, d=100, h=10, hole_d=12, hole_pitch=150):\n    plate = s3d.box(\"base_plate\", w=w, d=d, h=h)\n    plate = s3d.hole(plate, d=hole_d, on=s3d.grid(nx=2, px=hole_pitch))\n    s3d.material(plate, kind=\"steel\", color=\"#777b80\")\n    shaft = s3d.at(roller_shaft(), x=0, y=0, z=h-1)\n    support = s3d.at(support_block(), x=-w/2+10, y=0, z=0)\n    image = s3d.transform(s3d.copy(support), mirror=\"x\")\n    return s3d.group(\"base_plate\", plate, shaft, support, image)\n\n\ndef roller_shaft(d=50, length=100):\n    shaft = s3d.cylinder(\"roller_shaft\", d=d, h=lengt"
+      },
+      {
+        "id": "articraft-rec_single_roll_axis_module_e25390d295c946099789a8e4701d82c0",
+        "source": "ood_val",
+        "family": "single roll axis module",
+        "gen_sec": 36.0,
+        "n_tokens": 341,
+        "error_category": "pass",
+        "verify": {
+          "reward": 0.9243,
+          "r1_fence": 0.06,
+          "r2_ast": 0.08,
+          "r3_build": 0.22,
+          "r4_multipart": 0.16,
+          "r5_visual": 0.314,
+          "r6_aspect": 0.0903,
+          "syntax_ok": true,
+          "build_ok": true,
+          "proxy_collapse_flag": false,
+          "error": null,
+          "s3d_ops": 9,
+          "solid_op_calls": 2,
+          "max_fn_params": 6,
+          "faces": 204,
+          "mesh_count": 2,
+          "extents": [
+            0.1,
+            0.042,
+            0.08
+          ],
+          "aspect_sim": 0.9515,
+          "visual_sim_256d": 0.8175,
+          "render_ok": true,
+          "render_engine": "CYCLES",
+          "render_path": "/content/pocket3d_phase6_out/renders/sft_v2_4b_rslora/articraft-rec_single_roll_axis_module_e25390d295c946099789a8e4701d82c0_2view.png"
+        },
+        "jev": {
+          "p_accurate": 0.8262,
+          "p_proxy": 0.1425,
+          "p_broken": 0.0313
+        },
+        "code_preview": "import sand3d as s3d\n\n\ndef roller_block():\n    base = s3d.at(block(), x=10.5, y=10.5, z=0)\n    return s3d.assembly(\"roller_block\", base)\n\n\ndef block(w=100, d=21, h=42, bore=34, bore_depth=38, bevel=1):\n    solid = s3d.box(\"block\", w=w, d=d, h=h)\n    solid = s3d.chamfer(solid, d=bevel, edges=\"all\")\n    solid = s3d.hole(solid, d=bore, depth=bore_depth, on=s3d.bbox(solid, \"+X\").move(x=-w/2))\n    s3d.material(solid, kind=\"steel\", color=\"#888888\")\n    roller = s3d.at(cylindrical_roller(), x=0, y=0, z=0)\n    return s3d.group(\"block\", solid, roller)\n\n\ndef cylindrical_roller(diameter=34, length=80):\n    solid = s3d.cylinder(\"roller\", d=diameter, h=length)\n    solid = s3d.at(solid, y=-length/2, z=dia"
+      },
+      {
+        "id": "objaverse-0083ce20068b4b4abaf5214d478fcccd",
+        "source": "ood_val",
+        "family": "tableware",
+        "gen_sec": 32.32,
+        "n_tokens": 307,
+        "error_category": "pass",
+        "verify": {
+          "reward": 0.93,
+          "r1_fence": 0.06,
+          "r2_ast": 0.08,
+          "r3_build": 0.22,
+          "r4_multipart": 0.09,
+          "r5_visual": 0.38,
+          "r6_aspect": 0.1,
+          "syntax_ok": true,
+          "build_ok": true,
+          "proxy_collapse_flag": false,
+          "error": null,
+          "s3d_ops": 9,
+          "solid_op_calls": 2,
+          "max_fn_params": 8,
+          "faces": 2946,
+          "mesh_count": 1,
+          "extents": [
+            0.1,
+            0.15,
+            0.1
+          ],
+          "aspect_sim": 0.9999,
+          "visual_sim_256d": 0.8848,
+          "render_ok": true,
+          "render_engine": "CYCLES",
+          "render_path": "/content/pocket3d_phase6_out/renders/sft_v2_4b_rslora/objaverse-0083ce20068b4b4abaf5214d478fcccd_2view.png"
+        },
+        "jev": {
+          "p_accurate": 0.1715,
+          "p_proxy": 0.7961,
+          "p_broken": 0.0324
+        },
+        "code_preview": "import sand3d as s3d\n\n\ndef flask():\n    body = s3d.at(flask_body(), x=0, y=0, z=0)\n    return s3d.assembly(\"flask\", body)\n\n\ndef flask_body(h=150, base_d=100, neck_d=46, bore_d=42, lip_d=50, lip_h=10, shoulder_z=135, shoulder_d=55):\n    profile = s3d.poly([(0, 0), (base_d / 2, 0), (neck_d / 2, h), (bore_d / 2, h), (bore_d / 2, 0)])\n    body = s3d.revolve(\"body\", profile)\n    lip = s3d.at(s3d.tube(\"lip\", d=lip_d, d_in=bore_d, h=lip_h), z=h-lip_h)\n    shoulder = s3d.at(s3d.cone(\"shoulder\", d=shoulder_d, h=h-shoulder_z, d2=neck_d), z=shoulder_z)\n    body = s3d.join(body, lip, shoulder)\n    s3d.material(body, kind=\"plastic\", color=\"#c2f5ff\")\n    return s3d.group(\"flask_body\", body)"
+      },
+      {
+        "id": "objaverse-00e4a92210b04f4a9707cc89ddac0e63",
+        "source": "ood_val",
+        "family": "furniture",
+        "gen_sec": 49.35,
+        "n_tokens": 469,
+        "error_category": "pass",
+        "verify": {
+          "reward": 0.7001,
+          "r1_fence": 0.06,
+          "r2_ast": 0.08,
+          "r3_build": 0.22,
+          "r4_multipart": 0.16,
+          "r5_visual": 0.0951,
+          "r6_aspect": 0.085,
+          "syntax_ok": true,
+          "build_ok": true,
+          "proxy_collapse_flag": false,
+          "error": null,
+          "s3d_ops": 8,
+          "solid_op_calls": 3,
+          "max_fn_params": 6,
+          "faces": 788,
+          "mesh_count": 3,
+          "extents": [
+            0.51,
+            0.609,
+            0.023
+          ],
+          "aspect_sim": 0.925,
+          "visual_sim_256d": 0.6101,
+          "render_ok": true,
+          "render_engine": "CYCLES",
+          "render_path": "/content/pocket3d_phase6_out/renders/sft_v2_4b_rslora/objaverse-00e4a92210b04f4a9707cc89ddac0e63_2view.png"
+        },
+        "jev": {
+          "p_accurate": 0.0287,
+          "p_proxy": 0.0269,
+          "p_broken": 0.9444
+        },
+        "code_preview": "import sand3d as s3d\n\n\ndef stand():\n    base = s3d.at(foot(), x=11, y=10, z=0)\n    return s3d.assembly(\"stand\", base)\n\n\ndef foot(h=110, middle=10, shoulder=14, outer=18, inner=13, tip=10):\n    outline = s3d.poly([(middle, 0), (shoulder, 0), (outer, shoulder), (tip, h), (inner, h), (shoulder, shoulder+1), (middle, shoulder+1)])\n    base = s3d.extrude(\"foot\", outline, h=middle*2, both=True)\n    base = s3d.at(base, rx=90, rz=90)\n    s3d.material(base, \"walnut\", color=\"#533b2a\")\n    post = s3d.at(upright(), x=0, y=0, z=h-1)\n    bar = s3d.at(crossbar(), x=0, y=0, z=h-1)\n    return s3d.group(\"foot\", base, post, bar)\n\n\ndef upright(h=500, lean=10):\n    post = s3d.loft(\"upright\", s3d.station(z=0, w=1"
+      },
+      {
+        "id": "ood-user_pokeball_a01",
+        "source": "ood_val",
+        "family": "spherical pokeball with red top hemisphere, white bottom hemisphere, dark center band, and round front button",
+        "gen_sec": 31.04,
+        "n_tokens": 295,
+        "error_category": "pass",
+        "verify": {
+          "reward": 0.6725,
+          "r1_fence": 0.06,
+          "r2_ast": 0.08,
+          "r3_build": 0.22,
+          "r4_multipart": 0.16,
+          "r5_visual": 0.0565,
+          "r6_aspect": 0.096,
+          "syntax_ok": true,
+          "build_ok": true,
+          "proxy_collapse_flag": false,
+          "error": null,
+          "s3d_ops": 6,
+          "solid_op_calls": 3,
+          "max_fn_params": 4,
+          "faces": 2022,
+          "mesh_count": 3,
+          "extents": [
+            0.036,
+            0.054,
+            0.036
+          ],
+          "aspect_sim": 0.9802,
+          "visual_sim_256d": 0.5735,
+          "render_ok": true,
+          "render_engine": "CYCLES",
+          "render_path": "/content/pocket3d_phase6_out/renders/sft_v2_4b_rslora/ood-user_pokeball_a01_2view.png"
+        },
+        "jev": {
+          "p_accurate": 0.1648,
+          "p_proxy": 0.8208,
+          "p_broken": 0.0143
+        },
+        "code_preview": "import sand3d as s3d\n\n\ndef pokeball():\n    ball = s3d.at(round_ball(), x=0, y=0, z=0)\n    return s3d.assembly(\"pokeball\", ball)\n\n\ndef round_ball(d=36, h=36):\n    ball = s3d.sphere(\"ball\", d=d)\n    s3d.material(ball, \"plastic\", color=\"#ff0000\")\n    ball = s3d.at(ball, z=h/2)\n    band = s3d.at(center_band(), x=0, y=0, z=h/2-d/2)\n    return s3d.group(\"round_ball\", ball, band)\n\n\ndef center_band(d=20, h=3.6, button_d=10, button_h=3.6):\n    band = s3d.cylinder(\"band\", d=d, h=h)\n    s3d.material(band, \"plastic\", color=\"#666666\")\n    button = s3d.at(s3d.cylinder(\"button\", d=button_d, h=button_h), z=h/2-button_h/2)\n    s3d.material(button, \"plastic\", color=\"#ffffff\")\n    return s3d.group(\"center_band"
+      }
+    ]
+  }
+}

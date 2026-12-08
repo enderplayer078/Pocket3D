@@ -1,0 +1,205 @@
+{
+  "item_id": "ood_pokeball_4b_grpo",
+  "family": "spherical pokeball with red top hemisphere, white bottom hemisphere, dark center band, and round front button",
+  "input_image": "/Volumes/A/AI Workshop II/colab/03_pocket3d_v2_4b/ood_pokeball.png",
+  "rag_top3": [
+    {
+      "id": "objaverse-1aeebe8094684ceca3329560f527c164",
+      "family": "medical or personal care",
+      "similarity": 0.7241
+    },
+    {
+      "id": "objaverse-cfdbc2a701d1456faad2fa2f42617ffa",
+      "family": "stationery",
+      "similarity": 0.7165
+    },
+    {
+      "id": "objaverse-b9e951cc1d4a4b2e95984f73ccbbe169",
+      "family": "food and drink",
+      "similarity": 0.7163
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "strategy": "grpo_pass1_fast",
+      "temperature": 0.0,
+      "seed": 42,
+      "gen_seconds": 33.379,
+      "n_tokens": 441,
+      "finish_reason": "fence",
+      "verify": {
+        "reward": 1.0,
+        "r_syntax": 0.2,
+        "r_build": 0.4,
+        "r_geometry": 0.4,
+        "syntax_ok": true,
+        "build_ok": true,
+        "error": null,
+        "entry_used": "pokeball",
+        "s3d_ops_count": 5,
+        "s3d_unique_ops": [
+          "assembly",
+          "at",
+          "cylinder",
+          "group",
+          "material"
+        ],
+        "glb_path": "/Volumes/A/AI Workshop II/results/showcase_assets/phase6_4b_v2_pokeball/glb/ood_pokeball_4b_grpo_try1.glb",
+        "glb_bytes": 14460,
+        "mesh_count": 2,
+        "vertices": 472,
+        "faces": 464,
+        "extents": [
+          0.07,
+          0.01,
+          0.07
+        ],
+        "bbox_volume": 4.9e-05,
+        "aspect_sim": null,
+        "elapsed_seconds": 1.703
+      },
+      "render_path": "/Volumes/A/AI Workshop II/results/showcase_assets/phase6_4b_v2_pokeball/renders/ood_pokeball_4b_grpo_try1_4view.png",
+      "render_seconds": 1.343,
+      "critic": {
+        "visual_sim_256d": 0.6084,
+        "p_accurate_multipart": 0.2829,
+        "p_simplified_proxy": 0.6681,
+        "p_broken_mismatch": 0.049,
+        "verdict": "simplified_proxy",
+        "proxy_gaming_suspected": true,
+        "composite_score": 0.643,
+        "critic_seconds": 12.571,
+        "repair_advice": "Visual critic flagged a simplified single-part proxy (meshes=2, P(proxy)=0.67, vis_sim=0.61). Add the missing distinct sub-parts (e.g., separate head/neck/blade/rim + body/handle) as separate meshes in `s3d.assembly(...)`."
+      },
+      "composite_score": 0.643,
+      "code_preview": "import sand3d as s3d\n\n\ndef pokeball():\n    body_placed = s3d.at(body(), x=0, y=0, z=0)\n    return s3d.assembly(\"pokeball\", body_placed)\n\n\ndef body(r=35, h=10):\n    solid = s3d.cylinder(\"body\", d=2*r, h=h)\n    solid = s3d.at(solid, x=0, y=0, z=0)\n    s3d.material(solid, \"plastic\", color=\"#ff0000\")\n    cap = s3d.at(bottom_cap(), x=0, y=0, z=0)\n    return s3d.group(\"body_group\", solid, cap)\n\n\ndef bottom_cap(r=35, h=1):\n    solid = s3d.cylinder(\"cap\", d=2*r, h=h)\n    solid = s3d.at(solid, x=0, y=0, z=0)\n    s3d.material(solid, \"plastic\", color=\"#ffffff\")\n    return s3d.group(\"bottom_cap_group\", so",
+      "full_code": "import sand3d as s3d\n\n\ndef pokeball():\n    body_placed = s3d.at(body(), x=0, y=0, z=0)\n    return s3d.assembly(\"pokeball\", body_placed)\n\n\ndef body(r=35, h=10):\n    solid = s3d.cylinder(\"body\", d=2*r, h=h)\n    solid = s3d.at(solid, x=0, y=0, z=0)\n    s3d.material(solid, \"plastic\", color=\"#ff0000\")\n    cap = s3d.at(bottom_cap(), x=0, y=0, z=0)\n    return s3d.group(\"body_group\", solid, cap)\n\n\ndef bottom_cap(r=35, h=1):\n    solid = s3d.cylinder(\"cap\", d=2*r, h=h)\n    solid = s3d.at(solid, x=0, y=0, z=0)\n    s3d.material(solid, \"plastic\", color=\"#ffffff\")\n    return s3d.group(\"bottom_cap_group\", solid)\n\n\ndef band(r=35, h=1.5):\n    solid = s3d.cylinder(\"band\", d=2*r, h=h)\n    solid = s3d.at(solid, x=0, y=0, z=0)\n    s3d.material(solid, \"plastic\", color=\"#808080\")\n    return s3d.group(\"band_group\", solid)\n\n\ndef front_button(r=10, h=1.5):\n    solid = s3d.cylinder(\"button\", d=2*r, h=h)\n    solid = s3d.at(solid, x=0, y=0, z=0)\n    s3d.material(solid, \"plastic\", color=\"#ffffff\")\n    return s3d.group(\"front_button_group\", solid)"
+    },
+    {
+      "attempt": 2,
+      "strategy": "visual_critic_multipart_refinement",
+      "temperature": 0.35,
+      "seed": 101,
+      "gen_seconds": 35.482,
+      "n_tokens": 439,
+      "finish_reason": "eos",
+      "verify": {
+        "reward": 1.0,
+        "r_syntax": 0.2,
+        "r_build": 0.4,
+        "r_geometry": 0.4,
+        "syntax_ok": true,
+        "build_ok": true,
+        "error": null,
+        "entry_used": "pokeball",
+        "s3d_ops_count": 5,
+        "s3d_unique_ops": [
+          "assembly",
+          "at",
+          "cylinder",
+          "group",
+          "material"
+        ],
+        "glb_path": "/Volumes/A/AI Workshop II/results/showcase_assets/phase6_4b_v2_pokeball/glb/ood_pokeball_4b_grpo_try2.glb",
+        "glb_bytes": 14520,
+        "mesh_count": 2,
+        "vertices": 472,
+        "faces": 464,
+        "extents": [
+          0.07,
+          0.045,
+          0.07
+        ],
+        "bbox_volume": 0.00022,
+        "aspect_sim": null,
+        "elapsed_seconds": 1.843
+      },
+      "render_path": "/Volumes/A/AI Workshop II/results/showcase_assets/phase6_4b_v2_pokeball/renders/ood_pokeball_4b_grpo_try2_4view.png",
+      "render_seconds": 1.611,
+      "critic": {
+        "visual_sim_256d": 0.5756,
+        "p_accurate_multipart": 0.315,
+        "p_simplified_proxy": 0.5421,
+        "p_broken_mismatch": 0.1429,
+        "verdict": "simplified_proxy",
+        "proxy_gaming_suspected": true,
+        "composite_score": 0.6291,
+        "critic_seconds": 14.039,
+        "repair_advice": "Visual critic flagged a simplified single-part proxy (meshes=2, P(proxy)=0.54, vis_sim=0.58). Add the missing distinct sub-parts (e.g., separate head/neck/blade/rim + body/handle) as separate meshes in `s3d.assembly(...)`."
+      },
+      "composite_score": 0.6291,
+      "code_preview": "import sand3d as s3d\n\n\ndef pokeball():\n    top_placed = s3d.at(top(), x=0, y=0, z=0)\n    return s3d.assembly(\"pokeball\", top_placed)\n\n\ndef top(r=35, h=10):\n    solid = s3d.cylinder(\"red_top\", d=2*r, h=h)\n    solid = s3d.at(solid, x=0, y=0, z=r)\n    s3d.material(solid, \"plastic\", color=\"#ff0000\")\n    bottom = s3d.at(bottom_body(), x=0, y=0, z=0)\n    return s3d.group(\"top_group\", solid, bottom)\n\n\ndef bottom_body(r=35, h=10):\n    solid = s3d.cylinder(\"white_body\", d=2*r, h=h)\n    solid = s3d.at(solid, x=0, y=0, z=0)\n    s3d.material(solid, \"plastic\", color=\"#ffffff\")\n    return s3d.group(\"bottom_",
+      "full_code": "import sand3d as s3d\n\n\ndef pokeball():\n    top_placed = s3d.at(top(), x=0, y=0, z=0)\n    return s3d.assembly(\"pokeball\", top_placed)\n\n\ndef top(r=35, h=10):\n    solid = s3d.cylinder(\"red_top\", d=2*r, h=h)\n    solid = s3d.at(solid, x=0, y=0, z=r)\n    s3d.material(solid, \"plastic\", color=\"#ff0000\")\n    bottom = s3d.at(bottom_body(), x=0, y=0, z=0)\n    return s3d.group(\"top_group\", solid, bottom)\n\n\ndef bottom_body(r=35, h=10):\n    solid = s3d.cylinder(\"white_body\", d=2*r, h=h)\n    solid = s3d.at(solid, x=0, y=0, z=0)\n    s3d.material(solid, \"plastic\", color=\"#ffffff\")\n    return s3d.group(\"bottom_body_group\", solid)\n\n\ndef band(r=35, h=1.5):\n    solid = s3d.cylinder(\"band\", d=2*r, h=h)\n    solid = s3d.at(solid, x=0, y=0, z=0)\n    s3d.material(solid, \"plastic\", color=\"#808080\")\n    return s3d.group(\"band_group\", solid)\n\n\ndef button(r=10):\n    solid = s3d.cylinder(\"button\", d=2*r, h=1.5)\n    solid = s3d.at(solid, x=0, y=0, z=0)\n    s3d.material(solid, \"plastic\", color=\"#ffffff\")\n    return s3d.group(\"button_group\", solid)"
+    },
+    {
+      "attempt": 3,
+      "strategy": "visual_rag_refinement",
+      "temperature": 0.55,
+      "seed": 202,
+      "gen_seconds": 44.949,
+      "n_tokens": 494,
+      "finish_reason": "eos",
+      "verify": {
+        "reward": 1.0,
+        "r_syntax": 0.2,
+        "r_build": 0.4,
+        "r_geometry": 0.4,
+        "syntax_ok": true,
+        "build_ok": true,
+        "error": null,
+        "entry_used": "ball",
+        "s3d_ops_count": 4,
+        "s3d_unique_ops": [
+          "at",
+          "cylinder",
+          "group",
+          "material"
+        ],
+        "glb_path": "/Volumes/A/AI Workshop II/results/showcase_assets/phase6_4b_v2_pokeball/glb/ood_pokeball_4b_grpo_try3.glb",
+        "glb_bytes": 6912,
+        "mesh_count": 2,
+        "vertices": 192,
+        "faces": 184,
+        "extents": [
+          0.01,
+          0.0182,
+          0.01
+        ],
+        "bbox_volume": 2e-06,
+        "aspect_sim": null,
+        "elapsed_seconds": 2.714
+      },
+      "render_path": "/Volumes/A/AI Workshop II/results/showcase_assets/phase6_4b_v2_pokeball/renders/ood_pokeball_4b_grpo_try3_4view.png",
+      "render_seconds": 1.891,
+      "critic": {
+        "visual_sim_256d": 0.6022,
+        "p_accurate_multipart": 0.3928,
+        "p_simplified_proxy": 0.5583,
+        "p_broken_mismatch": 0.049,
+        "verdict": "simplified_proxy",
+        "proxy_gaming_suspected": true,
+        "composite_score": 0.6663,
+        "critic_seconds": 12.292,
+        "repair_advice": "Visual critic flagged a simplified single-part proxy (meshes=2, P(proxy)=0.56, vis_sim=0.60). Add the missing distinct sub-parts (e.g., separate head/neck/blade/rim + body/handle) as separate meshes in `s3d.assembly(...)`."
+      },
+      "composite_score": 0.6663,
+      "code_preview": "import sand3d as s3d\n\n\ndef ball():\n    top = s3d.at(red_top(), x=0, z=0)\n    bottom = s3d.at(white_bottom(), x=0, z=0)\n    return s3d.group(\"ball\", top, bottom)\n\n\ndef red_top(radius=10, depth=8.161):\n    solid = s3d.cylinder(\"red\", d=radius, h=depth)\n    solid = s3d.at(solid, x=0, z=radius)\n    s3d.material(solid, \"plastic\", color=\"#e70000\", roughness=0.35)\n    return s3d.group(\"red_top\", solid)\n\n\ndef white_bottom(radius=10, depth=8.161):\n    solid = s3d.cylinder(\"white\", d=radius, h=depth)\n    solid = s3d.at(solid, x=0, z=0)\n    s3d.material(solid, \"plastic\", color=\"#ffffff\", roughness=0.35)\n",
+      "full_code": "import sand3d as s3d\n\n\ndef ball():\n    top = s3d.at(red_top(), x=0, z=0)\n    bottom = s3d.at(white_bottom(), x=0, z=0)\n    return s3d.group(\"ball\", top, bottom)\n\n\ndef red_top(radius=10, depth=8.161):\n    solid = s3d.cylinder(\"red\", d=radius, h=depth)\n    solid = s3d.at(solid, x=0, z=radius)\n    s3d.material(solid, \"plastic\", color=\"#e70000\", roughness=0.35)\n    return s3d.group(\"red_top\", solid)\n\n\ndef white_bottom(radius=10, depth=8.161):\n    solid = s3d.cylinder(\"white\", d=radius, h=depth)\n    solid = s3d.at(solid, x=0, z=0)\n    s3d.material(solid, \"plastic\", color=\"#ffffff\", roughness=0.35)\n    return s3d.group(\"white_bottom\", solid)\n\n\ndef s3d_center():\n    band = s3d.at(dark_band(), x=0, z=0)\n    return s3d.group(\"s3d_center\", band)\n\n\ndef dark_band(radius=10, thickness=8.161):\n    solid = s3d.cylinder(\"band\", d=thickness, h=radius)\n    solid = s3d.at(solid, x=0, z=radius)\n    s3d.material(solid, \"plastic\", color=\"#515151\", roughness=0.35)\n    return s3d.group(\"dark_band\", solid)\n\n\ndef front_button(d=3.3):\n    solid = s3d.cylinder(\"button\", d=d, h=d)\n    solid = s3d.at(solid, x=0, z=radius-1.5)\n    s3d.material(solid, \"plastic\", color=\"#ffffff\", roughness=0.35)\n    return s3d.group(\"front_button\", solid)"
+    }
+  ],
+  "best_attempt_idx": 3,
+  "pass1_build_ok": true,
+  "best_build_ok": true,
+  "pass1_reward": 1.0,
+  "best_reward": 1.0,
+  "pass1_composite": 0.643,
+  "best_composite": 0.6663,
+  "pass1_proxy_flagged": true,
+  "best_proxy_flagged": true,
+  "improved_by_loop": true,
+  "early_exited": false,
+  "best_glb_path": "/Volumes/A/AI Workshop II/results/showcase_assets/phase6_4b_v2_pokeball/glb/ood_pokeball_4b_grpo_best.glb",
+  "best_render_path": "/Volumes/A/AI Workshop II/results/showcase_assets/phase6_4b_v2_pokeball/renders/ood_pokeball_4b_grpo_best_4view.png",
+  "total_seconds": 165.01
+}

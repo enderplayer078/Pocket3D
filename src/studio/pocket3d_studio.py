@@ -203,7 +203,7 @@ class Pocket3DStudio:
     ) -> None:
         self.model_dir = Path(model_dir)
         self.vlm = PocketVLM(model_dir=self.model_dir, quantize_bits=quantize_bits)
-        rag_npz = "simready_wepm4b.npz" if "4b" in self.model_dir.name.lower() else "simready_wepm2b.npz"
+        rag_npz = "auto_4b" if "4b" in self.model_dir.name.lower() else "simready_wepm2b.npz"
         self.rag = AssetRAGRetriever(npz_name=rag_npz)
 
     def close(self) -> None:

@@ -27,6 +27,7 @@ RAG_THUMB_DIR = WEB_DIR / "assets" / "rag_thumbs"
 MODELS_DIR = ROOT / "models"
 DATA_DIR = ROOT / "data" / "sand3d_simready"
 INDEX_DIR = ROOT / "data" / "rag_index"
+RAG5000_DIR = INDEX_DIR / "rag_5000"
 SAND3D_PYTHON = ROOT / ".venvs" / "sand3d-bpy" / "bin" / "python"
 MLX_PYTHON = ROOT / ".venvs" / "wepm-mlx" / "bin" / "python"
 WORKER_SCRIPT = ROOT / "src" / "studio" / "sand3d_worker.py"
@@ -59,7 +60,25 @@ THAI_SYNONYMS: dict[str, list[str]] = {
     "แก้ว": ["cup", "mug", "glass", "bottle"],
     "จาน": ["plate", "dish", "bowl"],
     "กล่อง": ["box", "container", "case"],
-    "โคมไฟ": ["lamp", "light"],
+    "โคมไฟ": ["lamp", "light", "lantern"],
+    "เก้าอี้": ["chair", "stool", "seat", "bench", "furniture"],
+    "โต๊ะ": ["table", "desk", "stand", "furniture"],
+    "น็อต": ["bolt", "nut", "screw", "flange", "mechanical", "cad"],
+    "เฟือง": ["gear", "mechanical", "cad", "wheel"],
+    "ลูกบอล": ["ball", "sphere", "orb"],
+    "หุ่นยนต์": ["robot", "articraft", "axis", "module", "joint"],
+    "มีด": ["knife", "blade", "cutlery", "kitchenware"],
+    "ส้อม": ["fork", "cutlery", "kitchenware"],
+    "แจกัน": ["vase", "pot", "urn", "decor"],
+    "ถ้วย": ["cup", "bowl", "mug", "tableware"],
+    "หม้อ": ["pot", "pan", "cookware", "kitchenware"],
+    "รองเท้า": ["shoe", "boot", "footwear"],
+    "แว่นตา": ["glasses", "eyewear"],
+    "นาฬิกา": ["clock", "watch"],
+    "กล้อง": ["camera", "lens"],
+    "รถ": ["car", "vehicle", "truck", "wheel"],
+    "ประตู": ["door", "gate", "frame"],
+    "ชั้นวาง": ["shelf", "rack", "cabinet", "storage"],
 }
 
 
@@ -215,9 +234,15 @@ class LiveStudioBackend:
         self._jobs: dict[str, dict[str, Any]] = {}
         self._jobs_lock = threading.Lock()
         self._rag_meta: list[dict[str, Any]] = []
-        meta_path = INDEX_DIR / "simready_meta.json"
-        if meta_path.is_file():
-            self._rag_meta = json.loads(meta_path.read_text(encoding="utf-8"))
+        self._rag_is_5000: bool = False
+        rag5000_meta = RAG5000_DIR / "rag_5000_meta.json"
+        if rag5000_meta.is_file():
+            self._rag_meta = json.loads(rag5000_meta.read_text(encoding="utf-8"))
+            self._rag_is_5000 = True
+        else:
+            meta_path = INDEX_DIR / "simready_meta.json"
+            if meta_path.is_file():
+                self._rag_meta = json.loads(meta_path.read_text(encoding="utf-8"))
         RAG_THUMB_DIR.mkdir(parents=True, exist_ok=True)
         LIVE_DIR.mkdir(parents=True, exist_ok=True)
 
@@ -226,18 +251,25 @@ class LiveStudioBackend:
         """Auto-discover local MLX models in models/ (auto-promotes Phase 6 4B-v2 once merged!)."""
         catalog = [
             (
+                "WePM-4B-MLX-Pocket3D-SFT",
+                "WePM-4B Pocket3D SFT (High-Fidelity Multi-Part · vis=0.85)",
+                "WePM-4B Pocket3D SFT (รูปทรงคมสุด vis=0.85 + ซ่อมโค้ด 3 รอบ)",
+                "4B · ~4.1 GiB",
+                True,
+            ),
+            (
                 "WePM-4B-MLX-Pocket3D-v2",
-                "WePM-4B Pocket3D v2 (Visual-GRPO)",
-                "WePM-4B Pocket3D v2 (เทรน Phase 6 แล้ว)",
-                "4B · ~4.0 GiB",
+                "WePM-4B Pocket3D v2 GRPO (90% Pass@1 Fast)",
+                "WePM-4B Pocket3D v2 GRPO (คอมไพล์ผ่านรอบแรก 90%)",
+                "4B · ~4.1 GiB",
                 True,
             ),
             (
                 "WePM-2B-MLX-Pocket3D-GRPO",
-                "WePM-2B Pocket3D GRPO (Phase 3–4 Champion)",
-                "WePM-2B Pocket3D GRPO (ตัวหลัก 80% Pass)",
+                "WePM-2B Pocket3D GRPO (Phase 3–4 · Light RAM)",
+                "WePM-2B Pocket3D GRPO (ประหยัด RAM · Phase 3–4)",
                 "2B · ~2.8 GiB",
-                True,
+                False,
             ),
             (
                 "WePM-2B-MLX-Pocket3D-rsLoRA",
@@ -285,10 +317,12 @@ class LiveStudioBackend:
     def get_status(self) -> dict[str, Any]:
         models = self.discover_models()
         rag_indexes = []
+        if (RAG5000_DIR / "rag_5000_wepm4b.npz").is_file():
+            rag_indexes.append({"id": "rag_5000", "label": "WePM-4B RAG-3613 (4 Datasets · 256-d)", "size": len(self._rag_meta)})
         if (INDEX_DIR / "simready_wepm4b.npz").is_file():
-            rag_indexes.append({"id": "wepm4b", "label": "WePM-4B 256-d (91.2% R@5)", "size": len(self._rag_meta)})
+            rag_indexes.append({"id": "wepm4b", "label": "WePM-4B SimReady-120 (91.2% R@5)", "size": 120})
         if (INDEX_DIR / "simready_wepm2b.npz").is_file():
-            rag_indexes.append({"id": "wepm2b", "label": "WePM-2B 256-d (85.3% R@5)", "size": len(self._rag_meta)})
+            rag_indexes.append({"id": "wepm2b", "label": "WePM-2B SimReady-120 (85.3% R@5)", "size": 120})
         return {
             "ok": True,
             "live_api": True,
@@ -384,7 +418,8 @@ class LiveStudioBackend:
             return None
         src = Path(render_rel_or_abs)
         if not src.is_absolute():
-            src = DATA_DIR / src
+            cand_5000 = RAG5000_DIR / src
+            src = cand_5000 if cand_5000.is_file() else (DATA_DIR / src)
         if not src.is_file():
             return None
         dst = RAG_THUMB_DIR / src.name
@@ -435,15 +470,18 @@ class LiveStudioBackend:
                             hit["name"] = hit["id"].replace("simready-", "").replace("_", " ")
                         return data
 
-        # Fast instant search (<15ms) across all 120 indexed SimReady assets
+        # Fast instant search (<25ms) across all indexed assets (3,613 RAG-5000 or 120 SimReady)
         tokens = self._expand_query_tokens(q)
         scored: list[tuple[float, dict[str, Any]]] = []
         for idx, row in enumerate(self._rag_meta):
             rid = row.get("id", "")
             fam = row.get("family", "")
-            hay = f"{rid} {fam}".lower().replace("_", " ").replace("-", " ")
+            src_tag = row.get("source", "")
+            hay = f"{rid} {fam} {src_tag}".lower().replace("_", " ").replace("-", " ")
             if not tokens:
-                score = 1.0 - idx * 0.001
+                # Diverse default showcase: prefer multi-part items across domains
+                parts_bonus = min(int(row.get("ast_parts", 1)), 5) * 0.02
+                score = 0.85 + parts_bonus - idx * 0.0001
             else:
                 hits_cnt = sum(1 for tok in tokens if tok in hay)
                 if hits_cnt == 0:
@@ -467,15 +505,25 @@ class LiveStudioBackend:
         scored.sort(key=lambda x: x[0], reverse=True)
         out_hits = []
         for sc, row in scored[:top_k]:
-            prog_p = DATA_DIR / row["program_path"]
-            code = prog_p.read_text(encoding="utf-8").strip() if prog_p.is_file() else ""
+            if self._rag_is_5000:
+                code = str(row.get("program", "")).strip()
+                thumb_ref = row.get("thumb")
+                clean_name = re.sub(r"^(simready|objaverse|articraft|zero-to-cad)-", "", row["id"]).replace("_", " ")
+                if re.fullmatch(r"[0-9a-f\-]{16,}", clean_name) or len(clean_name) > 36:
+                    clean_name = f"{row.get('family', '3D Asset')} · {clean_name[:8]}"
+            else:
+                prog_p = DATA_DIR / row["program_path"]
+                code = prog_p.read_text(encoding="utf-8").strip() if prog_p.is_file() else ""
+                thumb_ref = row.get("render")
+                clean_name = row["id"].replace("simready-", "").replace("_", " ")
             out_hits.append(
                 {
                     "id": row["id"],
-                    "name": row["id"].replace("simready-", "").replace("_", " "),
+                    "name": clean_name,
                     "family": row.get("family", "object"),
+                    "source": row.get("source", "simready").replace("_train", ""),
                     "similarity": round(float(sc), 3),
-                    "thumb_url": self._ensure_rag_thumb(row.get("render")),
+                    "thumb_url": self._ensure_rag_thumb(thumb_ref),
                     "code": code,
                     "params_count": len(extract_parameters(code)),
                 }
