@@ -6,6 +6,7 @@ import argparse
 import functools
 import http.server
 import json
+import os
 import socketserver
 import sys
 from pathlib import Path
@@ -13,6 +14,13 @@ from urllib.parse import urlparse
 
 WEB_DIR = Path(__file__).resolve().parent
 ROOT_DIR = WEB_DIR.parent
+os.environ.setdefault("HF_HOME", str(ROOT_DIR / "cache" / "hf"))
+os.environ.setdefault("PIP_CACHE_DIR", str(ROOT_DIR / "cache" / "pip"))
+os.environ.setdefault("TORCH_HOME", str(ROOT_DIR / "cache" / "torch"))
+os.environ.setdefault("TMPDIR", str(ROOT_DIR / "cache" / "tmp"))
+os.environ.setdefault("U2NET_HOME", str(ROOT_DIR / "cache" / "u2net"))
+os.environ.setdefault("HY3DGEN_MODELS", str(ROOT_DIR / "models"))
+sys.path.insert(0, str(ROOT_DIR))
 sys.path.insert(0, str(ROOT_DIR / "src"))
 
 from studio.live_backend import LiveStudioBackend  # noqa: E402
@@ -90,7 +98,11 @@ class Pocket3DHandler(http.server.SimpleHTTPRequestHandler):
                 self._send_json(self.backend.parse_params(body.get("code", "")))
                 return
             if path == "/api/rebuild":
-                res = self.backend.rebuild(body.get("code", ""), overrides=body.get("overrides"))
+                res = self.backend.rebuild(
+                    body.get("code", ""),
+                    overrides=body.get("overrides"),
+                    voxel_res=int(body.get("voxel_res", 128)),
+                )
                 self._send_json(res, status=200 if res.get("ok") else 422)
                 return
             if path == "/api/rag-search":
@@ -101,12 +113,55 @@ class Pocket3DHandler(http.server.SimpleHTTPRequestHandler):
                 )
                 self._send_json(res)
                 return
+            if path == "/api/mesh-palette":
+                res = self.backend.get_mesh_palette(str(body.get("glb_url", "")))
+                self._send_json(res, status=200 if res.get("ok") else 400)
+                return
+            if path == "/api/mesh-voxelize":
+                res = self.backend.voxelize_mesh(
+                    str(body.get("glb_url", "")),
+                    res=int(body.get("res", 96)),
+                )
+                self._send_json(res, status=200 if res.get("ok") else 400)
+                return
+            if path == "/api/mesh-recolor":
+                res = self.backend.recolor_mesh(
+                    str(body.get("glb_url", "")),
+                    instruction=str(body.get("instruction", "")),
+                    edits=body.get("edits"),
+                    ref_image_url=body.get("ref_image_url"),
+                    voxel_res=int(body.get("voxel_res", 96)),
+                )
+                self._send_json(res, status=200 if res.get("ok") else 400)
+                return
+            if path == "/api/mesh-rig-export":
+                res = self.backend.export_rig_ready(
+                    str(body.get("glb_url", "")),
+                    asset_type=str(body.get("asset_type", "prop")),
+                )
+                self._send_json(res, status=200 if res.get("ok") else 400)
+                return
             if path == "/api/generate":
                 res = self.backend.start_generate_job(
                     prompt=str(body.get("prompt", "")),
                     image_b64=body.get("image_b64"),
                     model_id=body.get("model_id"),
                     max_iters=int(body.get("max_iters", 3)),
+                    route_mode=str(body.get("route_mode", "auto")),
+                    mesh_engine=str(body.get("mesh_engine", "aligned_uv")),
+                    voxel_res=int(body.get("voxel_res", 128)),
+                )
+                self._send_json(res, status=200 if res.get("ok") else 400)
+                return
+            if path == "/api/generate-room":
+                res = self.backend.start_room_job(
+                    prompt=str(body.get("prompt", "")),
+                    model_id=body.get("model_id"),
+                    room_engine=str(body.get("room_engine", "open_785k")),
+                    max_iters=int(body.get("max_iters", 2)),
+                    samples=int(body.get("samples", 24)),
+                    res=int(body.get("res", 768)),
+                    with_critic=bool(body.get("with_critic", False)),
                 )
                 self._send_json(res, status=200 if res.get("ok") else 400)
                 return

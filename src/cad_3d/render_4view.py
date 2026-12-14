@@ -65,9 +65,36 @@ def point_camera_at(cam_obj, target: Vector) -> None:
     cam_obj.rotation_euler = rot_quat.to_euler()
 
 
+def auto_select_workbench_color_mode() -> None:
+    """Pick optimal Workbench shading color_type for sand3d materials, TripoSR vertex colors, or textured GLBs."""
+    scene = bpy.context.scene
+    if scene.render.engine != "BLENDER_WORKBENCH":
+        return
+    has_image_tex = False
+    has_vertex_colors = False
+    for obj in scene.objects:
+        if obj.type != "MESH" or obj.data is None:
+            continue
+        if len(getattr(obj.data, "color_attributes", [])) > 0:
+            has_vertex_colors = True
+        for mat in obj.data.materials:
+            if mat and mat.use_nodes and mat.node_tree:
+                for node in mat.node_tree.nodes:
+                    if node.type == "TEX_IMAGE" and getattr(node, "image", None) is not None:
+                        has_image_tex = True
+                        break
+    if has_image_tex:
+        scene.display.shading.color_type = "TEXTURE"
+    elif has_vertex_colors:
+        scene.display.shading.color_type = "VERTEX"
+    else:
+        scene.display.shading.color_type = "MATERIAL"
+
+
 def render_4view(glb_path: Path, out_png: Path) -> Path:
     reset_scene()
     bpy.ops.import_scene.gltf(filepath=str(glb_path))
+    auto_select_workbench_color_mode()
     center, radius = get_mesh_bounds()
 
     # Add 3-point lighting (used if EEVEE; harmless for Workbench)

@@ -18,8 +18,10 @@ from pathlib import Path
 _ORIG_STDOUT = sys.stdout
 sys.stdout = sys.stderr
 
+sys.path.insert(0, "/Volumes/A/AI Workshop II/src/cad_3d")
 import bpy  # noqa: E402
 import numpy as np  # noqa: E402
+import p3d_kit as pk  # noqa: E402
 import sand3d as s3d  # noqa: E402
 import trimesh  # noqa: E402
 

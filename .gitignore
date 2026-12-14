@@ -1,14 +1,54 @@
-# Virtual environments & caches (kept on /Volumes/A, never committed)
+# Virtual environments, weights & caches (kept on external SSD, never committed)
 .venvs/
 cache/
 models/
-data/raw/
+third_party/
 course_repo/
 Team_Starter_Kit/
+
+# Heavy local datasets & archives
+data/raw/
+data/rag_index/
+data/brickgpt_stable/
+data/objaverse_index/
+data/phase11_v6_dataset/
+data/pocketvoxel_v7/
+data/pocketvoxel_v8/
+data/superfit_assemblies/
+data/track_a_v5_dataset/
+*.zip
+*.tar.gz
+*.npz
+*.sqlite
+*.db
+
+# Live Studio runtime cache & heavy binary 3D renders/meshes
 web/assets/live/
 web/assets/rag_thumbs/
-results/phase6_artifacts/
-data/rag_index/rag_5000/
+web/assets/glb/evolution/
+web/assets/glb/p6_4b_sft/
+web/assets/glb/p6_4b_v2/
+web/assets/glb/p7/
+web/assets/glb/p7_hunyuan3d/
+web/assets/glb/p7_triposr/
+web/assets/glb/rooms/
+web/assets/glb/v5/
+web/assets/glb/v5_before/
+web/assets/renders/evolution/
+web/assets/renders/p6_4b_sft/
+web/assets/renders/p6_4b_v2/
+web/assets/renders/p7/
+web/assets/renders/p7_hunyuan3d/
+web/assets/renders/p7_triposr/
+web/assets/renders/rooms/
+web/assets/renders/v5/
+web/assets/renders/v5_before/
+
+# Raw experiment run directories (keep results/metrics.json & results/figures/!)
+results/*
+!results/metrics.json
+!results/figures/
+!results/figures/**
 
 # Python
 __pycache__/
@@ -26,10 +66,13 @@ __pycache__/
 .DS_Store
 ._*
 
-# Large temporary renders / checkpoints
+# Large checkpoints & raw 3D binaries
 *.safetensors
 *.gguf
 *.bin
 *.pt
 *.ckpt
 *.blend1
+*.fbx
+*.obj
+*.mtl

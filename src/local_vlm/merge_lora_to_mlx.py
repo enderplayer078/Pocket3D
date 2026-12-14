@@ -35,6 +35,8 @@ def map_peft_key_to_mlx(peft_prefix: str) -> str:
         key = "language_model.model." + key[len("model.language_model."):]
     elif key.startswith("language_model.layers."):
         key = "language_model.model." + key[len("language_model."):]
+    elif key.startswith("layers."):
+        key = "language_model.model." + key
     return key + ".weight"
 
 

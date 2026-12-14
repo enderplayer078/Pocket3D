@@ -37,8 +37,31 @@ SAND3D_MATERIAL_PRESETS = [
     "concrete",
 ]
 
+P3D_MATERIAL_PRESETS = [
+    "glossy_plastic",
+    "satin_plastic",
+    "matte_plastic",
+    "matte_rubber",
+    "anodized_metal",
+    "brushed_steel",
+    "chrome",
+    "brass",
+    "copper",
+    "glass",
+    "tinted_glass",
+    "ceramic",
+    "wood_oak",
+    "wood_walnut",
+    "leather",
+    "fabric",
+    "emissive",
+]
+
+ALL_MATERIAL_PRESETS = list(dict.fromkeys(SAND3D_MATERIAL_PRESETS + P3D_MATERIAL_PRESETS))
+
 SOLID_PRIMITIVE_OPS = {
     "box", "cylinder", "sphere", "cone", "torus", "extrude", "revolve", "capsule", "pipe", "at",
+    "dome", "spherical_patch", "tube_path", "bevel_box", "bevel_cyl", "rounded_ring",
 }
 
 DIMENSION_ARG_PRIORITY = {
@@ -161,7 +184,7 @@ def _human_label(raw: str) -> str:
     return clean.title() if clean.isupper() else clean
 
 
-def extract_parameters(code: str, *, max_numbers: int = 12, max_materials: int = 8) -> list[ParamSpec]:
+def extract_parameters(code: str, *, max_numbers: int = 12, max_materials: int = 16) -> list[ParamSpec]:
     """Parse a sand3d script and return editable ParamSpecs with exact byte/char spans."""
     try:
         tree = ast.parse(code)
@@ -220,12 +243,29 @@ def extract_parameters(code: str, *, max_numbers: int = 12, max_materials: int =
                     )
                 )
 
-    # 2. Top-level numeric constants (standard sand3d-cad style, e.g. OUTER_DIAMETER = 80.0)
+    # 2. Top-level numeric AND hex-color constants (e.g. OUTER_DIAMETER = 80.0, COLOR_YELLOW = "#e3b442")
     for node in tree.body:
         if isinstance(node, ast.Assign) and len(node.targets) == 1 and isinstance(node.targets[0], ast.Name):
             var_name = node.targets[0].id
             if var_name.startswith("_"):
                 continue
+            if isinstance(node.value, ast.Constant) and isinstance(node.value.value, str):
+                cval = node.value.value.strip()
+                if HEX_COLOR_RE.match(cval):
+                    s, e = _node_span(node.value, line_offsets)
+                    pid = unique_id(f"const.{var_name}.color")
+                    material_params.append(
+                        ParamSpec(
+                            id=pid,
+                            label="Color",
+                            group=_human_label(var_name),
+                            kind="color",
+                            value=cval.lower(),
+                            start=s,
+                            end=e,
+                        )
+                    )
+                    continue
             ok, val, is_int = _numeric_value(node.value)
             if not ok:
                 continue
@@ -292,33 +332,42 @@ def extract_parameters(code: str, *, max_numbers: int = 12, max_materials: int =
                         )
                     )
 
-    # 4. Material presets & hex colors from s3d.material(target, "preset", color="#rrggbb", roughness=...)
+    # 4. Material presets & hex colors from s3d.material(...) OR pk.pbr(...)
     mat_idx = 0
     for node in ast.walk(tree):
-        if (
+        is_s3d_mat = (
             isinstance(node, ast.Call)
             and isinstance(node.func, ast.Attribute)
             and isinstance(node.func.value, ast.Name)
             and node.func.value.id in ("s3d", "sand3d")
             and node.func.attr == "material"
-        ):
+        )
+        is_pk_pbr = (
+            isinstance(node, ast.Call)
+            and isinstance(node.func, ast.Attribute)
+            and isinstance(node.func.value, ast.Name)
+            and node.func.value.id in ("pk", "p3d_kit")
+            and node.func.attr == "pbr"
+        )
+        if is_s3d_mat or is_pk_pbr:
             mat_idx += 1
             target_label = f"Part {mat_idx}"
             if node.args and isinstance(node.args[0], ast.Name):
                 target_label = node.args[0].id.replace("_", " ")
 
-            # Material preset (2nd positional arg or `kind=` kwarg)
+            # Material preset (2nd positional arg or `kind=` / `preset=` kwarg)
             preset_node = node.args[1] if len(node.args) >= 2 else None
             if preset_node is None:
                 for kw in node.keywords:
-                    if kw.arg == "kind":
+                    if kw.arg in ("kind", "preset"):
                         preset_node = kw.value
                         break
+            valid_presets = P3D_MATERIAL_PRESETS if is_pk_pbr else SAND3D_MATERIAL_PRESETS
             if (
                 preset_node is not None
                 and isinstance(preset_node, ast.Constant)
                 and isinstance(preset_node.value, str)
-                and preset_node.value in SAND3D_MATERIAL_PRESETS
+                and preset_node.value in valid_presets
             ):
                 s, e = _node_span(preset_node, line_offsets)
                 pid = unique_id(f"mat.{target_label}.preset")
@@ -329,7 +378,7 @@ def extract_parameters(code: str, *, max_numbers: int = 12, max_materials: int =
                         group=target_label,
                         kind="material",
                         value=preset_node.value,
-                        options=list(SAND3D_MATERIAL_PRESETS),
+                        options=list(valid_presets),
                         start=s,
                         end=e,
                     )
@@ -391,7 +440,7 @@ def apply_parameters(code: str, overrides: dict[str, Any]) -> str:
                 edits.append((spec.start, spec.end, f'"{sval.lower()}"'))
         elif spec.kind == "material":
             sval = str(new_val).strip()
-            if sval in SAND3D_MATERIAL_PRESETS:
+            if sval in ALL_MATERIAL_PRESETS:
                 edits.append((spec.start, spec.end, f'"{sval}"'))
 
     # Apply replacements from back to front so earlier character offsets remain untouched
@@ -403,7 +452,21 @@ def apply_parameters(code: str, overrides: dict[str, Any]) -> str:
 
 
 # Built-in curated showcase parametric templates (guaranteed instant multi-part .glb builds!)
+from rag_3d.curated_recipes import CURATED_RICH_RECIPES as _CURATED_RICH_RECIPES  # noqa: E402
+
 STARTER_TEMPLATES: list[dict[str, Any]] = [
+    *[
+        {
+            "id": r["id"],
+            "name_en": r["name_en"],
+            "name_th": r["name_th"],
+            "family": r["family"].split()[0].title() + " · Rich",
+            "desc_en": r["desc_en"],
+            "desc_th": r["desc_th"],
+            "code": r["code"],
+        }
+        for r in _CURATED_RICH_RECIPES[:6]
+    ],
     {
         "id": "template-pokeball-multipart",
         "name_en": "Multi-Part Pokéball (Parametric)",

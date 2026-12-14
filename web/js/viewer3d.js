@@ -22,8 +22,8 @@ export class StudioViewport {
     this.camera = new THREE.PerspectiveCamera(34, w / h, 0.05, 50);
     this.camera.position.set(2.35, 1.75, 2.55);
 
-    this.renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: "high-performance" });
-    this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    this.renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: "default" });
+    this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
     this.renderer.setSize(w, h);
     this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
     this.renderer.toneMappingExposure = 0.90;
@@ -74,9 +74,63 @@ export class StudioViewport {
     this.mode = "pbr";
     this.autoSpin = true;
     this._loadSeq = 0;
+    this.wireHiMat = new THREE.MeshBasicMaterial({
+      color: 0x0f766e,
+      wireframe: true,
+      transparent: true,
+      opacity: 0.15,
+      depthWrite: false,
+    });
+    this.wireLoMat = new THREE.MeshBasicMaterial({
+      color: 0x0f766e,
+      wireframe: true,
+      transparent: true,
+      opacity: 0.52,
+      depthWrite: false,
+    });
+
+    // Smart WebGL Sleep & Render-on-Demand state (prevents idle GPU/CPU drain on fanless MacBook Air)
+    this.isVisible = true;
+    this._dirty = true;
+    this._interacting = false;
+    this._dampingFrames = 0;
+    this._spinAccum = 0;
+
+    this.controls.addEventListener("start", () => {
+      this._interacting = true;
+      this._dirty = true;
+    });
+    this.controls.addEventListener("end", () => {
+      this._interacting = false;
+      this._dampingFrames = 28;
+      this._dirty = true;
+    });
+    this.controls.addEventListener("change", () => {
+      this._dirty = true;
+    });
+
+    if (typeof IntersectionObserver !== "undefined") {
+      this.io = new IntersectionObserver(
+        (entries) => {
+          const vis = entries.some((e) => e.isIntersecting);
+          this.isVisible = vis;
+          if (vis) this._dirty = true;
+        },
+        { threshold: 0.01 }
+      );
+      this.io.observe(this.container);
+    }
+
+    document.addEventListener("visibilitychange", () => {
+      if (!document.hidden && this.isVisible) this._dirty = true;
+    });
 
     this.ro = new ResizeObserver(() => this.resize());
     this.ro.observe(this.container);
+  }
+
+  markDirty() {
+    this._dirty = true;
   }
 
   resize() {
@@ -85,12 +139,14 @@ export class StudioViewport {
     this.camera.aspect = w / h;
     this.camera.updateProjectionMatrix();
     this.renderer.setSize(w, h);
+    this._dirty = true;
   }
 
   resetCamera() {
     this.camera.position.set(2.35, 1.75, 2.55);
     this.controls.target.set(0, 0.48, 0);
     this.controls.update();
+    this._dirty = true;
   }
 
   setMode(mode) {
@@ -101,10 +157,9 @@ export class StudioViewport {
         obj.material = this.clayMat;
         obj.material.wireframe = false;
       } else if (mode === "wire") {
-        const orig = this.originalMats.get(obj.uuid);
-        if (orig) obj.material = orig;
-        const mats = Array.isArray(obj.material) ? obj.material : [obj.material];
-        mats.forEach((m) => { if (m) m.wireframe = true; });
+        const g = obj.geometry;
+        const tris = g ? (g.index ? g.index.count / 3 : (g.attributes.position ? g.attributes.position.count / 3 : 0)) : 0;
+        obj.material = tris > 12000 ? this.wireHiMat : this.wireLoMat;
       } else {
         const orig = this.originalMats.get(obj.uuid);
         if (orig) obj.material = orig;
@@ -112,6 +167,7 @@ export class StudioViewport {
         mats.forEach((m) => { if (m) m.wireframe = false; });
       }
     });
+    this._dirty = true;
   }
 
   async loadGLB(url, { preserveRotation = false } = {}) {
@@ -203,33 +259,69 @@ export class StudioViewport {
       this.modelRoot.add(clone);
       this.setMode(this.mode);
       this.statusEl.style.display = "none";
+      this._dirty = true;
       return { meshes: meshCount, faces: faceCount };
     } catch (err) {
       console.error("GLB load failed:", url, err);
       this.statusEl.textContent = "Failed to load .glb mesh";
       this.statusEl.style.display = "flex";
+      this._dirty = true;
       return { meshes: 0, faces: 0 };
     }
   }
 
   tick(dt) {
-    if (this.autoSpin && this.modelRoot.children.length > 0) {
-      this.modelRoot.rotation.y += dt * 0.35;
+    // Sleep completely when scrolled off-screen or tab is hidden (0% GPU!)
+    if (!this.isVisible || document.hidden) return;
+
+    const hasModel = this.modelRoot.children.length > 0;
+    const isActiveMotion = this._interacting || this._dampingFrames > 0 || this._dirty;
+
+    if (!isActiveMotion) {
+      if (!this.autoSpin || !hasModel) return;
+      // Throttle passive auto-spin to ~30 FPS to keep GPU cool
+      this._spinAccum += dt;
+      if (this._spinAccum < 0.033) return;
+      this.modelRoot.rotation.y += this._spinAccum * 0.35;
+      this._spinAccum = 0;
+    } else {
+      if (this.autoSpin && hasModel && !this._interacting) {
+        this.modelRoot.rotation.y += dt * 0.35;
+      }
+      if (this._dampingFrames > 0) this._dampingFrames -= 1;
+      this._dirty = false;
     }
+
     this.controls.update();
     this.renderer.render(this.scene, this.camera);
   }
 }
 
-export function initComparator3D(data, getLang, openLightbox) {
-  const gallery = data.gallery;
+export function initComparator3D(data, getLang, openLightbox, onSendToLiveStudio) {
+  const allGallery = data.gallery || [];
+  let activeCategory = "track_a_v5";
+  let filteredGallery = [];
   let activeAssetIdx = 0;
   let leftVarIdx = 0;
   let rightVarIdx = 1;
   let syncCameras = true;
   let syncing = false;
   let materialMode = "pbr";
-  let autoSpin = true;
+  let autoSpin = false;
+
+  const CATEGORIES = [
+    { key: "track_a_v5", en: "Track A v5 (E07 · Multi-Part)", th: "Track A v5 (E07 · แยกชิ้นส่วน)" },
+    { key: "phase7_hybrid", en: "Phase 7 · Hybrid (Code vs Mesh)", th: "Phase 7 · Hybrid (Code vs Mesh)" },
+    { key: "simready10", en: "SimReady-10 (Phases 1–7)", th: "SimReady-10 (ครบ Phase 1–7)" },
+    { key: "track_b_rooms", en: "Track B Rooms (Backlog)", th: "Track B ห้อง 3D (Backlog)" },
+  ];
+
+  function refreshFiltered(resetIdx = true) {
+    filteredGallery = allGallery.filter((g) => (g.category || "simready10") === activeCategory);
+    if (!filteredGallery.length) filteredGallery = allGallery;
+    if (resetIdx) activeAssetIdx = 0;
+  }
+  refreshFiltered(true);
 
   const vpLeft = new StudioViewport(
     document.getElementById("stage-left"),
@@ -239,6 +331,8 @@ export function initComparator3D(data, getLang, openLightbox) {
     document.getElementById("stage-right"),
     document.getElementById("status-right")
   );
+  vpLeft.autoSpin = false;
+  vpRight.autoSpin = false;
 
   // Bidirectional camera sync without recursion
   const mirrorCamera = (src, dst) => {
@@ -247,6 +341,7 @@ export function initComparator3D(data, getLang, openLightbox) {
     dst.camera.position.copy(src.camera.position);
     dst.controls.target.copy(src.controls.target);
     dst.controls.update();
+    dst.markDirty();
     syncing = false;
   };
   vpLeft.controls.addEventListener("change", () => mirrorCamera(vpLeft, vpRight));
@@ -263,36 +358,70 @@ export function initComparator3D(data, getLang, openLightbox) {
   }
   requestAnimationFrame(animate);
 
+  const catBarEl = document.getElementById("studio-cat-bar");
   const stripEl = document.getElementById("asset-strip");
   const selLeft = document.getElementById("select-left");
   const selRight = document.getElementById("select-right");
 
   function pickDefaultPair(asset) {
     const keys = asset.variants.map((v) => v.key);
-    // Highlight the richest scientific comparison automatically per asset
+    if (Array.isArray(asset.default_pair) && asset.default_pair.length === 2) {
+      const li = keys.indexOf(asset.default_pair[0]);
+      const ri = keys.indexOf(asset.default_pair[1]);
+      if (li !== -1 && ri !== -1) {
+        leftVarIdx = li;
+        rightVarIdx = ri;
+        return;
+      }
+    }
     if (asset.id === "simready-kitchenware_spatula_h01") {
       leftVarIdx = Math.max(0, keys.indexOf("p4_try1"));
-      rightVarIdx = Math.max(0, keys.indexOf("p4_try2"));
+      rightVarIdx = Math.max(0, keys.indexOf("p6_4b_sft") !== -1 ? keys.indexOf("p6_4b_sft") : keys.indexOf("p4_try2"));
     } else if (asset.id === "simready-food_beverage_beerBottle_h01") {
-      leftVarIdx = Math.max(0, keys.indexOf("p3_sft"));
-      rightVarIdx = Math.max(0, keys.indexOf("p3_grpo"));
+      leftVarIdx = Math.max(0, keys.indexOf("p3_grpo"));
+      rightVarIdx = Math.max(0, keys.indexOf("p6_4b_sft") !== -1 ? keys.indexOf("p6_4b_sft") : keys.indexOf("p3_sft"));
     } else {
-      leftVarIdx = 0; // Ground Truth
-      rightVarIdx = Math.max(0, asset.variants.length - 1); // Best Phase 4 or latest phase
+      leftVarIdx = 0;
+      rightVarIdx = Math.max(0, asset.variants.length - 1);
     }
   }
 
+  function renderCategoryBar() {
+    if (!catBarEl) return;
+    const lang = getLang();
+    catBarEl.innerHTML = CATEGORIES.map((c) => {
+      const cnt = allGallery.filter((g) => (g.category || "simready10") === c.key).length;
+      return `<button class="cat-pill ${c.key === activeCategory ? "active" : ""}" data-cat="${c.key}">
+        <span>${lang === "th" ? c.th : c.en}</span>
+        <span class="cat-count">(${cnt})</span>
+      </button>`;
+    }).join("");
+    catBarEl.querySelectorAll(".cat-pill").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        activeCategory = btn.getAttribute("data-cat");
+        refreshFiltered(true);
+        pickDefaultPair(filteredGallery[activeAssetIdx]);
+        renderCategoryBar();
+        renderStrip();
+        renderDropdowns();
+        loadBoth();
+      });
+    });
+  }
+
   function renderStrip() {
-    stripEl.innerHTML = gallery
+    const lang = getLang();
+    stripEl.innerHTML = filteredGallery
       .map((item, idx) => {
-        const sub = item.variants.length >= 4
-          ? `${item.variants.length} stages`
-          : (item.p4_summary.best_ok ? `M4 C=${item.p4_summary.best_composite.toFixed(2)}` : `${item.variants.length} models`);
+        const displayName = lang === "th" && item.name_th ? item.name_th : item.name;
+        const sub = item.variants.length >= 2
+          ? `${item.variants.length} ${lang === "th" ? "รุ่นเทียบ" : "variants"}`
+          : (item.p4_summary?.best_ok ? `C=${Number(item.p4_summary.best_composite || 0).toFixed(2)}` : item.family);
         return `
         <button class="asset-chip ${idx === activeAssetIdx ? "active" : ""}" data-asset="${idx}">
-          <img src="${item.target_image}" alt="${item.name}" loading="lazy"/>
+          ${item.target_image ? `<img src="${item.target_image}" alt="${displayName}" loading="lazy"/>` : ""}
           <div>
-            <div class="asset-chip-name">${item.name}</div>
+            <div class="asset-chip-name">${displayName}</div>
             <div class="asset-chip-sub">${sub}</div>
           </div>
         </button>`;
@@ -301,7 +430,7 @@ export function initComparator3D(data, getLang, openLightbox) {
     stripEl.querySelectorAll(".asset-chip").forEach((btn) => {
       btn.addEventListener("click", () => {
         activeAssetIdx = Number(btn.getAttribute("data-asset"));
-        pickDefaultPair(gallery[activeAssetIdx]);
+        pickDefaultPair(filteredGallery[activeAssetIdx]);
         renderStrip();
         renderDropdowns();
         loadBoth();
@@ -310,7 +439,7 @@ export function initComparator3D(data, getLang, openLightbox) {
   }
 
   function renderDropdowns() {
-    const asset = gallery[activeAssetIdx];
+    const asset = filteredGallery[activeAssetIdx];
     const lang = getLang();
     const optionsHtml = asset.variants
       .map((v, i) => `<option value="${i}">${lang === "th" ? v.label_th : v.label}</option>`)
@@ -323,6 +452,7 @@ export function initComparator3D(data, getLang, openLightbox) {
 
   async function renderPane(side, vp, variant) {
     const lang = getLang();
+    const asset = filteredGallery[activeAssetIdx];
     const badgeEl = document.getElementById(`badge-${side}`);
     badgeEl.className = `tag tag-${variant.badge_tone || "neutral"}`;
     badgeEl.textContent = variant.badge || variant.phase;
@@ -334,23 +464,41 @@ export function initComparator3D(data, getLang, openLightbox) {
     document.getElementById(`tel-${side}`).innerHTML = `
       <div class="t-item"><div class="t-k">Meshes</div><div class="t-v">${meshes || "—"}</div></div>
       <div class="t-item"><div class="t-k">Faces</div><div class="t-v">${faces ? faces.toLocaleString() : "—"}</div></div>
-      <div class="t-item"><div class="t-k">R_geom</div><div class="t-v">${variant.reward != null ? variant.reward.toFixed(3) : "—"}</div></div>
+      <div class="t-item"><div class="t-k">Composite</div><div class="t-v">${variant.composite != null ? variant.composite.toFixed(2) : (variant.reward != null ? variant.reward.toFixed(2) : "—")}</div></div>
       <div class="t-item"><div class="t-k">Visual Sim</div><div class="t-v">${variant.vis_sim != null ? variant.vis_sim.toFixed(3) : "—"}</div></div>
     `;
     document.getElementById(`note-${side}`).textContent = lang === "th" ? variant.note_th : variant.note_en;
-    document.getElementById(`code-${side}`).textContent = variant.code || "# No code preview";
+    document.getElementById(`code-${side}`).textContent = variant.code || "# Mesh generator / non-parametric output (no editable Python CAD code)";
 
     const sheetBtn = document.getElementById(`sheet-${side}`);
     if (variant.render_4view) {
       sheetBtn.disabled = false;
-      sheetBtn.onclick = () => openLightbox(variant.render_4view, `${gallery[activeAssetIdx].name} — ${variant.label}`);
+      sheetBtn.onclick = () => openLightbox(variant.render_4view, `${asset.name} — ${variant.label}`);
     } else {
       sheetBtn.disabled = true;
+    }
+
+    const liveBtn = document.getElementById(`live-load-${side}`);
+    if (liveBtn) {
+      const canEdit = Boolean(variant.editable && variant.code && onSendToLiveStudio);
+      liveBtn.style.display = canEdit ? "inline-flex" : "none";
+      liveBtn.onclick = () => {
+        if (!canEdit) return;
+        onSendToLiveStudio({
+          id: `${asset.id}-${variant.key}`,
+          name_en: `${asset.name} (${variant.phase})`,
+          name_th: `${asset.name_th || asset.name} (${variant.phase})`,
+          desc_en: variant.note_en,
+          desc_th: variant.note_th,
+          code: variant.code,
+          params: null,
+        });
+      };
     }
   }
 
   async function loadBoth() {
-    const asset = gallery[activeAssetIdx];
+    const asset = filteredGallery[activeAssetIdx];
     const vL = asset.variants[Math.min(leftVarIdx, asset.variants.length - 1)];
     const vR = asset.variants[Math.min(rightVarIdx, asset.variants.length - 1)];
     await Promise.all([renderPane("left", vpLeft, vL), renderPane("right", vpRight, vR)]);
@@ -358,11 +506,11 @@ export function initComparator3D(data, getLang, openLightbox) {
 
   selLeft.addEventListener("change", () => {
     leftVarIdx = Number(selLeft.value);
-    renderPane("left", vpLeft, gallery[activeAssetIdx].variants[leftVarIdx]);
+    renderPane("left", vpLeft, filteredGallery[activeAssetIdx].variants[leftVarIdx]);
   });
   selRight.addEventListener("change", () => {
     rightVarIdx = Number(selRight.value);
-    renderPane("right", vpRight, gallery[activeAssetIdx].variants[rightVarIdx]);
+    renderPane("right", vpRight, filteredGallery[activeAssetIdx].variants[rightVarIdx]);
   });
 
   // Studio Toolbar wiring
@@ -380,6 +528,10 @@ export function initComparator3D(data, getLang, openLightbox) {
     autoSpin = !autoSpin;
     vpLeft.autoSpin = autoSpin;
     vpRight.autoSpin = autoSpin;
+    if (autoSpin) {
+      vpLeft.markDirty();
+      vpRight.markDirty();
+    }
     btnSpin.classList.toggle("active", autoSpin);
   });
   btnReset.addEventListener("click", () => {
@@ -400,18 +552,23 @@ export function initComparator3D(data, getLang, openLightbox) {
     });
   });
 
-  pickDefaultPair(gallery[0]);
+  pickDefaultPair(filteredGallery[0]);
+  renderCategoryBar();
   renderStrip();
   renderDropdowns();
   loadBoth();
 
   return {
     refreshLanguage() {
+      renderCategoryBar();
+      renderStrip();
       renderDropdowns();
-      const asset = gallery[activeAssetIdx];
+      const asset = filteredGallery[activeAssetIdx];
       const lang = getLang();
-      document.getElementById("note-left").textContent = lang === "th" ? asset.variants[leftVarIdx].note_th : asset.variants[leftVarIdx].note_en;
-      document.getElementById("note-right").textContent = lang === "th" ? asset.variants[rightVarIdx].note_th : asset.variants[rightVarIdx].note_en;
+      const vL = asset.variants[Math.min(leftVarIdx, asset.variants.length - 1)];
+      const vR = asset.variants[Math.min(rightVarIdx, asset.variants.length - 1)];
+      document.getElementById("note-left").textContent = lang === "th" ? vL.note_th : vL.note_en;
+      document.getElementById("note-right").textContent = lang === "th" ? vR.note_th : vR.note_en;
     },
   };
 }

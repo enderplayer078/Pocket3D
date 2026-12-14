@@ -1,4 +1,4 @@
-// Main orchestrator for Pocket3D Phase 5 Interactive Showcase
+// Main orchestrator for Pocket3D Showcase v2 (Phases 1–10 · E01–E07)
 
 import { applyLanguage } from "./i18n.js";
 import { initLiveStudio } from "./live_studio.js";
@@ -6,6 +6,9 @@ import { initStatechart } from "./statechart.js";
 import { initComparator3D } from "./viewer3d.js";
 import {
   renderHeroSpark,
+  renderV5MatchedChart,
+  renderV5LossChart,
+  renderPhase7ShootoutChart,
   initProgressionChart,
   renderDumbbellChart,
   initPhase2LossChart,
@@ -33,8 +36,235 @@ function closeLightbox() {
   document.getElementById("lightbox").classList.remove("open");
 }
 
+function renderV5QuantTable(data) {
+  const tbody = document.getElementById("tbl-v5-quant-body");
+  if (!tbody || !data.phase10_v5?.quantization_discovery) return;
+  tbody.innerHTML = data.phase10_v5.quantization_discovery
+    .map((q) => {
+      const isWin = q.status === "winner";
+      const pctBar = Math.min(100, q.signal_loss_pct / 2.2);
+      const fill = isWin ? "#0f766e" : "#b91c1c";
+      const badge = isWin
+        ? `<span class="tag tag-emerald">${q.signal_loss_pct === 0 ? "0.0% Exact!" : "14x Cleaner"}</span>`
+        : `<span class="tag tag-danger">${q.signal_loss_pct.toFixed(1)}% Erased</span>`;
+      return `
+        <tr class="${isWin ? "highlight-row" : "fail-row"}">
+          <td><strong>${q.model}</strong></td>
+          <td>${q.mode}</td>
+          <td class="num">${q.mean_delta.toFixed(6)}</td>
+          <td class="num">${q.quant_err.toFixed(6)}</td>
+          <td>
+            <div class="quant-bar-wrap">
+              <div class="quant-bar-track"><div class="quant-bar-fill" style="width:${Math.max(2, pctBar)}%;background:${fill}"></div></div>
+              <span class="mono" style="font-size:11.5px;font-weight:700;color:${fill}">${q.err_to_delta.toFixed(3)}x</span>
+            </div>
+          </td>
+          <td class="num">${q.peak_ram_gib.toFixed(2)} GiB</td>
+          <td>${badge}</td>
+        </tr>`;
+    })
+    .join("");
+}
+
+function renderV5BenchmarkTable(data) {
+  const tbody = document.getElementById("tbl-v5-bench-body");
+  if (!tbody || !data.phase10_v5) return;
+
+  const PRETTY = {
+    ultraball_v5: ["Ultra Ball (2D Image)", "Matched-5", "Connected H-crown 10/10 (colors 1-click swap)"],
+    pokeball_v5: ["Pokéball (2D Icon)", "Matched-5", "0/6 fail -> 10/10 studio-grade match"],
+    retro_camera_v5: ["Retro Leica Camera (TH)", "Matched-5", "10/10 Leica rangefinder proportions"],
+    desk_lamp_v5: ["Architect Desk Lamp (TH)", "Matched-5", "Fixed 52.5mm floating donut -> 0.0mm gooseneck"],
+    headphones_v5: ["Over-Ear Headphones (TH)", "Matched-5", "Honest fail: pk.leather_arch SFT loop (P11 GRPO)"],
+    ood_vintage_teapot: ["Vintage Teapot (TH)", "Unseen OOD-5", "True zero-shot generalization (gold spout/lid/handle)"],
+    ood_trophy_cup: ["Trophy Cup (TH)", "Unseen OOD-5", "Partial zero-shot (pedestal + bowl + twin handles)"],
+    ood_studio_mic: ["Studio Condenser Mic (TH)", "Unseen OOD-5", "Partial zero-shot (base + brass stand + mic body)"],
+    ood_space_rocket: ["Space Rocket (TH)", "Unseen OOD-5", "Honest far-OOD collapse toward camera block"],
+    ood_simready_hammer: ["SimReady Hammer (2D Img)", "Unseen OOD-5", "Honest fail: 107.4mm detached claws (caught!)"],
+  };
+
+  const matchedRows = (data.phase10_v5.matched_5 || []).map((r) => {
+    const [label, suite, verdict] = PRETTY[r.item_id] || [r.item_id, "Matched-5", ""];
+    const ok = r.v5_ok;
+    const cls = !ok ? "fail-row" : (r.v5_composite >= 0.999 ? "highlight-row" : "");
+    return `
+      <tr class="${cls}">
+        <td><strong>${label}</strong></td>
+        <td><span class="tag tag-teal">${suite}</span></td>
+        <td class="num">${r.untuned_composite.toFixed(2)} &rarr; <strong>${r.v5_composite.toFixed(2)}</strong></td>
+        <td class="num">${ok ? `<span class="tag tag-emerald">${r.v5_gap_mm.toFixed(1)} mm</span>` : `<span class="tag tag-danger">FAIL</span>`}</td>
+        <td class="num">${r.v5_meshes} / ${r.v5_faces.toLocaleString()}</td>
+        <td class="num">${r.v5_vis_sim != null ? r.v5_vis_sim.toFixed(3) : "—"}</td>
+        <td class="num">${r.v5_peak_gib.toFixed(2)}G / ${r.v5_seconds.toFixed(0)}s</td>
+        <td style="font-size:12.2px;color:var(--ink-secondary)">${verdict}</td>
+      </tr>`;
+  });
+
+  const oodRows = (data.phase10_v5.unseen_ood_5 || []).map((r) => {
+    const [label, suite, verdict] = PRETTY[r.item_id] || [r.item_id, "Unseen OOD-5", ""];
+    const connBadge = r.connected_ok
+      ? `<span class="tag tag-emerald">${r.max_part_gap_mm.toFixed(1)} mm</span>`
+      : `<span class="tag tag-danger">${r.max_part_gap_mm.toFixed(1)} mm</span>`;
+    const cls = !r.connected_ok ? "fail-row" : (r.composite >= 0.90 ? "highlight-row" : "");
+    return `
+      <tr class="${cls}">
+        <td><strong>${label}</strong></td>
+        <td><span class="tag tag-indigo">${suite}</span></td>
+        <td class="num">Zero-Shot &rarr; <strong>${r.composite.toFixed(2)}</strong></td>
+        <td class="num">${connBadge}</td>
+        <td class="num">${r.meshes} / ${r.faces.toLocaleString()}</td>
+        <td class="num">${r.vis_sim != null ? r.vis_sim.toFixed(3) : "—"}</td>
+        <td class="num">${r.peak_gib.toFixed(2)}G / ${r.seconds.toFixed(0)}s</td>
+        <td style="font-size:12.2px;color:var(--ink-secondary)">${verdict}</td>
+      </tr>`;
+  });
+
+  tbody.innerHTML = [...matchedRows, ...oodRows].join("");
+}
+
+function renderV5AuditGrids(data) {
+  const wrap = document.getElementById("v5-audit-strip");
+  if (!wrap || !data.figures) return;
+  const cards = [
+    {
+      key: "e07_matched5_grid",
+      title: "E07 Suite 1 · Matched-5 Track A v5 Visual Audit (4/5 at C=1.000 · 0.0mm Gap)",
+      badge: "Click to Zoom",
+    },
+    {
+      key: "e07_unseen_ood5_grid",
+      title: "E07 Suite 2 · Strictly Held-Out Zero-Shot Unseen OOD-5 (Teapot C=0.944!)",
+      badge: "Honest OOD Audit",
+    },
+  ].filter((c) => data.figures[c.key]);
+
+  wrap.innerHTML = cards
+    .map(
+      (c) => `
+      <div class="v5-audit-card" data-fig="${data.figures[c.key]}" data-cap="${c.title}">
+        <img src="${data.figures[c.key]}" alt="${c.title}" loading="lazy"/>
+        <div class="v5-audit-cap">
+          <strong>${c.title}</strong>
+          <span class="tag tag-teal">${c.badge}</span>
+        </div>
+      </div>`
+    )
+    .join("");
+  wrap.querySelectorAll(".v5-audit-card").forEach((el) => {
+    el.addEventListener("click", () => openLightbox(el.getAttribute("data-fig"), el.getAttribute("data-cap")));
+  });
+}
+
+function renderPhase7CrossTable(data) {
+  const tbody = document.getElementById("tbl-p7-cross-body");
+  const s10 = data.phase7?.approach_b_and_cross_paradigm?.summary_simready10;
+  if (!tbody || !s10) return;
+  const rows = [
+    ["WePM-4B-SFT Closed-Loop (Code-to-3D)", "Code-to-3D (sand3d)", s10.wepm4b_sft_cl, "highlight-row"],
+    ["WePM-4B-v2 GRPO Closed-Loop (Code-to-3D)", "Code-to-3D (sand3d)", s10.wepm4b_v2_cl, ""],
+    ["TripoSR (MPS mc=256 · Vertex Color)", "Feed-Forward LRM Mesh", s10.triposr, ""],
+    ["Hunyuan3D-2mini-turbo (5-Step FlashVDM)", "Flow DiT Clay Mesh", s10.hunyuan3d, "highlight-row"],
+  ];
+  tbody.innerHTML = rows
+    .map(
+      ([name, paradigm, r, cls]) => `
+      <tr class="${cls}">
+        <td><strong>${name}</strong></td>
+        <td style="font-size:12.5px;color:var(--ink-secondary)">${paradigm}</td>
+        <td class="num"><strong>${(r.pass_rate * 100).toFixed(0)}%</strong> (${r.pass_count}/10)</td>
+        <td class="num">${r.mean_visual_sim_256d.toFixed(3)}</td>
+        <td class="num">${r.mean_jev_p_acc.toFixed(3)}</td>
+        <td class="num"><strong>${r.mean_composite.toFixed(3)}</strong></td>
+        <td class="num">${r.mean_latency_s.toFixed(1)}s</td>
+        <td class="num">${r.peak_memory_gib.toFixed(2)} GiB</td>
+        <td class="num">${r.mean_glb_kb.toFixed(0)} KB</td>
+        <td class="num"><strong>${r.mean_parametric_sliders.toFixed(1)}</strong></td>
+      </tr>`
+    )
+    .join("");
+}
+
+function renderPhase6Table(data) {
+  const tbody = document.getElementById("tbl-p6-body");
+  const p6 = data.phase6;
+  if (!tbody || !p6) return;
+  const rows = [
+    {
+      name: "WePM-4B Base (Untuned · Local M4 CL)",
+      split: "SimReady-10 (Local)",
+      pass: `${(p6.local_4b_base_closed_loop.summary.closed_loop_glb_pass_rate * 100).toFixed(0)}% (2/10)`,
+      vis: p6.local_4b_base_closed_loop.summary.mean_visual_sim_built.toFixed(3),
+      jev: p6.local_4b_base_closed_loop.summary.mean_jev_accurate_built.toFixed(3),
+      comp: p6.local_4b_base_closed_loop.summary.closed_loop_mean_composite.toFixed(3),
+      ram: `${p6.local_4b_base_closed_loop.peak_memory_gib.toFixed(2)} GiB`,
+      note: "0% Pass@1 -> 20% CL baseline",
+      cls: "fail-row",
+    },
+    {
+      name: "WePM-4B-SFT (rsLoRA r=32 · Cloud A100 Pass@1)",
+      split: "Overall-26 (Cloud)",
+      pass: `${(p6.cloud_sft_v2_4b_rslora.eval.overall.glb_build_pass_rate * 100).toFixed(1)}% (20/26)`,
+      vis: p6.cloud_sft_v2_4b_rslora.eval.simready_10.mean_visual_sim_built.toFixed(3),
+      jev: p6.cloud_sft_v2_4b_rslora.eval.simready_10.mean_jev_acc_built.toFixed(3),
+      comp: "—",
+      ram: `${p6.cloud_sft_v2_4b_rslora.peak_vram_gib.toFixed(2)} GiB`,
+      note: "CAD-10 90% · Sharpest multi-part shape (475 tok)",
+      cls: "",
+    },
+    {
+      name: "WePM-4B-GRPO-v2 (480 Cycles Rollouts · Cloud Pass@1)",
+      split: "Overall-26 (Cloud)",
+      pass: `${(p6.cloud_grpo_v2_4b_visual.eval.overall.glb_build_pass_rate * 100).toFixed(1)}% (23/26)`,
+      vis: p6.cloud_grpo_v2_4b_visual.eval.simready_10.mean_visual_sim_built.toFixed(3),
+      jev: p6.cloud_grpo_v2_4b_visual.eval.simready_10.mean_jev_acc_built.toFixed(3),
+      comp: "—",
+      ram: `${p6.cloud_grpo_v2_4b_visual.peak_vram_gib.toFixed(2)} GiB`,
+      note: "SimReady-10 90% Pass@1 · 2nd-order conservative collapse (-28% tok)",
+      cls: "",
+    },
+    {
+      name: "WePM-4B-SFT + Local M4 Closed-Loop (Champion!)",
+      split: "SimReady-10 (Local)",
+      pass: "100% (10/10)",
+      vis: p6.local_4b_sft_closed_loop.summary.mean_visual_sim_built.toFixed(3),
+      jev: p6.local_4b_sft_closed_loop.summary.mean_jev_accurate_built.toFixed(3),
+      comp: p6.local_4b_sft_closed_loop.summary.closed_loop_mean_composite.toFixed(3),
+      ram: `${p6.local_4b_sft_closed_loop.peak_memory_gib.toFixed(2)} GiB`,
+      note: "10/10 early exits, 91.7s avg, 0 proxy flags — beat GRPO on every metric!",
+      cls: "highlight-row",
+    },
+    {
+      name: "WePM-4B-GRPO-v2 + Local M4 Closed-Loop",
+      split: "SimReady-10 (Local)",
+      pass: "100% (10/10)",
+      vis: p6.local_4b_grpo_closed_loop.summary.mean_visual_sim_built.toFixed(3),
+      jev: p6.local_4b_grpo_closed_loop.summary.mean_jev_accurate_built.toFixed(3),
+      comp: p6.local_4b_grpo_closed_loop.summary.closed_loop_mean_composite.toFixed(3),
+      ram: `${p6.local_4b_grpo_closed_loop.peak_memory_gib.toFixed(2)} GiB`,
+      note: "90% Pass@1 -> 100% CL, lower detail (416 avg faces vs 9,694 for SFT)",
+      cls: "",
+    },
+  ];
+  tbody.innerHTML = rows
+    .map(
+      (r) => `
+      <tr class="${r.cls}">
+        <td><strong>${r.name}</strong></td>
+        <td style="font-size:12px;color:var(--ink-secondary)">${r.split}</td>
+        <td class="num"><strong>${r.pass}</strong></td>
+        <td class="num">${r.vis}</td>
+        <td class="num">${r.jev}</td>
+        <td class="num"><strong>${r.comp}</strong></td>
+        <td class="num">${r.ram}</td>
+        <td style="font-size:12.2px;color:var(--ink-secondary)">${r.note}</td>
+      </tr>`
+    )
+    .join("");
+}
+
 function renderPhase2Table(data) {
   const tbody = document.getElementById("tbl-p2-body");
+  if (!tbody) return;
   const abl = data.phase2.ablations;
   const LABELS = {
     base_untuned: "Untuned Base (BF16)",
@@ -67,6 +297,7 @@ function renderPhase2Table(data) {
 
 function renderRetentionTable(data) {
   const tbody = document.getElementById("tbl-retention-body");
+  if (!tbody) return;
   tbody.innerHTML = data.phase3.retention_audit
     .map((r) => {
       const isCaught = r.verdict.includes("Caught");
@@ -87,7 +318,9 @@ function renderRetentionTable(data) {
 
 function renderPhase4Table(data) {
   const tbody = document.getElementById("tbl-p4-body");
-  tbody.innerHTML = data.gallery
+  const items = data.simready_gallery || data.gallery.filter((g) => g.category === "simready10");
+  if (!tbody || !items) return;
+  tbody.innerHTML = items
     .map((g) => {
       const p = g.p4_summary;
       const bestAtt = (p.attempts || [])[p.best_try - 1] || {};
@@ -100,7 +333,7 @@ function renderPhase4Table(data) {
         <tr class="${p.improved && p.best_ok ? "highlight-row" : (!p.best_ok ? "fail-row" : "")}">
           <td><strong>${g.name}</strong></td>
           <td>${statusTag}</td>
-          <td class="num">${p.pass1_composite.toFixed(2)} -> <strong>${p.best_composite.toFixed(2)}</strong></td>
+          <td class="num">${p.pass1_composite.toFixed(2)} &rarr; <strong>${p.best_composite.toFixed(2)}</strong></td>
           <td class="num">${v.mesh_count ?? 0} / ${(v.faces ?? 0).toLocaleString()}</td>
           <td class="num">${c.visual_sim_256d != null ? c.visual_sim_256d.toFixed(3) : "—"}</td>
           <td class="num">${c.p_accurate_multipart != null ? c.p_accurate_multipart.toFixed(3) : "—"}</td>
@@ -112,17 +345,28 @@ function renderPhase4Table(data) {
 
 function renderFiguresGrid(data) {
   const grid = document.getElementById("figures-grid");
+  if (!grid) return;
   const TITLES = {
-    phase4_progression_across_phases: "Phase 4 · Full 4-Phase Progression (0% -> 80%)",
-    phase4_visual_critic_and_loop: "Phase 4 · Self-Correction & WePM E+J Visual Critic",
-    phase3_grpo_reward_curve: "Phase 3 · GRPO-RLVR Reward & On-Policy GLB Curve",
-    phase3_sft_vs_grpo_eval: "Phase 3 · SFT Baseline vs GRPO-RLVR Held-Out Eval",
-    phase3_kl_and_hacking_monitor: "Phase 3 · Schulman k3 KL Stability & Hacking Monitor",
-    phase2_loss_curves: "Phase 2 · Fair 4-Way LoRA Loss Curves (rsLoRA Wins)",
-    phase2_ablation_comparison: "Phase 2 · LoRA vs QLoRA vs DoRA vs rsLoRA Eval",
-    phase2_vram_speed_tradeoff: "Phase 2 · Peak VRAM vs Loss & Decoding Latency",
-    phase1_rag_retrieval: "Phase 1 · Local 3D Asset RAG (256-d vs 2048-d MRL)",
-    phase1_baseline_eval: "Phase 1 · Untuned Base Zero-Shot vs 1-Shot RAG",
+    e07_matched5_grid: "E07 Track A v5 · Matched-5 Visual Audit (4/5 at C=1.000 · 0.0mm Gap)",
+    e07_unseen_ood5_grid: "E07 Track A v5 · Strictly Held-Out Zero-Shot Unseen OOD-5 Audit",
+    archetype_geometry_audit_grid: "E07 Dataset · 31 Blender-Verified 0.0mm Multi-Part Archetypes",
+    phase7_approach_a_shootout: "E06 Phase 7 · Approach A Shootout (Qwen2.5-Coder-7B 100% Wins)",
+    phase7_approach_a_visual_grid: "E06 Phase 7 · From-Scratch vs Retrieve-then-Edit Thai Furniture Grid",
+    phase7_cross_paradigm_comparison: "E06 Phase 7 · Code-to-3D vs TripoSR vs Hunyuan3D-2mini-turbo",
+    phase7_cross_paradigm_visual_matrix: "E06 Phase 7 · Cross-Paradigm Visual Audit Matrix (Table, Pokéball, SimReady)",
+    phase6_scaling_2b_vs_4b: "E05 Phase 6 · Scaling WePM-2B -> WePM-4B (100% Local M4 CL)",
+    phase6_domain_breakdown_26: "E05 Phase 6 · Multi-Domain 26-Asset Eval (SimReady + CAD + OOD)",
+    phase6_grpo_v2_dynamics: "E05 Phase 6 · Visual-GRPO v2 Training Dynamics & 2nd-Order Collapse",
+    phase4_progression_across_phases: "E04 Phase 4 · Full 4-Phase Progression (0% -> 80%)",
+    phase4_visual_critic_and_loop: "E04 Phase 4 · Self-Correction & WePM E+J Visual Critic",
+    phase3_grpo_reward_curve: "E03 Phase 3 · GRPO-RLVR Reward & On-Policy GLB Curve",
+    phase3_sft_vs_grpo_eval: "E03 Phase 3 · SFT Baseline vs GRPO-RLVR Held-Out Eval",
+    phase3_kl_and_hacking_monitor: "E03 Phase 3 · Schulman k3 KL Stability & Hacking Monitor",
+    phase2_loss_curves: "E02 Phase 2 · Fair 4-Way LoRA Loss Curves (rsLoRA Wins)",
+    phase2_ablation_comparison: "E02 Phase 2 · LoRA vs QLoRA vs DoRA vs rsLoRA Eval",
+    phase2_vram_speed_tradeoff: "E02 Phase 2 · Peak VRAM vs Loss & Decoding Latency",
+    phase1_rag_retrieval: "E01 Phase 1 · Local 3D Asset RAG (256-d vs 2048-d MRL)",
+    phase1_baseline_eval: "E01 Phase 1 · Untuned Base Zero-Shot vs 1-Shot RAG",
   };
   const order = Object.keys(TITLES);
   grid.innerHTML = order
@@ -146,14 +390,15 @@ function renderFiguresGrid(data) {
 function renderFailures(data) {
   const lang = getLang();
   const grid = document.getElementById("failure-grid");
+  if (!grid) return;
   const lblSym = lang === "th" ? "อาการที่พบ" : "Symptom";
   const lblCause = lang === "th" ? "สาเหตุต้นตอ" : "Root Cause";
   const lblFix = lang === "th" ? "วิธีแก้ & ผลลัพธ์" : "Resolution";
 
   grid.innerHTML = data.honest_failures
     .map((f) => {
-      const cls = f.id === "F05" ? "is-breakthrough" : (f.id === "F02" ? "is-critical" : "");
-      const tagTone = f.id === "F05" ? "teal" : (f.id === "F02" ? "danger" : "warn");
+      const tagTone = f.tone || (f.id === "F05" ? "teal" : (f.id === "F02" ? "danger" : "warn"));
+      const cls = tagTone === "teal" ? "is-breakthrough" : (tagTone === "danger" ? "is-critical" : "");
       return `
         <article class="failure-card ${cls}">
           <div class="failure-head">
@@ -197,24 +442,44 @@ function initLangSwitch() {
 }
 
 async function boot() {
-  const res = await fetch("./data/showcase_data.json");
+  const res = await fetch(`./data/showcase_data.json?v=${Date.now()}`);
   globalData = await res.json();
 
   renderHeroSpark(document.getElementById("hero-spark"), globalData.progression_simready10);
   liveController = initLiveStudio(getLang, openLightbox);
   scController = initStatechart(globalData, getLang, openLightbox);
-  cmpController = initComparator3D(globalData, getLang, openLightbox);
+  cmpController = initComparator3D(globalData, getLang, openLightbox, (recipe) => {
+    if (liveController && liveController.loadExternalRecipe) {
+      liveController.loadExternalRecipe(recipe);
+    }
+  });
 
+  // Track A v5 (E07)
+  renderV5MatchedChart(globalData);
+  renderV5LossChart(globalData);
+  renderV5QuantTable(globalData);
+  renderV5BenchmarkTable(globalData);
+  renderV5AuditGrids(globalData);
+
+  // Phase 7 (E06)
+  renderPhase7ShootoutChart(globalData);
+  renderPhase7CrossTable(globalData);
+
+  // Phase 6 (E05) & Full Progression
   initProgressionChart(globalData);
+  renderPhase6Table(globalData);
+
+  // Phase 4 (E04)
   renderDumbbellChart(globalData);
   renderPhase4Table(globalData);
 
+  // Phase 2-3 (E02-E03)
   initPhase2LossChart(globalData);
   renderPhase2Table(globalData);
-
   initPhase3GrpoChart(globalData);
   renderRetentionTable(globalData);
 
+  // All Figures & Honest Failures (F01-F10)
   renderFiguresGrid(globalData);
   renderFailures(globalData);
 
@@ -233,5 +498,5 @@ async function boot() {
 }
 
 boot().catch((err) => {
-  console.error("Pocket3D Showcase boot error:", err);
+  console.error("Pocket3D Showcase v2 boot error:", err);
 });

@@ -10,6 +10,7 @@ import ast
 import base64
 import hashlib
 import json
+import os
 import re
 import shutil
 import subprocess
@@ -28,12 +29,16 @@ MODELS_DIR = ROOT / "models"
 DATA_DIR = ROOT / "data" / "sand3d_simready"
 INDEX_DIR = ROOT / "data" / "rag_index"
 RAG5000_DIR = INDEX_DIR / "rag_5000"
+RAG_RICH_DIR = INDEX_DIR / "rag_rich"
 SAND3D_PYTHON = ROOT / ".venvs" / "sand3d-bpy" / "bin" / "python"
 MLX_PYTHON = ROOT / ".venvs" / "wepm-mlx" / "bin" / "python"
+MESH_PYTHON = ROOT / ".venvs" / "mesh3d" / "bin" / "python"
 WORKER_SCRIPT = ROOT / "src" / "studio" / "sand3d_worker.py"
 GEN_JOB_SCRIPT = ROOT / "src" / "studio" / "live_generate_job.py"
 
+sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "src"))
+from rag_3d.retriever import THAI_TO_EN_LEXICON  # noqa: E402
 from studio.parametric import STARTER_TEMPLATES, apply_parameters, extract_parameters  # noqa: E402
 
 BANNED_IMPORTS = {
@@ -98,13 +103,13 @@ def check_sand3d_safety(code: str) -> tuple[bool, str | None]:
                 mod = alias.name.split(".")[0]
                 if mod in BANNED_IMPORTS:
                     return False, f"Blocked unsafe import: '{mod}'"
-                if mod == "sand3d":
+                if mod in ("sand3d", "p3d_kit"):
                     imports_s3d = True
         elif isinstance(node, ast.ImportFrom):
             mod = (node.module or "").split(".")[0]
             if mod in BANNED_IMPORTS:
                 return False, f"Blocked unsafe import: '{mod}'"
-            if mod == "sand3d":
+            if mod in ("sand3d", "p3d_kit"):
                 imports_s3d = True
         elif isinstance(node, ast.Call):
             if isinstance(node.func, ast.Name) and node.func.id in BANNED_CALLS:
@@ -235,10 +240,17 @@ class LiveStudioBackend:
         self._jobs_lock = threading.Lock()
         self._rag_meta: list[dict[str, Any]] = []
         self._rag_is_5000: bool = False
+        self._rag_index_tag: str = "simready"
+        rag_rich_meta = RAG_RICH_DIR / "rag_rich_meta.json"
         rag5000_meta = RAG5000_DIR / "rag_5000_meta.json"
-        if rag5000_meta.is_file():
+        if rag_rich_meta.is_file():
+            self._rag_meta = json.loads(rag_rich_meta.read_text(encoding="utf-8"))
+            self._rag_is_5000 = True
+            self._rag_index_tag = "rag_rich"
+        elif rag5000_meta.is_file():
             self._rag_meta = json.loads(rag5000_meta.read_text(encoding="utf-8"))
             self._rag_is_5000 = True
+            self._rag_index_tag = "rag_5000"
         else:
             meta_path = INDEX_DIR / "simready_meta.json"
             if meta_path.is_file():
@@ -251,11 +263,53 @@ class LiveStudioBackend:
         """Auto-discover local MLX models in models/ (auto-promotes Phase 6 4B-v2 once merged!)."""
         catalog = [
             (
-                "WePM-4B-MLX-Pocket3D-SFT",
-                "WePM-4B Pocket3D SFT (High-Fidelity Multi-Part · vis=0.85)",
-                "WePM-4B Pocket3D SFT (รูปทรงคมสุด vis=0.85 + ซ่อมโค้ด 3 รอบ)",
-                "4B · ~4.1 GiB",
+                "PocketVoxel-Coder-7B-v7-GRPO-MLX",
+                "PocketVoxel-Coder-7B-v7 GRPO (Lossless BF16 LoRA · Open-Vocab 32³–256³)",
+                "PocketVoxel-Coder-7B-v7 GRPO (เทรนใหม่ v7 · Lossless BF16 LoRA · ปั้นได้ทุกสิ่ง 32³–256³)",
+                "7B-v7 · ~5.2 GiB",
                 True,
+            ),
+            (
+                "PocketVoxel-Coder-7B-v7-SFT-MLX",
+                "PocketVoxel-Coder-7B-v7 SFT (Lossless BF16 LoRA · PocketVoxel-5K)",
+                "PocketVoxel-Coder-7B-v7 SFT (เทรน PocketVoxel-5K · Lossless BF16 LoRA)",
+                "7B-v7 · ~5.2 GiB",
+                True,
+            ),
+            (
+                "Pocket3D-Coder-7B-v5-MLX-4bit",
+                "Pocket3D-Coder-7B-v5 (Track A v5 · Lossless BF16 LoRA · Multi-Part CAD)",
+                "Pocket3D-Coder-7B-v5 (เทรนใหม่ Track A v5 · Lossless BF16 LoRA · ปั้นแยกชิ้น)",
+                "7B-v5 · ~5.2 GiB",
+                True,
+            ),
+            (
+                "Pocket3D-Architect-4B-v5-MLX",
+                "Pocket3D-Architect-4B-v5 (8-bit Multimodal VLM Blueprint & 4-Point Audit)",
+                "Pocket3D-Architect-4B-v5 (VLM 8-bit แตกชิ้นส่วนจากภาพ 2D + ตรวจคุณภาพ)",
+                "4B-v5 · ~6.2 GiB",
+                False,
+            ),
+            (
+                "Qwen2.5-Coder-7B-Instruct-4bit",
+                "Qwen2.5-Coder-7B 4-bit (Base Retrieve-then-Edit & Room Planner)",
+                "Qwen2.5-Coder-7B 4-bit (โมเดลพื้นฐาน Retrieve-then-Edit และวางผังห้อง)",
+                "7B · ~4.7 GiB",
+                True,
+            ),
+            (
+                "WePM-4B-MLX-Pocket3D-SFT",
+                "WePM-4B Pocket3D SFT (Champion Image-to-Code · 100% SimReady-10)",
+                "WePM-4B Pocket3D SFT (แชมป์ภาพ→โค้ด 100% SimReady-10 + Critic)",
+                "4B · ~4.2 GiB",
+                True,
+            ),
+            (
+                "Qwen3-8B-4bit",
+                "Qwen3-8B 4-bit MLX (Retrieve-then-Edit Runner-up · 87.5%)",
+                "Qwen3-8B 4-bit MLX (อันดับ 2 Retrieve-then-Edit · 87.5%)",
+                "8B · ~5.1 GiB",
+                False,
             ),
             (
                 "WePM-4B-MLX-Pocket3D-v2",
@@ -297,7 +351,7 @@ class LiveStudioBackend:
         default_assigned = False
         for folder, label_en, label_th, badge, preferred in catalog:
             p = MODELS_DIR / folder
-            if p.is_dir() and (p / "config.json").is_file():
+            if p.is_dir() and ((p / "config.json").is_file() or (p / "pocket3d_runtime_adapter.json").is_file()):
                 is_def = preferred and not default_assigned
                 if is_def:
                     default_assigned = True
@@ -314,11 +368,58 @@ class LiveStudioBackend:
             found[0]["is_default"] = True
         return found
 
+    def discover_mesh_engines(self) -> list[dict[str, Any]]:
+        engines: list[dict[str, Any]] = []
+        if not MESH_PYTHON.is_file():
+            return engines
+        has_tsr = (MODELS_DIR / "TripoSR-weights" / "model.ckpt").is_file()
+        has_hy = (MODELS_DIR / "Hunyuan3D-2mini" / "hunyuan3d-dit-v2-mini-turbo" / "model.fp16.safetensors").is_file()
+        if has_hy:
+            engines.append(
+                {
+                    "id": "aligned_uv",
+                    "label_en": "Hunyuan3D-2mini + Silhouette-Aligned 1024px UV v6 (Recommended · Sharp PBR)",
+                    "label_th": "Hunyuan3D-2mini + อบพื้นผิว UV 1024px ตรงมุม v6 (แนะนำ — คมชัด & ไม่แหว่ง!)",
+                    "is_default": True,
+                }
+            )
+        if has_tsr and has_hy:
+            engines.append(
+                {
+                    "id": "hybrid_color",
+                    "label_en": "Hybrid Hunyuan3D Geometry + TripoSR Vertex Color (Legacy v4)",
+                    "label_th": "Hybrid โครง Hunyuan3D + สี Vertex TripoSR (รุ่น v4 เดิม)",
+                    "is_default": False,
+                }
+            )
+        if has_tsr:
+            engines.append(
+                {
+                    "id": "triposr",
+                    "label_en": "TripoSR (Fast Vertex-Color Mesh · ~3.6 GiB MPS)",
+                    "label_th": "TripoSR (เมชมีสีเร็ว ~29 วิ · ~3.6 GiB MPS)",
+                    "is_default": not has_hy,
+                }
+            )
+        if has_hy:
+            engines.append(
+                {
+                    "id": "hunyuan3d",
+                    "label_en": "Hunyuan3D-2mini-turbo (High-Res Clay Geometry · ~5.7 GiB MPS)",
+                    "label_th": "Hunyuan3D-2mini-turbo (โครงละเอียด 300K faces สีเทา · ~5.7 GiB MPS)",
+                    "is_default": False,
+                }
+            )
+        return engines
+
     def get_status(self) -> dict[str, Any]:
         models = self.discover_models()
+        mesh_engines = self.discover_mesh_engines()
         rag_indexes = []
+        if (RAG_RICH_DIR / "rag_rich_wepm4b.npz").is_file():
+            rag_indexes.append({"id": "rag_rich", "label": f"WePM-4B RAG-Rich ({len(self._rag_meta)} Assets incl. Furniture)", "size": len(self._rag_meta)})
         if (RAG5000_DIR / "rag_5000_wepm4b.npz").is_file():
-            rag_indexes.append({"id": "rag_5000", "label": "WePM-4B RAG-3613 (4 Datasets · 256-d)", "size": len(self._rag_meta)})
+            rag_indexes.append({"id": "rag_5000", "label": "WePM-4B RAG-3613 (4 Datasets · 256-d)", "size": 3613})
         if (INDEX_DIR / "simready_wepm4b.npz").is_file():
             rag_indexes.append({"id": "wepm4b", "label": "WePM-4B SimReady-120 (91.2% R@5)", "size": 120})
         if (INDEX_DIR / "simready_wepm2b.npz").is_file():
@@ -326,10 +427,14 @@ class LiveStudioBackend:
         return {
             "ok": True,
             "live_api": True,
+            "hybrid_studio": True,
             "warm_blender_ready": self.builder.is_warm(),
             "mlx_ready": MLX_PYTHON.is_file(),
+            "mesh_ready": bool(mesh_engines),
             "models": models,
+            "mesh_engines": mesh_engines,
             "rag_count": len(self._rag_meta),
+            "rag_index_tag": self._rag_index_tag,
             "rag_indexes": rag_indexes,
             "has_4b_v2": any(m["id"] == "WePM-4B-MLX-Pocket3D-v2" for m in models),
         }
@@ -337,6 +442,177 @@ class LiveStudioBackend:
     # ------------------------------------------------------------------ Presets
     def get_presets(self) -> dict[str, Any]:
         presets: list[dict[str, Any]] = []
+
+        # -2. Pocket3D v9 Real M4 AI-Generated Showcase (Smooth 1024px UV + 0.27s Direct Voxel + Live Recolor!)
+        v9_dir = LIVE_DIR / "v9_showcase"
+        v9_items = [
+            (
+                "v9_robot_rig_th",
+                "v9.5 AI · Robot Hero A-Pose (Rig-Ready .fbx/.glb · Pure Thai)",
+                "v9.5 AI · หุ่นยนต์นักผจญภัย A-Pose (พร้อม Rig .fbx/.glb · ไทยล้วน)",
+                "Pocket3D v9.5 · Rig-Ready Character",
+                "Zero-click Auto A-Pose generated from Pure Thai prompt! 0.0% non-manifold, 16K clean faces, grounded Z=0, 1.70m tall — click 'Rig-Ready .fbx' below for instant UniRig / Mixamo / Blender Rigify handoff!",
+                "สร้างจากพรอมป์ไทยล้วนพร้อมจัดท่า A-Pose อัตโนมัติ! 0.0% Non-Manifold, 16K faces, เท้าแตะพื้น Z=0 สูง 1.70m — กดปุ่ม 'Rig-Ready .fbx' ด้านล่างส่งเข้า UniRig / Mixamo / Blender Rigify ได้ทันที!",
+            ),
+            (
+                "v9_tuktuk_th",
+                "v9 AI · Thai Tuk-Tuk (Smooth + Voxel + Recolor)",
+                "v9 AI · รถตุ๊กตุ๊กไทย (Smooth + Voxel + เปลี่ยนสีสด)",
+                "Pocket3D v9 · Pure Thai AI",
+                "100% locally generated on M4 from a Pure Thai prompt (WePM-4B Thai Architect → Z-Image-Turbo 4-bit → Hunyuan3D-2mini + UV v6.4, 7.16 GiB RAM, 0 hand-coded geometry). Toggle Smooth ↔ Voxel 64³/96³/128³ or recolor live!",
+                "สร้างสด 100% บน M4 จากพรอมป์ภาษาไทยล้วน (WePM-4B → Z-Image-Turbo → Hunyuan3D + UV v6.4, 7.16 GiB RAM ไม่ได้เขียนโค้ดปั้นมือ) สลับ Smooth ↔ Voxel หรือเปลี่ยนสีสดได้ทันที!",
+            ),
+            (
+                "v9_bookshelf_mv",
+                "v9.5 AI · Wooden Bookshelf (360° Leak-Proof Multi-View)",
+                "v9.5 AI · ชั้นหนังสือไม้ 360° (แก้สีขาวรั่ว + ลายไม้รอบด้าน)",
+                "Pocket3D v9.5 · Multi-View UV",
+                "Fixed with Pocket3D v9.5 Interior-Hole Background Stripper + Multi-View Back/Top Painting: 0% white background leak on shelves, real wood grain on top & back!",
+                "อัปเกรดด้วย Pocket3D v9.5 ตัดฉากขาวในช่องโปร่ง + วาดลายไม้มุมบน/หลังจริง ไม่มีสีขาวรั่วบนแผ่นชั้นแล้ว!",
+            ),
+            (
+                "v9_apple_mv",
+                "v9.5 AI · Fresh Red Apple (360° Multi-View Back + Top)",
+                "v9.5 AI · แอปเปิ้ลแดงหยดน้ำ 360° (วาดด้านหลัง/ด้านบนจริง)",
+                "Pocket3D v9.5 · Multi-View UV",
+                "Upgraded with Pocket3D v9.5 Depth-Jump Guard + Multi-View Back & Top Z-Image-Turbo painting: real glossy red skin & water droplets all around (no harmonic back smear)!",
+                "อัปเกรดด้วย Pocket3D v9.5 กันสีใบไม้ซึม + วาดด้านหลัง/ด้านบนด้วย Z-Image-Turbo จริง (มีหยดน้ำรอบลูก ไม่ใช่ปาดสีเบลอ!)",
+            ),
+            (
+                "v9_cactus_th",
+                "v9 AI · Potted Cactus (Pure Thai · Smooth + Voxel)",
+                "v9 AI · กระบองเพชรกระถางดินเผา (ไทยล้วน · Smooth + Voxel)",
+                "Pocket3D v9 · Pure Thai AI",
+                "100% locally generated on M4 from Pure Thai prompt (WePM-4B fixed Qwen2.5-Coder's banana-tree mistranslation!). Switch Smooth ↔ Voxel or recolor pot/cactus/flower live.",
+                "สร้างสดจากพรอมป์ไทยล้วนด้วย WePM-4B + Pre-3D SigLIP Gate (แก้อาการแปลผิดเป็นต้นกล้วยได้ 100%) สลับ Smooth ↔ Voxel หรือเปลี่ยนสีสดได้ทันที!",
+            ),
+            (
+                "v9_vespa",
+                "v9 AI · Vintage Mint Vespa (Smooth + Voxel + Recolor)",
+                "v9 AI · เวสป้าเขียวมิ้นต์ (Smooth + Voxel + เปลี่ยนสีสด)",
+                "Pocket3D v9 · Hybrid AI",
+                "100% locally generated Smooth UV Mesh + 0.27s Direct Voxel. Try typing 'เปลี่ยนสีตัวรถเวสป้าเป็นสีแดงเฟอร์รารี เบาะสีดำ' or click the color swatches below!",
+                "สร้างสดบน M4 ทั้ง Smooth 3D Mesh และ Voxel 96³ ลองพิมพ์ 'เปลี่ยนสีตัวรถเวสป้าเป็นสีแดงเฟอร์รารี เบาะสีดำ' หรือจิ้มเปลี่ยนสีได้ทันที!",
+            ),
+            (
+                "v9_biplane",
+                "v9 AI · Vintage Red Biplane (Smooth + Voxel)",
+                "v9 AI · เครื่องบินปีกสองชั้น (Smooth + Voxel)",
+                "Pocket3D v9 · Hybrid AI",
+                "100% locally generated on M4 (vs unrecognizable 1.5/10 blind 7B voxel code!). Try recoloring red body → cobalt blue in <0.5s!",
+                "สร้างสดบน M4 คมกริบทุกปีก/ใบพัด/ล้อ (เทียบกับโมเดล 7B เดิมที่ดูไม่ออก) ลองเปลี่ยนสีแดงเป็นสีน้ำเงินโคบอลต์สดได้ใน <0.5 วิ!",
+            ),
+            (
+                "v9_elephant",
+                "v9 AI · Baby Elephant (Smooth + Voxel + Recolor)",
+                "v9 AI · ลูกช้างหูชมพู (Smooth + Voxel + เปลี่ยนสีสด)",
+                "Pocket3D v9 · Hybrid AI",
+                "100% locally generated Baby Elephant. Try 'Recolor the gray body to pastel baby blue while keeping the pink ears'!",
+                "สร้างสดบน M4 พร้อมแยกคลัสเตอร์สีเทา/ชมพู ลองเปลี่ยนสีตัวช้างเป็นฟ้าพาสเทลโดยคงหูชมพูไว้ได้ทันที!",
+            ),
+        ]
+        for slug, name_en, name_th, fam, desc_en, desc_th in v9_items:
+            sm_p = v9_dir / slug / f"{slug}_smooth.glb"
+            vx_p = v9_dir / slug / f"{slug}_voxel96.glb"
+            rf_p = v9_dir / slug / "shaded_ref.png"
+            pl_p = v9_dir / slug / "palette.json"
+            if sm_p.is_file():
+                pal = []
+                if pl_p.is_file():
+                    try:
+                        pal = json.loads(pl_p.read_text(encoding="utf-8"))
+                    except Exception:
+                        pal = []
+                presets.append(
+                    {
+                        "id": slug,
+                        "name_en": name_en,
+                        "name_th": name_th,
+                        "family": fam,
+                        "category": "pocket3d_v9",
+                        "desc_en": desc_en,
+                        "desc_th": desc_th,
+                        "code": "",
+                        "params": [],
+                        "glb_url": f"./{sm_p.relative_to(WEB_DIR).as_posix()}",
+                        "voxel_glb_url": f"./{vx_p.relative_to(WEB_DIR).as_posix()}" if vx_p.is_file() else None,
+                        "ref_image_url": f"./{rf_p.relative_to(WEB_DIR).as_posix()}" if rf_p.is_file() else None,
+                        "palette_clusters": pal,
+                        "thumb_url": f"./{rf_p.relative_to(WEB_DIR).as_posix()}" if rf_p.is_file() else None,
+                    }
+                )
+
+        # -1. PocketVoxel v7 Open-Vocabulary Stylized 3D Showcase Presets (32^3/64^3/128^3/256^3 Live Switch!)
+        try:
+            from voxel_3d.live_voxel_bridge import get_pocketvoxel_presets
+            presets.extend(get_pocketvoxel_presets())
+        except Exception:
+            pass
+
+        # 0. Real AI-Generated Track A v5 Multi-Part Showcase Presets (E07 — instant 56-103ms sliders & colors!)
+        v5_e07_dir = ROOT / "results" / "phase10_track_a_v5_e07"
+        v5_presets = [
+            (
+                "retro_camera_v5",
+                "v5 AI · Retro Leica Camera (13m · C=1.00)",
+                "v5 AI · กล้องฟิล์ม Leica (13 ชิ้น · C=1.00)",
+                "Track A v5 · AI-Generated",
+                "100% locally generated by fine-tuned Pocket3D-Coder-7B-v5 (Lossless BF16 MLX LoRA) from a Thai prompt — 13 connected meshes, 0.0mm gap, 22 live sliders & color pickers!",
+                "สร้างสดออฟไลน์ด้วย Pocket3D-Coder-7B-v5 (Lossless BF16 MLX LoRA) จากคำสั่งภาษาไทย — แยก 13 ชิ้นส่วนเชื่อมต่อสนิท 0.0mm ปรับขนาด/สี/วัสดุสดได้ 22 จุด!",
+            ),
+            (
+                "ultraball_v5",
+                "v5 AI · Ultra Ball H-Crown (9m · C=1.00)",
+                "v5 AI · อัลตร้าบอลแถบ H (9 ชิ้น · C=1.00)",
+                "Track A v5 · AI-Generated",
+                "Generated locally from 2D Ultra Ball image by Architect-4B-v5 + Coder-7B-v5 — connected yellow H-crown, 0.0mm gap. Try swapping Top/Bot Color pickers live in ~57ms!",
+                "สร้างสดจากภาพ 2D ด้วย Architect-4B-v5 + Coder-7B-v5 — แถบตัว H เชื่อมคราวน์บนครบ 0.0mm ลองสลับสี Top/Bot Color สดได้ใน 57ms!",
+            ),
+            (
+                "pokeball_v5",
+                "v5 AI · Multi-Part Pokéball (7m · C=1.00)",
+                "v5 AI · โปเกบอล 7 ชิ้นส่วน (C=1.00)",
+                "Track A v5 · AI-Generated",
+                "Generated locally from a flat 2D icon by Track A v5 (from 0/6 untuned fail -> C=1.000) — 7 connected meshes, glossy red/white domes & multi-ring button!",
+                "สร้างสดจากไอคอน 2D แบนด้วย Track A v5 (จากเดิมพัง 0/6 -> C=1.000) — 7 ชิ้นส่วนเชื่อมต่อสนิท 0.0mm!",
+            ),
+            (
+                "desk_lamp_v5",
+                "v5 AI · Architect Desk Lamp (8m · C=1.00)",
+                "v5 AI · โคมไฟคอหงส์ทองเหลือง (8 ชิ้น · C=1.00)",
+                "Track A v5 · AI-Generated",
+                "Generated locally from a Thai prompt by Track A v5 (from 52.5mm floating untuned donut -> 0.0mm connected gooseneck lamp!)",
+                "สร้างสดจากคำสั่งไทยด้วย Track A v5 (แก้จากเดิมโดนัทเขียวลอย 52.5mm เป็นโคมไฟคอหงส์เชื่อมต่อสนิท 0.0mm!)",
+            ),
+            (
+                "ood_vintage_teapot",
+                "v5 AI · Zero-Shot Teapot (OOD · C=0.94)",
+                "v5 AI · กาน้ำชาวินเทจ (Zero-Shot OOD)",
+                "Track A v5 · Unseen OOD",
+                "Strictly unseen Zero-Shot OOD generation (NEVER in 31 training archetypes!) — 6 connected meshes with curved gold spout, handle & lid.",
+                "สร้างแบบ Zero-Shot OOD (ไม่เคยอยู่ใน 31 แม่แบบตอนเทรน!) — 6 ชิ้นส่วนเชื่อมต่อสนิท พวยทอง หูจับ ฝาครบ!",
+            ),
+        ]
+        for vid, name_en, name_th, fam, desc_en, desc_th in v5_presets:
+            py_p = v5_e07_dir / vid / f"{vid}_best.py"
+            if py_p.is_file():
+                code = py_p.read_text(encoding="utf-8").strip()
+                params = [p.to_public() for p in extract_parameters(code)]
+                presets.append(
+                    {
+                        "id": f"v5-{vid}",
+                        "name_en": name_en,
+                        "name_th": name_th,
+                        "family": fam,
+                        "category": "v5_ai",
+                        "desc_en": desc_en,
+                        "desc_th": desc_th,
+                        "code": code,
+                        "params": params,
+                        "thumb_url": f"./assets/renders/v5/{vid}_hero.png",
+                    }
+                )
+
         # 1. Built-in curated multi-part & CAD starter templates
         for tpl in STARTER_TEMPLATES:
             params = [p.to_public() for p in extract_parameters(tpl["code"])]
@@ -400,11 +676,34 @@ class LiveStudioBackend:
 
     # ------------------------------------------------------------------ Parse & Rebuild
     def parse_params(self, code: str) -> dict[str, Any]:
+        from voxel_3d.live_voxel_bridge import extract_voxel_ui_params, is_pocketvoxel_code
+        if is_pocketvoxel_code(code):
+            return {"ok": True, "error": None, "is_voxel": True, "params": extract_voxel_ui_params(code)}
         safe_ok, safe_err = check_sand3d_safety(code)
         params = [p.to_public() for p in extract_parameters(code)] if safe_ok else []
         return {"ok": safe_ok, "error": safe_err, "params": params}
 
-    def rebuild(self, code: str, overrides: dict[str, Any] | None = None) -> dict[str, Any]:
+    def rebuild(self, code: str, overrides: dict[str, Any] | None = None, voxel_res: int = 128) -> dict[str, Any]:
+        stripped = (code or "").strip()
+        if stripped.startswith("{") and '"room"' in stripped and '"items"' in stripped:
+            return self.rebuild_room_layout(stripped)
+        from voxel_3d.live_voxel_bridge import (
+            apply_voxel_ui_overrides,
+            compile_pocketvoxel_to_live_glb,
+            extract_voxel_ui_params,
+            is_pocketvoxel_code,
+        )
+        if is_pocketvoxel_code(stripped):
+            patched = apply_voxel_ui_overrides(stripped, overrides)
+            res = compile_pocketvoxel_to_live_glb(
+                patched,
+                cache_dir=LIVE_DIR / "_cache",
+                web_dir=WEB_DIR,
+                res=int(voxel_res),
+            )
+            res["code"] = patched
+            res["params"] = extract_voxel_ui_params(patched)
+            return res
         patched = apply_parameters(code, overrides) if overrides else code
         res = self.builder.compile_code(patched)
         params = [p.to_public() for p in extract_parameters(patched)] if res.get("ok") else [p.to_public() for p in extract_parameters(code)]
@@ -412,14 +711,59 @@ class LiveStudioBackend:
         res["params"] = params
         return res
 
+    def rebuild_room_layout(self, layout_json_str: str) -> dict[str, Any]:
+        """Recompile an edited Isometric Room Layout JSON directly to a live .glb (~0.3s)."""
+        from scene_3d.generate_room import compile_layout_to_glb
+        from scene_3d.spatial_verifier import resolve_semantic_layout, verify_room_layout
+
+        try:
+            raw = json.loads(layout_json_str)
+        except Exception as exc:
+            return {"ok": False, "error": f"Invalid Room JSON: {exc}"}
+        # If any item lacks x_mm/y_mm, run semantic solver; otherwise keep user's exact coordinates
+        items = raw.get("items") or []
+        needs_solve = any(("x_mm" not in it or "y_mm" not in it) for it in items)
+        layout = resolve_semantic_layout(raw) if needs_solve else raw
+        ver = verify_room_layout(layout)
+        digest = hashlib.sha256(json.dumps(layout, sort_keys=True).encode("utf-8")).hexdigest()[:14]
+        lp = LIVE_DIR / f"live_room_{digest}.json"
+        glb_name = f"live_room_{digest}.glb"
+        glb_path = LIVE_DIR / glb_name
+        formatted = json.dumps(layout, indent=2, ensure_ascii=False)
+        lp.write_text(formatted, encoding="utf-8")
+        t0 = time.perf_counter()
+        b = compile_layout_to_glb(lp, glb_path)
+        if not b.get("ok"):
+            return {"ok": False, "error": b.get("error", "Room compile failed")}
+        room_cfg = layout.get("room") or {}
+        return {
+            "ok": True,
+            "glb_url": f"./assets/live/{glb_name}?t={int(time.time() * 1000)}",
+            "build_ms": round((time.perf_counter() - t0) * 1000.0, 1),
+            "mesh_count": int(b.get("mesh_count") or 0),
+            "faces": int(b.get("faces") or 0),
+            "extents_mm": [
+                round(float(room_cfg.get("width_mm", 3600))),
+                round(float(room_cfg.get("depth_mm", 3600))),
+                round(float(room_cfg.get("height_mm", 2350))),
+            ],
+            "spatial_verify": ver.to_dict(),
+            "code": formatted,
+            "params": [],
+        }
+
     # ------------------------------------------------------------------ RAG-Remix Search
-    def _ensure_rag_thumb(self, render_rel_or_abs: str | None) -> str | None:
+    def _ensure_rag_thumb(self, render_rel_or_abs: str | None, thumb_root: str | None = None) -> str | None:
         if not render_rel_or_abs:
             return None
         src = Path(render_rel_or_abs)
         if not src.is_absolute():
-            cand_5000 = RAG5000_DIR / src
-            src = cand_5000 if cand_5000.is_file() else (DATA_DIR / src)
+            candidates = []
+            if thumb_root == "rag_rich":
+                candidates.extend([RAG_RICH_DIR / src, RAG5000_DIR / src, DATA_DIR / src])
+            else:
+                candidates.extend([RAG5000_DIR / src, RAG_RICH_DIR / src, DATA_DIR / src])
+            src = next((c for c in candidates if c.is_file()), candidates[0])
         if not src.is_file():
             return None
         dst = RAG_THUMB_DIR / src.name
@@ -434,6 +778,9 @@ class LiveStudioBackend:
         q = query.strip().lower()
         tokens = [t for t in re.split(r"[\s,/_-]+", q) if t]
         expanded = list(tokens)
+        for th_word in sorted(THAI_TO_EN_LEXICON.keys(), key=len, reverse=True):
+            if th_word in q:
+                expanded.extend(THAI_TO_EN_LEXICON[th_word])
         for th_word, en_list in THAI_SYNONYMS.items():
             if th_word in q:
                 expanded.extend(en_list)
@@ -443,8 +790,11 @@ class LiveStudioBackend:
         q = (query or "").strip()
         if mode == "neural" and q and MLX_PYTHON.is_file():
             models = self.discover_models()
-            # Prefer WePM-4B-MLX (91.2% R@5!) for neural Mode E retrieval when available
-            rag_model = next((m["id"] for m in models if "4b" in m["id"].lower()), models[0]["id"] if models else None)
+            # Prefer WePM-4B-MLX (91.2% R@5!) for neural Mode E retrieval (never a text-only Qwen coder!)
+            rag_model = next(
+                (m["id"] for m in models if "wepm-4b" in m["id"].lower() or "wepocketmodel1.0-4b" in m["id"].lower()),
+                next((m["id"] for m in models if "wepm" in m["id"].lower() or "wepocket" in m["id"].lower()), None),
+            )
             if rag_model:
                 proc = subprocess.run(
                     [
@@ -477,17 +827,20 @@ class LiveStudioBackend:
             rid = row.get("id", "")
             fam = row.get("family", "")
             src_tag = row.get("source", "")
-            hay = f"{rid} {fam} {src_tag}".lower().replace("_", " ").replace("-", " ")
+            tags_str = " ".join(row.get("tags", [])) if isinstance(row.get("tags"), list) else ""
+            hay = f"{rid} {fam} {src_tag} {row.get('name_en', '')} {row.get('name_th', '')} {tags_str}".lower().replace("_", " ").replace("-", " ")
             if not tokens:
-                # Diverse default showcase: prefer multi-part items across domains
+                # Diverse default showcase: surface curated rich furniture + multi-part items first
+                cur_bonus = 0.08 if src_tag == "curated_rich" else (0.04 if row.get("is_rich_long") else 0.0)
                 parts_bonus = min(int(row.get("ast_parts", 1)), 5) * 0.02
-                score = 0.85 + parts_bonus - idx * 0.0001
+                score = 0.85 + cur_bonus + parts_bonus - idx * 0.00005
             else:
                 hits_cnt = sum(1 for tok in tokens if tok in hay)
                 if hits_cnt == 0:
                     continue
-                exact_bonus = 0.25 if any(tok in fam.lower() for tok in tokens) else 0.0
-                score = min(0.99, 0.55 + 0.35 * (hits_cnt / len(tokens)) + exact_bonus)
+                exact_bonus = 0.20 if any(tok in fam.lower() for tok in tokens) else 0.0
+                cur_bonus = 0.12 if src_tag == "curated_rich" else (0.04 if row.get("is_rich_long") else 0.0)
+                score = min(0.99, 0.55 + 0.30 * (hits_cnt / len(tokens)) + exact_bonus + cur_bonus)
             scored.append((score, row))
 
         # If query had no keyword match, show diverse top items with a polite hint
@@ -523,7 +876,7 @@ class LiveStudioBackend:
                     "family": row.get("family", "object"),
                     "source": row.get("source", "simready").replace("_train", ""),
                     "similarity": round(float(sc), 3),
-                    "thumb_url": self._ensure_rag_thumb(thumb_ref),
+                    "thumb_url": self._ensure_rag_thumb(thumb_ref, thumb_root=row.get("thumb_root")),
                     "code": code,
                     "params_count": len(extract_parameters(code)),
                 }
@@ -536,6 +889,219 @@ class LiveStudioBackend:
             "hits": out_hits,
         }
 
+    # ------------------------------------------------------------------ Pocket3D v9: Instant Mesh Voxelizer & Live Recolor
+    def _resolve_web_asset_path(self, asset_url: str) -> Path | None:
+        raw = str(asset_url or "").split("?", 1)[0].strip()
+        if not raw:
+            return None
+        clean = raw.lstrip("./").lstrip("/")
+        cand = (WEB_DIR / clean).resolve()
+        try:
+            cand.relative_to(WEB_DIR.resolve())
+        except ValueError:
+            return None
+        return cand if cand.is_file() else None
+
+    def get_mesh_palette(self, glb_url: str) -> dict[str, Any]:
+        glb_path = self._resolve_web_asset_path(glb_url)
+        if glb_path is None:
+            return {"ok": False, "error": "GLB file not found inside web assets"}
+        try:
+            from mesh_3d.mesh_color_editor import extract_dominant_uv_clusters
+            clusters = extract_dominant_uv_clusters(glb_path)
+            return {"ok": True, "clusters": clusters}
+        except ImportError:
+            proc = subprocess.run(
+                [str(MLX_PYTHON), "-u", str(ROOT / "src" / "mesh_3d" / "mesh_color_editor.py"), "--in-glb", str(glb_path), "--out-glb", str(glb_path)],
+                capture_output=True, text=True, timeout=45,
+            )
+            if proc.returncode == 0:
+                try:
+                    return {"ok": True, "clusters": json.loads(proc.stdout).get("clusters", [])}
+                except Exception:
+                    pass
+            return {"ok": False, "error": (proc.stderr or proc.stdout).strip()[-240:]}
+        except Exception as exc:
+            return {"ok": False, "error": str(exc)}
+
+    def voxelize_mesh(self, glb_url: str, res: int = 96) -> dict[str, Any]:
+        glb_path = self._resolve_web_asset_path(glb_url)
+        if glb_path is None:
+            return {"ok": False, "error": "Source smooth GLB not found"}
+        clean_res = int(res) if int(res) in (48, 64, 96, 128) else 96
+        base_stem = re.sub(r"_voxel\d+$", "", glb_path.stem)
+        base_stem = re.sub(r"_(smooth|best)$", "", base_stem)
+        out_vox = glb_path.parent / f"{base_stem}_voxel{clean_res}.glb"
+
+        t0 = time.monotonic()
+        try:
+            from voxel_3d.mesh_to_voxel import glb_to_voxel_canvas
+            canvas, vstats = glb_to_voxel_canvas(glb_path, res=clean_res, n_colors=48)
+            vmesh, mstats = canvas.to_culled_greedy_trimesh(scale_m=0.35)
+            vmesh.export(str(out_vox))
+            stats = {**vstats, **mstats}
+        except ImportError:
+            proc = subprocess.run(
+                [
+                    str(MLX_PYTHON), "-u", str(ROOT / "src" / "voxel_3d" / "mesh_to_voxel.py"),
+                    "--in-glb", str(glb_path), "--out-glb", str(out_vox), "--res", str(clean_res), "--n-colors", "48",
+                ],
+                capture_output=True, text=True, timeout=90,
+            )
+            stats = {}
+            for ln in proc.stdout.splitlines():
+                if ln.startswith("__MESH_TO_VOXEL__"):
+                    stats = json.loads(ln[len("__MESH_TO_VOXEL__") :])
+            if not out_vox.is_file():
+                return {"ok": False, "error": (proc.stderr or proc.stdout).strip()[-240:]}
+        except Exception as exc:
+            return {"ok": False, "error": str(exc)}
+
+        rel = out_vox.relative_to(WEB_DIR).as_posix()
+        return {
+            "ok": True,
+            "res": clean_res,
+            "voxel_glb_url": f"./{rel}?t={int(time.time() * 1000)}",
+            "build_ms": round((time.monotonic() - t0) * 1000, 1),
+            "faces": int(stats.get("triangles") or 0),
+            "mesh_count": 1,
+            "stats": stats,
+        }
+
+    def recolor_mesh(
+        self,
+        glb_url: str,
+        *,
+        instruction: str = "",
+        edits: list[dict[str, str]] | None = None,
+        ref_image_url: str | None = None,
+        voxel_res: int = 96,
+    ) -> dict[str, Any]:
+        glb_path = self._resolve_web_asset_path(glb_url)
+        if glb_path is None:
+            return {"ok": False, "error": "Source GLB not found"}
+        clean_res = int(voxel_res) if int(voxel_res) in (48, 64, 96, 128) else 96
+
+        out_dir = LIVE_DIR / "recolor_cache"
+        out_dir.mkdir(parents=True, exist_ok=True)
+        tag = f"{re.sub(r'[^a-zA-Z0-9_-]', '_', glb_path.stem)[:32]}_{uuid.uuid4().hex[:6]}"
+        out_smooth = out_dir / f"{tag}_smooth.glb"
+        out_vox = out_dir / f"{tag}_voxel{clean_res}.glb"
+
+        ref_path = self._resolve_web_asset_path(ref_image_url) if ref_image_url else None
+        if ref_path is None:
+            cand_ref = glb_path.parent / "shaded_ref.png"
+            if not cand_ref.is_file():
+                cand_ref = glb_path.parent.parent / "shaded_ref.png"
+            if cand_ref.is_file():
+                ref_path = cand_ref
+
+        # Fast path (<0.5s): direct swatch edits without loading WePM-4B
+        if edits and not instruction.strip():
+            try:
+                from mesh_3d.mesh_color_editor import apply_recolor_to_glb, extract_dominant_uv_clusters
+                res = apply_recolor_to_glb(glb_path, out_smooth, edits, out_voxel_glb=out_vox, voxel_res=clean_res)
+                new_clusters = extract_dominant_uv_clusters(out_smooth)
+                ts = int(time.time() * 1000)
+                return {
+                    "ok": True,
+                    "glb_url": f"./{out_smooth.relative_to(WEB_DIR).as_posix()}?t={ts}",
+                    "voxel_glb_url": f"./{out_vox.relative_to(WEB_DIR).as_posix()}?t={ts}" if out_vox.is_file() else None,
+                    "edits": edits,
+                    "clusters": new_clusters,
+                    "total_seconds": res.get("total_seconds", 0.0),
+                    "build_ms": round(float(res.get("total_seconds", 0.0)) * 1000, 1),
+                    "vlm_peak_gib": 0.0,
+                }
+            except ImportError:
+                pass
+
+        # Subprocess path (handles both WePM-4B natural-language Thai/EN planning + clean Metal RAM release!)
+        cmd = [
+            str(MLX_PYTHON), "-u", str(ROOT / "src" / "mesh_3d" / "mesh_color_editor.py"),
+            "--in-glb", str(glb_path),
+            "--out-glb", str(out_smooth),
+            "--out-voxel-glb", str(out_vox),
+            "--voxel-res", str(clean_res),
+        ]
+        if edits and not instruction.strip():
+            cmd.extend(["--edits-json", json.dumps(edits, ensure_ascii=False)])
+        else:
+            cmd.extend(["--instruction", instruction.strip()])
+            if ref_path is not None:
+                cmd.extend(["--ref-image", str(ref_path)])
+
+        env = dict(os.environ)
+        env["HF_HOME"] = str(ROOT / "cache" / "hf")
+        env["HF_HUB_OFFLINE"] = "1"
+        t0 = time.monotonic()
+        proc = subprocess.run(cmd, capture_output=True, text=True, timeout=120, env=env)
+        parsed = None
+        for ln in proc.stdout.splitlines():
+            if ln.startswith("__MESH_RECOLOR__"):
+                parsed = json.loads(ln[len("__MESH_RECOLOR__") :])
+        if not parsed or not parsed.get("ok") or not out_smooth.is_file():
+            return {"ok": False, "error": (proc.stderr or proc.stdout).strip()[-300:] or "Recolor failed"}
+
+        ts = int(time.time() * 1000)
+        upd_pal = self.get_mesh_palette(f"./{out_smooth.relative_to(WEB_DIR).as_posix()}")
+        return {
+            "ok": True,
+            "glb_url": f"./{out_smooth.relative_to(WEB_DIR).as_posix()}?t={ts}",
+            "voxel_glb_url": f"./{out_vox.relative_to(WEB_DIR).as_posix()}?t={ts}" if out_vox.is_file() else None,
+            "edits": parsed.get("edits") or [],
+            "clusters": upd_pal.get("clusters") if upd_pal.get("ok") else (parsed.get("clusters") or []),
+            "total_seconds": round(time.monotonic() - t0, 2),
+            "build_ms": round(float(parsed.get("total_seconds") or 0.0) * 1000, 1),
+            "vlm_peak_gib": float(parsed.get("vlm_peak_gib") or 0.0),
+        }
+
+    def export_rig_ready(self, glb_url: str, asset_type: str = "prop") -> dict[str, Any]:
+        """Run Blender bpy Rig-Ready post-processor (~0.4s) to export clean 16K manifold GLB/FBX/OBJ."""
+        glb_path = self._resolve_web_asset_path(glb_url)
+        if glb_path is None:
+            return {"ok": False, "error": "Source GLB not found"}
+        clean_type = asset_type if asset_type in ("character", "creature", "vehicle", "furniture", "prop") else "prop"
+        stem = re.sub(r"_(smooth|best|voxel\d+)$", "", glb_path.stem)
+        out_dir = glb_path.parent / "rig_ready"
+        out_fbx = out_dir / f"{stem}_rig_ready.fbx"
+        out_glb = out_dir / f"{stem}_rig_ready.glb"
+        out_obj = out_dir / f"{stem}_rig_ready.obj"
+        meta_p = out_dir / f"{stem}_rig_meta.json"
+
+        meta: dict[str, Any] = {}
+        if not (out_fbx.is_file() and out_glb.is_file() and meta_p.is_file()):
+            proc = subprocess.run(
+                [
+                    str(SAND3D_PYTHON), "-u", str(ROOT / "src" / "mesh_3d" / "rig_ready_prep.py"),
+                    "--in-glb", str(glb_path),
+                    "--out-dir", str(out_dir),
+                    "--stem", stem,
+                    "--asset-type", clean_type,
+                    "--target-faces", "16000",
+                ],
+                capture_output=True, text=True, timeout=60,
+            )
+            for ln in proc.stdout.splitlines():
+                if ln.startswith("__RIG_READY__"):
+                    meta = json.loads(ln[len("__RIG_READY__") :])
+            if not out_fbx.is_file():
+                return {"ok": False, "error": (proc.stderr or proc.stdout).strip()[-240:] or "Rig-Ready export failed"}
+        else:
+            try:
+                meta = json.loads(meta_p.read_text(encoding="utf-8"))
+            except Exception:
+                meta = {"ok": True}
+
+        ts = int(time.time() * 1000)
+        return {
+            "ok": True,
+            "rig_fbx_url": f"./{out_fbx.relative_to(WEB_DIR).as_posix()}?t={ts}" if out_fbx.is_file() else None,
+            "rig_glb_url": f"./{out_glb.relative_to(WEB_DIR).as_posix()}?t={ts}" if out_glb.is_file() else None,
+            "rig_obj_url": f"./{out_obj.relative_to(WEB_DIR).as_posix()}?t={ts}" if out_obj.is_file() else None,
+            "meta": meta,
+        }
+
     # ------------------------------------------------------------------ Async Local AI Generation
     def start_generate_job(
         self,
@@ -544,6 +1110,9 @@ class LiveStudioBackend:
         image_b64: str | None = None,
         model_id: str | None = None,
         max_iters: int = 3,
+        route_mode: str = "auto",
+        mesh_engine: str = "aligned_uv",
+        voxel_res: int = 128,
     ) -> dict[str, Any]:
         if not MLX_PYTHON.is_file():
             return {"ok": False, "error": "Local MLX Python venv not found."}
@@ -551,9 +1120,30 @@ class LiveStudioBackend:
         if not models:
             return {"ok": False, "error": "No local MLX models found in models/."}
 
+        clean_route = (
+            route_mode
+            if route_mode in ("auto", "text_to_mesh", "pocketvoxel_v7", "multipart_v5", "parametric_cad", "realistic_mesh")
+            else "auto"
+        )
+        clean_mesh = mesh_engine if mesh_engine in ("aligned_uv", "hybrid_color", "triposr", "hunyuan3d") else "aligned_uv"
+        clean_vres = int(voxel_res) if int(voxel_res) in (32, 64, 128, 256) else 128
+
         chosen = next((m["id"] for m in models if m["id"] == model_id), None)
+        if clean_route in ("auto", "parametric_cad") and (chosen is None or "pocketvoxel" in (chosen or "").lower()):
+            # Always use our E06 100% Pass@1 Retrieve-then-Edit CAD winner for Auto/CAD routes!
+            chosen = next((m["id"] for m in models if m["id"] == "Qwen2.5-Coder-7B-Instruct-4bit"), models[0]["id"])
         if chosen is None:
-            chosen = next((m["id"] for m in models if m["is_default"]), models[0]["id"])
+            if clean_route == "pocketvoxel_v7":
+                chosen = next(
+                    (m["id"] for m in models if "pocketvoxel" in m["id"].lower() or m["id"] == "Qwen2.5-Coder-7B-Instruct-4bit"),
+                    models[0]["id"],
+                )
+            elif clean_route == "multipart_v5":
+                chosen = next((m["id"] for m in models if m["id"] == "Pocket3D-Coder-7B-v5-MLX-4bit"), models[0]["id"])
+            elif image_b64:
+                chosen = next((m["id"] for m in models if m["id"] == "WePM-4B-MLX-Pocket3D-SFT"), models[0]["id"])
+            else:
+                chosen = next((m["id"] for m in models if m["is_default"]), models[0]["id"])
 
         job_id = f"gen_{uuid.uuid4().hex[:8]}"
         job_dir = LIVE_DIR / job_id
@@ -575,9 +1165,11 @@ class LiveStudioBackend:
             "status": "queued",
             "step": 1,
             "total_steps": 4,
-            "stage_en": f"Starting local MLX job on MacBook Air M4 ({chosen})...",
-            "stage_th": f"กำลังเริ่มงานสร้าง 3D บน MacBook Air M4 ({chosen})...",
+            "stage_en": f"Starting Hybrid Local 3D Studio ({clean_route} · {chosen})...",
+            "stage_th": f"กำลังเริ่ม Hybrid Local 3D Studio ({clean_route} · {chosen})...",
             "model": chosen,
+            "route_mode": clean_route,
+            "mesh_engine": clean_mesh,
         }
         prog_file.write_text(json.dumps(init_state, ensure_ascii=False), encoding="utf-8")
         with self._jobs_lock:
@@ -601,11 +1193,18 @@ class LiveStudioBackend:
                 str(prog_file),
                 "--max-iters",
                 str(max(1, min(3, int(max_iters)))),
+                "--route-mode",
+                clean_route,
+                "--mesh-engine",
+                clean_mesh,
+                "--voxel-res",
+                str(clean_vres),
             ]
             if img_path is not None:
                 cmd.extend(["--image", str(img_path)])
             try:
-                proc = subprocess.run(cmd, capture_output=True, text=True, timeout=360)
+                job_timeout = 780 if clean_route in ("text_to_mesh", "multipart_v5", "auto") else 480
+                proc = subprocess.run(cmd, capture_output=True, text=True, timeout=job_timeout)
                 parsed = None
                 for line in proc.stdout.splitlines():
                     if line.startswith("__LIVE_JSON__"):
@@ -622,10 +1221,28 @@ class LiveStudioBackend:
                     if parsed.get("best_glb_path") and Path(parsed["best_glb_path"]).is_file():
                         rel = Path(parsed["best_glb_path"]).relative_to(WEB_DIR)
                         parsed["glb_url"] = f"./{rel.as_posix()}?t={int(time.time() * 1000)}"
+                    if parsed.get("voxel_glb_path") and Path(parsed["voxel_glb_path"]).is_file():
+                        rel_v = Path(parsed["voxel_glb_path"]).relative_to(WEB_DIR)
+                        parsed["voxel_glb_url"] = f"./{rel_v.as_posix()}?t={int(time.time() * 1000)}"
+                    if parsed.get("rig_fbx_path") and Path(parsed["rig_fbx_path"]).is_file():
+                        rel_fbx = Path(parsed["rig_fbx_path"]).relative_to(WEB_DIR)
+                        parsed["rig_fbx_url"] = f"./{rel_fbx.as_posix()}?t={int(time.time() * 1000)}"
+                    if parsed.get("rig_glb_path") and Path(parsed["rig_glb_path"]).is_file():
+                        rel_rglb = Path(parsed["rig_glb_path"]).relative_to(WEB_DIR)
+                        parsed["rig_glb_url"] = f"./{rel_rglb.as_posix()}?t={int(time.time() * 1000)}"
                     if parsed.get("best_render_path") and Path(parsed["best_render_path"]).is_file():
                         rel_r = Path(parsed["best_render_path"]).relative_to(WEB_DIR)
                         parsed["render_url"] = f"./{rel_r.as_posix()}?t={int(time.time() * 1000)}"
-                    if img_path is not None and img_path.is_file():
+                    if parsed.get("best_hero_path") and Path(parsed["best_hero_path"]).is_file():
+                        rel_h = Path(parsed["best_hero_path"]).relative_to(WEB_DIR)
+                        parsed["hero_url"] = f"./{rel_h.as_posix()}?t={int(time.time() * 1000)}"
+                    if parsed.get("best_diff_path") and Path(parsed["best_diff_path"]).is_file():
+                        rel_d = Path(parsed["best_diff_path"]).relative_to(WEB_DIR)
+                        parsed["diff_url"] = f"./{rel_d.as_posix()}?t={int(time.time() * 1000)}"
+                    if parsed.get("ref_image_path") and Path(parsed["ref_image_path"]).is_file():
+                        rel_ref = Path(parsed["ref_image_path"]).relative_to(WEB_DIR)
+                        parsed["input_image_url"] = f"./{rel_ref.as_posix()}?t={int(time.time() * 1000)}"
+                    elif img_path is not None and img_path.is_file():
                         rel_i = img_path.relative_to(WEB_DIR)
                         parsed["input_image_url"] = f"./{rel_i.as_posix()}"
                     parsed.setdefault("prompt", init_state["prompt"])
@@ -636,6 +1253,115 @@ class LiveStudioBackend:
                     self._jobs[job_id]["state"] = parsed
             except Exception as exc:
                 err_state = {"job_id": job_id, "status": "error", "ok": False, "error": str(exc)}
+                prog_file.write_text(json.dumps(err_state, ensure_ascii=False), encoding="utf-8")
+                with self._jobs_lock:
+                    self._jobs[job_id]["state"] = err_state
+
+        threading.Thread(target=_worker, daemon=True).start()
+        return {"ok": True, "job_id": job_id, "model": chosen}
+
+    def start_room_job(
+        self,
+        *,
+        prompt: str,
+        model_id: str | None = None,
+        room_engine: str = "open_785k",
+        max_iters: int = 2,
+        samples: int = 24,
+        res: int = 768,
+        with_critic: bool = False,
+    ) -> dict[str, Any]:
+        if not MLX_PYTHON.is_file():
+            return {"ok": False, "error": "Local MLX Python venv not found."}
+        if not (prompt or "").strip():
+            return {"ok": False, "error": "Please enter a room description in Thai or English."}
+        models = self.discover_models()
+        if not models:
+            return {"ok": False, "error": "No local MLX models found in models/."}
+
+        chosen = next((m["id"] for m in models if m["id"] == model_id), None)
+        if chosen is None:
+            chosen = next((m["id"] for m in models if m["id"] == "Qwen2.5-Coder-7B-Instruct-4bit"), models[0]["id"])
+        clean_engine = room_engine if room_engine in ("open_785k", "parametric_14") else "open_785k"
+
+        job_id = f"room_{uuid.uuid4().hex[:8]}"
+        job_dir = LIVE_DIR / job_id
+        job_dir.mkdir(parents=True, exist_ok=True)
+        prog_file = job_dir / "progress.json"
+
+        init_state = {
+            "job_id": job_id,
+            "prompt": prompt.strip(),
+            "created_at": time.strftime("%Y-%m-%d %H:%M:%S"),
+            "status": "queued",
+            "route": "isometric_room",
+            "room_engine": clean_engine,
+            "step": 1,
+            "total_steps": 4,
+            "stage_en": f"Starting Isometric 3D Room Composer ({clean_engine} · {chosen})...",
+            "stage_th": f"กำลังเปิด Local AI ({clean_engine} · {chosen}) เพื่อออกแบบห้อง Isometric 3D...",
+            "model": chosen,
+        }
+        prog_file.write_text(json.dumps(init_state, ensure_ascii=False), encoding="utf-8")
+        with self._jobs_lock:
+            self._jobs[job_id] = {"progress_file": prog_file, "job_dir": job_dir, "state": init_state}
+
+        def _worker() -> None:
+            cmd = [
+                str(MLX_PYTHON),
+                "-u",
+                str(GEN_JOB_SCRIPT),
+                "room",
+                "--job-id",
+                job_id,
+                "--model-dir",
+                str(MODELS_DIR / chosen),
+                "--prompt",
+                prompt.strip(),
+                "--out-dir",
+                str(job_dir),
+                "--progress-file",
+                str(prog_file),
+                "--room-engine",
+                clean_engine,
+                "--max-iters",
+                str(max(1, min(3, int(max_iters)))),
+                "--samples",
+                str(max(12, min(48, int(samples)))),
+                "--res",
+                str(max(512, min(1024, int(res)))),
+            ]
+            if with_critic:
+                cmd.append("--with-critic")
+            try:
+                proc = subprocess.run(cmd, capture_output=True, text=True, timeout=480)
+                parsed = None
+                for line in proc.stdout.splitlines():
+                    if line.startswith("__LIVE_JSON__"):
+                        parsed = json.loads(line[len("__LIVE_JSON__") :])
+                if parsed is None:
+                    err_tail = (proc.stderr or proc.stdout).strip().splitlines()[-4:]
+                    parsed = {
+                        "status": "error",
+                        "ok": False,
+                        "route": "isometric_room",
+                        "error": " | ".join(err_tail) or f"Exit code {proc.returncode}",
+                    }
+                else:
+                    if parsed.get("best_glb_path") and Path(parsed["best_glb_path"]).is_file():
+                        rel = Path(parsed["best_glb_path"]).relative_to(WEB_DIR)
+                        parsed["glb_url"] = f"./{rel.as_posix()}?t={int(time.time() * 1000)}"
+                    if parsed.get("best_render_path") and Path(parsed["best_render_path"]).is_file():
+                        rel_r = Path(parsed["best_render_path"]).relative_to(WEB_DIR)
+                        parsed["render_url"] = f"./{rel_r.as_posix()}?t={int(time.time() * 1000)}"
+                    parsed.setdefault("prompt", init_state["prompt"])
+                    parsed.setdefault("created_at", init_state["created_at"])
+                parsed["job_id"] = job_id
+                prog_file.write_text(json.dumps(parsed, ensure_ascii=False), encoding="utf-8")
+                with self._jobs_lock:
+                    self._jobs[job_id]["state"] = parsed
+            except Exception as exc:
+                err_state = {"job_id": job_id, "status": "error", "ok": False, "route": "isometric_room", "error": str(exc)}
                 prog_file.write_text(json.dumps(err_state, ensure_ascii=False), encoding="utf-8")
                 with self._jobs_lock:
                     self._jobs[job_id]["state"] = err_state
@@ -664,7 +1390,7 @@ class LiveStudioBackend:
         if not LIVE_DIR.is_dir():
             return {"ok": True, "items": items}
         dirs = sorted(
-            [p for p in LIVE_DIR.glob("gen_*") if p.is_dir()],
+            [p for p in LIVE_DIR.iterdir() if p.is_dir() and (p.name.startswith("gen_") or p.name.startswith("room_"))],
             key=lambda p: p.stat().st_mtime,
             reverse=True,
         )
@@ -684,11 +1410,18 @@ class LiveStudioBackend:
                 best_glb = jdir / "glb" / f"{job_id}_best.glb"
                 if best_glb.is_file():
                     glb_url = f"./{best_glb.relative_to(WEB_DIR).as_posix()}"
+            voxel_glb_url = data.get("voxel_glb_url")
+            if not voxel_glb_url:
+                cand_vox = jdir / "glb" / f"{job_id}_voxel96.glb"
+                if cand_vox.is_file():
+                    voxel_glb_url = f"./{cand_vox.relative_to(WEB_DIR).as_posix()}"
             render_url = data.get("render_url")
             if not render_url:
-                best_ren = jdir / "renders" / f"{job_id}_best_4view.png"
-                if best_ren.is_file():
-                    render_url = f"./{best_ren.relative_to(WEB_DIR).as_posix()}"
+                for cand_name in (f"{job_id}_iso.png", f"{job_id}_best_4view.png"):
+                    best_ren = jdir / "renders" / cand_name
+                    if best_ren.is_file():
+                        render_url = f"./{best_ren.relative_to(WEB_DIR).as_posix()}"
+                        break
             input_img = jdir / "input_image.png"
             input_image_url = f"./{input_img.relative_to(WEB_DIR).as_posix()}" if input_img.is_file() else None
             created_at = data.get("created_at") or time.strftime("%Y-%m-%d %H:%M", time.localtime(pf.stat().st_mtime))
@@ -707,22 +1440,32 @@ class LiveStudioBackend:
                     "best_build_ok": bool(data.get("best_build_ok")),
                     "best_composite": float(data.get("best_composite") or 0.0),
                     "best_reward": float(data.get("best_reward") or 0.0),
-                    "mesh_count": int((best_att or {}).get("mesh_count") or 0),
-                    "faces": int((best_att or {}).get("faces") or 0),
+                    "mesh_count": int((best_att or {}).get("mesh_count") or (data.get("mesh_stats") or {}).get("mesh_count") or 0),
+                    "faces": int((best_att or {}).get("faces") or (data.get("mesh_stats") or {}).get("faces") or 0),
                     "total_seconds": float(data.get("total_seconds") or 0.0),
                     "peak_memory_gib": float(data.get("peak_memory_gib") or 0.0),
                     "glb_url": glb_url,
+                    "voxel_glb_url": voxel_glb_url,
+                    "palette_clusters": data.get("palette_clusters") or [],
                     "render_url": render_url,
+                    "hero_url": data.get("hero_url"),
                     "input_image_url": input_image_url,
+                    "connected_ok": data.get("connected_ok"),
+                    "max_part_gap_mm": data.get("max_part_gap_mm"),
                     "code": data.get("code") or "",
                     "params": data.get("params") or [],
                     "attempts": atts,
+                    "route": data.get("route") or "parametric_cad",
+                    "engine_used": data.get("engine_used") or "closed_loop",
+                    "router_decision": data.get("router_decision"),
+                    "base_recipe_id": data.get("base_recipe_id"),
+                    "critic": data.get("critic"),
                 }
             )
         return {"ok": True, "items": items}
 
     def delete_history(self, job_id: str) -> dict[str, Any]:
-        if not re.match(r"^gen_[a-f0-9]{6,16}$", job_id or ""):
+        if not re.match(r"^(gen|room)_[a-f0-9]{6,16}$", job_id or ""):
             return {"ok": False, "error": "Invalid job_id"}
         target = (LIVE_DIR / job_id).resolve()
         if target.parent != LIVE_DIR.resolve() or not target.is_dir():

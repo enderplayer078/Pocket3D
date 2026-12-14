@@ -42,6 +42,7 @@
         <a href="#studio" data-i18n="nav_studio">3D Compare</a>
         <a href="#experiments" data-i18n="nav_experiments">Experiments</a>
         <a href="#failures" data-i18n="nav_failures">Failure Log</a>
+        <a href="#references">References</a>
       </nav>
 
       <div class="topbar-actions">
@@ -71,11 +72,11 @@
             </div>
 
             <h1 class="hero-title">
-              <span data-i18n="hero_title_pre">Verifiable Code-to-3D on </span><em data-i18n="hero_title_em">Apple Silicon</em>
+              <span data-i18n="hero_title_pre">Verifiable Multi-Part 3D Studio on </span><em data-i18n="hero_title_em">Apple Silicon</em>
             </h1>
 
             <p class="hero-subtitle" data-i18n="hero_subtitle">
-              A single 2.80 GiB 4-bit MLX vision-language model (WePM-1.0-2B) trained through fair 4-way LoRA ablations and on-policy GRPO-RLVR, then closed locally with 3D Asset RAG, deterministic sand3d verification, and a native Visual-Semantic Critic.
+              From 0% untuned 2B code to 100% SimReady-10 Local Closed-Loop (4B) and Track A v5 Dual Fine-Tuned Specialists (Architect-4B + Coder-7B Lossless Runtime BF16 MLX LoRA) — crafting zero-gap multi-part Cycles PBR 3D models with live millimeter sliders &amp; color pickers completely offline on MacBook Air M4.
             </p>
 
             <div class="hero-actions">
@@ -85,24 +86,24 @@
               </a>
               <a href="#how-it-works" class="btn">
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v4l2.5 2"/></svg>
-                <span data-i18n="cta_how">How It Works (4 Steps)</span>
+                <span data-i18n="cta_how">Evolution (P1–P10)</span>
               </a>
               <a href="#studio" class="btn">
-                <span data-i18n="cta_studio">3D Comparator</span>
+                <span data-i18n="cta_studio">Browse 3D Gallery (25)</span>
               </a>
             </div>
 
             <div class="hero-specs">
-              <span><strong>Local:</strong> MacBook Air M4 · 16 GB · MLX 4-bit</span>
-              <span><strong>Cloud:</strong> Colab Pro L4 · 18.51 / 591.40 units</span>
-              <span><strong>Engine:</strong> sand3d 1.7.0 + Blender bpy 5.2</span>
+              <span><strong>Local:</strong> MacBook Air M4 · 16 GB · Lossless BF16 MLX LoRA</span>
+              <span><strong>Cloud:</strong> Colab Pro L4 &amp; A100 · Dual Specialists (0 VMs active)</span>
+              <span><strong>Engine:</strong> p3d_kit + sand3d + Blender 5.2.5 Cycles PBR</span>
             </div>
           </div>
 
           <div class="hero-evolution-card">
             <div class="card-head">
-              <h2 class="card-title" data-i18n="hero_card_title">Matched SimReady-10 Progression (0% -> 80%)</h2>
-              <span class="tag tag-emerald">100% Verified</span>
+              <h2 class="card-title" data-i18n="hero_card_title">Matched SimReady-10 Progression (0% &rarr; 100%)</h2>
+              <span class="tag tag-emerald">Phases 1–11 · E01–E08</span>
             </div>
             <div id="hero-spark"></div>
           </div>
@@ -111,24 +112,24 @@
         <!-- Barless Typographic KPI Ledger -->
         <div class="kpi-ledger" role="region" aria-label="Headline research metrics">
           <div class="kpi-cell">
-            <div class="kpi-label" data-i18n="kpi1_label">Local M4 Closed-Loop Pass</div>
-            <div class="kpi-value tabular"><span class="accent">80.0%</span></div>
-            <div class="kpi-delta" data-i18n="kpi1_delta">8/10 executable .glb (0% Untuned Base)</div>
+            <div class="kpi-label" data-i18n="kpi1_label">Local M4 SimReady-10 Pass</div>
+            <div class="kpi-value tabular"><span class="accent">100.0%</span></div>
+            <div class="kpi-delta" data-i18n="kpi1_delta">10/10 WePM-4B-SFT CL (C=0.926 · from 0% Base)</div>
           </div>
           <div class="kpi-cell">
-            <div class="kpi-label" data-i18n="kpi2_label">GRPO-RLVR Lift Over SFT</div>
-            <div class="kpi-value tabular">2.5&times;</div>
-            <div class="kpi-delta" data-i18n="kpi2_delta">20% -> 50% SimReady-10 (+75.8% reward)</div>
+            <div class="kpi-label" data-i18n="kpi2_label">Track A v5 Multi-Part Craft</div>
+            <div class="kpi-value tabular">4/5 <span style="font-size:15px;color:var(--accent)">C=1.00</span></div>
+            <div class="kpi-delta" data-i18n="kpi2_delta">4/5 at C=1.00 (0.0mm gap · Mean 0.61 -> 0.82)</div>
           </div>
           <div class="kpi-cell">
-            <div class="kpi-label" data-i18n="kpi3_label">Local 3D Asset RAG (256-d)</div>
-            <div class="kpi-value tabular">91.2%</div>
-            <div class="kpi-delta" data-i18n="kpi3_delta">WePM-4B: 91.2% Text-&gt;3D R@5 (2B: 85.3%)</div>
+            <div class="kpi-label" data-i18n="kpi3_label">Lossless BF16 MLX LoRA</div>
+            <div class="kpi-value tabular">0.0% <span style="font-size:15px;color:var(--ink-muted)">Loss</span></div>
+            <div class="kpi-delta" data-i18n="kpi3_delta">0.0% erasure in 5.19 GiB (vs 125% lost in 4-bit)</div>
           </div>
           <div class="kpi-cell">
-            <div class="kpi-label" data-i18n="kpi4_label">Peak Apple Silicon Metal RAM</div>
-            <div class="kpi-value tabular">2.80 <span style="font-size:16px;color:var(--ink-muted)">GiB</span></div>
-            <div class="kpi-delta" data-i18n="kpi4_delta">2.80 GiB (2B) / 3.95 GiB (4B) · 100% offline</div>
+            <div class="kpi-label" data-i18n="kpi4_label">Warm Blender Live Rebuild</div>
+            <div class="kpi-value tabular">56–103 <span style="font-size:15px;color:var(--ink-muted)">ms</span></div>
+            <div class="kpi-delta" data-i18n="kpi4_delta">56–103 ms · 17–22 live sliders &amp; colors · 3,877 RAG</div>
           </div>
         </div>
       </div>
@@ -189,20 +190,32 @@
 
         <div class="evolution-strip">
           <div class="evo-header">
-            <span class="mono evo-kicker" data-i18n="evo_title">Project Evolution Timeline (v1 Complete -&gt; Season 2 Live)</span>
+            <span class="mono evo-kicker" data-i18n="evo_title">Full Research &amp; Engineering Journey (v1 Foundation -> Track A v5 Live -> Recorded Backlog)</span>
           </div>
-          <div class="evo-grid">
+          <div class="evo-grid-6">
             <div class="evo-item evo-done">
-              <span class="tag tag-emerald" data-i18n="evo_v1_tag">v1 · Phases 1–5 (Done)</span>
-              <p data-i18n="evo_v1_desc">WePM-2B LoRA Ablations -&gt; GRPO-RLVR (50%) -&gt; Local M4 Closed-Loop (80% in 2.80 GiB RAM) + Offline Web Showcase</p>
+              <span class="tag tag-emerald" data-i18n="evo_v1_tag">v1 · Phases 1–5 (Done · E01–E04)</span>
+              <p data-i18n="evo_v1_desc">WePM-2B LoRA 4-way ablations (rsLoRA wins) -> GRPO-RLVR (50%, caught single-loft proxy) -> Local M4 Closed-Loop (80% in 2.80 GiB) + Offline Web Showcase.</p>
             </div>
             <div class="evo-item evo-done">
-              <span class="tag tag-emerald" data-i18n="evo_p6_tag">Phase 6 · 4B Upgrade (Done!)</span>
-              <p data-i18n="evo_p6_desc">WePM-4B rsLoRA SFT (vis=0.847) + Visual-GRPO v2 (90% SimReady-10 &amp; 90% CAD-10 Pass@1) + 3,613-Asset Multi-Domain RAG</p>
+              <span class="tag tag-emerald" data-i18n="evo_p6_tag">v2 · Phase 6 WePM-4B (Done · E05)</span>
+              <p data-i18n="evo_p6_desc">Scaled to WePM-4B on A100 + 3,613-asset RAG -> 90% Pass@1 Visual-GRPO -> discovered 2nd-Order Conservative Collapse -> 4B-SFT Local M4 CL hit 100% (10/10, C=0.926)!</p>
+            </div>
+            <div class="evo-item evo-done">
+              <span class="tag tag-emerald" data-i18n="evo_p7_tag">v2.5 · Phase 7 Hybrid (Done · E06)</span>
+              <p data-i18n="evo_p7_desc">Expanded RAG-Rich 3,877 + proved Qwen2.5-Coder-7B (100% Thai/EN Retrieve-Edit) + ran TripoSR (21s) &amp; Hunyuan3D-2mini (63s) on M4 + Mode J Router (100% 14/14).</p>
+            </div>
+            <div class="evo-item evo-progress">
+              <span class="tag tag-warn" data-i18n="evo_p8_tag">v3–v4 · Rooms &amp; Audit (Explored)</span>
+              <p data-i18n="evo_p8_desc">Built Warm Blender Live Studio (56–103ms) + explored Open-Vocabulary Z-Image-Turbo &amp; Objaverse 785K Isometric Rooms; candid audit exposed 5 scene root causes -> saved to Backlog.</p>
             </div>
             <div class="evo-item evo-live">
-              <span class="tag tag-teal" data-i18n="evo_p8_tag">Phase 8 · Live Studio (Live Now)</span>
-              <p data-i18n="evo_p8_desc">Warm Blender Worker (~0.1s Rebuild) + Auto-Parsed Sliders + 3,613-Asset RAG-Remix + 4B-SFT/4B-GRPO Local M4 Generator + History Gallery</p>
+              <span class="tag tag-teal" data-i18n="evo_v5_tag">v5 · Track A Dual Specialists (Live · E07)</span>
+              <p data-i18n="evo_v5_desc">31 Blender-verified 0.0mm archetypes (2,080+1,207 data) -> fine-tuned Architect-4B (L4) + Coder-7B (A100) -> solved 125% 4-bit signal erasure via Lossless BF16 MLX LoRA -> 4/5 C=1.00 + Zero-Shot Teapot!</p>
+            </div>
+            <div class="evo-item evo-backlog">
+              <span class="tag tag-indigo" data-i18n="evo_next_tag">Backlog · Phase 11 &amp; Track B (Queued)</span>
+              <p data-i18n="evo_next_desc">Logged for future cycles: (1) Phase 11 On-Policy Multi-Part GRPO (fix headphones_v5 loop + expand 31 -> 60+ archetypes), (2) Track B Room canonical axes, visual reranking &amp; parametric shells.</p>
             </div>
           </div>
         </div>
@@ -240,6 +253,20 @@
                 <button id="live-btn-spin" class="toggle-chip active" data-i18n="s3d_spin">Auto-Spin</button>
                 <button id="live-btn-reset-cam" class="toggle-chip" data-i18n="s3d_reset">Reset View</button>
               </div>
+              <div id="live-voxel-res-bar" class="toolbar-group" style="display:none" title="PocketVoxel Resolution Switcher (same 25-line Python code!)">
+                <span class="mono" style="font-size:11px;color:var(--ink-muted);margin-right:4px">GRID:</span>
+                <button class="toggle-chip" data-voxel-res="32">32³</button>
+                <button class="toggle-chip" data-voxel-res="64">64³ Fast</button>
+                <button class="toggle-chip active" data-voxel-res="128">128³ Hero</button>
+                <button class="toggle-chip" data-voxel-res="256">256³ Fine</button>
+              </div>
+              <div id="live-mesh-style-bar" class="toolbar-group" style="display:none" title="Pocket3D v9 Instant Style Switcher (Smooth 1024px UV <-> Direct Colored Voxel in ~0.27s)">
+                <span class="mono" style="font-size:11px;color:var(--ink-muted);margin-right:4px">STYLE:</span>
+                <button class="toggle-chip active" data-mesh-style="smooth">Smooth 3D</button>
+                <button class="toggle-chip" data-mesh-style="voxel64">Voxel 64³</button>
+                <button class="toggle-chip" data-mesh-style="voxel96">Voxel 96³</button>
+                <button class="toggle-chip" data-mesh-style="voxel128">Voxel 128³</button>
+              </div>
               <span id="live-engine-pill" class="tag tag-teal">Connecting...</span>
             </div>
 
@@ -272,7 +299,10 @@
                 <button id="live-btn-toggle-code" class="btn btn-sm" data-i18n="live_btn_code">Edit Python Code</button>
                 <button id="live-btn-dl-py" class="btn btn-sm" data-i18n="live_btn_dl_py">Download .py</button>
               </div>
-              <button id="live-btn-dl-glb" class="btn btn-sm btn-primary" disabled data-i18n="live_btn_dl_glb">Download .glb</button>
+              <div class="toolbar-group">
+                <button id="live-btn-dl-fbx" class="btn btn-sm" style="display:none" title="Export Clean 16K Manifold Rig-Ready .fbx (Embedded 1024px UV, Grounded Z=0 — Compatible with UniRig, Mixamo, AccuRig, Blender Rigify)">Rig-Ready .fbx</button>
+                <button id="live-btn-dl-glb" class="btn btn-sm btn-primary" disabled data-i18n="live_btn_dl_glb">Download .glb</button>
+              </div>
             </div>
 
             <div id="live-error-box" class="live-error-box" style="display:none"></div>
@@ -290,26 +320,33 @@
           <aside class="live-bench-col">
             <div class="bench-tabs" role="tablist">
               <button class="bench-tab-btn active" data-bench-tab="tune" data-i18n="live_tab_tune">1. Sliders</button>
-              <button class="bench-tab-btn" data-bench-tab="rag" data-i18n="live_tab_rag">2. RAG (3.6K)</button>
+              <button class="bench-tab-btn" data-bench-tab="rag" data-i18n="live_tab_rag">2. RAG (3.8K)</button>
               <button class="bench-tab-btn" data-bench-tab="gen" data-i18n="live_tab_gen">3. AI Gen</button>
-              <button class="bench-tab-btn" data-bench-tab="history"><span data-i18n="live_tab_history">4. History</span> <span id="live-history-count" class="tab-count tabular">0</span></button>
+              <button class="bench-tab-btn bench-tab-new" data-bench-tab="room" data-i18n="live_tab_room">4. 3D Room</button>
+              <button class="bench-tab-btn" data-bench-tab="history"><span data-i18n="live_tab_history">5. History</span> <span id="live-history-count" class="tab-count tabular">0</span></button>
             </div>
 
             <!-- TAB 1: Tune Sliders -->
             <div id="bench-panel-tune" class="bench-panel active">
               <div class="bench-subhead">
-                <span class="param-section-label" style="margin:0" data-i18n="live_lbl_presets">Pick a 3D Blueprint (Instant Live Rebuild)</span>
+                <span class="param-section-label" style="margin:0" data-i18n="live_lbl_presets">Pick a 3D Showcase Preset (Best v9 Default)</span>
                 <button id="live-btn-reset-params" class="btn btn-sm" data-i18n="live_btn_reset_params">Reset Defaults</button>
+              </div>
+              <div id="live-preset-filter" class="toolbar-group" style="margin-bottom:8px;flex-wrap:wrap">
+                <button class="toggle-chip active" data-preset-cat="pocket3d_v9">★ Best v9 AI</button>
+                <button class="toggle-chip" data-preset-cat="v5_ai">✦ CAD Sliders (v5)</button>
+                <button class="toggle-chip" data-preset-cat="pocketvoxel_v7">◆ Voxel Code (v7/v8)</button>
+                <button class="toggle-chip" data-preset-cat="all">● All</button>
               </div>
               <div id="live-preset-strip" class="preset-strip"></div>
               <p id="live-preset-desc" class="live-preset-desc"></p>
               <div id="live-sliders-wrap" class="live-sliders-wrap"></div>
             </div>
 
-            <!-- TAB 2: RAG-Remix (3,613 Local Multi-Domain Assets) -->
+            <!-- TAB 2: RAG-Remix (3,877 Local Multi-Domain Rich Assets) -->
             <div id="bench-panel-rag" class="bench-panel">
               <div class="rag-search-row">
-                <input id="live-rag-input" type="text" class="live-input" data-i18n-placeholder="live_rag_placeholder" placeholder="Search 3,613 3D recipes (e.g. bottle, chair, cad, hammer, เก้าอี้)..." />
+                <input id="live-rag-input" type="text" class="live-input" data-i18n-placeholder="live_rag_placeholder" placeholder="Search 3,877 rich 3D recipes (e.g. โต๊ะ, เก้าอี้, โซฟา, โคมไฟ, cad, bottle)..." />
                 <button id="live-rag-search-btn" class="btn btn-sm btn-primary" data-i18n="live_rag_btn">Search</button>
               </div>
               <div class="rag-mode-row">
@@ -318,38 +355,34 @@
                   <button class="toggle-chip" data-rag-mode="neural" data-i18n="live_rag_neural">Neural Mode E (4B 256-d)</button>
                 </div>
                 <div class="rag-chips">
-                  <button class="rag-chip" data-rag-chip="bottle">Bottle</button>
-                  <button class="rag-chip" data-rag-chip="chair">Chair</button>
+                  <button class="rag-chip" data-rag-chip="โต๊ะ">โต๊ะ</button>
+                  <button class="rag-chip" data-rag-chip="เก้าอี้">เก้าอี้</button>
+                  <button class="rag-chip" data-rag-chip="โซฟา">โซฟา</button>
+                  <button class="rag-chip" data-rag-chip="โคมไฟ">โคมไฟ</button>
                   <button class="rag-chip" data-rag-chip="mechanical cad">CAD</button>
-                  <button class="rag-chip" data-rag-chip="hammer">Hammer</button>
-                  <button class="rag-chip" data-rag-chip="lamp">Lamp</button>
+                  <button class="rag-chip" data-rag-chip="bottle">Bottle</button>
                 </div>
               </div>
               <div id="live-rag-status" class="live-rag-status"></div>
               <div id="live-rag-results" class="rag-results-grid"></div>
             </div>
 
-            <!-- TAB 3: Local M4 AI Generator -->
+            <!-- TAB 3: Local M4 Best-Mode 3D Studio (1-Click Pocket3D v9.5 + Collapsible Legacy Comparison) -->
             <div id="bench-panel-gen" class="bench-panel">
               <div class="gen-form">
-                <div class="gen-field">
-                  <label class="param-section-label" for="live-gen-model" data-i18n="live_gen_model_lbl">Local MLX Model (Auto-detects Phase 6 4B-v2)</label>
-                  <select id="live-gen-model" class="live-select"></select>
-                </div>
-
-                <div class="gen-field">
-                  <label class="param-section-label" for="live-gen-prompt" data-i18n="live_gen_prompt_lbl">Describe the 3D object you want</label>
-                  <input id="live-gen-prompt" type="text" class="live-input" data-i18n-placeholder="live_gen_prompt_ph" placeholder="e.g. glass beer bottle, wooden spoon, metal cylinder canister..." />
-                </div>
-
-                <div class="gen-row-2">
-                  <div class="gen-field">
-                    <label class="param-section-label" for="live-gen-iters" data-i18n="live_gen_iters_lbl">Closed-Loop Tries</label>
-                    <select id="live-gen-iters" class="live-select">
-                      <option value="3" selected>3 tries (Closed-Loop + Visual Critic)</option>
-                      <option value="1">1 try (Fast Pass@1)</option>
-                    </select>
+                <div style="padding:10px 12px;border-radius:10px;background:rgba(15,118,110,0.07);border:1px solid rgba(15,118,110,0.22);display:flex;flex-direction:column;gap:4px">
+                  <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap">
+                    <span class="tag tag-emerald">★ Smart Auto Mode · Pocket3D v9.5</span>
+                    <span class="mono" style="font-size:11px;color:var(--ink-muted)">Auto CAD Multi-Mesh ↔ 360° UV + Voxel + Rig</span>
                   </div>
+                  <div id="live-gen-mode-summary" style="font-size:12px;color:var(--ink-muted)">
+                    พิมพ์คำอธิบายไทย/อังกฤษได้เลย — ระบบคัดแยกอัตโนมัติ: เฟอร์นิเจอร์/ระบุ ซม.-มม. → Multi-Mesh CAD + สไลเดอร์ | ตัวละคร/สัตว์/ของทั่วไป → 360° Smooth + Voxel + Rig-Ready .fbx
+                  </div>
+                </div>
+
+                <div class="gen-field">
+                  <label class="param-section-label" for="live-gen-prompt" data-i18n="live_gen_prompt_lbl">Describe the 3D object (Thai / English)</label>
+                  <input id="live-gen-prompt" type="text" class="live-input" data-i18n-placeholder="live_gen_prompt_ph" placeholder="เช่น รถตุ๊กตุ๊กสีน้ำเงินหลังคาเหลือง, แอปเปิ้ลแดง, ชั้นหนังสือไม้, or any English prompt..." />
                 </div>
 
                 <div class="gen-field">
@@ -365,14 +398,115 @@
                 </div>
 
                 <button id="live-gen-start-btn" class="btn btn-primary" style="width:100%;justify-content:center" data-i18n="live_gen_btn">
-                  Generate 3D Locally on MacBook Air M4
+                  Generate Best 3D Locally on MacBook Air M4
                 </button>
+
+                <details id="live-gen-advanced" style="margin-top:4px;border:1px solid var(--rule);border-radius:10px;padding:8px 10px;background:rgba(0,0,0,0.015)">
+                  <summary style="cursor:pointer;font-size:12px;font-weight:600;color:var(--ink-muted);user-select:none">
+                    Advanced / Compare Earlier Engines (Exact-mm CAD · Legacy v5/v7/v8)
+                  </summary>
+                  <div style="display:flex;flex-direction:column;gap:10px;margin-top:10px">
+                    <div class="gen-field">
+                      <label class="param-section-label" for="live-gen-route">3D Generation Engine</label>
+                      <select id="live-gen-route" class="live-select">
+                        <option value="auto" selected>Auto Smart Router v9.5 · Multi-Mesh CAD (Furniture/mm) ↔ Pocket3D v9.5 (360° Smooth + Voxel + Rig)</option>
+                        <option value="text_to_mesh">Force Pocket3D v9.5 · 1-Mesh 360° Multi-View UV + Instant Voxel + Rig-Ready .fbx</option>
+                        <option value="parametric_cad">Force Parametric CAD · Multi-Mesh Retrieve-then-Edit RAG (3,877 Exact-mm Recipes)</option>
+                        <option value="multipart_v5">Force Track A v5 · Multi-Part CAD Sliders (Retro Camera / Lamp / Pokéball)</option>
+                        <option value="realistic_mesh">Direct Image → 3D (Skip Text Expansion, Use Uploaded 2D Directly)</option>
+                        <option value="pocketvoxel_v7">PocketVoxel v7/v8 · Pure 7B Code-to-Voxel (Research Baseline)</option>
+                      </select>
+                    </div>
+
+                    <div id="live-gen-legacy-code-opts" style="display:none;flex-direction:column;gap:10px">
+                      <div class="gen-field">
+                        <label class="param-section-label" for="live-gen-model">Code-to-3D MLX Model (Used only by Legacy CAD / Voxel-Code routes)</label>
+                        <select id="live-gen-model" class="live-select"></select>
+                      </div>
+
+                      <div class="gen-row-2">
+                        <div class="gen-field">
+                          <label class="param-section-label" for="live-gen-voxel-res">Voxel-Code Grid (v7/v8 only)</label>
+                          <select id="live-gen-voxel-res" class="live-select">
+                            <option value="64">64³ · Classic Voxel (~40ms)</option>
+                            <option value="128" selected>128³ · Hero (~200ms)</option>
+                            <option value="256">256³ · Ultra-Fine (~1.0s)</option>
+                            <option value="32">32³ · Retro (~10ms)</option>
+                          </select>
+                        </div>
+                        <div class="gen-field">
+                          <label class="param-section-label" for="live-gen-iters" data-i18n="live_gen_iters_lbl">Code Repair Tries (CAD/Voxel only)</label>
+                          <select id="live-gen-iters" class="live-select">
+                            <option value="3" selected>3 tries (Closed-Loop + 4-View Audit)</option>
+                            <option value="1">1 try (Fast Pass@1)</option>
+                          </select>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </details>
 
                 <div id="live-gen-progress" class="gen-progress-card" style="display:none"></div>
               </div>
             </div>
 
-            <!-- TAB 4: Persistent Generated History Gallery -->
+            <!-- TAB 4: Open-Vocabulary 785K Isometric 3D Scene Composer (Path 2) -->
+            <div id="bench-panel-room" class="bench-panel">
+              <div class="gen-form">
+                <div class="room-intro-box">
+                  <span class="tag tag-emerald">PATH 2 · 785,506 REAL ARTIST .GLB</span>
+                  <span data-i18n="live_room_intro">Local LLM plans ANY room theme (music studio, cafe, robot lab, garage...) → retrieves real textured artist .glb models from Objaverse 785K → 0-collision solver + Blender Cycles PBR!</span>
+                </div>
+
+                <div class="gen-field">
+                  <label class="param-section-label" for="live-room-engine" data-i18n="live_room_engine_lbl">Scene Asset Engine</label>
+                  <select id="live-room-engine" class="live-select">
+                    <option value="open_785k" selected>Open-Vocabulary 785,506 Artist Models (Objaverse+Cap3D · สร้างได้ทุกห้อง!)</option>
+                    <option value="parametric_14">Parametric Furniture 14-Item (100% Offline · ห้องนอน/ห้องทำงาน)</option>
+                  </select>
+                </div>
+
+                <div class="gen-field">
+                  <label class="param-section-label" for="live-room-model" data-i18n="live_room_model_lbl">Local Scene Director LLM (Runs Offline on M4)</label>
+                  <select id="live-room-model" class="live-select"></select>
+                </div>
+
+                <div class="gen-field">
+                  <label class="param-section-label" for="live-room-prompt" data-i18n="live_room_prompt_lbl">Describe ANY Isometric 3D Room or Scene (Thai / English)</label>
+                  <div class="rag-chips" style="margin-bottom:8px">
+                    <button type="button" class="rag-chip" data-room-chip="ห้องซ้อมดนตรีสุดเท่ มีกลองชุด เปียโน แอมป์กีตาร์ กีตาร์ไฟฟ้า ไมโครโฟน ลำโพง และเครื่องดนตรีชนิดต่าง ๆ อยู่ภายในห้อง">ห้องซ้อมดนตรี</button>
+                    <button type="button" class="rag-chip" data-room-chip="ห้องสมุดอบอุ่นสไตล์คลาสสิก ผนังสีครีมอุ่น พื้นไม้โอ๊ค มีหน้าต่าง ชั้นหนังสือสูง 2 ตู้ โต๊ะอ่านหนังสือไม้ เก้าอี้ไม้ อาร์มแชร์ โคมไฟตั้งพื้น และกองหนังสือบนโต๊ะ">ห้องสมุดอบอุ่น</button>
+                    <button type="button" class="rag-chip" data-room-chip="โรงรถซ่อมมอเตอร์ไซค์ พื้นคอนกรีตสีเทา ผนังสีเทาอ่อนสว่าง มีมอเตอร์ไซค์ โต๊ะช่างไม้ ตู้เก็บเครื่องมือสีแดงมีล้อ เครื่องปั๊มลม ชั้นวางของเหล็ก และกล่องเครื่องมือบนโต๊ะช่าง">โรงรถช่าง</button>
+                    <button type="button" class="rag-chip" data-room-chip="ร้านกาแฟสไตล์ญี่ปุ่นอบอุ่น พื้นไม้ ผนังสีครีม มีเครื่องชงกาแฟเอสเปรสโซ เคาน์เตอร์บาร์ โต๊ะไม้ เก้าอี้สตูล โคมไฟ และต้นไม้กระถาง">ร้านกาแฟญี่ปุ่น</button>
+                  </div>
+                  <textarea id="live-room-prompt" class="live-input live-room-textarea" rows="3" data-i18n-placeholder="live_room_prompt_ph" placeholder="พิมพ์ห้องอะไรก็ได้ เช่น ห้องซ้อมดนตรี, ร้านกาแฟ, ห้องแล็บหุ่นยนต์, โรงรถซ่อมมอเตอร์ไซค์..."></textarea>
+                </div>
+
+                <div class="gen-row-2">
+                  <div class="gen-field">
+                    <label class="param-section-label" for="live-room-quality" data-i18n="live_room_quality_lbl">Cycles PBR Render Quality</label>
+                    <select id="live-room-quality" class="live-select">
+                      <option value="fast" selected>Fast Preview (16 samples · ~5s)</option>
+                      <option value="studio">Studio Quality (32 samples · ~11s)</option>
+                    </select>
+                  </div>
+                  <div class="gen-field" style="display:flex;flex-direction:column;justify-content:flex-end">
+                    <label class="room-check-lbl">
+                      <input type="checkbox" id="live-room-critic" />
+                      <span data-i18n="live_room_critic_lbl">WePM-4B Critic (+18s)</span>
+                    </label>
+                  </div>
+                </div>
+
+                <button id="live-room-start-btn" class="btn btn-primary" style="width:100%;justify-content:center" data-i18n="live_room_btn">
+                  Generate Isometric 3D Room Locally on M4
+                </button>
+
+                <div id="live-room-progress" class="gen-progress-card" style="display:none"></div>
+              </div>
+            </div>
+
+            <!-- TAB 5: Persistent Generated History Gallery -->
             <div id="bench-panel-history" class="bench-panel">
               <div class="bench-subhead">
                 <span class="param-section-label" style="margin:0" data-i18n="live_hist_title">Saved Local M4 Generations (Persistent Gallery)</span>
@@ -460,6 +594,7 @@
           </div>
         </div>
 
+        <div id="studio-cat-bar" class="studio-cat-bar" role="tablist" aria-label="Filter 3D Gallery Category"></div>
         <div id="asset-strip" class="asset-strip" role="tablist" aria-label="Select 3D Asset"></div>
 
         <div class="studio-toolbar">
@@ -470,7 +605,7 @@
             <button class="toggle-chip" data-mat-mode="wire" data-i18n="s3d_wire">Wireframe</button>
           </div>
           <div class="toolbar-group">
-            <button id="btn-spin" class="toggle-chip active" data-i18n="s3d_spin">Auto-Spin</button>
+            <button id="btn-spin" class="toggle-chip" data-i18n="s3d_spin">Auto-Spin</button>
             <button id="btn-reset-cam" class="toggle-chip" data-i18n="s3d_reset">Reset View</button>
             <button id="btn-toggle-code" class="toggle-chip" data-i18n="s3d_code">Toggle sand3d Code</button>
           </div>
@@ -490,8 +625,9 @@
             <div class="pane-telemetry">
               <div id="tel-left" class="telemetry-row"></div>
               <p id="note-left" class="pane-note"></p>
-              <div class="pane-footer-actions">
-                <button id="sheet-left" class="btn btn-sm" data-i18n="s3d_4view">4-View Sheet</button>
+              <div class="pane-footer-actions" style="display:flex;gap:8px;flex-wrap:wrap">
+                <button id="sheet-left" class="btn btn-sm" data-i18n="s3d_4view">4-View / Render</button>
+                <button id="live-load-left" class="btn btn-sm btn-primary" style="display:none" data-i18n="s3d_live">Open in Live Sliders →</button>
               </div>
             </div>
           </div>
@@ -509,8 +645,9 @@
             <div class="pane-telemetry">
               <div id="tel-right" class="telemetry-row"></div>
               <p id="note-right" class="pane-note"></p>
-              <div class="pane-footer-actions">
-                <button id="sheet-right" class="btn btn-sm" data-i18n="s3d_4view">4-View Sheet</button>
+              <div class="pane-footer-actions" style="display:flex;gap:8px;flex-wrap:wrap">
+                <button id="sheet-right" class="btn btn-sm" data-i18n="s3d_4view">4-View / Render</button>
+                <button id="live-load-right" class="btn btn-sm btn-primary" style="display:none" data-i18n="s3d_live">Open in Live Sliders →</button>
               </div>
             </div>
           </div>
@@ -546,18 +683,235 @@
         </div>
 
         <div class="tab-strip" role="tablist">
-          <button class="tab-btn active" data-tab="panel-p4" data-i18n="tab_p4">4-Phase &amp; M4 Closed-Loop</button>
-          <button class="tab-btn" data-tab="panel-p2" data-i18n="tab_p2">Phase 2: LoRA Ablations</button>
-          <button class="tab-btn" data-tab="panel-p3" data-i18n="tab_p3">Phase 3: GRPO-RLVR &amp; 3-Mode Audit</button>
-          <button class="tab-btn" data-tab="panel-p1" data-i18n="tab_p1">Phase 1: RAG &amp; All Figures</button>
+          <button class="tab-btn active" data-tab="panel-v7" data-i18n="tab_v7">PocketVoxel v7 (E08)</button>
+          <button class="tab-btn" data-tab="panel-v5" data-i18n="tab_v5">Track A v5 (E07)</button>
+          <button class="tab-btn" data-tab="panel-p7" data-i18n="tab_p7">Phase 7 · Hybrid (E06)</button>
+          <button class="tab-btn" data-tab="panel-p6" data-i18n="tab_p6">Phase 6 · 4B 100% (E05)</button>
+          <button class="tab-btn" data-tab="panel-p4" data-i18n="tab_p4">Phase 4 · 2B Loop (E04)</button>
+          <button class="tab-btn" data-tab="panel-p23" data-i18n="tab_p23">Phase 2–3 · LoRA &amp; GRPO</button>
+          <button class="tab-btn" data-tab="panel-figs" data-i18n="tab_figs">All Figures (E01–E08)</button>
         </div>
 
-        <!-- TAB 1: Phase 4 & 4-Phase Mastery -->
-        <div id="panel-p4" class="tab-panel active">
+        <!-- TAB 0: PocketVoxel v7 (E08) — Multi-Paper 3,069 Dataset, L4 SFT + 8ms GRPO-RLVR & 20-Object Eval -->
+        <div id="panel-v7" class="tab-panel active">
           <div class="chart-grid-2">
             <div class="card">
               <div class="card-head">
-                <h3 class="card-title">Matched SimReady-10 Progression</h3>
+                <h3 class="card-title">E08 Matched 5-Domain Ablation (100% Local M4 · 128³)</h3>
+                <span class="tag tag-emerald">Visual QA 1.50 &rarr; 3.90/10 (2.6&times;) · Pass@1 40% &rarr; 80%</span>
+              </div>
+              <div style="overflow-x:auto">
+                <table class="data-table" style="width:100%;font-size:13px">
+                  <thead>
+                    <tr>
+                      <th>Model &amp; Language</th>
+                      <th>Compile</th>
+                      <th>Pass@1</th>
+                      <th>c=1</th>
+                      <th>Colors</th>
+                      <th>Mean R</th>
+                      <th>Visual QA</th>
+                      <th>RAM</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>Untuned <code>Qwen2.5-Coder-7B</code> (EN)</td>
+                      <td>100%</td>
+                      <td>40%</td>
+                      <td>40%</td>
+                      <td>2.8</td>
+                      <td>0.763</td>
+                      <td><strong>1.50 / 10</strong></td>
+                      <td>4.66 GiB</td>
+                    </tr>
+                    <tr>
+                      <td><strong><code>PocketVoxel-Coder-7B-v7-GRPO</code> (Pure Thai)</strong></td>
+                      <td><strong>100%</strong></td>
+                      <td>60%</td>
+                      <td>60%</td>
+                      <td>4.4</td>
+                      <td><strong>0.945</strong></td>
+                      <td><strong>3.20 / 10</strong> (2.13&times;)</td>
+                      <td>5.20 GiB</td>
+                    </tr>
+                    <tr style="background:rgba(16,185,129,0.08)">
+                      <td><strong><code>PocketVoxel-Coder-7B-v7-GRPO</code> (EN)</strong></td>
+                      <td><strong>100%</strong></td>
+                      <td><strong>80%</strong></td>
+                      <td><strong>80%</strong></td>
+                      <td><strong>5.0</strong></td>
+                      <td>0.921</td>
+                      <td><strong>3.90 / 10</strong> (2.60&times;)</td>
+                      <td>5.34 GiB</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <p class="caption" style="margin-top:10px">
+                <strong>Full 20-Object Eval (12 Zero-Shot Unseen + 8 Novel Instance):</strong> Zero-Shot 12 hit <strong>100% compile, 100% live PARAMS sliders, 75% Pass@1, R=0.923, Visual QA 3.54/10</strong> (top hits: <code>great_ball</code> 7.0–8.5, <code>snowman</code> 5.5, <code>ramen_bowl</code> 5.5, Thai <code>fox</code> 5.0). Overall 20: 85% compile, 60% c=1, R=0.785, Visual QA 3.35/10.
+              </p>
+            </div>
+            <div class="card">
+              <div class="card-head">
+                <h3 class="card-title">Stage 2 Colab Pro L4 Training (SFT + Pure-NumPy 8ms GRPO)</h3>
+                <span class="tag tag-teal">val_loss 0.3999 · ~22.5 Units · 0% MLX Loss</span>
+              </div>
+              <ul style="font-size:13px;line-height:1.65;margin:0;padding-left:18px;color:var(--ink-secondary)">
+                <li><strong>Multi-Paper Dataset (<code>PocketVoxel-5K</code>):</strong> <code>3,069</code> verified scripts across <code>126</code> categories (<code>1,720</code> SuperFit Toys4K w/ 105 palettes + <code>650</code> BrickGPT + <code>552</code> Bilingual Iconic/Repair + <code>89</code> PartObjaverse-Textured + <code>58</code> SuperDec MPS) — <strong>100%</strong> standardized to live <code>PARAMS</code> sliders.</li>
+                <li><strong>Stage 2A SFT (<code>QLoRA-NF4 + BF16 rsLoRA r=32</code>, <code>max_len=3200</code>):</strong> Kept <code>2,883/2,916</code> (98.9%), converged cleanly <code>0.6596 &rarr; train 0.4100 / val 0.3999</code> in 2 epochs (zero OOM on L4 22 GB).</li>
+                <li><strong>Stage 2B On-Policy 8ms GRPO-RLVR (80 steps &times; G=4):</strong> Zero Blender on Colab! Pure-NumPy 8.1ms verifier drove late-stage <code>R_mean</code> to <code>0.93–0.97</code> (<code>R_max=0.997</code>) with KL-anchored weight delta <code>0.0194</code>.</li>
+                <li><strong>Honest Finding (<code>F11/F12</code>):</strong> Geometry-only 8ms RLVR yields watertight superquadric grammar (+2.40 visual pts over untuned), but hard unseen shapes (<code>biplane</code>, <code>elephant</code>) still fool <code>R=0.92–0.98</code> — proving VLM/SigLIP visual reward is the key next step.</li>
+              </ul>
+            </div>
+          </div>
+          <div class="chart-grid-2" style="margin-top:16px">
+            <div class="card">
+              <div class="card-head">
+                <h3 class="card-title">E08 20-Object Open-Vocab Cycles PBR Grid (17 Compiled · 128³)</h3>
+                <span class="tag tag-teal">Zero-Shot 12: 100% Compile · R=0.923</span>
+              </div>
+              <img src="./assets/figures/e08_v7_grpo_7b_en_grid.png" alt="E08 20-object v7 GRPO Cycles grid" style="width:100%;border-radius:8px;cursor:pointer" onclick="window.open(this.src,'_blank')" />
+            </div>
+            <div class="card">
+              <div class="card-head">
+                <h3 class="card-title">Before (Untuned 7B · 1.50/10) vs Pure Thai v7-GRPO (3.20/10)</h3>
+                <span class="tag tag-emerald">100% Thai Compile · R=0.945</span>
+              </div>
+              <img src="./assets/figures/e08_untuned_7b_5obj_en_grid.png" alt="Untuned 7B 5-object baseline" style="width:100%;border-radius:8px;margin-bottom:8px;cursor:pointer" onclick="window.open(this.src,'_blank')" />
+              <img src="./assets/figures/e08_v7_grpo_7b_5obj_th_grid.png" alt="Pure Thai v7 GRPO 5-object grid" style="width:100%;border-radius:8px;cursor:pointer" onclick="window.open(this.src,'_blank')" />
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 1: Track A v5 (E07) — Dual Fine-Tuning, Quantization Discovery & 10-Object Benchmark -->
+        <div id="panel-v5" class="tab-panel">
+          <div class="chart-grid-2">
+            <div class="card">
+              <div class="card-head">
+                <h3 class="card-title">Matched-5: Before (Untuned) vs After (Track A v5)</h3>
+                <span class="tag tag-emerald">Mean 0.611 &rarr; 0.820 · 4/5 C=1.00</span>
+              </div>
+              <div class="chart-box">
+                <div id="chart-v5-matched"></div>
+                <div id="tip-v5-matched" class="chart-tooltip"></div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-head">
+                <h3 class="card-title">Colab Pro Dual-Specialist Training Curves (BF16 rsLoRA r=32)</h3>
+                <span class="tag tag-teal">L4 + A100 · 0.11 Loss</span>
+              </div>
+              <div class="chart-box">
+                <div id="chart-v5-loss"></div>
+                <div id="tip-v5-loss" class="chart-tooltip"></div>
+              </div>
+              <div class="mono" style="font-size:11px;color:var(--ink-muted);margin-top:8px">
+                2,080 Coder + 1,207 Architect (1,102 imgs) · 31 Blender-verified 0.0mm archetypes · 140 held-out IDs excluded (0 leakage)
+              </div>
+            </div>
+          </div>
+
+          <div class="card" style="margin-top:16px">
+            <div class="card-head">
+              <h3 class="card-title">Landmark Apple Silicon MLX Discovery: 4-bit Re-Quantization Signal Erasure vs Lossless Runtime BF16 LoRA</h3>
+              <span class="tag tag-teal">0.0% Signal Loss · 5.19 GiB</span>
+            </div>
+            <div class="table-wrap" style="border-radius:8px;margin-top:4px">
+              <table class="ledger-table">
+                <thead>
+                  <tr>
+                    <th>Specialist Model</th>
+                    <th>Apple Silicon MLX Deployment Mode</th>
+                    <th class="num">Mean |&Delta;W|</th>
+                    <th class="num">Quant Error</th>
+                    <th>Err / |&Delta;W| Ratio</th>
+                    <th class="num">Peak RAM</th>
+                    <th>Verdict</th>
+                  </tr>
+                </thead>
+                <tbody id="tbl-v5-quant-body"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="table-wrap" style="margin-top:16px">
+            <table class="ledger-table">
+              <thead>
+                <tr>
+                  <th>E07 Benchmark Object (100% Local M4)</th>
+                  <th>Suite</th>
+                  <th class="num">Composite (Before &rarr; v5)</th>
+                  <th class="num">3D Gap (mm)</th>
+                  <th class="num">Meshes / Faces</th>
+                  <th class="num">256-d Vis</th>
+                  <th class="num">RAM / Time</th>
+                  <th>Honest Visual Geometry Audit</th>
+                </tr>
+              </thead>
+              <tbody id="tbl-v5-bench-body"></tbody>
+            </table>
+          </div>
+
+          <div id="v5-audit-strip" class="v5-audit-strip"></div>
+        </div>
+
+        <!-- TAB 2: Phase 7 Hybrid Studio (E06) -->
+        <div id="panel-p7" class="tab-panel">
+          <div class="chart-grid-2">
+            <div class="card">
+              <div class="card-head">
+                <h3 class="card-title">Approach A Shootout (8 Thai+EN Prompts · RAG-Rich 3,877)</h3>
+                <span class="tag tag-emerald">Qwen2.5-Coder-7B: 0.997</span>
+              </div>
+              <div class="chart-box">
+                <div id="chart-p7-shootout"></div>
+                <div id="tip-p7-shootout" class="chart-tooltip"></div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-head">
+                <h3 class="card-title">Hybrid Studio Findings &amp; Mode J Router (14/14 = 100%)</h3>
+                <span class="tag tag-teal">Code-to-3D + Local Mesh</span>
+              </div>
+              <ul style="margin:0;padding-left:18px;color:var(--ink-secondary);display:grid;gap:10px;font-size:13.6px">
+                <li><strong>Retrieve-then-Edit beat From-Scratch decisively:</strong> On identical <code>WePM-4B-SFT</code>, Mode J <code>P(Acc)</code> doubled (<code>0.425 &rarr; 0.824</code>) and exact mm adherence jumped <code>37.5% &rarr; 87.5%</code>.</li>
+                <li><strong>Qwen2.5-Coder-7B won Approach A cleanly (100% Pass@1, Dim &amp; Color):</strong> beat <code>Qwen3-8B</code> (<code>87.5%</code>, looped on invalid <code>material("red")</code>) and ran <code>30%</code> faster (<code>69.0s</code>, <code>4.73 GiB</code>).</li>
+                <li><strong>Cross-Paradigm Complementarity:</strong> <code>Hunyuan3D-2mini-turbo</code> won sculpted <code>SimReady-10</code> surface detail (<code>vis=0.914</code>, <code>0</code> sliders, <code>2.65 MB</code>); <code>TripoSR</code> ran fastest (<code>21.4s</code>); <strong>Code-to-3D</strong> crushed <code>Dining Table</code> (<code>38.7 KB</code> = <code>116&times;</code> smaller, <code>13</code> sliders) and flat 2D icons (true 3D sphere vs pancake/coin!).</li>
+                <li><strong>WePM-4B Mode J Director/Router:</strong> routed <code>14/14 (100.0%)</code> CAD vs Organic Mesh queries in <code>5.89s</code> avg.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="table-wrap" style="margin-top:16px">
+            <table class="ledger-table">
+              <thead>
+                <tr>
+                  <th>System (Matched SimReady-10 on M4 16 GB)</th>
+                  <th>Paradigm</th>
+                  <th class="num">Pass</th>
+                  <th class="num">4-View Vis</th>
+                  <th class="num">JEV P(Acc)</th>
+                  <th class="num">Composite</th>
+                  <th class="num">Latency</th>
+                  <th class="num">Peak RAM</th>
+                  <th class="num">Avg GLB</th>
+                  <th class="num">Live Sliders</th>
+                </tr>
+              </thead>
+              <tbody id="tbl-p7-cross-body"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- TAB 3: Phase 6 WePM-4B 100% & Full 8-Stage Progression (E05) -->
+        <div id="panel-p6" class="tab-panel">
+          <div class="chart-grid-2">
+            <div class="card">
+              <div class="card-head">
+                <h3 class="card-title">Full SimReady-10 Progression (Phase 1 Base &rarr; Phase 6 4B 100%)</h3>
                 <div id="prog-metric-switch" class="toolbar-group">
                   <button class="toggle-chip active" data-metric="glb">GLB %</button>
                   <button class="toggle-chip" data-metric="reward">Reward</button>
@@ -573,17 +927,50 @@
 
             <div class="card">
               <div class="card-head">
-                <h3 class="card-title">Local M4 Self-Correction (Pass 1 &rarr; Best)</h3>
-                <span class="tag tag-teal">7/10 Improved</span>
+                <h3 class="card-title">Phase 6 Scientific Highlight: 2nd-Order Conservative Collapse</h3>
+                <span class="tag tag-emerald">100% Local M4 (10/10)</span>
               </div>
-              <div class="chart-box">
-                <div id="chart-dumbbell"></div>
-                <div id="tip-dumbbell" class="chart-tooltip"></div>
-              </div>
+              <ul style="margin:0;padding-left:18px;color:var(--ink-secondary);display:grid;gap:10px;font-size:13.6px">
+                <li><strong>Scaled to WePM-4B on A100-80GB + 3,613-Asset RAG:</strong> Multi-domain SFT hit <code>90% CAD-10</code> &amp; <code>83.3% OOD-6</code>; Visual-GRPO v2 (<code>480</code> Cycles rollouts) lifted <code>SimReady-10</code> Pass@1 to <code>90%</code> (<code>Overall-26: 88.5%</code>).</li>
+                <li><strong>2nd-Order Conservative Collapse discovered via Visual Audit:</strong> After Step 80, GRPO compressed code by <code>-28%</code> tokens (<code>475 &rarr; 340</code>), trading geometric sharpness (<code>vis 0.847 &rarr; 0.764</code>, faces <code>9,694 &rarr; 416</code>) for safe compile rewards.</li>
+                <li><strong>Test-Time Closed-Loop Winner on M4:</strong> Merging BOTH checkpoints proved <strong><code>WePM-4B-SFT + Local M4 Closed-Loop</code></strong> achieved <code>100% (10/10)</code> pass, highest composite <code>C=0.926</code>, <code>0</code> proxy flags, and faster runtime (<code>91.7s</code> vs <code>107.4s</code>) in <code>4.21 GiB</code> RAM!</li>
+              </ul>
             </div>
           </div>
 
-          <div class="table-wrap">
+          <div class="table-wrap" style="margin-top:16px">
+            <table class="ledger-table">
+              <thead>
+                <tr>
+                  <th>Phase 6 WePM-4B System</th>
+                  <th>Eval Split</th>
+                  <th class="num">GLB Pass</th>
+                  <th class="num">Vis Sim</th>
+                  <th class="num">JEV P(Acc)</th>
+                  <th class="num">Composite</th>
+                  <th class="num">Peak RAM</th>
+                  <th>Key Finding</th>
+                </tr>
+              </thead>
+              <tbody id="tbl-p6-body"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- TAB 4: Phase 4 Local 2B Closed-Loop (E04) -->
+        <div id="panel-p4" class="tab-panel">
+          <div class="card">
+            <div class="card-head">
+              <h3 class="card-title">Phase 4 Local M4 Self-Correction on WePM-2B (Pass 1 &rarr; Best · 2.80 GiB RAM)</h3>
+              <span class="tag tag-teal">30% &rarr; 80% · 7/10 Improved</span>
+            </div>
+            <div class="chart-box">
+              <div id="chart-dumbbell"></div>
+              <div id="tip-dumbbell" class="chart-tooltip"></div>
+            </div>
+          </div>
+
+          <div class="table-wrap" style="margin-top:16px">
             <table class="ledger-table">
               <thead>
                 <tr>
@@ -601,12 +988,12 @@
           </div>
         </div>
 
-        <!-- TAB 2: Phase 2 LoRA Family Ablations -->
-        <div id="panel-p2" class="tab-panel">
+        <!-- TAB 5: Phase 2 LoRA Ablations & Phase 3 GRPO-RLVR (E02-E03) -->
+        <div id="panel-p23" class="tab-panel">
           <div class="chart-grid-2">
             <div class="card">
               <div class="card-head">
-                <h3 class="card-title">Fair 4-Way SFT Loss Curves (150 Steps · Colab L4)</h3>
+                <h3 class="card-title">Phase 2 · Fair 4-Way SFT Loss Curves (150 Steps · L4)</h3>
                 <span class="tag tag-emerald">rsLoRA: 0.4485</span>
               </div>
               <div class="chart-box">
@@ -617,43 +1004,8 @@
 
             <div class="card">
               <div class="card-head">
-                <h3 class="card-title">Key Ablation Takeaways (11.58 Colab Units)</h3>
-                <span class="tag tag-neutral">r=16, alpha=32</span>
-              </div>
-              <ul style="margin:0;padding-left:18px;color:var(--ink-secondary);display:grid;gap:10px;font-size:13.8px">
-                <li><strong>rsLoRA (&alpha;/&radic;r = 8.0) won optimization at every single step:</strong> dropped loss <code>1.2072 &rarr; 0.4485</code> in the shortest time (<code>11.3m</code>) and merged cleanly (<code>186/186</code> layers) onto Apple Silicon MLX.</li>
-                <li><strong>QLoRA (4-bit NF4) saved 30.6% VRAM (5.26 vs 7.58 GiB):</strong> matched BF16 LoRA loss (<code>0.5279</code>) while achieving the highest Phase 2 SimReady-10 syntax pass (<code>60%</code>).</li>
-                <li><strong>LoRA (Greedy) built our first verified .glb:</strong> <code>spatula_h01</code> compiled with <code>2</code> meshes and <code>R=0.995</code>.</li>
-                <li><strong>DoRA BF16 failed honestly:</strong> all <code>1,200/1,200</code> micro-batches returned <code>NaN</code> loss (<code>opt_steps=0</code>) and unmerged eval ran 5&times; slower (<code>173s/item</code>).</li>
-              </ul>
-            </div>
-          </div>
-
-          <div class="table-wrap">
-            <table class="ledger-table">
-              <thead>
-                <tr>
-                  <th>Adapter Variant (186 Linear Layers)</th>
-                  <th class="num">Peak VRAM</th>
-                  <th class="num">Train Time</th>
-                  <th class="num">Final Loss</th>
-                  <th class="num">Sim10 Syntax</th>
-                  <th class="num">Sim10 GLB</th>
-                  <th class="num">Mean Gen</th>
-                </tr>
-              </thead>
-              <tbody id="tbl-p2-body"></tbody>
-            </table>
-          </div>
-        </div>
-
-        <!-- TAB 3: Phase 3 GRPO-RLVR & 3-Mode Retention -->
-        <div id="panel-p3" class="tab-panel">
-          <div class="chart-grid-2">
-            <div class="card">
-              <div class="card-head">
-                <h3 class="card-title">On-Policy GRPO-RLVR Curve (50 Steps &times; G=4)</h3>
-                <span class="tag tag-teal">&beta;_KL = 0.04 · 6.93 Units</span>
+                <h3 class="card-title">Phase 3 · On-Policy GRPO-RLVR Curve (50 Steps &times; G=4)</h3>
+                <span class="tag tag-teal">&beta;_KL = 0.04 · 2.5&times; Lift</span>
               </div>
               <div class="chart-box">
                 <div id="chart-p3-grpo"></div>
@@ -663,43 +1015,53 @@
                 Solid Teal = MA10 Reward (0.25 &rarr; 0.88) · Dashed Blue = Schulman k3 KL (0.11–0.27) · Amber Dots = 6 Zero-Var Skipped Steps
               </div>
             </div>
+          </div>
 
-            <div class="card">
-              <div class="card-head">
-                <h3 class="card-title">3-Mode Retention Audit (GRPO-2B-MLX)</h3>
-                <span class="tag tag-emerald">Zero Forgetting</span>
-              </div>
-              <p style="font-size:13.2px;color:var(--ink-secondary);margin:0 0 12px">
-                After merging 186 GRPO-RLVR LLM layers, <strong>WePM Mode E (256-d)</strong> and <strong>Mode J (JEV Decision Head)</strong> remained fully intact — catching Phase 3's single-loft proxy gaming automatically:
-              </p>
-              <div class="table-wrap" style="border-radius:8px">
-                <table class="ledger-table">
-                  <thead>
-                    <tr>
-                      <th>Audited Render</th>
-                      <th class="num">Sim (GRPO)</th>
-                      <th class="num">Sim (Base)</th>
-                      <th class="num">P(Acc)</th>
-                      <th class="num">P(Proxy)</th>
-                      <th>Verdict</th>
-                    </tr>
-                  </thead>
-                  <tbody id="tbl-retention-body"></tbody>
-                </table>
-              </div>
+          <div class="chart-grid-2" style="margin-top:16px">
+            <div class="table-wrap">
+              <table class="ledger-table">
+                <thead>
+                  <tr>
+                    <th>Phase 2 Adapter (186 Layers)</th>
+                    <th class="num">VRAM</th>
+                    <th class="num">Time</th>
+                    <th class="num">Loss</th>
+                    <th class="num">Syntax</th>
+                    <th class="num">GLB</th>
+                    <th class="num">Gen</th>
+                  </tr>
+                </thead>
+                <tbody id="tbl-p2-body"></tbody>
+              </table>
+            </div>
+
+            <div class="table-wrap">
+              <table class="ledger-table">
+                <thead>
+                  <tr>
+                    <th>Phase 3 3-Mode Retention Audit</th>
+                    <th class="num">Sim (GRPO)</th>
+                    <th class="num">Sim (Base)</th>
+                    <th class="num">P(Acc)</th>
+                    <th class="num">P(Proxy)</th>
+                    <th>Verdict</th>
+                  </tr>
+                </thead>
+                <tbody id="tbl-retention-body"></tbody>
+              </table>
             </div>
           </div>
         </div>
 
-        <!-- TAB 4: Phase 1 RAG & All High-Res Publication Figures -->
-        <div id="panel-p1" class="tab-panel">
+        <!-- TAB 6: All High-Res Publication Figures & Visual Audits (E01–E07) -->
+        <div id="panel-figs" class="tab-panel">
           <div class="card card-tight">
             <div class="card-head" style="margin-bottom:6px">
-              <h3 class="card-title">Phase 1 Local Foundation (WePM-1.0-2B MLX 4-bit · 2.55 GiB Peak Metal RAM)</h3>
-              <span class="tag tag-teal">256-d MRL == 2048-d Full</span>
+              <h3 class="card-title">Complete Publication Figures &amp; Visual Audit Sheets (E01–E07)</h3>
+              <span class="tag tag-teal">Click any figure to zoom</span>
             </div>
             <p style="margin:0;font-size:13.5px;color:var(--ink-secondary)">
-              Verified Generation (<code>5.42s</code>), Embedding (<code>1.08s/img</code>), and Decision JEV (<code>1.12s</code>) natively on Apple Silicon. Local 3D Asset RAG over <code>120</code> assets / <code>22</code> families achieved <strong>85.3% Text&rarr;3D Recall@5</strong> and <strong>67.7% Image&rarr;3D Recall@5</strong> with zero accuracy drop at 256-d (8&times; smaller storage). Click any generated publication figure below to zoom:
+              Every plot and visual comparison matrix generated across Phases 1–10 — from Phase 1 256-d MRL RAG (85.3% &rarr; 91.2% on 4B), Phase 2–3 LoRA/GRPO curves, Phase 6 scaling &amp; conservative collapse, Phase 7 Code-vs-Mesh visual matrix, through Track A v5's 31 archetypes and E07 Matched-5 / Unseen OOD-5 audit grids:
             </p>
           </div>
           <div id="figures-grid" class="figures-grid"></div>
@@ -724,6 +1086,94 @@
         <div id="failure-grid" class="failure-grid"></div>
       </div>
     </section>
+
+    <!-- ============================================================
+         05 / ACADEMIC REFERENCES & OPEN-SOURCE ATTRIBUTION
+         ============================================================ -->
+    <section id="references" class="section" style="border-top:1px solid var(--border-subtle)">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="section-kicker">05 / Academic Attribution &amp; Open-Source Credits</div>
+            <h2 class="section-title">Research Foundations &amp; GitHub Credits (2024–2026)</h2>
+            <p class="section-lead">
+              Pocket3D &amp; PocketVoxel v7 build openly on top-tier computer vision &amp; graphics research. Every adopted concept, pretrained checkpoint, and non-commercial academic dataset is credited below (full BibTeX in <code>docs/REFERENCES_AND_CREDITS.md</code>).
+            </p>
+          </div>
+        </div>
+        <div style="overflow-x:auto;background:var(--surface-card);border:1px solid var(--border-subtle);border-radius:12px;padding:16px">
+          <table style="width:100%;border-collapse:collapse;font-size:13px;line-height:1.55">
+            <thead>
+              <tr style="border-bottom:2px solid var(--border-subtle);text-align:left">
+                <th style="padding:8px 10px">Paper / Project</th>
+                <th style="padding:8px 10px">Venue / Year</th>
+                <th style="padding:8px 10px">GitHub / HuggingFace / arXiv</th>
+                <th style="padding:8px 10px">License</th>
+                <th style="padding:8px 10px">How PocketVoxel v7 Uses &amp; Credits It</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr style="border-bottom:1px solid var(--border-subtle)">
+                <td style="padding:8px 10px"><strong>BrickGPT (LegoGPT)</strong><br/><small style="color:var(--ink-muted)">Pun et al. (CMU)</small></td>
+                <td style="padding:8px 10px"><strong>ICCV 2025 Best Paper</strong><br/><small>(Marr Prize)</small></td>
+                <td style="padding:8px 10px"><code>AvaLovelace1/BrickGPT</code> · HF <code>StableText2Brick</code> · <a href="https://arxiv.org/abs/2505.05469" target="_blank" rel="noopener">arXiv:2505.05469</a></td>
+                <td style="padding:8px 10px">MIT</td>
+                <td style="padding:8px 10px">Inspired our 8ms 3D connectivity &amp; ground-support verifier (<code>src/voxel_3d/verifier.py</code>) + rollback repair loop + <code>StableText2Brick</code> merged voxel-slab dataset split.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--border-subtle)">
+                <td style="padding:8px 10px"><strong>SuperDec</strong><br/><small style="color:var(--ink-muted)">Fedele et al. (ETH / Stanford)</small></td>
+                <td style="padding:8px 10px"><strong>ICCV 2025 Oral</strong></td>
+                <td style="padding:8px 10px"><code>elisabettafedele/superdec</code> · <a href="https://arxiv.org/abs/2504.00992" target="_blank" rel="noopener">arXiv:2504.00992</a></td>
+                <td style="padding:8px 10px">MIT</td>
+                <td style="padding:8px 10px">Ported pretrained <code>normalized</code> Superquadric transformer to pure-PyTorch Apple Silicon MPS (<code>superdec_mps.py</code>) to distill real colored Objaverse+Cap3D meshes via <code>assign_matrix</code>.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--border-subtle)">
+                <td style="padding:8px 10px"><strong>SuperFit</strong><br/><small style="color:var(--ink-muted)">Ganeshan et al. (Brown / Adobe)</small></td>
+                <td style="padding:8px 10px"><strong>CVPR 2026 Oral</strong><br/><small>(Award Candidate)</small></td>
+                <td style="padding:8px 10px"><code>BardOfCodes/superfit</code> · HF <code>superfit-primitive-assemblies</code> · <a href="https://arxiv.org/abs/2512.09201" target="_blank" rel="noopener">arXiv:2512.09201</a></td>
+                <td style="padding:8px 10px">Dataset: CC BY-NC 4.0</td>
+                <td style="padding:8px 10px">Inspired clean-room tapered/bent <code>v.superfrustum()</code> primitive + academic non-commercial parsing of precomputed <code>PartObjaverse-Tiny</code> (textured) &amp; <code>Toys4K</code> (105 categories).</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--border-subtle)">
+                <td style="padding:8px 10px"><strong>PrimitiveAnything</strong><br/><small style="color:var(--ink-muted)">Ye et al. (Tencent / Tsinghua)</small></td>
+                <td style="padding:8px 10px"><strong>SIGGRAPH 2025</strong></td>
+                <td style="padding:8px 10px"><code>PrimitiveAnything/PrimitiveAnything</code> · <a href="https://arxiv.org/abs/2505.04622" target="_blank" rel="noopener">arXiv:2505.04622</a></td>
+                <td style="padding:8px 10px">GPL-3.0</td>
+                <td style="padding:8px 10px">Adopted ambiguity-free canonical primitive parameterization (<code>box/sphere/cyl/cone</code> in normalized <code>[-1,1]</code> coordinates).</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--border-subtle)">
+                <td style="padding:8px 10px"><strong>ShapeLLM-Omni</strong><br/><small style="color:var(--ink-muted)">Ye et al. (Tsinghua / PKU)</small></td>
+                <td style="padding:8px 10px"><strong>NeurIPS 2025 Spotlight</strong></td>
+                <td style="padding:8px 10px"><code>JAMESYJL/ShapeLLM-Omni</code> · <a href="https://arxiv.org/abs/2506.01853" target="_blank" rel="noopener">arXiv:2506.01853</a></td>
+                <td style="padding:8px 10px">Apache-2.0</td>
+                <td style="padding:8px 10px">Establishes <code>64³</code> voxel grids as a 7B 3D-LLM structural sweet spot; motivates our full-color resolution-independent Code-to-Voxel (<code>32³–256³</code>, ~5.2 GiB RAM vs 24 GB uncolored VQ-VAE).</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--border-subtle)">
+                <td style="padding:8px 10px"><strong>TRELLIS.2 &amp; SparseFlex</strong><br/><small style="color:var(--ink-muted)">Microsoft Research · VAST AI</small></td>
+                <td style="padding:8px 10px">arXiv 2025–2026</td>
+                <td style="padding:8px 10px"><code>microsoft/TRELLIS.2</code> · <code>VAST-AI-Research/TripoSF</code></td>
+                <td style="padding:8px 10px">MIT / Apache-2.0</td>
+                <td style="padding:8px 10px">Hardware boundary reference (CUDA <code>spconv</code> 24+ GB VRAM) + inspiration for CPU Sparse Exposed-Face Culling &amp; 2D Greedy Quad Meshing (with <code>navis-org/sparse-cubes</code>).</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--border-subtle)">
+                <td style="padding:8px 10px"><strong>LL3M &amp; VoxelCodeBench</strong><br/><small style="color:var(--ink-muted)">UChicago · Meta FAIR</small></td>
+                <td style="padding:8px 10px">arXiv 2025–2026</td>
+                <td style="padding:8px 10px"><code>threedle/ll3m</code> · <code>facebookresearch/voxelcodebench</code></td>
+                <td style="padding:8px 10px">MIT / Academic</td>
+                <td style="padding:8px 10px">Validates iterative LLM 3D Python code synthesis + visual critique loops (our <code>WePM-4B</code> Mode J Critic + <code>Qwen2.5-Coder-7B</code> repair loop) and executable voxel code evaluation.</td>
+              </tr>
+              <tr>
+                <td style="padding:8px 10px"><strong>Core Foundations</strong><br/><small style="color:var(--ink-muted)">Qwen · Objaverse · Cap3D · Toys4K · IQ/Paniq</small></td>
+                <td style="padding:8px 10px">2021–2026</td>
+                <td style="padding:8px 10px"><code>Qwen2.5-Coder-7B</code> · <code>WePM-4B</code> · <code>Objaverse+Cap3D</code> · <code>TripoSR</code> · <code>Hunyuan3D-2mini</code></td>
+                <td style="padding:8px 10px">Apache-2.0 / ODC-By / MIT</td>
+                <td style="padding:8px 10px">Dual local MLX backbone (<code>WePM-4B</code> + <code>Qwen2.5-Coder-7B</code>), analytic SDF primitives (Inigo Quilez &amp; Paniq), open 3D captions, and Phase 7 mesh baselines.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
   </main>
 
   <!-- FOOTER -->
@@ -733,14 +1183,14 @@
         <strong style="color:var(--ink-primary)">Pocket3D — CP412704 Artificial Intelligence Workshop II</strong>
         <p style="margin:6px 0 0">
           College of Computing, Khon Kaen University · Semester 2, 2026 · Instructor: Dr. Teerapong Panboonyuen (P'Kao).<br />
-          Built 100% locally on MacBook Air M4 (16 GB) + Google Colab Pro L4 (<code>18.51 / 591.40</code> compute units total). Offline-ready Three.js ESM + data-driven SVG showcase.
+          Built 100% locally on MacBook Air M4 (16 GB · External SSD <code>/Volumes/A</code> · <code>~/.cache/huggingface = 36 KB</code>) + Google Colab Pro L4 &amp; A100 (<code>0</code> active VMs). Offline Three.js ESM + data-driven SVG showcase v2 (E01–E08).
         </p>
       </div>
       <div>
-        <div class="mono" style="font-size:11px;text-transform:uppercase;margin-bottom:6px;color:var(--ink-primary)" data-i18n="footer_repro">Local M4 Reproduction (Zero Cloud)</div>
+        <div class="mono" style="font-size:11px;text-transform:uppercase;margin-bottom:6px;color:var(--ink-primary)" data-i18n="footer_repro">Local M4 Reproduction (Zero Cloud · Track A v5)</div>
         <pre class="code-box" style="max-height:110px">python3 web/serve.py --port 8765
-# Run Local Closed-Loop Studio on any image/prompt:
-.venvs/wepm-mlx/bin/python src/studio/pocket3d_studio.py --benchmark-simready10</pre>
+# Run Track A v5 Multi-Part Architect + Coder locally on M4:
+.venvs/wepm-mlx/bin/python src/studio/multipart_architect.py --prompt "กล้องฟิล์มเรโทรสีดำ-เงิน"</pre>
       </div>
     </div>
   </footer>

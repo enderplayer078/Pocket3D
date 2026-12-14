@@ -3,8 +3,11 @@
 ## 1. ภาพรวมระบบที่ทำอยู่ตอนนี้ (Core 3D Engine)
 ระบบ **Code-to-3D แบบ Local-First** ที่รับภาพ 2D หรือข้อความ → ให้โมเดล VLM ขนาดเล็ก (`WePocketModel`) เขียนโค้ด Python (`sand3d`) → คอมไพล์เป็นไฟล์โมเดล 3D (`.glb`) ผ่าน Blender → ตรวจความถูกต้องและวนแก้ตัวเองได้อัตโนมัติ
 
-- **สถานะปัจจุบัน (v1 เสร็จแล้ว):** ทดลองครบทั้ง Baseline (`0%`) → LoRA Ablations (`10%`) → SFT (`20%`) vs GRPO-RLVR (`50%`) → Local Closed-Loop บนเครื่อง (`80%` บนชุดทดสอบ 10 ชิ้น)
-- **แผนพัฒนาต่อ:** อัปเกรดโมเดลเป็น `4B` + ใส่ Visual Reward ใน RLVR เพื่อเพิ่มความแม่นยำของรูปทรงหลายชิ้นส่วน และทำโหมดปรับพารามิเตอร์ 3D สดบนเว็บ
+- **สถานะปัจจุบัน (v2 Hybrid Local 3D Studio — Phase 1–8 เสร็จแล้ว!):**
+  - **Code-to-3D (`WePM-4B-SFT` Local Closed-Loop):** ทะลุ **`100% (10/10)`** บนชุดทดสอบ `SimReady-10` (`C=0.926`, `vis=0.857`, กิน RAM แค่ `4.21 GiB`)
+  - **แนวทาง A (Retrieve-then-Edit + คลัง `RAG-Rich 3,877` ชิ้น):** เทียบ `WePM-4B` vs `Qwen2.5-Coder-7B` vs `Qwen3-8B` บนโจทย์ภาษาไทย+อังกฤษ → **`Qwen2.5-Coder-7B` ชนะขาด 100%** (ตรงขนาดมิลลิเมตร 100%, ตรงสี/วัสดุไทย 100%, ปรับสไลเดอร์สดได้)
+  - **แนวทาง B (Local Realistic Mesh + Mode J Router):** เชื่อม **`TripoSR`** (`21.4s`, `3.62 GiB`) + **`Hunyuan3D-2mini-turbo`** (`63.1s`, `5.80 GiB`) + **`WePM-4B` Mode J Router (`100%` 14/14)** เข้า **Live Studio** (`http://127.0.0.1:8765/`) เรียบร้อยแล้ว
+- **หมายเหตุเรื่อง Google Colab (ไม่ต้องใช้ Colab Pro!):** เพื่อนร่วมทีมที่ใช้ **Colab Free (`T4 GPU 15 GB`)** ให้ใช้ไฟล์ใน `03_colab_lora_template/01_Colab_Free_T4_Pocket3D_Demo.ipynb` และ `02_Colab_Free_T4_QLoRA_Template.ipynb` (ปรับเป็น `4-bit + FP16` ให้แล้ว รันบน T4 ฟรีได้จริง) ไม่ต้องไปรันไฟล์เก่าใน `archive_colab_pro_only/` ครับ!
 
 ---
 
@@ -48,7 +51,8 @@
 
 ---
 
-## 3. สิ่งที่เตรียมไว้ให้เริ่มได้ทันที (Starter Kit)
-- ไฟล์ `.glb` ตัวอย่าง (`10+` ชิ้น) สำหรับทดลองสาย Rig & Animation
-- โค้ด/Colab Notebook ต้นแบบสำหรับเทรน `WePocketModel` + `sand3d` (กรณีต้องการนำไปต่อยอดเทรนโมเดลเฉพาะทาง)
-- ไฟล์ผลลัพธ์กลาง `metrics.json` สำหรับทดลองดึงข้อมูลขึ้น Dashboard
+## 3. สิ่งที่เตรียมไว้ให้เริ่มได้ทันที (Starter Kit v2 — รองรับ Colab Free T4!)
+- **`02_sample_glb_for_rigging/`:** ไฟล์ `.glb` ตัวอย่าง **`19` ชิ้น** (รวมชุด Phase 7 Hybrid: โต๊ะไม้ 150cm, เก้าอี้ไม้, โต๊ะทำงาน, `TripoSR` Multimeter, `Hunyuan3D` Multimeter/Hammer) สำหรับทดลองสาย Rig & Animation
+- **`03_colab_lora_template/`:** Notebook เวอร์ชัน **Colab Free (`T4 15 GB` · FP16 + 4-bit)** ที่รันได้จริง 2 ไฟล์ (`01_Colab_Free_T4_Pocket3D_Demo.ipynb`, `02_Colab_Free_T4_QLoRA_Template.ipynb`) + คู่มือ `README.md` (ไฟล์ Colab Pro A100 เดิมแยกไว้ใน `archive_colab_pro_only/` แล้ว)
+- **`04_dashboard_data/`:** ไฟล์ผลลัพธ์กลาง `metrics.json` อัปเดตล่าสุดครบถึง **Phase 7 Hybrid Studio** + `phase7_approach_a_benchmark.json` + `showcase_data.json` สำหรับสาย Dashboard
+- **`05_sample_sand3d_code/`:** ตัวอย่างโค้ด `sand3d` ทั้ง SimReady และเฟอร์นิเจอร์ยาว (`โต๊ะไม้`, `เก้าอี้ไม้`, `โต๊ะทำงาน`) สำหรับศึกษาและทดลองคอมไพล์บน CPU/Colab Free

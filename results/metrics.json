@@ -1,7 +1,7 @@
 {
   "project": "Pocket3D",
   "course": "CP412704 Artificial Intelligence Workshop II (KKU 2026s2)",
-  "updated": "2026-12-09",
+  "updated": "2026-12-11",
   "hardware": {
     "local": "MacBook Air M4 16GB RAM (External SSD /Volumes/A)",
     "cloud": "Google Colab Pro (T4 / L4 / A100 + High-RAM via google-colab-cli)"
@@ -1446,5 +1446,937 @@
         }
       }
     }
+  },
+  "phase7_hybrid_studio": {
+    "date": "2026-12-09",
+    "hardware": "MacBook Air M4 16 GB Unified RAM (External SSD /Volumes/A)",
+    "rag_rich_library": {
+      "total_assets": 3877,
+      "base_rag_3613": 3613,
+      "new_rich_added": 264,
+      "sources": {
+        "cad_train": 600,
+        "objaverse_train": 2200,
+        "simready_train": 769,
+        "articraft_train": 44,
+        "curated_rich": 14,
+        "simready_rich": 150,
+        "articraft_rich": 40,
+        "objaverse_rich": 60
+      },
+      "new_top_families": [
+        [
+          "vehicle",
+          43
+        ],
+        [
+          "furniture",
+          34
+        ],
+        [
+          "electronics",
+          19
+        ],
+        [
+          "architectural element",
+          16
+        ],
+        [
+          "container",
+          13
+        ],
+        [
+          "cookware",
+          13
+        ],
+        [
+          "lighting",
+          11
+        ],
+        [
+          "tableware",
+          10
+        ],
+        [
+          "home appliance",
+          9
+        ],
+        [
+          "Furniture · Rich",
+          6
+        ],
+        [
+          "packaging",
+          6
+        ],
+        [
+          "garden or outdoor",
+          6
+        ],
+        [
+          "machine or industrial",
+          5
+        ],
+        [
+          "toy or game",
+          5
+        ],
+        [
+          "kitchen appliance",
+          4
+        ],
+        [
+          "medical or personal care",
+          3
+        ],
+        [
+          "bathroom fixture",
+          3
+        ],
+        [
+          "hand tool",
+          2
+        ],
+        [
+          "fastener or hardware",
+          2
+        ],
+        [
+          "bicycle_crankset_and_pedal_assembly",
+          2
+        ]
+      ],
+      "new_program_chars_min_med_max": [
+        521,
+        2954,
+        6966
+      ],
+      "peak_memory_gib": 3.844,
+      "elapsed_seconds": 571.17
+    },
+    "approach_a_retrieve_then_edit": {
+      "n_prompts": 8,
+      "winner_config": "qwen25_coder_7b_retrieve_edit",
+      "winner_model": "Qwen2.5-Coder-7B-Instruct-4bit",
+      "leaderboard": [
+        {
+          "config_id": "qwen25_coder_7b_retrieve_edit",
+          "model": "Qwen2.5-Coder-7B-Instruct-4bit",
+          "mode": "retrieve_edit",
+          "n_prompts": 8,
+          "pass1_rate": 1.0,
+          "cl_pass_rate": 1.0,
+          "dim_adherence_rate": 1.0,
+          "color_adherence_rate": 1.0,
+          "multipart_rate": 1.0,
+          "mean_meshes_built": 6.75,
+          "mean_params_built": 11.62,
+          "mean_visual_sim_built": 0.919,
+          "mean_jev_acc_built": 0.8752,
+          "mean_composite_built": 0.989,
+          "mean_composite_all": 0.989,
+          "mean_latency_s": 69.0,
+          "peak_memory_gib": 4.727,
+          "overall_score": 0.9973
+        },
+        {
+          "config_id": "qwen3_8b_retrieve_edit",
+          "model": "Qwen3-8B-4bit",
+          "mode": "retrieve_edit",
+          "n_prompts": 8,
+          "pass1_rate": 0.875,
+          "cl_pass_rate": 0.875,
+          "dim_adherence_rate": 0.875,
+          "color_adherence_rate": 0.75,
+          "multipart_rate": 0.875,
+          "mean_meshes_built": 6.86,
+          "mean_params_built": 12.43,
+          "mean_visual_sim_built": 0.923,
+          "mean_jev_acc_built": 0.8701,
+          "mean_composite_built": 0.9923,
+          "mean_composite_all": 0.8683,
+          "mean_latency_s": 89.87,
+          "peak_memory_gib": 5.055,
+          "overall_score": 0.8483
+        },
+        {
+          "config_id": "wepm4b_retrieve_edit",
+          "model": "WePM-4B-MLX-Pocket3D-SFT",
+          "mode": "retrieve_edit",
+          "n_prompts": 8,
+          "pass1_rate": 1.0,
+          "cl_pass_rate": 1.0,
+          "dim_adherence_rate": 0.875,
+          "color_adherence_rate": 0.375,
+          "multipart_rate": 1.0,
+          "mean_meshes_built": 6.5,
+          "mean_params_built": 12.25,
+          "mean_visual_sim_built": 0.9192,
+          "mean_jev_acc_built": 0.8236,
+          "mean_composite_built": 0.978,
+          "mean_composite_all": 0.978,
+          "mean_latency_s": 73.92,
+          "peak_memory_gib": 4.655,
+          "overall_score": 0.8382
+        },
+        {
+          "config_id": "wepm4b_from_scratch",
+          "model": "WePM-4B-MLX-Pocket3D-SFT",
+          "mode": "from_scratch",
+          "n_prompts": 8,
+          "pass1_rate": 0.875,
+          "cl_pass_rate": 1.0,
+          "dim_adherence_rate": 0.375,
+          "color_adherence_rate": 0.5,
+          "multipart_rate": 0.125,
+          "mean_meshes_built": 2.12,
+          "mean_params_built": 13.0,
+          "mean_visual_sim_built": 0.7287,
+          "mean_jev_acc_built": 0.425,
+          "mean_composite_built": 0.7399,
+          "mean_composite_all": 0.7399,
+          "mean_latency_s": 72.26,
+          "peak_memory_gib": 4.655,
+          "overall_score": 0.6787
+        }
+      ]
+    },
+    "approach_b_and_cross_paradigm": {
+      "n_matched_items": 12,
+      "summary_simready10": {
+        "wepm4b_sft_cl": {
+          "n_items": 10,
+          "pass_count": 10,
+          "pass_rate": 1.0,
+          "mean_visual_sim_256d": 0.8572,
+          "mean_jev_p_acc": 0.7781,
+          "mean_jev_p_proxy": 0.148,
+          "mean_composite": 0.9256,
+          "mean_latency_s": 91.73,
+          "mean_infer_s": 91.73,
+          "peak_memory_gib": 4.208,
+          "mean_faces": 9693.6,
+          "mean_meshes": 2.1,
+          "mean_glb_kb": 199.3,
+          "mean_parametric_sliders": 14.3
+        },
+        "wepm4b_v2_cl": {
+          "n_items": 10,
+          "pass_count": 10,
+          "pass_rate": 1.0,
+          "mean_visual_sim_256d": 0.7426,
+          "mean_jev_p_acc": 0.6573,
+          "mean_jev_p_proxy": 0.266,
+          "mean_composite": 0.8261,
+          "mean_latency_s": 107.43,
+          "mean_infer_s": 107.43,
+          "peak_memory_gib": 4.194,
+          "mean_faces": 416.4,
+          "mean_meshes": 2.1,
+          "mean_glb_kb": 13.1,
+          "mean_parametric_sliders": 11.4
+        },
+        "triposr": {
+          "n_items": 10,
+          "pass_count": 10,
+          "pass_rate": 1.0,
+          "mean_visual_sim_256d": 0.8669,
+          "mean_jev_p_acc": 0.8002,
+          "mean_jev_p_proxy": 0.1665,
+          "mean_composite": 0.8947,
+          "mean_latency_s": 21.42,
+          "mean_infer_s": 16.26,
+          "peak_memory_gib": 3.621,
+          "mean_faces": 59536.0,
+          "mean_meshes": 1.0,
+          "mean_glb_kb": 1163.8,
+          "mean_parametric_sliders": 0.0
+        },
+        "hunyuan3d": {
+          "n_items": 10,
+          "pass_count": 10,
+          "pass_rate": 1.0,
+          "mean_visual_sim_256d": 0.9143,
+          "mean_jev_p_acc": 0.8212,
+          "mean_jev_p_proxy": 0.1497,
+          "mean_composite": 0.9315,
+          "mean_latency_s": 63.07,
+          "mean_infer_s": 57.02,
+          "peak_memory_gib": 5.805,
+          "mean_faces": 150346.2,
+          "mean_meshes": 1.0,
+          "mean_glb_kb": 2643.7,
+          "mean_parametric_sliders": 0.0
+        }
+      },
+      "summary_overall_12": {
+        "wepm4b_sft_cl": {
+          "n_items": 12,
+          "pass_count": 12,
+          "pass_rate": 1.0,
+          "mean_visual_sim_256d": 0.8578,
+          "mean_jev_p_acc": 0.7907,
+          "mean_jev_p_proxy": 0.1436,
+          "mean_composite": 0.9265,
+          "mean_latency_s": 92.8,
+          "mean_infer_s": 92.8,
+          "peak_memory_gib": 4.655,
+          "mean_faces": 8414.3,
+          "mean_meshes": 2.58,
+          "mean_glb_kb": 174.0,
+          "mean_parametric_sliders": 14.7
+        },
+        "wepm4b_v2_cl": {
+          "n_items": 11,
+          "pass_count": 11,
+          "pass_rate": 1.0,
+          "mean_visual_sim_256d": 0.7295,
+          "mean_jev_p_acc": 0.6256,
+          "mean_jev_p_proxy": 0.3001,
+          "mean_composite": 0.8095,
+          "mean_latency_s": 112.67,
+          "mean_infer_s": 112.67,
+          "peak_memory_gib": 4.194,
+          "mean_faces": 395.3,
+          "mean_meshes": 2.09,
+          "mean_glb_kb": 12.5,
+          "mean_parametric_sliders": 11.7
+        },
+        "winner_coder_table": {
+          "n_items": 1,
+          "pass_count": 1,
+          "pass_rate": 1.0,
+          "mean_visual_sim_256d": 0.9791,
+          "mean_jev_p_acc": 0.8986,
+          "mean_jev_p_proxy": 0.0791,
+          "mean_composite": 1.0,
+          "mean_latency_s": 90.2,
+          "mean_infer_s": 90.2,
+          "peak_memory_gib": 4.727,
+          "mean_faces": 1524.0,
+          "mean_meshes": 6.0,
+          "mean_glb_kb": 38.7,
+          "mean_parametric_sliders": 13.0
+        },
+        "triposr": {
+          "n_items": 12,
+          "pass_count": 12,
+          "pass_rate": 1.0,
+          "mean_visual_sim_256d": 0.8782,
+          "mean_jev_p_acc": 0.801,
+          "mean_jev_p_proxy": 0.1658,
+          "mean_composite": 0.9018,
+          "mean_latency_s": 21.34,
+          "mean_infer_s": 16.24,
+          "peak_memory_gib": 3.621,
+          "mean_faces": 66686.7,
+          "mean_meshes": 1.0,
+          "mean_glb_kb": 1303.5,
+          "mean_parametric_sliders": 0.0
+        },
+        "hunyuan3d": {
+          "n_items": 12,
+          "pass_count": 12,
+          "pass_rate": 1.0,
+          "mean_visual_sim_256d": 0.8913,
+          "mean_jev_p_acc": 0.7642,
+          "mean_jev_p_proxy": 0.207,
+          "mean_composite": 0.901,
+          "mean_latency_s": 63.33,
+          "mean_infer_s": 57.38,
+          "peak_memory_gib": 5.805,
+          "mean_faces": 171647.2,
+          "mean_meshes": 1.0,
+          "mean_glb_kb": 3018.1,
+          "mean_parametric_sliders": 0.0
+        }
+      },
+      "router_evaluation": {
+        "n_cases": 14,
+        "accuracy": 1.0,
+        "mean_decision_seconds": 5.89
+      }
+    }
+  },
+  "phase10_track_a_v5": {
+    "date": "2026-12-11",
+    "report": "docs/experiments/E07_phase10_track_a_v5_multipart.md",
+    "dataset": {
+      "created_at": "2026-12-10 10:05:07",
+      "elapsed_seconds": 2456.7,
+      "p1_p3d_verified_connected": 582,
+      "p2_sand3d_verified_connected": 687,
+      "p3_repair_pairs_added": 520,
+      "p4_audit_pass_pairs": 105,
+      "p4_audit_fix_pairs": 105,
+      "coder_7b_total_examples": 2080,
+      "architect_4b_total_examples": 1207,
+      "images_count": 1102,
+      "excluded_val_ids_count": 140
+    },
+    "training": {
+      "architect_4b_v5": {
+        "gpu": "NVIDIA L4",
+        "examples_seen": 1716,
+        "steps": 108,
+        "start_loss": 0.7001,
+        "final_loss": 0.1109,
+        "peak_vram_gb": 13.09,
+        "minutes": 116.73
+      },
+      "coder_7b_v5": {
+        "gpu": "NVIDIA A100-SXM4-80GB",
+        "examples_used": 2025,
+        "steps": 254,
+        "start_loss": 0.5383,
+        "final_loss": 0.1086,
+        "peak_vram_gb": 23.22,
+        "minutes": 54.38
+      }
+    },
+    "quantization_discovery": [
+      {
+        "model": "Coder-7B-v5",
+        "mode": "Fused Re-Quantized 4-bit (g=64)",
+        "mean_delta": 0.000555,
+        "quant_err": 0.000694,
+        "err_to_delta": 1.252,
+        "signal_loss_pct": 125.2,
+        "peak_ram_gib": 4.77,
+        "status": "erased"
+      },
+      {
+        "model": "Coder-7B-v5",
+        "mode": "Lossless Runtime BF16 MLX LoRA",
+        "mean_delta": 0.000555,
+        "quant_err": 0.0,
+        "err_to_delta": 0.0,
+        "signal_loss_pct": 0.0,
+        "peak_ram_gib": 5.19,
+        "status": "winner"
+      },
+      {
+        "model": "Architect-4B-v5",
+        "mode": "Loaded 4-bit MLX",
+        "mean_delta": 0.000319,
+        "quant_err": 0.000661,
+        "err_to_delta": 2.071,
+        "signal_loss_pct": 207.1,
+        "peak_ram_gib": 4.1,
+        "status": "erased"
+      },
+      {
+        "model": "Architect-4B-v5",
+        "mode": "Loaded 8-bit MLX (quantize_bits=8)",
+        "mean_delta": 0.000319,
+        "quant_err": 4.8e-05,
+        "err_to_delta": 0.15,
+        "signal_loss_pct": 15.0,
+        "peak_ram_gib": 6.2,
+        "status": "winner"
+      }
+    ],
+    "matched_5_mean_untuned": 0.6106,
+    "matched_5_mean_v5": 0.82,
+    "matched_5_perfect_count": 4,
+    "matched_5": [
+      {
+        "item_id": "ultraball_v5",
+        "untuned_ok": true,
+        "untuned_connected": true,
+        "untuned_gap_mm": 0.0,
+        "untuned_composite": 1.0,
+        "untuned_vis_sim": 0.9016,
+        "untuned_meshes": 8,
+        "v5_ok": true,
+        "v5_connected": true,
+        "v5_gap_mm": 0.0,
+        "v5_composite": 1.0,
+        "v5_vis_sim": 0.9276,
+        "v5_jev_acc": 0.8966,
+        "v5_meshes": 9,
+        "v5_faces": 20580,
+        "v5_params": 13,
+        "v5_peak_gib": 6.398,
+        "v5_seconds": 621.44
+      },
+      {
+        "item_id": "pokeball_v5",
+        "untuned_ok": false,
+        "untuned_connected": true,
+        "untuned_gap_mm": 0.0,
+        "untuned_composite": 0.1,
+        "untuned_vis_sim": null,
+        "untuned_meshes": 0,
+        "v5_ok": true,
+        "v5_connected": true,
+        "v5_gap_mm": 0.0,
+        "v5_composite": 1.0,
+        "v5_vis_sim": 0.9071,
+        "v5_jev_acc": 0.9031,
+        "v5_meshes": 7,
+        "v5_faces": 13296,
+        "v5_params": 13,
+        "v5_peak_gib": 6.225,
+        "v5_seconds": 414.11
+      },
+      {
+        "item_id": "retro_camera_v5",
+        "untuned_ok": true,
+        "untuned_connected": true,
+        "untuned_gap_mm": 0.0,
+        "untuned_composite": 0.821,
+        "untuned_vis_sim": 0.7649,
+        "untuned_meshes": 11,
+        "v5_ok": true,
+        "v5_connected": true,
+        "v5_gap_mm": 0.0,
+        "v5_composite": 1.0,
+        "v5_vis_sim": 0.9356,
+        "v5_jev_acc": 0.9573,
+        "v5_meshes": 13,
+        "v5_faces": 9668,
+        "v5_params": 14,
+        "v5_peak_gib": 6.059,
+        "v5_seconds": 240.84
+      },
+      {
+        "item_id": "headphones_v5",
+        "untuned_ok": true,
+        "untuned_connected": true,
+        "untuned_gap_mm": 0.0,
+        "untuned_composite": 0.8319,
+        "untuned_vis_sim": 0.7736,
+        "untuned_meshes": 11,
+        "v5_ok": false,
+        "v5_connected": true,
+        "v5_gap_mm": 0.0,
+        "v5_composite": 0.1,
+        "v5_vis_sim": null,
+        "v5_jev_acc": null,
+        "v5_meshes": 0,
+        "v5_faces": 0,
+        "v5_params": 12,
+        "v5_peak_gib": 5.189,
+        "v5_seconds": 548.85
+      },
+      {
+        "item_id": "desk_lamp_v5",
+        "untuned_ok": true,
+        "untuned_connected": false,
+        "untuned_gap_mm": 52.5,
+        "untuned_composite": 0.3001,
+        "untuned_vis_sim": 0.6723,
+        "untuned_meshes": 7,
+        "v5_ok": true,
+        "v5_connected": true,
+        "v5_gap_mm": 0.0,
+        "v5_composite": 1.0,
+        "v5_vis_sim": 0.8665,
+        "v5_jev_acc": 0.9312,
+        "v5_meshes": 8,
+        "v5_faces": 8476,
+        "v5_params": 14,
+        "v5_peak_gib": 6.021,
+        "v5_seconds": 424.84
+      }
+    ],
+    "unseen_ood_5_compile_rate": 1.0,
+    "unseen_ood_5_connected_rate": 0.8,
+    "unseen_ood_5_mean_composite": 0.6689,
+    "unseen_ood_5": [
+      {
+        "item_id": "ood_vintage_teapot",
+        "ok": true,
+        "connected_ok": true,
+        "component_count": 1,
+        "max_part_gap_mm": 0.0,
+        "meshes": 6,
+        "faces": 3408,
+        "params_count": 10,
+        "vis_sim": 0.8746,
+        "jev_acc": 0.6156,
+        "composite": 0.9436,
+        "peak_gib": 6.041,
+        "seconds": 335.0
+      },
+      {
+        "item_id": "ood_studio_mic",
+        "ok": true,
+        "connected_ok": true,
+        "component_count": 1,
+        "max_part_gap_mm": 0.0,
+        "meshes": 5,
+        "faces": 4468,
+        "params_count": 10,
+        "vis_sim": 0.7021,
+        "jev_acc": 0.4099,
+        "composite": 0.7772,
+        "peak_gib": 6.035,
+        "seconds": 321.31
+      },
+      {
+        "item_id": "ood_trophy_cup",
+        "ok": true,
+        "connected_ok": true,
+        "component_count": 1,
+        "max_part_gap_mm": 0.0,
+        "meshes": 9,
+        "faces": 7716,
+        "params_count": 12,
+        "vis_sim": 0.6827,
+        "jev_acc": 0.8044,
+        "composite": 0.8629,
+        "peak_gib": 6.022,
+        "seconds": 392.84
+      },
+      {
+        "item_id": "ood_space_rocket",
+        "ok": true,
+        "connected_ok": true,
+        "component_count": 1,
+        "max_part_gap_mm": 0.0,
+        "meshes": 10,
+        "faces": 7748,
+        "params_count": 12,
+        "vis_sim": 0.5888,
+        "jev_acc": 0.0267,
+        "composite": 0.6059,
+        "peak_gib": 6.042,
+        "seconds": 435.65
+      },
+      {
+        "item_id": "ood_simready_hammer",
+        "ok": true,
+        "connected_ok": false,
+        "component_count": 3,
+        "max_part_gap_mm": 107.4,
+        "meshes": 3,
+        "faces": 1620,
+        "params_count": 8,
+        "vis_sim": 0.6647,
+        "jev_acc": 0.0302,
+        "composite": 0.1549,
+        "peak_gib": 6.275,
+        "seconds": 695.88
+      }
+    ]
+  },
+  "phase11_v6_phase1_local": {
+    "date": "2026-12-11",
+    "colab_units_used": 0.0,
+    "engine": "Hunyuan3D-2mini-turbo + Silhouette-Aligned 1024px UV + Screened Poisson Harmonic PDE (v6.4)",
+    "color_audit_validation": {
+      "masterball_broken_gen_2d996733": {
+        "passed": false,
+        "monochrome_collapse": true,
+        "coverage": 0.4773,
+        "code_hex_count": 1
+      },
+      "pokeball_v5": {
+        "passed": true,
+        "monochrome_collapse": false,
+        "coverage": 0.7337,
+        "code_hex_count": 5
+      },
+      "ultraball_v5": {
+        "passed": true,
+        "monochrome_collapse": false,
+        "coverage": 0.8176,
+        "code_hex_count": 5
+      }
+    },
+    "architect_v5_gray_poisoning_forensics": {
+      "total_blueprint_rows": 997,
+      "dropped_gray_poisoned_888888": 532,
+      "clean_multicolor_rows": 465,
+      "grpo_v6_prompt_pool": 592
+    },
+    "visual_qa_progression_1_to_10": {
+      "masterball_v6": {
+        "v6.0": 4.5,
+        "v6.1": 5.5,
+        "v6.2": 5.8,
+        "v6.3": 5.9,
+        "v6.4": 6.8
+      },
+      "violin_v6": {
+        "v6.0": 6.5,
+        "v6.1": 7.2,
+        "v6.2": 8.8,
+        "v6.3": 8.9,
+        "v6.4_with_neck_guard": 8.9
+      },
+      "ultraball_v6": {
+        "v6.0": 4.0,
+        "v6.1": 4.8,
+        "v6.2": 5.0,
+        "v6.3": 5.1,
+        "v6.4": 6.6
+      },
+      "mean_3_objects": {
+        "v6.0": 5.0,
+        "v6.1": 5.8,
+        "v6.2": 6.5,
+        "v6.3": 6.6,
+        "v6.4": 7.4
+      }
+    },
+    "items": [
+      {
+        "item_id": "masterball_v6",
+        "faces": 55000,
+        "glb_mb": 2.09,
+        "silhouette_iou": 0.9569,
+        "normal_edge_corr": 0.6562,
+        "bake_seconds": 25.26,
+        "peak_ram_gib": 4.08
+      },
+      {
+        "item_id": "violin_v6",
+        "faces": 55000,
+        "glb_mb": 2.42,
+        "silhouette_iou": 0.8816,
+        "normal_edge_corr": 0.8795,
+        "bake_seconds": 23.22,
+        "peak_ram_gib": 4.08
+      },
+      {
+        "item_id": "ultraball_v6",
+        "faces": 54998,
+        "glb_mb": 2.08,
+        "silhouette_iou": 0.9934,
+        "normal_edge_corr": 0.6397,
+        "bake_seconds": 22.64,
+        "peak_ram_gib": 4.08
+      }
+    ]
+  },
+  "phase11_pocketvoxel_v7_e08": {
+    "date": "2026-12-12",
+    "report": "docs/experiments/E08_pocketvoxel_v7.md",
+    "references_ledger": "docs/REFERENCES_AND_CREDITS.md",
+    "dataset": {
+      "name": "PocketVoxel-5K",
+      "total_verified": 3069,
+      "train": 2916,
+      "val": 153,
+      "grpo_prompts": 600,
+      "unique_categories": 126,
+      "by_source": {
+        "superfit_toys4k": 1720,
+        "brickgpt_stabletext2brick": 650,
+        "pocketvoxel_iconic_and_repair": 552,
+        "superfit_partobjaverse_textured": 89,
+        "superdec_objaverse_cap3d": 58
+      },
+      "params_coverage_pct": 100.0
+    },
+    "training_colab_l4": {
+      "gpu": "NVIDIA L4 (22.03 GiB)",
+      "method": "QLoRA-NF4 + BF16 rsLoRA (r=32, alpha=64, max_len=3200, 2883/2916 kept)",
+      "sft_epochs": 2,
+      "sft_steps": 362,
+      "sft_start_loss": 0.6596,
+      "sft_final_train_loss": 0.41,
+      "sft_final_val_loss": 0.3999,
+      "grpo_steps": 80,
+      "grpo_group_size": 4,
+      "grpo_verifier_ms": 8.1,
+      "grpo_mean_weight_delta": 0.01939,
+      "compute_units_spent_est": 22.5,
+      "compute_units_remaining": 454.88,
+      "mlx_lossless_err_pct": 0.0
+    },
+    "eval_20_v7_grpo_en": {
+      "model": "PocketVoxel-Coder-7B-v7-GRPO-MLX",
+      "res": 128,
+      "compile_rate": 0.85,
+      "pass_at_1_rate": 0.6,
+      "single_comp_rate": 0.6,
+      "has_params_rate": 0.85,
+      "mean_reward": 0.7851,
+      "mean_colors": 4.25,
+      "visual_qa_mean_17": 3.35,
+      "peak_memory_gib": 5.336,
+      "zero_shot_unseen_12": {
+        "compile_rate": 1.0,
+        "has_params_rate": 1.0,
+        "pass_at_1_rate": 0.75,
+        "mean_reward": 0.9229,
+        "mean_colors": 5.33,
+        "visual_qa_mean": 3.54
+      }
+    },
+    "ablation_5_domain_matched": {
+      "untuned_7b_en": {
+        "compile_rate": 1.0,
+        "pass_at_1_rate": 0.4,
+        "single_comp_rate": 0.4,
+        "mean_colors": 2.8,
+        "mean_reward": 0.7627,
+        "visual_qa_mean": 1.5,
+        "peak_memory_gib": 4.661
+      },
+      "v7_grpo_th": {
+        "compile_rate": 1.0,
+        "pass_at_1_rate": 0.6,
+        "single_comp_rate": 0.6,
+        "mean_colors": 4.4,
+        "mean_reward": 0.9451,
+        "visual_qa_mean": 3.2,
+        "peak_memory_gib": 5.203
+      },
+      "v7_grpo_en": {
+        "compile_rate": 1.0,
+        "pass_at_1_rate": 0.8,
+        "single_comp_rate": 0.8,
+        "mean_colors": 5.0,
+        "mean_reward": 0.9212,
+        "visual_qa_mean": 3.9,
+        "peak_memory_gib": 5.336
+      }
+    }
+  },
+  "E09_pocketvoxel_v8_visual_grpo": {
+    "experiment_id": "E09",
+    "name": "PocketVoxel v8 — Multi-View SigLIP Visual-GRPO & Part-Annotated Dataset",
+    "date": "2026-12-12",
+    "hardware_train": "Colab Pro NVIDIA L4 (22.0 GB, 17.95 Units total: 8.39 SFT + 9.56 Visual-GRPO, 436.93 remaining)",
+    "hardware_eval": "MacBook Air M4 16 GB (100% Local MLX BF16 LoRA, 5.336 GiB peak RAM)",
+    "reward_validation": {
+      "siglip_model": "google/siglip-base-patch16-224",
+      "fast_render_ms_4views": 24.9,
+      "spearman_r_geom_vs_human": -0.0094,
+      "spearman_r_vis_vs_human": 0.8001,
+      "spearman_r_v8_vs_human": 0.8523,
+      "p_value_v8": 0.0009
+    },
+    "dataset_v8": {
+      "total_verified": 1517,
+      "train": 1417,
+      "val": 100,
+      "grpo_prompts": 600,
+      "unique_categories": 159,
+      "commented_anatomical_pct": 99.67,
+      "wepm_vlm_captions": 105,
+      "filtered_out_by_siglip": 1230,
+      "iconic_archetypes": 50
+    },
+    "training_dynamics": {
+      "sft_val_loss_ep1": 0.4691,
+      "sft_val_loss_ep2": 0.4506,
+      "grpo_active_updates": 96,
+      "grpo_rv8_steps_1_25": 0.289,
+      "grpo_rv8_steps_76_100": 0.386,
+      "grpo_rvis_steps_1_25": 0.185,
+      "grpo_rvis_steps_76_100": 0.275,
+      "grpo_compile_steps_1_25": 0.761,
+      "grpo_compile_steps_51_75": 0.96,
+      "grpo_compile_steps_76_100": 0.91
+    },
+    "eval_20_en": {
+      "v7_grpo": {
+        "compile": 0.85,
+        "pass_at_1": 0.6,
+        "zs12_pass_at_1": 0.75,
+        "all20_r_vis": 0.134,
+        "all20_r_v8": 0.361,
+        "visual_qa_blind_label": 2.0,
+        "visual_qa_compiled_prior_biased": 3.35
+      },
+      "v8_sft": {
+        "compile": 0.55,
+        "pass_at_1": 0.4,
+        "zs12_pass_at_1": 0.5,
+        "all20_r_vis": 0.131,
+        "compiled_r_vis": 0.239,
+        "all20_r_v8": 0.251,
+        "visual_qa_blind_label_compiled": 2.27,
+        "visual_qa_blind_label_all20": 1.25
+      },
+      "v8_grpo": {
+        "compile": 0.9,
+        "pass_at_1": 0.7,
+        "zs12_compile": 1.0,
+        "zs12_pass_at_1": 0.9167,
+        "mean_colors": 4.6,
+        "mean_r_geom": 0.8055,
+        "all20_r_vis": 0.177,
+        "all20_r_v8": 0.377,
+        "visual_qa_blind_label_compiled": 2.22,
+        "visual_qa_blind_label_all20": 2.0
+      }
+    },
+    "eval_5_th": {
+      "v7_grpo_th": {
+        "compile": 1.0,
+        "pass_at_1": 0.6,
+        "single_comp": 0.6,
+        "r_vis": 0.09,
+        "r_v8": 0.396,
+        "visual_qa_blind_label": 2.0
+      },
+      "v8_grpo_th": {
+        "compile": 1.0,
+        "pass_at_1": 0.8,
+        "single_comp": 0.8,
+        "mean_colors": 4.6,
+        "r_vis": 0.179,
+        "r_v8": 0.446,
+        "visual_qa_blind_label": 2.6
+      }
+    },
+    "blind_label_qa_corrected": "2026-12-13",
+    "verdict": "NEGATIVE_RESULT_F13: Proxy metrics improved, but blind-label human QA (~2.0-2.6/10) confirms a fundamental spatial-hallucination ceiling of blind single-pass 7B Text->3D Code on unseen open-vocab shapes."
+  },
+  "pocket3d_v9_e10": {
+    "experiment_id": "E10",
+    "date": "2026-12-13",
+    "hardware": "MacBook Air M4 16GB (100% Local Offline)",
+    "colab_units_spent": 0.0,
+    "colab_units_remaining": 436.93,
+    "pipeline": "WePM-4B-MLX Thai Architect -> Z-Image-Turbo 4-bit (+ Pre-3D SigLIP Gate) -> Hunyuan3D-2mini-turbo -> UV v6.4 + 0.27s Torch-Free Direct Voxel + CIELAB Live Recolor",
+    "thai_architect_shootout_15": {
+      "qwen25_coder_7b_4bit": {"correct": 5, "total": 15, "accuracy": 0.3333},
+      "qwen3_8b_4bit": {"correct": 11, "total": 15, "accuracy": 0.7333},
+      "wepm_4b_mlx": {"correct": 14, "total": 15, "accuracy": 0.9333}
+    },
+    "hard_e09_hybrid_vs_blind7b": {
+      "blind_7b_v8_grpo_qa_mean": 1.4,
+      "v9_smooth_uv_qa_mean": 8.94,
+      "v9_direct_voxel96_qa_mean": 8.66,
+      "per_object": {
+        "biplane": {"blind_7b": 1.0, "smooth_uv": 9.5, "voxel_96": 9.0},
+        "vespa": {"blind_7b": 1.5, "smooth_uv": 9.2, "voxel_96": 8.8},
+        "trumpet": {"blind_7b": 1.0, "smooth_uv": 9.0, "voxel_96": 8.5},
+        "elephant": {"blind_7b": 1.5, "smooth_uv": 8.5, "voxel_96": 8.5},
+        "ramen_bowl": {"blind_7b": 2.0, "smooth_uv": 8.5, "voxel_96": 8.5}
+      }
+    },
+    "pure_thai_v9_e2e": {
+      "v9_cactus_th": {"gate_passed_try": 1, "total_s": 194.72, "peak_ram_gib": 7.121, "smooth_qa": 8.5, "voxel96_qa": 8.8, "voxelize_s": 0.43},
+      "v9_tuktuk_th": {"gate_passed_try": 1, "total_s": 198.0, "peak_ram_gib": 7.156, "smooth_qa": 9.0, "voxel96_qa": 8.5, "voxelize_s": 0.43}
+    },
+    "live_recolor_tests": {
+      "vespa_red_th": {"edits": 5, "apply_s": 0.552, "vlm_peak_gib": 4.19, "visual_qa": 8.8},
+      "biplane_blue_th": {"edits": 5, "apply_s": 0.517, "vlm_peak_gib": 4.19, "visual_qa": 9.2},
+      "elephant_pastel_en": {"edits": 3, "apply_s": 0.554, "vlm_peak_gib": 4.21, "visual_qa": 9.3}
+    },
+    "live_studio_v9_api_ms": {
+      "status_ms": 22.0,
+      "presets_ms": 301.5,
+      "mesh_palette_ms": 62.8,
+      "mesh_voxelize_64_ms": 257.8,
+      "mesh_recolor_swatch_sync_ms": 568.5
+    },
+    "v95_multiview_leakproof_upgrade": {
+      "bookshelf_before_qa": 3.5,
+      "bookshelf_after_v95_qa": 9.0,
+      "apple_back_top_before_qa": 4.5,
+      "apple_back_top_after_v95_qa": 9.2,
+      "features": ["interior_studio_white_hole_stripper", "depth_jump_overhang_guard", "multiview_front_back_top_zimage_img2img_uv_fusion", "translucent_highpoly_wireframe", "1click_best_mode_ui"]
+    },
+    "verdict": "BREAKTHROUGH_LOCAL_V95: Hybrid Neural-Symbolic + Leak-Proof Multi-View UV leaps from 1.4-2.6/10 (blind 7B code) to 8.5-9.5/10 360-degree Smooth UV Mesh + 8.5-9.0/10 Direct Voxel 96^3 + <0.57s Live Recolor on MacBook Air M4 16GB with 0 Colab Units."
   }
 }
