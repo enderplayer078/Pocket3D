@@ -25,24 +25,12 @@ data/track_a_v5_dataset/
 # Live Studio runtime cache & heavy binary 3D renders/meshes
 web/assets/live/
 web/assets/rag_thumbs/
-web/assets/glb/evolution/
-web/assets/glb/p6_4b_sft/
-web/assets/glb/p6_4b_v2/
-web/assets/glb/p7/
 web/assets/glb/p7_hunyuan3d/
 web/assets/glb/p7_triposr/
 web/assets/glb/rooms/
-web/assets/glb/v5/
-web/assets/glb/v5_before/
-web/assets/renders/evolution/
-web/assets/renders/p6_4b_sft/
-web/assets/renders/p6_4b_v2/
-web/assets/renders/p7/
 web/assets/renders/p7_hunyuan3d/
 web/assets/renders/p7_triposr/
 web/assets/renders/rooms/
-web/assets/renders/v5/
-web/assets/renders/v5_before/
 
 # Raw experiment run directories (keep results/metrics.json & results/figures/!)
 results/*

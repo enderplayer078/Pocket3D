@@ -346,10 +346,20 @@ function renderPhase4Table(data) {
 function renderFiguresGrid(data) {
   const grid = document.getElementById("figures-grid");
   if (!grid) return;
+  const EXTRA_FIGS = {
+    e10_hybrid_vs_blind7b: ["./assets/figures/e10_hybrid_vs_blind7b.png", "E10 Pocket3D v9 · [100% Local AI] Blind 7B (1.4/10) vs Smooth UV (8.94) & Direct Voxel (8.66)"],
+    e10_v9_thai_cactus_tuktuk: ["./assets/figures/e10_v9_thai_cactus_tuktuk.png", "E10 Pocket3D v9 · [100% Local AI] Pure Thai Cactus (8.5/10) & Thai Tuk-Tuk (9.0/10)"],
+    e10_v95_multiview_bookshelf_apple: ["./assets/figures/e10_v95_multiview_bookshelf_apple.png", "E10 v9.5 · [100% Local AI] Leak-Proof Multi-View UV: Bookshelf (3.5→9.0) & Apple (4.5→9.2)"],
+    e10_live_recolor_before_after: ["./assets/figures/e10_live_recolor_before_after.png", "E10 v9.5 · [100% Local AI] Live Thai/EN Natural-Language CIELAB 3D Recolor (<0.55s)"],
+    e10_v95_robot_apose_rig_ready: ["./assets/figures/e10_v95_robot_apose_rig_ready.png", "E10 v9.5 · [100% Local AI] Zero-Click Auto A-Pose Robot (0.0% Non-Manifold, 16K Rig-Ready FBX)"],
+    e10_v95_fan_before_after: ["./assets/figures/e10_v95_fan_before_after.png", "E10 v9.5 · [100% Local AI] Concrete Thai 3D Expansion Fix ('พัดลม' Yellow Flower → Electric Fan)"],
+    e09_v8_grpo_7b_en_grid: ["./assets/figures/e09_v8_grpo_7b_en_grid.png", "E09 PocketVoxel v8 · [Raw 7B Negative Result F13] 20-Object Blind-Label QA = 2.22/10"],
+    e09_v8_grpo_7b_5obj_th_grid: ["./assets/figures/e09_v8_grpo_7b_5obj_th_grid.png", "E09 PocketVoxel v8 · [Raw 7B Negative Result F13] Pure Thai Blind-Label QA = 2.60/10"],
+  };
   const TITLES = {
-    e07_matched5_grid: "E07 Track A v5 · Matched-5 Visual Audit (4/5 at C=1.000 · 0.0mm Gap)",
-    e07_unseen_ood5_grid: "E07 Track A v5 · Strictly Held-Out Zero-Shot Unseen OOD-5 Audit",
-    archetype_geometry_audit_grid: "E07 Dataset · 31 Blender-Verified 0.0mm Multi-Part Archetypes",
+    e07_matched5_grid: "E07 Track A v5 · [100% Local AI] Matched-5 Visual Audit (4/5 at C=1.000 · 0.0mm Gap)",
+    e07_unseen_ood5_grid: "E07 Track A v5 · [100% Local AI] Strictly Held-Out Zero-Shot Unseen OOD-5 Audit",
+    archetype_geometry_audit_grid: "E07 Dataset · [Hand-Authored Training Templates — NOT LLM Zero-Shot] 31 Blender-Verified Archetypes",
     phase7_approach_a_shootout: "E06 Phase 7 · Approach A Shootout (Qwen2.5-Coder-7B 100% Wins)",
     phase7_approach_a_visual_grid: "E06 Phase 7 · From-Scratch vs Retrieve-then-Edit Thai Furniture Grid",
     phase7_cross_paradigm_comparison: "E06 Phase 7 · Code-to-3D vs TripoSR vs Hunyuan3D-2mini-turbo",
@@ -368,14 +378,18 @@ function renderFiguresGrid(data) {
     phase1_rag_retrieval: "E01 Phase 1 · Local 3D Asset RAG (256-d vs 2048-d MRL)",
     phase1_baseline_eval: "E01 Phase 1 · Untuned Base Zero-Shot vs 1-Shot RAG",
   };
-  const order = Object.keys(TITLES);
-  grid.innerHTML = order
-    .filter((k) => data.figures[k])
+  const cards = [
+    ...Object.values(EXTRA_FIGS).map(([src, cap]) => ({ src, cap })),
+    ...Object.keys(TITLES)
+      .filter((k) => data.figures[k])
+      .map((k) => ({ src: data.figures[k], cap: TITLES[k] })),
+  ];
+  grid.innerHTML = cards
     .map(
-      (k) => `
-      <div class="fig-card" data-fig="${data.figures[k]}" data-cap="${TITLES[k]}">
-        <img src="${data.figures[k]}" alt="${TITLES[k]}" loading="lazy"/>
-        <div class="fig-caption">${TITLES[k]}</div>
+      ({ src, cap }) => `
+      <div class="fig-card" data-fig="${src}" data-cap="${cap}">
+        <img src="${src}" alt="${cap}" loading="lazy"/>
+        <div class="fig-caption">${cap}</div>
       </div>`
     )
     .join("");
@@ -395,7 +409,36 @@ function renderFailures(data) {
   const lblCause = lang === "th" ? "สาเหตุต้นตอ" : "Root Cause";
   const lblFix = lang === "th" ? "วิธีแก้ & ผลลัพธ์" : "Resolution";
 
-  grid.innerHTML = data.honest_failures
+  const EXTRA_FAILS = [
+    {
+      id: "F13",
+      phase: "E09 · Negative Result",
+      tone: "danger",
+      title_en: "Fundamental Spatial Hallucination Ceiling of Blind 7B Text→3D Code",
+      title_th: "เพดานเชิงโครงสร้างของ Blind 7B Text→3D Code (E09 Negative Result)",
+      symptom_en: "Despite fixing SigLIP reward alignment (Spearman ρ: -0.009 → +0.852) and reaching 90% compile / 91.7% Zero-Shot Pass@1, blind-label human QA scored only 2.22/10 (17/20 unseen shapes were unrecognizable blobs).",
+      symptom_th: "แม้ตัวเลข Proxy จะพุ่ง (Spearman ρ: -0.009 → +0.852, Compile 90%) แต่เมื่อตรวจตาเปล่าแบบปิดป้ายชื่อจริงได้เพียง 2.22/10 (17/20 ชิ้นดูไม่ออกว่าเป็นอะไร)",
+      root_cause_en: "Single-pass 7B LLMs cannot mentally project complex 3D non-convex coordinates from memory without visual grounding; pretty training-set grids (iconic_16) were hand-authored templates, not zero-shot 7B outputs.",
+      root_cause_th: "โมเดล 7B แบบทายพิกัด (x,y,z) จากความจำตรง ๆ ไม่สามารถวางโครงสร้าง 3D ซับซ้อนที่มองไม่เห็นได้ (ภาพสวยตอนแรกคือชุดต้นแบบที่เขียนมือ ไม่ใช่ผล Zero-Shot 7B)",
+      fix_en: "Pivoted to Pocket3D v9.5 Hybrid Neural-Symbolic Studio (WePM-4B Thai Architect → Z-Image-Turbo → Hunyuan3D + Multi-View UV + 0.27s Direct Voxel), leaping 1.4/10 → 8.94/10 with 0 Colab Units!",
+      fix_th: "เปลี่ยนสถาปัตยกรรมสู่ Pocket3D v9.5 Hybrid (WePM-4B → Z-Image → Hunyuan3D + Multi-View UV + 0.27s Direct Voxel) พลิกคุณภาพจาก 1.4 → 8.94/10 โดยไม่ใช้ Colab Units!",
+    },
+    {
+      id: "F14",
+      phase: "E10 · Resolved in v9.5",
+      tone: "teal",
+      title_en: "Single-View UV Open-Bay White Leak, Homonym Traps & Back Smear",
+      title_th: "ฉากหลังขาวรั่วเข้าช่องโปร่ง, คำกำกวมภาษาไทย ('พัดลม'→ดอกไม้) และสีซึมด้านหลัง",
+      symptom_en: "Bookshelf open bays absorbed #FFFFFF studio background; Apple back showed harmonic smearing; 1-word Thai 'พัดลม' became a yellow flower; rembg cut out white robot visor.",
+      symptom_th: "ชั้นหนังสือติดสีขาวจากช่องโปร่ง, แอปเปิ้ลด้านหลังเหมือนปาดสี, คำไทย 'พัดลม' ออกเป็นดอกไม้สีเหลือง และ rembg เจาะหน้ากากขาวหุ่นยนต์ทิ้ง",
+      root_cause_en: "Single-view UV had no interior-void filter, no Back/Top views, and WePM-4B wasted prompt tokens on boilerplate instead of concrete physical 3D parts.",
+      root_cause_th: "UV มุมเดียวขาดตัวแยกช่องโปร่งฉากขาว/ไม่มีภาพด้านหลังจริง และ WePM-4B แปลแค่คำสั้น ๆ 'a fan' แทนที่จะอธิบายโครงสร้างพัดลม",
+      fix_en: "Built v9.5 Interior-Hole Stripper + rembg binary_fill_holes rescue + Multi-View (Front+Back+Top) Z-Image img2img UV fusion + Concrete 3D Prompting: Bookshelf 3.5→9.0, Apple 4.5→9.2, Fan 0→8.5, Robot visor rescued (IoU 0.876)!",
+      fix_th: "อัปเกรดเป็น v9.5 ตัดช่องโปร่งฉากขาว + กู้พื้นผิวขาว 3D + วาด Multi-View Back/Top จริง + แตกโครงสร้างชิ้นส่วน 3D: ชั้นหนังสือ 3.5→9.0, แอปเปิ้ล 4.5→9.2, พัดลม 0→8.5, หน้ากากหุ่นยนต์ครบ!",
+    },
+  ];
+  const allFails = [...EXTRA_FAILS, ...(data.honest_failures || [])];
+  grid.innerHTML = allFails
     .map((f) => {
       const tagTone = f.tone || (f.id === "F05" ? "teal" : (f.id === "F02" ? "danger" : "warn"));
       const cls = tagTone === "teal" ? "is-breakthrough" : (tagTone === "danger" ? "is-critical" : "");

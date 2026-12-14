@@ -204,7 +204,7 @@ export function initLiveStudio(getLang, openLightbox) {
   }
 
   async function switchMeshStyle(mode) {
-    if (!meshSourceGlbUrl || !apiOnline) return;
+    if (!meshSourceGlbUrl) return;
     meshStyleMode = mode;
     syncMeshStyleUI();
     if (mode === "smooth") {
@@ -220,6 +220,7 @@ export function initLiveStudio(getLang, openLightbox) {
       await vp.loadGLB(meshVoxelCache[res], { preserveRotation: true });
       return;
     }
+    if (!apiOnline) return;
     updateEnginePill(true);
     setError("");
     try {
@@ -319,6 +320,23 @@ export function initLiveStudio(getLang, openLightbox) {
   function renderMeshRecolorPanel(statusMsg = "") {
     if (!meshSourceGlbUrl) return;
     const th = getLang() === "th";
+    if (!apiOnline) {
+      slidersWrap.innerHTML = `
+        <div style="padding:12px;border-radius:10px;background:rgba(15,118,110,0.06);border:1px solid rgba(15,118,110,0.20);font-size:12.5px;line-height:1.6">
+          <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px">
+            <span class="tag tag-emerald">100% Local AI Generated (Zero Hand-Coding)</span>
+            <span class="tag tag-teal">Static Public Showcase</span>
+          </div>
+          <p style="margin:0;color:var(--ink-secondary)">
+            ${
+              th
+                ? "โมเดลทุกชิ้นในแกลเลอรีนี้สร้างจริง 100% บน MacBook Air M4 16 GB ด้วย <strong>Pocket3D v9.5</strong> — ลากเมาส์หมุน 360°, กดสลับ <strong>Smooth 3D ↔ Voxel 96³</strong>, หรือดูโครง <strong>Clay / Wireframe</strong> บนเบราว์เซอร์ได้ทันที (รัน <code>python web/serve.py</code> บนเครื่องเพื่อเปิดระบบปั้นสดและเปลี่ยนสี AI)"
+                : "Every 3D asset in this gallery is <strong>100% locally generated on MacBook Air M4 (16 GB)</strong> by Pocket3D v9.5 — drag to orbit 360°, toggle <strong>Smooth 3D ↔ Voxel 96³</strong>, or inspect <strong>Clay / Wireframe</strong> directly in your browser. Run <code>python web/serve.py</code> locally to unlock live AI generation &amp; CIELAB recoloring."
+            }
+          </p>
+        </div>`;
+      return;
+    }
     const clusters = meshPaletteClusters || [];
     const swatchesHtml = clusters.length
       ? clusters
@@ -1668,14 +1686,134 @@ export function initLiveStudio(getLang, openLightbox) {
     historyRefreshBtn.addEventListener("click", fetchHistory);
   }
 
-  // ------------------------------------------------------------------ Initial Boot
+  // ------------------------------------------------------------------ Initial Boot (Live M4 Server OR Static GitHub Pages Mode)
+  const STATIC_V95_PRESETS = [
+    {
+      id: "pub_robot_apose",
+      name_en: "100% AI · Robot Hero A-Pose (Rig-Ready 16K)",
+      name_th: "100% AI · หุ่นยนต์นักผจญภัย A-Pose (พร้อม Rig 16K)",
+      family: "Pocket3D v9.5 · Pure Thai Auto A-Pose",
+      category: "pocket3d_v9",
+      desc_en: "100% Local AI generated from Pure Thai prompt ('ตัวละครหุ่นยนต์นักผจญภัยน่ารัก สวมเกราะสีฟ้าขาว') — Zero-click Symmetrical A-Pose, 0.0% non-manifold, 16K faces, grounded Z=0, 1.70m tall (.fbx/.glb/.obj ready).",
+      desc_th: "สร้างสด 100% บน M4 จากพรอมป์ไทยล้วน — จัดท่า A-Pose หน้าตรงสมมาตรอัตโนมัติ, 0.0% Non-Manifold, 16K faces, เท้าแตะพื้น Z=0 สูง 1.70m พร้อมส่งต่อ Auto-Rig!",
+      code: "",
+      params: [],
+      glb_url: "./assets/v95_public/robot_apose_smooth.glb",
+      voxel_glb_url: "./assets/v95_public/robot_apose_voxel96.glb",
+    },
+    {
+      id: "pub_tuktuk_th",
+      name_en: "100% AI · Thai Tuk-Tuk (Pure Thai · 9.0/10)",
+      name_th: "100% AI · รถตุ๊กตุ๊กไทย (ไทยล้วน · 9.0/10)",
+      family: "Pocket3D v9.5 · Pure Thai Cultural 3D",
+      category: "pocket3d_v9",
+      desc_en: "100% Local AI generated on M4 from Pure Thai prompt ('รถตุ๊กตุ๊กสามล้อไทยสีน้ำเงินหลังคาสีเหลือง') — crisp 4-view geometry including rear trunk & passenger bench seat. Toggle Smooth 3D ↔ Voxel 96³!",
+      desc_th: "สร้างสด 100% บน M4 จากพรอมป์ไทยล้วน ชัดครบ 4 มุมรวมด้านหลังและเบาะนั่ง — กดสลับ Smooth 3D ↔ Voxel 96³ ด้านบนได้เลย!",
+      code: "",
+      params: [],
+      glb_url: "./assets/v95_public/tuktuk_th_smooth.glb",
+      voxel_glb_url: "./assets/v95_public/tuktuk_th_voxel96.glb",
+    },
+    {
+      id: "pub_bookshelf_mv",
+      name_en: "100% AI · Wooden Bookshelf (Multi-View · 9.0/10)",
+      name_th: "100% AI · ชั้นหนังสือไม้ 360° (แก้สีขาวรั่ว · 9.0/10)",
+      family: "Pocket3D v9.5 · Leak-Proof Multi-View UV",
+      category: "pocket3d_v9",
+      desc_en: "100% Local AI generated from Thai prompt 'ชั้นหนังสือ' — v9.5 Interior-Hole Stripper eliminated 100% of white background leaks & Multi-View Back+Top painted real wood grain across all sides.",
+      desc_th: "สร้างจากคำว่า 'ชั้นหนังสือ' ด้วย v9.5 ตัดฉากขาวในช่องโปร่งออก 100% พร้อมวาดลายไม้จริงด้านบนและด้านหลัง!",
+      code: "",
+      params: [],
+      glb_url: "./assets/v95_public/bookshelf_mv_smooth.glb",
+      voxel_glb_url: "./assets/v95_public/bookshelf_mv_voxel96.glb",
+    },
+    {
+      id: "pub_apple_mv",
+      name_en: "100% AI · Red Apple 360° (Multi-View · 9.2/10)",
+      name_th: "100% AI · แอปเปิ้ลแดงหยดน้ำ 360° (Multi-View · 9.2/10)",
+      family: "Pocket3D v9.5 · Leak-Proof Multi-View UV",
+      category: "pocket3d_v9",
+      desc_en: "100% Local AI generated — v9.5 Multi-View Back & Top Z-Image-Turbo painting gives real glossy red skin & water droplets all around (eliminating single-view harmonic smearing).",
+      desc_th: "อัปเกรดด้วย Multi-View Back + Top ของ v9.5 ทำให้ด้านหลังและด้านบนมีผิวแดงสดพร้อมหยดน้ำจริงรอบลูก ไม่ใช่ปาดสีเบลอ!",
+      code: "",
+      params: [],
+      glb_url: "./assets/v95_public/apple_mv_smooth.glb",
+      voxel_glb_url: "./assets/v95_public/apple_mv_voxel96.glb",
+    },
+    {
+      id: "pub_fan_th",
+      name_en: "100% AI · Electric Table Fan (Pure Thai 'พัดลม')",
+      name_th: "100% AI · พัดลมตั้งโต๊ะ (ไทยคำเดียว 'พัดลม' · 8.5/10)",
+      family: "Pocket3D v9.5 · Concrete 3D Expansion",
+      category: "pocket3d_v9",
+      desc_en: "100% Local AI generated from single Thai word 'พัดลม' after upgrading WePM-4B concrete physical 3D expansion & Pre-3D SigLIP Gate (fixed earlier homonym trap that drew a yellow flower).",
+      desc_th: "สร้างจากคำไทยคำเดียว 'พัดลม' หลังอัปเกรด WePM-4B แตกโครงสร้างชิ้นส่วน 3D และ Pre-3D Gate (แก้บั๊กเดิมที่วาดเป็นดอกไม้เหลือง)!",
+      code: "",
+      params: [],
+      glb_url: "./assets/v95_public/fan_th_smooth.glb",
+      voxel_glb_url: "./assets/v95_public/fan_th_voxel96.glb",
+    },
+    {
+      id: "pub_vespa",
+      name_en: "100% AI · Vintage Mint Vespa (9.2/10 vs 7B 1.5/10)",
+      name_th: "100% AI · เวสป้าเขียวมิ้นต์ (9.2/10 เทียบ 7B 1.5/10)",
+      family: "Pocket3D v9.5 · E10 Hard Benchmark",
+      category: "pocket3d_v9",
+      desc_en: "100% Local AI generated on the exact hard E09 prompt where blind 7B Voxel-Code scored 1.5/10 — Smooth 360° UV hits 9.2/10 & Direct Voxel 96³ hits 8.8/10 in 0.27s!",
+      desc_th: "สร้างบนโจทย์หินเดียวกับ E09 ที่โมเดล 7B เดิมได้ 1.5/10 — เวอร์ชัน v9.5 ทำได้ 9.2/10 (Smooth) และ 8.8/10 (Voxel 96³)!",
+      code: "",
+      params: [],
+      glb_url: "./assets/v95_public/vespa_smooth.glb",
+      voxel_glb_url: "./assets/v95_public/vespa_voxel96.glb",
+    },
+  ];
+
+  async function bootStaticShowcase() {
+    apiOnline = false;
+    // Cleanly adapt UI for Static Public Showcase (GitHub Pages): hide server-only forms & keep 3D orbit + Smooth/Voxel!
+    if (offlineBanner) {
+      offlineBanner.style.display = "flex";
+      offlineBanner.style.background = "rgba(15,118,110,0.08)";
+      offlineBanner.style.borderColor = "rgba(15,118,110,0.28)";
+      offlineBanner.innerHTML = `<span class="tag tag-teal">STATIC SHOWCASE</span>
+        <span>Interactive 3D Project Page (GitHub Pages) — Orbit 6 real <strong>100% Local AI</strong> Pocket3D v9.5 models (Smooth ↔ Voxel 96³) &amp; browse full <strong>E01–E10</strong> timeline below. Run <code>python web/serve.py</code> on Mac M4 for live AI generation.</span>`;
+    }
+    if (enginePill) {
+      enginePill.className = "tag tag-teal";
+      enginePill.textContent = "Static 3D Showcase (Three.js)";
+    }
+    // Hide server-only tabs & controls so public visitors never hit broken API calls
+    document.querySelectorAll('.bench-tab-btn:not([data-bench-tab="tune"])').forEach((b) => { b.style.display = "none"; });
+    if (presetFilterBar) presetFilterBar.style.display = "none";
+    const btnCode = document.getElementById("live-btn-toggle-code");
+    const btnRstP = document.getElementById("live-btn-reset-params");
+    if (btnCode) btnCode.style.display = "none";
+    if (btnDownloadPy) btnDownloadPy.style.display = "none";
+    if (btnDownloadFbx) btnDownloadFbx.style.display = "none";
+    if (btnRstP) btnRstP.style.display = "none";
+    if (meshStyleBar) {
+      meshStyleBar.querySelectorAll('[data-mesh-style="voxel64"], [data-mesh-style="voxel128"]').forEach((b) => { b.style.display = "none"; });
+    }
+
+    presets = STATIC_V95_PRESETS;
+    presetCatFilter = "pocket3d_v9";
+    renderPresets();
+    if (presets.length) {
+      await loadRecipe(presets[0]);
+    }
+  }
+
   async function connectBackend() {
     try {
       const resp = await fetch("/api/status");
       if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
       serverStatus = await resp.json();
       apiOnline = Boolean(serverStatus && serverStatus.live_api);
-      offlineBanner.style.display = apiOnline ? "none" : "flex";
+      if (!apiOnline) {
+        await bootStaticShowcase();
+        return;
+      }
+      offlineBanner.style.display = "none";
       updateEnginePill(false);
       renderModelsDropdown();
 
@@ -1693,10 +1831,7 @@ export function initLiveStudio(getLang, openLightbox) {
         if (sec) sec.scrollIntoView({ behavior: "smooth" });
       }
     } catch (_err) {
-      apiOnline = false;
-      offlineBanner.style.display = "flex";
-      updateEnginePill(false);
-      statusEl.textContent = "Run `python3 web/serve.py` for Live Rebuild";
+      await bootStaticShowcase();
     }
   }
 
