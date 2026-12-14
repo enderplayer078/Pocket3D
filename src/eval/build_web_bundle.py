@@ -10,11 +10,12 @@ Syncs ALL verified experiment artifacts from `/Volumes/A/AI Workshop II/results/
 from __future__ import annotations
 
 import json
+import os
 import shutil
 from pathlib import Path
 from typing import Any
 
-ROOT = Path("/Volumes/A/AI Workshop II")
+ROOT = Path(__file__).resolve().parents[2]
 WEB_DIR = ROOT / "web"
 THREE_SRC = Path(os.environ.get("THREE_JS_SRC", str(ROOT / "web/vendor/three")))
 
