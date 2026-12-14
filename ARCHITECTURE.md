@@ -53,7 +53,7 @@ Every generated `sand3d` program is executed inside an isolated timeout-guarded 
 
 | Phase | Weeks | Focus | Compute | Key Artifacts |
 | :--- | :--- | :--- | :--- | :--- |
-| **Phase 0** | W2 | Workspace setup (`/Volumes/A`), `Colab CLI` auth, Team Sheet | Mac + Colab CLI | `ARCHITECTURE.md`, `GEMINI.md`, verified `colab` auth |
+| **Phase 0** | W2 | Workspace setup, `Colab CLI` auth, Team Sheet | Mac + Colab CLI | `ARCHITECTURE.md`, verified `colab` auth |
 | **Phase 1** | W2–3 | Local `WePM 1.0` (MLX 4-bit) + `sand3d` + 3D RAG + Zero-shot Eval | MacBook Air M4 | `src/local_vlm/`, `src/cad_3d/`, `src/rag_3d/`, Baseline metrics |
 | **Phase 2** | W4–7 | SFT Fine-tuning & LoRA Family Ablations (`LoRA` / `QLoRA` / `DoRA`) | Colab Pro (`L4`/`A100`) | `colab/01_sft_lora_ablations/`, comparison table & plots |
 | **Phase 3** | W8–12 | Automated 3D Verifier + `GRPO` (RLVR) vs SFT Baseline | Colab Pro (`A100`) | `src/verifier/`, `colab/02_rlvr_grpo/`, reward curves |

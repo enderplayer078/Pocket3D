@@ -1,3 +1,6 @@
+# Personal local AI-assistant workspace rules (never published to public team repo)
+GEMINI.md
+
 # Virtual environments, weights & caches (kept on external SSD, never committed)
 .venvs/
 cache/

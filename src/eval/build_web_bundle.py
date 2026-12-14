@@ -16,7 +16,7 @@ from typing import Any
 
 ROOT = Path("/Volumes/A/AI Workshop II")
 WEB_DIR = ROOT / "web"
-THREE_SRC = Path("/Users/macbook/Downloads/Blender/node_modules/three")
+THREE_SRC = Path(os.environ.get("THREE_JS_SRC", str(ROOT / "web/vendor/three")))
 
 SIMREADY_10_ORDER = [
     "simready-kitchenware_spatula_h01",
