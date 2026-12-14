@@ -20,6 +20,7 @@ data/pocketvoxel_v8/
 data/superfit_assemblies/
 data/track_a_v5_dataset/
 *.zip
+!labs/week03_vlm_lora/pocket3d_3d_mini.zip
 *.tar.gz
 *.npz
 *.sqlite
