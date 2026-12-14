@@ -1,4 +1,4 @@
-// Main orchestrator for Pocket3D Showcase v2 (Phases 1–10 · E01–E07)
+// Main orchestrator for Pocket3D Showcase v9.5 (Phases 1–10 · E01–E10)
 
 import { applyLanguage } from "./i18n.js";
 import { initLiveStudio } from "./live_studio.js";
@@ -489,13 +489,21 @@ async function boot() {
   globalData = await res.json();
 
   renderHeroSpark(document.getElementById("hero-spark"), globalData.progression_simready10);
-  liveController = initLiveStudio(getLang, openLightbox);
-  scController = initStatechart(globalData, getLang, openLightbox);
-  cmpController = initComparator3D(globalData, getLang, openLightbox, (recipe) => {
-    if (liveController && liveController.loadExternalRecipe) {
-      liveController.loadExternalRecipe(recipe);
-    }
+  liveController = initLiveStudio(getLang, openLightbox, () => {
+    if (cmpController) cmpController.refreshLanguage();
   });
+  scController = initStatechart(globalData, getLang, openLightbox);
+  cmpController = initComparator3D(
+    globalData,
+    getLang,
+    openLightbox,
+    (recipe) => {
+      if (liveController && liveController.loadExternalRecipe) {
+        liveController.loadExternalRecipe(recipe);
+      }
+    },
+    () => Boolean(liveController && liveController.isOnline && liveController.isOnline())
+  );
 
   // Track A v5 (E07)
   renderV5MatchedChart(globalData);

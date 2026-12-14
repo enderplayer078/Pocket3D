@@ -297,9 +297,9 @@ export class StudioViewport {
   }
 }
 
-export function initComparator3D(data, getLang, openLightbox, onSendToLiveStudio) {
+export function initComparator3D(data, getLang, openLightbox, onSendToLiveStudio, isLiveOnline = () => true) {
   const allGallery = data.gallery || [];
-  let activeCategory = "track_a_v5";
+  let activeCategory = "pocket3d_v95";
   let filteredGallery = [];
   let activeAssetIdx = 0;
   let leftVarIdx = 0;
@@ -310,10 +310,10 @@ export function initComparator3D(data, getLang, openLightbox, onSendToLiveStudio
   let autoSpin = false;
 
   const CATEGORIES = [
-    { key: "track_a_v5", en: "Track A v5 (E07 · Multi-Part)", th: "Track A v5 (E07 · แยกชิ้นส่วน)" },
-    { key: "phase7_hybrid", en: "Phase 7 · Hybrid (Code vs Mesh)", th: "Phase 7 · Hybrid (Code vs Mesh)" },
-    { key: "simready10", en: "SimReady-10 (Phases 1–7)", th: "SimReady-10 (ครบ Phase 1–7)" },
-    { key: "track_b_rooms", en: "Track B Rooms (Backlog)", th: "Track B ห้อง 3D (Backlog)" },
+    { key: "pocket3d_v95", en: "Pocket3D v9.5 (E10 · Smooth vs Voxel)", th: "Pocket3D v9.5 (E10 · Smooth เทียบ Voxel)" },
+    { key: "track_a_v5", en: "Track A v5 (E07 · Multi-Part CAD)", th: "Track A v5 (E07 · CAD แยกชิ้นส่วน)" },
+    { key: "phase7_hybrid", en: "Phase 7 · Hybrid (Code vs Mesh)", th: "Phase 7 · Hybrid (Code เทียบ Mesh)" },
+    { key: "simready10", en: "SimReady-10 (Phases 1–6)", th: "SimReady-10 (ครบ Phase 1–6)" },
   ];
 
   function refreshFiltered(resetIdx = true) {
@@ -480,7 +480,7 @@ export function initComparator3D(data, getLang, openLightbox, onSendToLiveStudio
 
     const liveBtn = document.getElementById(`live-load-${side}`);
     if (liveBtn) {
-      const canEdit = Boolean(variant.editable && variant.code && onSendToLiveStudio);
+      const canEdit = Boolean(variant.editable && variant.code && onSendToLiveStudio && isLiveOnline());
       liveBtn.style.display = canEdit ? "inline-flex" : "none";
       liveBtn.onclick = () => {
         if (!canEdit) return;
@@ -569,6 +569,10 @@ export function initComparator3D(data, getLang, openLightbox, onSendToLiveStudio
       const vR = asset.variants[Math.min(rightVarIdx, asset.variants.length - 1)];
       document.getElementById("note-left").textContent = lang === "th" ? vL.note_th : vL.note_en;
       document.getElementById("note-right").textContent = lang === "th" ? vR.note_th : vR.note_en;
+      const bL = document.getElementById("live-load-left");
+      const bR = document.getElementById("live-load-right");
+      if (bL) bL.style.display = Boolean(vL.editable && vL.code && onSendToLiveStudio && isLiveOnline()) ? "inline-flex" : "none";
+      if (bR) bR.style.display = Boolean(vR.editable && vR.code && onSendToLiveStudio && isLiveOnline()) ? "inline-flex" : "none";
     },
   };
 }

@@ -42,7 +42,7 @@
         <a href="#studio" data-i18n="nav_studio">3D Compare</a>
         <a href="#experiments" data-i18n="nav_experiments">Experiments</a>
         <a href="#failures" data-i18n="nav_failures">Failure Log</a>
-        <a href="#references">References</a>
+        <a href="#references" data-i18n="nav_references">Credits</a>
       </nav>
 
       <div class="topbar-actions">
@@ -89,7 +89,7 @@
                 <span data-i18n="cta_how">Evolution (P1–P10)</span>
               </a>
               <a href="#studio" class="btn">
-                <span data-i18n="cta_studio">Browse 3D Gallery (25)</span>
+                <span data-i18n="cta_studio">Compare 28 Models</span>
               </a>
             </div>
 
@@ -142,10 +142,10 @@
       <div class="container">
         <div class="section-header">
           <div>
-            <div class="section-kicker" data-i18n="how_kicker">00 / Plain-Language Walkthrough (No AI Background Needed)</div>
-            <h2 class="section-title" data-i18n="how_title">How Pocket3D Works in 4 Simple Steps</h2>
+            <div class="section-kicker" data-i18n="how_kicker">00 / Plain-Language Walkthrough &amp; Full Project Evolution (E01–E10)</div>
+            <h2 class="section-title" data-i18n="how_title">How Pocket3D v9.5 Works — And How It Evolved Across E01–E10</h2>
             <p class="section-lead" data-i18n="how_lead">
-              Most 3D AI tools output a frozen blob of triangles you cannot easily edit. Pocket3D instead works like a digital carpenter: it writes clean, readable CAD recipes so you can tweak every measurement and color live.
+              Pocket3D v9.5 combines two complementary local 3D paradigms on a 16 GB MacBook Air M4: a Smart Auto Router sends dimension-exact furniture to Multi-Mesh Parametric CAD (live sliders) and open-vocabulary Thai/English characters or objects to 360&deg; Multi-View UV + 0.27s Direct Voxel + Rig-Ready .fbx/.glb.
             </p>
           </div>
         </div>
@@ -154,37 +154,37 @@
           <article class="step-card">
             <div class="step-card-head">
               <span class="step-num tabular">01</span>
-              <span class="tag tag-neutral" data-i18n="how_s1_badge">Step 1 · Input</span>
+              <span class="tag tag-neutral" data-i18n="how_s1_badge">Step 1 · Bilingual Brain</span>
             </div>
-            <h3 class="step-card-title" data-i18n="how_s1_title">Show a Picture or Describe It</h3>
-            <p class="step-card-desc" data-i18n="how_s1_desc">Give Pocket3D a 2D photo or short description (like "a red Pokéball" or "a glass bottle"). Think of it like handing a sketch to a workshop craftsperson.</p>
+            <h3 class="step-card-title" data-i18n="how_s1_title">WePM-4B Thai/EN Architect &amp; Smart Router</h3>
+            <p class="step-card-desc" data-i18n="how_s1_desc">Accepts Thai/English prompts or 2D images (93.3% accuracy on 15 Thai nouns vs Coder-7B 33.3%). Expands concrete 3D physical parts and auto-routes Furniture/cm-mm &rarr; Multi-Mesh CAD or Open-Vocab &rarr; v9.5 Hybrid.</p>
           </article>
 
           <article class="step-card">
             <div class="step-card-head">
               <span class="step-num tabular">02</span>
-              <span class="tag tag-teal" data-i18n="how_s2_badge">Step 2 · Memory (RAG)</span>
+              <span class="tag tag-teal" data-i18n="how_s2_badge">Step 2 · Hybrid 3D Synthesis</span>
             </div>
-            <h3 class="step-card-title" data-i18n="how_s2_title">Look Up Similar 3D Blueprints</h3>
-            <p class="step-card-desc" data-i18n="how_s2_desc">Before writing code, the model checks a local shelf of 3,613 proven 3D recipes across 4 datasets (91.2% match on WePM-4B) to borrow reliable shapes and parts.</p>
+            <h3 class="step-card-title" data-i18n="how_s2_title">Multi-Mesh CAD or 360&deg; Multi-View UV</h3>
+            <p class="step-card-desc" data-i18n="how_s2_desc">CAD route synthesizes editable Python (Qwen2.5-Coder-7B Lossless BF16 MLX LoRA + 3,877 RAG). Open-vocab route runs Z-Image-Turbo 4-bit &rarr; Hunyuan3D-2mini + Leak-Proof Multi-View (Front+Back+Top) 1024px UV.</p>
           </article>
 
           <article class="step-card">
             <div class="step-card-head">
               <span class="step-num tabular">03</span>
-              <span class="tag tag-indigo" data-i18n="how_s3_badge">Step 3 · Editable Code</span>
+              <span class="tag tag-indigo" data-i18n="how_s3_badge">Step 3 · Instant Style &amp; Color</span>
             </div>
-            <h3 class="step-card-title" data-i18n="how_s3_title">Write sand3d Code &amp; Build .glb</h3>
-            <p class="step-card-desc" data-i18n="how_s3_desc">It writes short Python code and compiles a real .glb 3D file via Blender. Because it is code, dragging any slider rebuilds a fresh 3D mesh in ~0.1 seconds.</p>
+            <h3 class="step-card-title" data-i18n="how_s3_title">0.27s Direct Voxel &amp; Live CIELAB Recolor</h3>
+            <p class="step-card-desc" data-i18n="how_s3_desc">Converts any smooth 3D mesh to crisp 64&sup3;/96&sup3;/128&sup3; colored Voxel in ~0.27s (pure NumPy, zero PyTorch) and lets WePM-4B recolor specific parts in Thai/English (&lt;0.57s) across both Smooth and Voxel simultaneously.</p>
           </article>
 
           <article class="step-card">
             <div class="step-card-head">
               <span class="step-num tabular">04</span>
-              <span class="tag tag-emerald" data-i18n="how_s4_badge">Step 4 · Self-Check</span>
+              <span class="tag tag-emerald" data-i18n="how_s4_badge">Step 4 · Verify &amp; Rig-Ready Export</span>
             </div>
-            <h3 class="step-card-title" data-i18n="how_s4_title">Inspect 4 Views &amp; Auto-Fix Bugs</h3>
-            <p class="step-card-desc" data-i18n="how_s4_desc">If the code crashes or misses parts, Pocket3D renders 4 camera angles, inspects its own result with a Visual Critic, and automatically fixes it (lifting pass rate 0% -&gt; 80%).</p>
+            <h3 class="step-card-title" data-i18n="how_s4_title">Pre-3D Gate + Blender bpy Rig-Ready .fbx</h3>
+            <p class="step-card-desc" data-i18n="how_s4_desc">SigLIP vision gate catches homonym traps before 3D reconstruction, while headless Blender bpy auto-cleans geometry (0.0% non-manifold, 16K faces, grounded Z=0, A-Pose) into universal .fbx/.glb/.obj.</p>
           </article>
         </div>
 
@@ -229,10 +229,10 @@
       <div class="container">
         <div class="section-header">
           <div>
-            <div class="section-kicker" data-i18n="live_kicker">01 / Interactive Local Workstation (Phase 8)</div>
-            <h2 class="section-title" data-i18n="live_title">Live Parametric 3D Studio &amp; RAG-Remix</h2>
+            <div class="section-kicker" data-i18n="live_kicker">01 / Interactive 3D Showcase &amp; Local M4 Workstation (Pocket3D v9.5)</div>
+            <h2 class="section-title" data-i18n="live_title">Pocket3D v9.5 Live Studio &amp; Verified 100% Local AI Gallery</h2>
             <p class="section-lead" data-i18n="live_lead">
-              Try Pocket3D live right here on your MacBook Air M4: pick any 3D blueprint, drag sliders or swap colors to recompile a real Blender .glb in ~0.1 seconds, remix from 3,613 local RAG recipes, or generate a brand-new 3D model offline with WePM-4B.
+              Orbit 6 verified 100% Local M4 AI outputs directly in your browser (toggle Smooth 360&deg; UV &harr; Direct Voxel 96&sup3;, Clay Audit, or Wireframe). Run <code>python3 web/serve.py</code> locally on Apple Silicon to unlock live AI generation, natural-language recolor, RAG-3877, and 1-click Rig-Ready .fbx export.
             </p>
           </div>
         </div>
@@ -527,7 +527,7 @@
       <div class="container">
         <div class="section-header">
           <div>
-            <div class="section-kicker" data-i18n="sc_kicker">01 / Executable Finite-State Machine</div>
+            <div class="section-kicker" data-i18n="sc_kicker">02 / Executable Finite-State Machine (Phase 4 Real Trace)</div>
             <h2 class="section-title" data-i18n="sc_title">Closed-Loop Architecture Statechart</h2>
             <p class="section-lead" data-i18n="sc_lead">
               Driven by real Phase 4 benchmark traces rather than a scripted loop. Select a real SimReady-10 asset and step through how Mode E (RAG), Mode G (GRPO policy), sand3d/Blender, and Mode J (Visual Critic) interact.
@@ -586,10 +586,10 @@
       <div class="container">
         <div class="section-header">
           <div>
-            <div class="section-kicker" data-i18n="s3d_kicker">02 / Live WebGL PBR Inspection</div>
-            <h2 class="section-title" data-i18n="s3d_title">Side-by-Side 3D Model Comparator</h2>
+            <div class="section-kicker" data-i18n="s3d_kicker">03 / Complete Experimental 3D Gallery (E01–E10 · Zero Broken Links)</div>
+            <h2 class="section-title" data-i18n="s3d_title">Side-by-Side 3D Model Comparator (28 Verified Real Models)</h2>
             <p class="section-lead" data-i18n="s3d_lead">
-              Orbit real compiled .glb meshes across Ground Truth, Phase 2 LoRA, Phase 3 SFT/GRPO, and Phase 4 Local Closed-Loop. Inspect how geometry-only RLVR induced single-loft proxy gaming — and how Visual Critic caught it.
+              Orbit real compiled .glb meshes with synced cameras across every milestone — Pocket3D v9.5 Smooth 360&deg; UV vs 0.27s Direct Voxel (E10), Track A v5 Before vs After Multi-Part CAD (E07), Phase 7 Hybrid Code vs Mesh (E06), and all 10 SimReady multi-phase assets (E01–E05).
             </p>
           </div>
         </div>
@@ -674,24 +674,24 @@
       <div class="container">
         <div class="section-header">
           <div>
-            <div class="section-kicker" data-i18n="exp_kicker">03 / Quantitative Evidence Ledger</div>
-            <h2 class="section-title" data-i18n="exp_title">Experiments, Ablations &amp; Training Dynamics</h2>
+            <div class="section-kicker" data-i18n="exp_kicker">04 / Quantitative Evidence Ledger (E01–E10)</div>
+            <h2 class="section-title" data-i18n="exp_title">Experiments, Ablations, Honest Negative Results &amp; Benchmarks</h2>
             <p class="section-lead" data-i18n="exp_lead">
-              Every metric below is parsed live from results/metrics.json and full Phase 1–4 logs under controlled seeds, matched splits, and transparent compute accounting (18.51 / 591.40 Colab Pro units).
+              Every metric, visual grid, and failure below is parsed from real experiment logs across E01–E10 (0 data leakage, strict provenance separating 100% Local AI outputs from hand-authored training templates, and honest blind-label reporting of E09 F13).
             </p>
           </div>
         </div>
 
         <div class="tab-strip" role="tablist">
-          <button class="tab-btn active" data-tab="panel-v95">Pocket3D v9.5 (E10 · Latest)</button>
-          <button class="tab-btn" data-tab="panel-v8">PocketVoxel v8 (E09 · F13)</button>
+          <button class="tab-btn active" data-tab="panel-v95" data-i18n="tab_v95">Pocket3D v9.5 (E10 · Latest)</button>
+          <button class="tab-btn" data-tab="panel-v8" data-i18n="tab_v8">PocketVoxel v8 (E09 · F13)</button>
           <button class="tab-btn" data-tab="panel-v7" data-i18n="tab_v7">PocketVoxel v7 (E08)</button>
           <button class="tab-btn" data-tab="panel-v5" data-i18n="tab_v5">Track A v5 (E07)</button>
           <button class="tab-btn" data-tab="panel-p7" data-i18n="tab_p7">Phase 7 · Hybrid (E06)</button>
           <button class="tab-btn" data-tab="panel-p6" data-i18n="tab_p6">Phase 6 · 4B 100% (E05)</button>
           <button class="tab-btn" data-tab="panel-p4" data-i18n="tab_p4">Phase 4 · 2B Loop (E04)</button>
           <button class="tab-btn" data-tab="panel-p23" data-i18n="tab_p23">Phase 2–3 · LoRA &amp; GRPO</button>
-          <button class="tab-btn" data-tab="panel-figs">All Figures (E01–E10)</button>
+          <button class="tab-btn" data-tab="panel-figs" data-i18n="tab_figs">All Figures (E01–E10)</button>
         </div>
 
         <!-- TAB -2 (ACTIVE DEFAULT): Pocket3D v9 / v9.5 Hybrid Neural-Symbolic Studio (E10 · 0 Colab Units) -->
@@ -834,6 +834,15 @@
 
         <!-- TAB 0: PocketVoxel v7 (E08) — Multi-Paper 3,069 Dataset, L4 SFT + 8ms GRPO-RLVR & 20-Object Eval -->
         <div id="panel-v7" class="tab-panel">
+          <div class="card card-tight" style="margin-bottom:14px;border-left:4px solid #b45309">
+            <div class="card-head" style="margin-bottom:4px">
+              <h3 class="card-title">Historical Milestone Note (Later Corrected by Blind-Label Audit in E09 F13)</h3>
+              <span class="tag tag-warn">Label-Aware QA (E08) &rarr; Blind-Label QA = 2.22/10 (E09)</span>
+            </div>
+            <p style="margin:0;font-size:13px;color:var(--ink-secondary)">
+              E08 below preserves our original Phase-8 ablation (where geometry-only 8ms RLVR beat untuned 7B on syntax &amp; connectivity). During subsequent blind-label visual inspection in <strong>E09 (<code>F13</code>)</strong> without showing prompt labels, we discovered that blind single-pass 7B voxel code actually drops to <code>2.22/10</code> on open-vocabulary objects — directly motivating the <strong>Pocket3D v9.5 (E10)</strong> hybrid breakthrough.
+            </p>
+          </div>
           <div class="chart-grid-2">
             <div class="card">
               <div class="card-head">
@@ -1193,7 +1202,7 @@
           </div>
         </div>
 
-        <!-- TAB 6: All High-Res Publication Figures & Visual Audits (E01–E07) -->
+        <!-- TAB 6: All High-Res Publication Figures & Visual Audits (E01–E10) -->
         <div id="panel-figs" class="tab-panel">
           <div class="card card-tight">
             <div class="card-head" style="margin-bottom:6px">
@@ -1201,7 +1210,7 @@
               <span class="tag tag-teal">Click any figure to zoom · Honest Provenance Labeled</span>
             </div>
             <p style="margin:0;font-size:13.5px;color:var(--ink-secondary)">
-              Every plot and visual comparison matrix generated across Phases 1–10 — from Phase 1 256-d MRL RAG (85.3% &rarr; 91.2% on 4B), Phase 2–3 LoRA/GRPO curves, Phase 6 scaling &amp; conservative collapse, Phase 7 Code-vs-Mesh visual matrix, through Track A v5's 31 archetypes and E07 Matched-5 / Unseen OOD-5 audit grids:
+              Every plot and visual comparison matrix across <strong>E01–E10</strong> — starting with E10 Pocket3D v9.5 (<code>[100% Local AI]</code> Smooth 360&deg; UV, Direct Voxel, Live Recolor, Rig-Ready Robot A-Pose &amp; Fan Fix), E09 honest blind-label grids (<code>[Raw 7B Negative Result F13]</code>), E07 Track A v5 (with <code>[Hand-Authored Training Templates]</code> explicitly separated from 100% AI outputs), through E01–E06 LoRA, GRPO, and RAG curves:
             </p>
           </div>
           <div id="figures-grid" class="figures-grid"></div>
@@ -1216,7 +1225,7 @@
       <div class="container">
         <div class="section-header">
           <div>
-            <div class="section-kicker" data-i18n="fail_kicker">04 / Scientific Transparency</div>
+            <div class="section-kicker" data-i18n="fail_kicker">05 / Scientific Transparency (F01–F14)</div>
             <h2 class="section-title" data-i18n="fail_title">Honest Failure Log — Every Failed Run Is a Result</h2>
             <p class="section-lead" data-i18n="fail_lead">
               Following Dr. Teerapong's workshop rule, every engineering bug, BF16 divergence, decoding trap, and subtle RL proxy-gaming discovery is preserved with its root cause and verified resolution.
@@ -1228,16 +1237,16 @@
     </section>
 
     <!-- ============================================================
-         05 / ACADEMIC REFERENCES & OPEN-SOURCE ATTRIBUTION
+         06 / ACADEMIC REFERENCES & COMPLETE OPEN-SOURCE ATTRIBUTION
          ============================================================ -->
     <section id="references" class="section" style="border-top:1px solid var(--border-subtle)">
       <div class="container">
         <div class="section-header">
           <div>
-            <div class="section-kicker">05 / Academic Attribution &amp; Open-Source Credits</div>
-            <h2 class="section-title">Research Foundations &amp; GitHub Credits (2024–2026)</h2>
-            <p class="section-lead">
-              Pocket3D &amp; PocketVoxel v7 build openly on top-tier computer vision &amp; graphics research. Every adopted concept, pretrained checkpoint, and non-commercial academic dataset is credited below (full BibTeX in <code>docs/REFERENCES_AND_CREDITS.md</code>).
+            <div class="section-kicker" data-i18n="ref_kicker">06 / Academic Attribution &amp; Open-Source Credits</div>
+            <h2 class="section-title" data-i18n="ref_title">Complete Research Foundations, Models &amp; Tooling Credits</h2>
+            <p class="section-lead" data-i18n="ref_lead">
+              Pocket3D (E01–E10) builds openly on foundational VLMs, 3D generation models, academic datasets, and open-source graphics tooling. Every single component — including WePocketModel (WePM 1.0), sand3d, Hunyuan3D-2mini, Z-Image-Turbo, SigLIP, Qwen2.5-Coder, Blender, xatlas, rembg, and Three.js — is credited individually below (full BibTeX in <code>docs/REFERENCES_AND_CREDITS.md</code>).
             </p>
           </div>
         </div>
@@ -1245,69 +1254,132 @@
           <table style="width:100%;border-collapse:collapse;font-size:13px;line-height:1.55">
             <thead>
               <tr style="border-bottom:2px solid var(--border-subtle);text-align:left">
-                <th style="padding:8px 10px">Paper / Project</th>
+                <th style="padding:8px 10px">Paper / Model / Tool</th>
                 <th style="padding:8px 10px">Venue / Year</th>
                 <th style="padding:8px 10px">GitHub / HuggingFace / arXiv</th>
                 <th style="padding:8px 10px">License</th>
-                <th style="padding:8px 10px">How PocketVoxel v7 Uses &amp; Credits It</th>
+                <th style="padding:8px 10px">Exact Role &amp; Credit in Pocket3D (E01–E10)</th>
               </tr>
             </thead>
             <tbody>
+              <tr style="border-bottom:1px solid var(--border-subtle);background:rgba(15,118,110,0.04)">
+                <td style="padding:8px 10px"><strong>WePocketModel 1.0 (WePM-2B / 4B)</strong><br/><small style="color:var(--ink-muted)">KKU CP412704 Course Foundation VLM</small></td>
+                <td style="padding:8px 10px"><strong>Course VLM</strong><br/><small>2026</small></td>
+                <td style="padding:8px 10px"><code>WePocketModel1.0-2B / 4B-MLX</code> · CP412704 Course Backbone</td>
+                <td style="padding:8px 10px">Academic / Course</td>
+                <td style="padding:8px 10px"><strong>Core Multimodal Brain across E01–E10:</strong> Mode E 256-d Neural RAG &amp; Visual Similarity, Mode J Visual Critic &amp; Router (100% 14/14), Phase 1–6 SFT/GRPO (100% SimReady-10), Track A v5 Architect-4B, and v9.5 Thai-to-3D Architect (<strong>93.3%</strong>) + Live Recolor Planner.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--border-subtle);background:rgba(15,118,110,0.04)">
+                <td style="padding:8px 10px"><strong>sand3d &amp; SimReady CAD</strong><br/><small style="color:var(--ink-muted)">Sandflow / Course Parametric CAD DSL</small></td>
+                <td style="padding:8px 10px"><strong>CAD DSL</strong><br/><small>2025–2026</small></td>
+                <td style="padding:8px 10px"><code>sand3d 1.7.0</code> · <code>SimReady-10</code> · 3,877 Parametric Recipes</td>
+                <td style="padding:8px 10px">Course / Open Research</td>
+                <td style="padding:8px 10px"><strong>Core Parametric CAD Engine (E01–E07 &amp; v9.5 Smart Auto Router):</strong> Executable Python-to-GLB CAD language (<code>s3d.box/cyl/loft/assembly</code>) powering our deterministic verifier, live millimeter sliders, and 3,877-asset RAG-Remix corpus.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--border-subtle);background:rgba(15,118,110,0.04)">
+                <td style="padding:8px 10px"><strong>Hunyuan3D-2mini-turbo</strong><br/><small style="color:var(--ink-muted)">Tencent Hunyuan3D Team</small></td>
+                <td style="padding:8px 10px"><strong>arXiv 2025</strong></td>
+                <td style="padding:8px 10px"><a href="https://huggingface.co/tencent/Hunyuan3D-2mini" target="_blank" rel="noopener">HF <code>tencent/Hunyuan3D-2mini</code></a> · <a href="https://arxiv.org/abs/2501.12202" target="_blank" rel="noopener">arXiv:2501.12202</a></td>
+                <td style="padding:8px 10px">Tencent Hunyuan Community</td>
+                <td style="padding:8px 10px"><strong>Core Local 3D Shape Generator (E06 &amp; E10 v9.5):</strong> Runs locally on Apple Silicon MPS (<code>~4.08 GiB</code> peak RAM) for open-vocabulary Image-to-3D geometry, paired with our leak-proof Multi-View 1024px UV engine.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--border-subtle);background:rgba(15,118,110,0.04)">
+                <td style="padding:8px 10px"><strong>Z-Image-Turbo &amp; mflux</strong><br/><small style="color:var(--ink-muted)">Tongyi-MAI · Filip Strand</small></td>
+                <td style="padding:8px 10px"><strong>2025–2026</strong></td>
+                <td style="padding:8px 10px"><a href="https://huggingface.co/Tongyi-MAI/Z-Image-Turbo" target="_blank" rel="noopener">HF <code>Tongyi-MAI/Z-Image-Turbo</code></a> · <a href="https://github.com/filipstrand/mflux" target="_blank" rel="noopener"><code>filipstrand/mflux</code></a></td>
+                <td style="padding:8px 10px">Apache-2.0 / MIT</td>
+                <td style="padding:8px 10px"><strong>Local 4-bit MLX Concept &amp; Multi-View Painter (E10 v9.5):</strong> Renders studio-isolated Front concepts and orthographic Back+Top img2img textures natively on MacBook Air M4 (~11–18s) with zero cloud APIs.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--border-subtle);background:rgba(15,118,110,0.04)">
+                <td style="padding:8px 10px"><strong>Qwen2.5-Coder-7B-Instruct</strong><br/><small style="color:var(--ink-muted)">Qwen Team (Alibaba Cloud)</small></td>
+                <td style="padding:8px 10px"><strong>arXiv 2024</strong></td>
+                <td style="padding:8px 10px"><a href="https://huggingface.co/Qwen/Qwen2.5-Coder-7B-Instruct" target="_blank" rel="noopener">HF <code>Qwen2.5-Coder-7B-Instruct</code></a> · <a href="https://arxiv.org/abs/2409.12186" target="_blank" rel="noopener">arXiv:2409.12186</a></td>
+                <td style="padding:8px 10px">Apache-2.0</td>
+                <td style="padding:8px 10px"><strong>Primary Local 3D Code Synthesizer (E06–E09):</strong> Won Phase 7 Thai/EN Retrieve-then-Edit (100% Pass@1), fine-tuned via Lossless BF16 MLX rsLoRA (Track A v5 &amp; PocketVoxel v7/v8) in ~5.2 GiB RAM.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--border-subtle);background:rgba(15,118,110,0.04)">
+                <td style="padding:8px 10px"><strong>SigLIP</strong><br/><small style="color:var(--ink-muted)">Zhai et al. (Google DeepMind)</small></td>
+                <td style="padding:8px 10px"><strong>ICCV 2023</strong></td>
+                <td style="padding:8px 10px"><a href="https://huggingface.co/google/siglip-base-patch16-224" target="_blank" rel="noopener">HF <code>google/siglip-base-patch16-224</code></a> · <a href="https://arxiv.org/abs/2303.15343" target="_blank" rel="noopener">arXiv:2303.15343</a></td>
+                <td style="padding:8px 10px">Apache-2.0</td>
+                <td style="padding:8px 10px"><strong>Visual-Semantic Judge (E09–E10):</strong> Frozen 0.42 GB vision-language scorer driving v8 24.9ms 4-view Visual-GRPO (Spearman &rho;: &minus;0.009 &rarr; +0.852), dataset filtering, and v9.5 Pre-3D Homonym Self-Correction Gate.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--border-subtle)">
+                <td style="padding:8px 10px"><strong>TripoSR</strong><br/><small style="color:var(--ink-muted)">Tochilkin et al. (Stability AI &amp; Tripo)</small></td>
+                <td style="padding:8px 10px"><strong>arXiv 2024</strong></td>
+                <td style="padding:8px 10px"><a href="https://github.com/VAST-AI-Research/TripoSR" target="_blank" rel="noopener"><code>VAST-AI-Research/TripoSR</code></a> · <a href="https://arxiv.org/abs/2403.02151" target="_blank" rel="noopener">arXiv:2403.02151</a></td>
+                <td style="padding:8px 10px">MIT</td>
+                <td style="padding:8px 10px">Fast local Apple Silicon MPS Image-to-3D LRM scientific baseline (~5.7–21s) benchmarked head-to-head against Code-to-3D and Hunyuan3D in Phase 7 (E06).</td>
+              </tr>
               <tr style="border-bottom:1px solid var(--border-subtle)">
                 <td style="padding:8px 10px"><strong>BrickGPT (LegoGPT)</strong><br/><small style="color:var(--ink-muted)">Pun et al. (CMU)</small></td>
                 <td style="padding:8px 10px"><strong>ICCV 2025 Best Paper</strong><br/><small>(Marr Prize)</small></td>
-                <td style="padding:8px 10px"><code>AvaLovelace1/BrickGPT</code> · HF <code>StableText2Brick</code> · <a href="https://arxiv.org/abs/2505.05469" target="_blank" rel="noopener">arXiv:2505.05469</a></td>
+                <td style="padding:8px 10px"><a href="https://github.com/AvaLovelace1/BrickGPT" target="_blank" rel="noopener"><code>AvaLovelace1/BrickGPT</code></a> · HF <code>StableText2Brick</code> · <a href="https://arxiv.org/abs/2505.05469" target="_blank" rel="noopener">arXiv:2505.05469</a></td>
                 <td style="padding:8px 10px">MIT</td>
-                <td style="padding:8px 10px">Inspired our 8ms 3D connectivity &amp; ground-support verifier (<code>src/voxel_3d/verifier.py</code>) + rollback repair loop + <code>StableText2Brick</code> merged voxel-slab dataset split.</td>
+                <td style="padding:8px 10px">Inspired our 8ms 3D connectivity &amp; ground-support verifier (<code>src/voxel_3d/verifier.py</code>) + rollback repair loop + <code>StableText2Brick</code> merged voxel-slab dataset split (E08–E09).</td>
               </tr>
               <tr style="border-bottom:1px solid var(--border-subtle)">
                 <td style="padding:8px 10px"><strong>SuperDec</strong><br/><small style="color:var(--ink-muted)">Fedele et al. (ETH / Stanford)</small></td>
                 <td style="padding:8px 10px"><strong>ICCV 2025 Oral</strong></td>
-                <td style="padding:8px 10px"><code>elisabettafedele/superdec</code> · <a href="https://arxiv.org/abs/2504.00992" target="_blank" rel="noopener">arXiv:2504.00992</a></td>
+                <td style="padding:8px 10px"><a href="https://github.com/elisabettafedele/superdec" target="_blank" rel="noopener"><code>elisabettafedele/superdec</code></a> · <a href="https://arxiv.org/abs/2504.00992" target="_blank" rel="noopener">arXiv:2504.00992</a></td>
                 <td style="padding:8px 10px">MIT</td>
-                <td style="padding:8px 10px">Ported pretrained <code>normalized</code> Superquadric transformer to pure-PyTorch Apple Silicon MPS (<code>superdec_mps.py</code>) to distill real colored Objaverse+Cap3D meshes via <code>assign_matrix</code>.</td>
+                <td style="padding:8px 10px">Ported pretrained <code>normalized</code> Superquadric transformer to pure-PyTorch Apple Silicon MPS (<code>superdec_mps.py</code>) to distill colored Objaverse+Cap3D meshes via <code>assign_matrix</code>.</td>
               </tr>
               <tr style="border-bottom:1px solid var(--border-subtle)">
                 <td style="padding:8px 10px"><strong>SuperFit</strong><br/><small style="color:var(--ink-muted)">Ganeshan et al. (Brown / Adobe)</small></td>
                 <td style="padding:8px 10px"><strong>CVPR 2026 Oral</strong><br/><small>(Award Candidate)</small></td>
-                <td style="padding:8px 10px"><code>BardOfCodes/superfit</code> · HF <code>superfit-primitive-assemblies</code> · <a href="https://arxiv.org/abs/2512.09201" target="_blank" rel="noopener">arXiv:2512.09201</a></td>
+                <td style="padding:8px 10px"><a href="https://github.com/BardOfCodes/superfit" target="_blank" rel="noopener"><code>BardOfCodes/superfit</code></a> · HF <code>superfit-primitive-assemblies</code> · <a href="https://arxiv.org/abs/2512.09201" target="_blank" rel="noopener">arXiv:2512.09201</a></td>
                 <td style="padding:8px 10px">Dataset: CC BY-NC 4.0</td>
-                <td style="padding:8px 10px">Inspired clean-room tapered/bent <code>v.superfrustum()</code> primitive + academic non-commercial parsing of precomputed <code>PartObjaverse-Tiny</code> (textured) &amp; <code>Toys4K</code> (105 categories).</td>
+                <td style="padding:8px 10px">Inspired clean-room tapered/bent <code>v.superfrustum()</code> primitive + non-commercial academic parsing of precomputed <code>PartObjaverse-Tiny</code> &amp; <code>Toys4K</code> (105 categories).</td>
               </tr>
               <tr style="border-bottom:1px solid var(--border-subtle)">
                 <td style="padding:8px 10px"><strong>PrimitiveAnything</strong><br/><small style="color:var(--ink-muted)">Ye et al. (Tencent / Tsinghua)</small></td>
                 <td style="padding:8px 10px"><strong>SIGGRAPH 2025</strong></td>
-                <td style="padding:8px 10px"><code>PrimitiveAnything/PrimitiveAnything</code> · <a href="https://arxiv.org/abs/2505.04622" target="_blank" rel="noopener">arXiv:2505.04622</a></td>
+                <td style="padding:8px 10px"><a href="https://github.com/PrimitiveAnything/PrimitiveAnything" target="_blank" rel="noopener"><code>PrimitiveAnything/PrimitiveAnything</code></a> · <a href="https://arxiv.org/abs/2505.04622" target="_blank" rel="noopener">arXiv:2505.04622</a></td>
                 <td style="padding:8px 10px">GPL-3.0</td>
-                <td style="padding:8px 10px">Adopted ambiguity-free canonical primitive parameterization (<code>box/sphere/cyl/cone</code> in normalized <code>[-1,1]</code> coordinates).</td>
+                <td style="padding:8px 10px">Adopted ambiguity-free canonical primitive parameterization (<code>box/sphere/cyl/cone</code> in normalized <code>[-1,1]</code> coordinates) in E08–E09.</td>
               </tr>
               <tr style="border-bottom:1px solid var(--border-subtle)">
                 <td style="padding:8px 10px"><strong>ShapeLLM-Omni</strong><br/><small style="color:var(--ink-muted)">Ye et al. (Tsinghua / PKU)</small></td>
                 <td style="padding:8px 10px"><strong>NeurIPS 2025 Spotlight</strong></td>
-                <td style="padding:8px 10px"><code>JAMESYJL/ShapeLLM-Omni</code> · <a href="https://arxiv.org/abs/2506.01853" target="_blank" rel="noopener">arXiv:2506.01853</a></td>
+                <td style="padding:8px 10px"><a href="https://github.com/JAMESYJL/ShapeLLM-Omni" target="_blank" rel="noopener"><code>JAMESYJL/ShapeLLM-Omni</code></a> · <a href="https://arxiv.org/abs/2506.01853" target="_blank" rel="noopener">arXiv:2506.01853</a></td>
                 <td style="padding:8px 10px">Apache-2.0</td>
-                <td style="padding:8px 10px">Establishes <code>64³</code> voxel grids as a 7B 3D-LLM structural sweet spot; motivates our full-color resolution-independent Code-to-Voxel (<code>32³–256³</code>, ~5.2 GiB RAM vs 24 GB uncolored VQ-VAE).</td>
+                <td style="padding:8px 10px">Establishes <code>64³</code> voxel grids as a 7B 3D-LLM structural benchmark; motivates our full-color resolution-independent Voxel pipeline (<code>64³–128³</code> on 16 GB M4).</td>
               </tr>
               <tr style="border-bottom:1px solid var(--border-subtle)">
                 <td style="padding:8px 10px"><strong>TRELLIS.2 &amp; SparseFlex</strong><br/><small style="color:var(--ink-muted)">Microsoft Research · VAST AI</small></td>
                 <td style="padding:8px 10px">arXiv 2025–2026</td>
-                <td style="padding:8px 10px"><code>microsoft/TRELLIS.2</code> · <code>VAST-AI-Research/TripoSF</code></td>
+                <td style="padding:8px 10px"><a href="https://github.com/microsoft/TRELLIS.2" target="_blank" rel="noopener"><code>microsoft/TRELLIS.2</code></a> · <a href="https://github.com/VAST-AI-Research/TripoSF" target="_blank" rel="noopener"><code>VAST-AI-Research/TripoSF</code></a></td>
                 <td style="padding:8px 10px">MIT / Apache-2.0</td>
-                <td style="padding:8px 10px">Hardware boundary reference (CUDA <code>spconv</code> 24+ GB VRAM) + inspiration for CPU Sparse Exposed-Face Culling &amp; 2D Greedy Quad Meshing (with <code>navis-org/sparse-cubes</code>).</td>
+                <td style="padding:8px 10px">Hardware boundary reference (CUDA <code>spconv</code> 24+ GB VRAM) + inspiration for our pure-NumPy 6-neighbor exposed-face culling &amp; 2D Greedy Quad Meshing (with <code>navis-org/sparse-cubes</code>).</td>
               </tr>
               <tr style="border-bottom:1px solid var(--border-subtle)">
                 <td style="padding:8px 10px"><strong>LL3M &amp; VoxelCodeBench</strong><br/><small style="color:var(--ink-muted)">UChicago · Meta FAIR</small></td>
                 <td style="padding:8px 10px">arXiv 2025–2026</td>
-                <td style="padding:8px 10px"><code>threedle/ll3m</code> · <code>facebookresearch/voxelcodebench</code></td>
+                <td style="padding:8px 10px"><a href="https://github.com/threedle/ll3m" target="_blank" rel="noopener"><code>threedle/ll3m</code></a> · <a href="https://github.com/facebookresearch/voxelcodebench" target="_blank" rel="noopener"><code>facebookresearch/voxelcodebench</code></a></td>
                 <td style="padding:8px 10px">MIT / Academic</td>
-                <td style="padding:8px 10px">Validates iterative LLM 3D Python code synthesis + visual critique loops (our <code>WePM-4B</code> Mode J Critic + <code>Qwen2.5-Coder-7B</code> repair loop) and executable voxel code evaluation.</td>
+                <td style="padding:8px 10px">Validates iterative LLM 3D Python code synthesis + visual critique loops and executable voxel-code evaluation methodology.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--border-subtle)">
+                <td style="padding:8px 10px"><strong>Objaverse 1.0 · Cap3D · Toys4K · PartObjaverse-Tiny</strong><br/><small style="color:var(--ink-muted)">AllenAI · UMich · Georgia Tech · SAMPart3D</small></td>
+                <td style="padding:8px 10px">CVPR / NeurIPS<br/><small>2021–2024</small></td>
+                <td style="padding:8px 10px"><a href="https://arxiv.org/abs/2212.08051" target="_blank" rel="noopener">Objaverse</a> · <a href="https://arxiv.org/abs/2306.07279" target="_blank" rel="noopener">Cap3D</a> · <a href="https://arxiv.org/abs/2103.00050" target="_blank" rel="noopener">Toys4K</a> · <a href="https://arxiv.org/abs/2411.07184" target="_blank" rel="noopener">PartObjaverse</a></td>
+                <td style="padding:8px 10px">ODC-By / MIT / Academic</td>
+                <td style="padding:8px 10px">Open 3D object meshes, automated multi-view 3D captions, and part-annotated benchmark taxonomies used for retrieval, distillation, and non-commercial evaluation.</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--border-subtle)">
+                <td style="padding:8px 10px"><strong>Blender (<code>bpy</code>/Cycles) · <code>trimesh</code> · <code>xatlas</code> · <code>rembg</code> (U&sup2;-Net)</strong><br/><small style="color:var(--ink-muted)">Blender Foundation &amp; Open-Source 3D Stack</small></td>
+                <td style="padding:8px 10px">Open Source</td>
+                <td style="padding:8px 10px"><a href="https://www.blender.org/" target="_blank" rel="noopener"><code>blender.org</code></a> · <a href="https://github.com/mikedh/trimesh" target="_blank" rel="noopener"><code>trimesh</code></a> · <a href="https://github.com/jpcy/xatlas" target="_blank" rel="noopener"><code>xatlas</code></a> · <a href="https://github.com/danielgatis/rembg" target="_blank" rel="noopener"><code>rembg</code></a></td>
+                <td style="padding:8px 10px">GPL / MIT</td>
+                <td style="padding:8px 10px">Headless Cycles PBR audit renders, Warm Blender CAD compilation, automated manifold/16K Rig-Ready <code>.fbx/.glb/.obj</code> export (<code>rig_ready_prep.py</code>), UV atlas packing, and foreground matting.</td>
               </tr>
               <tr>
-                <td style="padding:8px 10px"><strong>Core Foundations</strong><br/><small style="color:var(--ink-muted)">Qwen · Objaverse · Cap3D · Toys4K · IQ/Paniq</small></td>
-                <td style="padding:8px 10px">2021–2026</td>
-                <td style="padding:8px 10px"><code>Qwen2.5-Coder-7B</code> · <code>WePM-4B</code> · <code>Objaverse+Cap3D</code> · <code>TripoSR</code> · <code>Hunyuan3D-2mini</code></td>
-                <td style="padding:8px 10px">Apache-2.0 / ODC-By / MIT</td>
-                <td style="padding:8px 10px">Dual local MLX backbone (<code>WePM-4B</code> + <code>Qwen2.5-Coder-7B</code>), analytic SDF primitives (Inigo Quilez &amp; Paniq), open 3D captions, and Phase 7 mesh baselines.</td>
+                <td style="padding:8px 10px"><strong>Apple MLX · Three.js · Analytic SDF Classics</strong><br/><small style="color:var(--ink-muted)">Apple · mrdoob · Inigo Quilez &amp; Paniq</small></td>
+                <td style="padding:8px 10px">Open Source</td>
+                <td style="padding:8px 10px"><a href="https://github.com/ml-explore/mlx" target="_blank" rel="noopener"><code>ml-explore/mlx</code></a> · <a href="https://threejs.org/" target="_blank" rel="noopener"><code>three.js</code></a> · <a href="https://iquilezles.org/articles/distfunctions/" target="_blank" rel="noopener">IQ SDFs</a></td>
+                <td style="padding:8px 10px">MIT</td>
+                <td style="padding:8px 10px">Unified-memory Apple Silicon MLX inference + Lossless Runtime BF16 LoRA, offline vendored Three.js WebGL PBR comparator, and analytic signed-distance primitive formulas.</td>
               </tr>
             </tbody>
           </table>
@@ -1322,15 +1394,18 @@
       <div>
         <strong style="color:var(--ink-primary)">Pocket3D — CP412704 Artificial Intelligence Workshop II</strong>
         <p style="margin:6px 0 0">
-          College of Computing, Khon Kaen University · Semester 2, 2026 · Instructor: Dr. Teerapong Panboonyuen (P'Kao).<br />
-          Built 100% locally on MacBook Air M4 (16 GB · External SSD <code>/Volumes/A</code> · <code>~/.cache/huggingface = 36 KB</code>) + Google Colab Pro L4 &amp; A100 (<code>0</code> active VMs). Offline Three.js ESM + data-driven SVG showcase v2 (E01–E08).
+          College of Computing, Khon Kaen University · Semester 2, 2026 · Advisor: Dr. Teerapong Panboonyuen (P'Kao).<br />
+          Complete E01–E10 research showcase (Pocket3D v9.5 Hybrid Studio · MacBook Air M4 16 GB + Google Colab Pro L4 &amp; A100).
         </p>
       </div>
-      <div>
-        <div class="mono" style="font-size:11px;text-transform:uppercase;margin-bottom:6px;color:var(--ink-primary)" data-i18n="footer_repro">Local M4 Reproduction (Zero Cloud · Track A v5)</div>
-        <pre class="code-box" style="max-height:110px">python3 web/serve.py --port 8765
-# Run Track A v5 Multi-Part Architect + Coder locally on M4:
-.venvs/wepm-mlx/bin/python src/studio/multipart_architect.py --prompt "กล้องฟิล์มเรโทรสีดำ-เงิน"</pre>
+      <div style="display:flex;flex-direction:column;justify-content:center;gap:8px">
+        <div class="mono" style="font-size:11px;text-transform:uppercase;color:var(--ink-primary)">Project Links &amp; Documentation</div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px">
+          <a class="btn btn-sm" href="https://github.com/enderplayer078/Pocket3D" target="_blank" rel="noopener">GitHub Repository</a>
+          <a class="btn btn-sm" href="https://github.com/enderplayer078/Pocket3D/blob/main/docs/REFERENCES_AND_CREDITS.md" target="_blank" rel="noopener">Full Credits &amp; BibTeX</a>
+          <a class="btn btn-sm" href="https://github.com/enderplayer078/Pocket3D/blob/main/docs/experiments/E10_pocket3d_v9_hybrid_studio.md" target="_blank" rel="noopener">E10 Report (v9.5)</a>
+          <a class="btn btn-sm" href="https://github.com/enderplayer078/Pocket3D/blob/main/docs/experiments/E09_pocketvoxel_v8_visual_grpo.md" target="_blank" rel="noopener">E09 Negative Result (F13)</a>
+        </div>
       </div>
     </div>
   </footer>

@@ -1,7 +1,7 @@
-# Pocket3D / PocketVoxel v7 — Academic References, Open-Source Attribution & Credits
+# Pocket3D (v9.5 · E01–E10) — Academic References, Open-Source Attribution & Credits
 
-> **Project:** Pocket3D / PocketVoxel v7 (`CP412704 — Artificial Intelligence Workshop II`, College of Computing, Khon Kaen University, Academic Year 2026s2)
-> **Purpose:** Complete scholarly citation ledger, license audit, and component-level credit attribution for every research paper, open-source repository, pretrained checkpoint, and dataset used or referenced in Pocket3D & PocketVoxel v7.
+> **Project:** Pocket3D (`CP412704 — Artificial Intelligence Workshop II`, College of Computing, Khon Kaen University, Academic Year 2026s2)
+> **Purpose:** Complete scholarly citation ledger, license audit, and component-level credit attribution for every research paper, open-source repository, pretrained checkpoint, and dataset used across Pocket3D E01–E10 (including WePocketModel, sand3d, Hunyuan3D-2mini, Z-Image-Turbo/mflux, SigLIP, Qwen2.5-Coder, Blender/bpy, xatlas, rembg, and Three.js).
 > **Academic Integrity Statement:** All third-party datasets (including CC BY-NC 4.0 derived assemblies) are used strictly for non-commercial university coursework and academic research. Our `PocketVoxel` engine (`src/voxel_3d/pocket_voxel.py`) and verifier (`src/voxel_3d/verifier.py`) are clean-room NumPy/PyTorch implementations inspired by the published mathematical formulations cited below, with full author attribution.
 
 ---
@@ -37,8 +37,11 @@
 | **PartObjaverse-Tiny** | Yunhan Yang et al. *(SAMPart3D)* | [arXiv:2411.07184](https://arxiv.org/abs/2411.07184) | Academic Research | 200-object curated part-annotated Objaverse subset used in SuperFit's textured primitive assembly benchmark. |
 | **Sand3D / SimReady** | Course Parametric CAD Reference | Local workspace (`data/sand3d_simready`) | Course / Research | Phases 1–10 smooth parametric CAD baseline & RAG recipe corpus (`3,877` recipes). |
 | **TripoSR** | Dmitry Tochilkin et al. *(Stability AI & Tripo)* | `VAST-AI-Research/TripoSR` · [arXiv:2403.02151](https://arxiv.org/abs/2403.02151) | MIT | Phase 7 Local Image-to-3D Mesh scientific baseline (`~5.7s` on M4). |
-| **Hunyuan3D-2mini-turbo** | Tencent Hunyuan3D Team | `tencent/Hunyuan3D-2mini` · [arXiv:2501.12202](https://arxiv.org/abs/2501.12202) | Tencent Hunyuan Community License | Phase 7 & v6 Local Image-to-3D Mesh scientific baseline (`~4.08 GiB` peak RAM on M4). |
-| **Blender / Cycles (`bpy`) & Trimesh** | Blender Foundation / Michael Dawson-Haggerty | `blender.org` / `trimesh.org` | GPL / MIT | Headless ray-traced studio PBR rendering (`ShaderNodeBevel`), mesh auditing, and glTF 2.0 `.glb` export. |
+| **Hunyuan3D-2mini-turbo** | Tencent Hunyuan3D Team | `tencent/Hunyuan3D-2mini` · [arXiv:2501.12202](https://arxiv.org/abs/2501.12202) | Tencent Hunyuan Community License | Phase 7 baseline & E10 Pocket3D v9.5 core local MPS 3D shape diffusion model (`~4.08 GiB` peak RAM on M4). |
+| **Z-Image-Turbo & `mflux`** | Tongyi-MAI / Filip Strand | `Tongyi-MAI/Z-Image-Turbo` · `filipstrand/mflux` | Apache-2.0 / MIT | E10 Pocket3D v9.5 local 4-bit MLX concept image generator and orthographic Back+Top img2img texture painter (`~11–18s` on M4). |
+| **Apple MLX (`mlx` / `mlx-lm`)** | Apple Machine Learning Research | `ml-explore/mlx` · `ml-explore/mlx-lm` | MIT | Unified-memory Apple Silicon inference and Lossless Runtime BF16 LoRA deployment on MacBook Air M4 16 GB. |
+| **Blender / Cycles (`bpy`), `trimesh`, `xatlas`, `rembg` (U²-Net)** | Blender Foundation · `mikedh` · `jpcy` · `danielgatis` | `blender.org` · `mikedh/trimesh` · `jpcy/xatlas` · `danielgatis/rembg` | GPL / MIT | Headless Cycles PBR rendering, Warm Blender CAD compilation, automated manifold/16K Rig-Ready `.fbx/.glb/.obj` prep, UV atlas unwrapping, and foreground matting. |
+| **Three.js** | Ricardo Cabello (`mrdoob`) & contributors | `mrdoob/three.js` · `threejs.org` | MIT | Offline vendored WebGL PBR 3D studio viewport & side-by-side comparator on the interactive project page. |
 
 ---
 

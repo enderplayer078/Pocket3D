@@ -11,7 +11,7 @@ function escapeHtml(s) {
     .replace(/"/g, "&quot;");
 }
 
-export function initLiveStudio(getLang, openLightbox) {
+export function initLiveStudio(getLang, openLightbox, onModeChange = null) {
   const stageEl = document.getElementById("live-stage");
   const statusEl = document.getElementById("live-stage-status");
   if (!stageEl || !statusEl) return null;
@@ -189,7 +189,7 @@ export function initLiveStudio(getLang, openLightbox) {
       });
     }
     if (btnDownloadFbx) {
-      btnDownloadFbx.style.display = meshSourceGlbUrl ? "inline-flex" : "none";
+      btnDownloadFbx.style.display = (meshSourceGlbUrl && apiOnline) ? "inline-flex" : "none";
     }
   }
 
@@ -1768,19 +1768,25 @@ export function initLiveStudio(getLang, openLightbox) {
     },
   ];
 
+  function renderStaticBanner() {
+    if (!offlineBanner || apiOnline) return;
+    const th = getLang() === "th";
+    offlineBanner.style.display = "flex";
+    offlineBanner.style.background = "rgba(15,118,110,0.08)";
+    offlineBanner.style.borderColor = "rgba(15,118,110,0.28)";
+    offlineBanner.innerHTML = th
+      ? `<span class="tag tag-teal">STATIC SHOWCASE</span>
+        <span>หน้าเว็บสาธารณะ (GitHub Pages) — หมุนชม 6 โมเดล <strong>100% Local AI</strong> จาก Pocket3D v9.5 (สลับ Smooth ↔ Voxel 96³) และผลวิจัยครบ <strong>E01–E10</strong> ด้านล่าง (รัน <code>python3 web/serve.py</code> บน MacBook Air M4 เพื่อเปิดโหมดปั้นสดและเปลี่ยนสี AI)</span>`
+      : `<span class="tag tag-teal">STATIC SHOWCASE</span>
+        <span>Interactive 3D Project Page (GitHub Pages) — Orbit 6 real <strong>100% Local AI</strong> Pocket3D v9.5 models (Smooth ↔ Voxel 96³) &amp; browse full <strong>E01–E10</strong> timeline below. Run <code>python3 web/serve.py</code> on MacBook Air M4 for live AI generation.</span>`;
+  }
+
   async function bootStaticShowcase() {
     apiOnline = false;
-    // Cleanly adapt UI for Static Public Showcase (GitHub Pages): hide server-only forms & keep 3D orbit + Smooth/Voxel!
-    if (offlineBanner) {
-      offlineBanner.style.display = "flex";
-      offlineBanner.style.background = "rgba(15,118,110,0.08)";
-      offlineBanner.style.borderColor = "rgba(15,118,110,0.28)";
-      offlineBanner.innerHTML = `<span class="tag tag-teal">STATIC SHOWCASE</span>
-        <span>Interactive 3D Project Page (GitHub Pages) — Orbit 6 real <strong>100% Local AI</strong> Pocket3D v9.5 models (Smooth ↔ Voxel 96³) &amp; browse full <strong>E01–E10</strong> timeline below. Run <code>python web/serve.py</code> on Mac M4 for live AI generation.</span>`;
-    }
+    renderStaticBanner();
     if (enginePill) {
       enginePill.className = "tag tag-teal";
-      enginePill.textContent = "Static 3D Showcase (Three.js)";
+      enginePill.textContent = getLang() === "th" ? "โชว์เคส 3D ออฟไลน์ (Three.js)" : "Static 3D Showcase (Three.js)";
     }
     // Hide server-only tabs & controls so public visitors never hit broken API calls
     document.querySelectorAll('.bench-tab-btn:not([data-bench-tab="tune"])').forEach((b) => { b.style.display = "none"; });
@@ -1801,6 +1807,7 @@ export function initLiveStudio(getLang, openLightbox) {
     if (presets.length) {
       await loadRecipe(presets[0]);
     }
+    if (typeof onModeChange === "function") onModeChange(false);
   }
 
   async function connectBackend() {
@@ -1825,6 +1832,7 @@ export function initLiveStudio(getLang, openLightbox) {
       if (presets.length) {
         await loadRecipe(presets[0]);
       }
+      if (typeof onModeChange === "function") onModeChange(true);
       if (window.location.hash === "#live-room") {
         setBenchTab("room");
         const sec = document.getElementById("live-studio");
@@ -1838,14 +1846,25 @@ export function initLiveStudio(getLang, openLightbox) {
   connectBackend();
 
   return {
+    isOnline() {
+      return apiOnline;
+    },
     async loadExternalRecipe(recipe) {
-      if (!recipe || !recipe.code) return;
+      if (!recipe || !recipe.code || !apiOnline) return;
       await loadRecipe(recipe, { switchToTune: true });
       const sec = document.getElementById("live-studio");
       if (sec) sec.scrollIntoView({ behavior: "smooth" });
     },
     refreshLanguage() {
-      updateEnginePill(false);
+      if (!apiOnline) {
+        renderStaticBanner();
+        if (enginePill) {
+          enginePill.className = "tag tag-teal";
+          enginePill.textContent = getLang() === "th" ? "โชว์เคส 3D ออฟไลน์ (Three.js)" : "Static 3D Showcase (Three.js)";
+        }
+      } else {
+        updateEnginePill(false);
+      }
       syncGenRouteVisibility();
       renderPresets();
       if (meshSourceGlbUrl) {

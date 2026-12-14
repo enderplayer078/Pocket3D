@@ -1,15 +1,15 @@
 {
   "meta": {
     "project": "Pocket3D",
-    "version": "v2 (Phases 1–10 · E01–E07)",
-    "subtitle_en": "Geometry-First Multi-Part Hybrid Local 3D Studio on Apple Silicon: Dual Fine-Tuned Specialists (Architect-4B + Coder-7B Lossless BF16 MLX LoRA), RAG-Rich 3,877 & Deterministic 3D Connectivity",
-    "subtitle_th": "สตูดิโอสร้างโมเดล 3D แยกชิ้นส่วนแบบออฟไลน์บน Apple Silicon: โมเดลคู่เทรนใหม่ Architect-4B + Coder-7B (Lossless BF16 MLX LoRA), คลัง RAG-Rich 3,877, ตัวตรวจเชื่อมต่อ 3D และ Live Sliders",
+    "version": "v9.5 (Phases 1–10 · E01–E10)",
+    "subtitle_en": "End-to-End Local Multimodal 3D Research Studio on Apple Silicon (E01–E10): WePM-4B Thai Architect, Leak-Proof 360° Multi-View UV, 0.27s Direct Voxel, Lossless BF16 MLX LoRA & Universal Rig-Ready .fbx/.glb",
+    "subtitle_th": "สตูดิโอวิจัยสร้างโมเดล 3D ออฟไลน์บน Apple Silicon (E01–E10): WePM-4B Thai Architect, Multi-View UV 360° กันสีขาวรั่ว, Voxel 0.27 วิ, Lossless BF16 MLX LoRA และส่งออก Rig-Ready .fbx/.glb",
     "course": "CP412704 — Artificial Intelligence Workshop II",
     "institution": "College of Computing, Khon Kaen University · Semester 2 / 2026",
     "instructor": "Dr. Teerapong Panboonyuen (P'Kao)",
-    "updated": "2026-12-11",
-    "local_hardware": "MacBook Air M4 · 16 GB Unified RAM · External SSD (/Volumes/A · ~/.cache/huggingface = 36 KB)",
-    "cloud_hardware": "Google Colab Pro · NVIDIA L4 & A100-SXM4-80GB (0 Active VMs)"
+    "updated": "2026-12-14",
+    "local_hardware": "MacBook Air M4 · 16 GB Unified RAM · External SSD",
+    "cloud_hardware": "Google Colab Pro · NVIDIA L4 & A100-SXM4-80GB (436.93 Units Remaining · 0 Active VMs)"
   },
   "kpis": {
     "simready10_best_glb_pass": 100.0,
@@ -1845,7 +1845,7 @@
   },
   "phase7": {
     "date": "2026-12-09",
-    "hardware": "MacBook Air M4 16 GB Unified RAM (External SSD /Volumes/A)",
+    "hardware": "MacBook Air M4 16 GB Unified RAM (External SSD)",
     "rag_rich_library": {
       "total_assets": 3877,
       "base_rag_3613": 3613,
@@ -2876,44 +2876,6 @@
           "note_th": "Phase 6 Visual-GRPO v2 ทำ Pass@1 พุ่ง 90% แต่เกิด 2nd-order conservative collapse บีบโค้ดสั้นลงกว่า 4B-SFT",
           "code": "import sand3d as s3d\n\n\ndef spatula():\n    handle = s3d.at(gold_handle(), y=70.84, z=-2.03)\n    blade = s3d.at(dark_blade(), y=-18.16, z=-0.6)\n    return s3d.assembly(\"spatula\", handle, blade)\n\n\ndef gold_handle(w=18.29, d=94, h=4.06, end_w=14, shoulder=8):\n    plan = [(-d/2, end_w), (-d/2+shoulder, w), (d/2-shoulder, w), (d/2, end_w)]\n    top = [(-d/2, h), (d/2, h-0.4)]\n    bottom = [(y, h-z) for y, z in top]\n    solid = s3d.body(\"gold\", plan=plan, top=top, bottom=bottom, n=5.6)\n    s3d.material(solid, \"plastic\", color=\"#efd58b\")\n    return s3d.group(\"gold_handle\", solid)\n\n\ndef dark_blade(w=18.29, d=94, h=1.03):\n    solid = s3d.box(\"dark\", w=w, d=d, h=h)\n    s3d.material(solid, \"plastic\", color=\"#262b2b\")\n    return s3d.group(\"dark_blade\", solid)",
           "editable": true
-        },
-        {
-          "key": "p7_triposr",
-          "phase": "Phase 7 (TripoSR)",
-          "label": "Phase 7 TripoSR (Fast Vertex-Color Mesh · MPS)",
-          "label_th": "Phase 7 TripoSR (เมชมีสีเร็ว ~21 วิ · MPS)",
-          "glb": "./assets/glb/p7_triposr/kitchenware_spatula_h01.glb",
-          "render_4view": "./assets/renders/p7_triposr/kitchenware_spatula_h01_4view.png",
-          "badge": "TripoSR · 0.87",
-          "badge_tone": "teal",
-          "reward": 1.0,
-          "composite": null,
-          "meshes": 1,
-          "faces": null,
-          "vis_sim": null,
-          "note_en": "Approach B Local Mesh (TripoSR MPS, ~21s, 3.62 GiB): vertex-colored single mesh, 0 editable sliders.",
-          "note_th": "แนวทาง B (TripoSR บน M4 MPS, ~21 วิ, 3.62 GiB): เมชชิ้นเดียวมีสี แต่ปรับสไลเดอร์ไม่ได้ (0 สไลเดอร์)",
-          "code": "",
-          "editable": false
-        },
-        {
-          "key": "p7_hunyuan3d",
-          "phase": "Phase 7 (Hunyuan3D)",
-          "label": "Phase 7 Hunyuan3D-2mini-turbo (High-Res Clay · MPS)",
-          "label_th": "Phase 7 Hunyuan3D-2mini (โครงละเอียดสีเทา · MPS)",
-          "glb": "./assets/glb/p7_hunyuan3d/kitchenware_spatula_h01.glb",
-          "render_4view": "./assets/renders/p7_hunyuan3d/kitchenware_spatula_h01_4view.png",
-          "badge": "Hunyuan3D · 0.91",
-          "badge_tone": "indigo",
-          "reward": 1.0,
-          "composite": null,
-          "meshes": 1,
-          "faces": null,
-          "vis_sim": null,
-          "note_en": "Approach B Local Mesh (Hunyuan3D-2mini-turbo 5-step MPS, ~63s, 5.80 GiB): ultra-sharp sculpted geometry, untextured gray clay, 0 sliders.",
-          "note_th": "แนวทาง B (Hunyuan3D-2mini 5-step MPS, ~63 วิ, 5.80 GiB): รูปทรงคมที่สุดบน SimReady-10 แต่สีเทาล้วนและปรับสไลเดอร์ไม่ได้",
-          "code": "",
-          "editable": false
         }
       ],
       "p4_summary": {
@@ -2968,7 +2930,6 @@
                 "material",
                 "station"
               ],
-              "glb_path": "/Volumes/A/AI Workshop II/results/showcase_assets/phase4/simready-kitchenware_spatula_h01_try1.glb",
               "glb_bytes": 195896,
               "mesh_count": 1,
               "vertices": 5472,
@@ -2982,7 +2943,6 @@
               "aspect_sim": null,
               "elapsed_seconds": 2.779
             },
-            "render_path": "/Volumes/A/AI Workshop II/results/figures/phase4_renders/simready-kitchenware_spatula_h01_try1_4view.png",
             "render_seconds": 1.184,
             "critic": {
               "visual_sim_256d": 0.7216,
@@ -3025,7 +2985,6 @@
                 "poly",
                 "spline"
               ],
-              "glb_path": "/Volumes/A/AI Workshop II/results/showcase_assets/phase4/simready-kitchenware_spatula_h01_try2.glb",
               "glb_bytes": 2664,
               "mesh_count": 2,
               "vertices": 48,
@@ -3039,7 +2998,6 @@
               "aspect_sim": null,
               "elapsed_seconds": 2.301
             },
-            "render_path": "/Volumes/A/AI Workshop II/results/figures/phase4_renders/simready-kitchenware_spatula_h01_try2_4view.png",
             "render_seconds": 1.056,
             "critic": {
               "visual_sim_256d": 0.7421,
@@ -3219,44 +3177,6 @@
           "note_th": "Phase 6 Visual-GRPO v2 ทำ Pass@1 พุ่ง 90% แต่เกิด 2nd-order conservative collapse บีบโค้ดสั้นลงกว่า 4B-SFT",
           "code": "import sand3d as s3d\n\n\ndef bottle():\n    body_placed = s3d.at(body(), x=10.5, y=10.5)\n    return s3d.assembly(\"bottle\", body_placed)\n\n\ndef body(r=40, h=100):\n    solid = s3d.cylinder(\"body\", d=2*r, h=h)\n    solid = s3d.at(solid, x=0, y=0, z=0)\n    s3d.material(solid, \"glass\", color=\"#204000\")\n    neck = s3d.at(cap(), x=0, y=0, z=h-1)\n    return s3d.group(\"body_group\", solid, neck)\n\n\ndef cap(r=12, h=10):\n    solid = s3d.cylinder(\"cap\", d=2*r, h=h)\n    solid = s3d.at(solid, x=0, y=0, z=0)\n    s3d.material(solid, \"glass\", color=\"#204000\")\n    return s3d.group(\"cap_group\", solid)",
           "editable": true
-        },
-        {
-          "key": "p7_triposr",
-          "phase": "Phase 7 (TripoSR)",
-          "label": "Phase 7 TripoSR (Fast Vertex-Color Mesh · MPS)",
-          "label_th": "Phase 7 TripoSR (เมชมีสีเร็ว ~21 วิ · MPS)",
-          "glb": "./assets/glb/p7_triposr/food_beverage_beerBottle_h01.glb",
-          "render_4view": "./assets/renders/p7_triposr/food_beverage_beerBottle_h01_4view.png",
-          "badge": "TripoSR · 0.87",
-          "badge_tone": "teal",
-          "reward": 1.0,
-          "composite": null,
-          "meshes": 1,
-          "faces": null,
-          "vis_sim": null,
-          "note_en": "Approach B Local Mesh (TripoSR MPS, ~21s, 3.62 GiB): vertex-colored single mesh, 0 editable sliders.",
-          "note_th": "แนวทาง B (TripoSR บน M4 MPS, ~21 วิ, 3.62 GiB): เมชชิ้นเดียวมีสี แต่ปรับสไลเดอร์ไม่ได้ (0 สไลเดอร์)",
-          "code": "",
-          "editable": false
-        },
-        {
-          "key": "p7_hunyuan3d",
-          "phase": "Phase 7 (Hunyuan3D)",
-          "label": "Phase 7 Hunyuan3D-2mini-turbo (High-Res Clay · MPS)",
-          "label_th": "Phase 7 Hunyuan3D-2mini (โครงละเอียดสีเทา · MPS)",
-          "glb": "./assets/glb/p7_hunyuan3d/food_beverage_beerBottle_h01.glb",
-          "render_4view": "./assets/renders/p7_hunyuan3d/food_beverage_beerBottle_h01_4view.png",
-          "badge": "Hunyuan3D · 0.91",
-          "badge_tone": "indigo",
-          "reward": 1.0,
-          "composite": null,
-          "meshes": 1,
-          "faces": null,
-          "vis_sim": null,
-          "note_en": "Approach B Local Mesh (Hunyuan3D-2mini-turbo 5-step MPS, ~63s, 5.80 GiB): ultra-sharp sculpted geometry, untextured gray clay, 0 sliders.",
-          "note_th": "แนวทาง B (Hunyuan3D-2mini 5-step MPS, ~63 วิ, 5.80 GiB): รูปทรงคมที่สุดบน SimReady-10 แต่สีเทาล้วนและปรับสไลเดอร์ไม่ได้",
-          "code": "",
-          "editable": false
         }
       ],
       "p4_summary": {
@@ -3381,7 +3301,6 @@
                 "material",
                 "station"
               ],
-              "glb_path": "/Volumes/A/AI Workshop II/results/showcase_assets/phase4/simready-food_beverage_beerBottle_h01_try3.glb",
               "glb_bytes": 109596,
               "mesh_count": 1,
               "vertices": 3072,
@@ -3395,7 +3314,6 @@
               "aspect_sim": null,
               "elapsed_seconds": 3.141
             },
-            "render_path": "/Volumes/A/AI Workshop II/results/figures/phase4_renders/simready-food_beverage_beerBottle_h01_try3_4view.png",
             "render_seconds": 1.401,
             "critic": {
               "visual_sim_256d": 0.7237,
@@ -3502,44 +3420,6 @@
           "note_th": "Phase 6 Visual-GRPO v2 ทำ Pass@1 พุ่ง 90% แต่เกิด 2nd-order conservative collapse บีบโค้ดสั้นลงกว่า 4B-SFT",
           "code": "import sand3d as s3d\n\n\ndef container():\n    body_placed = s3d.at(body(), x=100, y=100)\n    return s3d.assembly(\"container\", body_placed)\n\n\ndef body(r=100, h=180):\n    solid = s3d.cylinder(\"body\", d=2*r, h=h)\n    s3d.material(solid, \"plastic\", color=\"#b8bfc4\")\n    cap = s3d.at(band(), x=0, y=0, z=h-1)\n    return s3d.group(\"body_group\", solid, cap)\n\n\ndef band(r=100, h=5):\n    solid = s3d.cylinder(\"band\", d=2*r, h=h)\n    s3d.material(solid, \"plastic\", color=\"#b8bfc4\")\n    return s3d.group(\"band_group\", solid)\n\n\ndef cap(r=80, h=20):\n    solid = s3d.cylinder(\"cap\", d=2*r, h=h)\n    s3d.material(solid, \"plastic\", color=\"#b8bfc4\")\n    return s3d.group(\"cap_group\", solid)",
           "editable": true
-        },
-        {
-          "key": "p7_triposr",
-          "phase": "Phase 7 (TripoSR)",
-          "label": "Phase 7 TripoSR (Fast Vertex-Color Mesh · MPS)",
-          "label_th": "Phase 7 TripoSR (เมชมีสีเร็ว ~21 วิ · MPS)",
-          "glb": "./assets/glb/p7_triposr/consumable_lubricant_grease_white_lithium_a01.glb",
-          "render_4view": "./assets/renders/p7_triposr/consumable_lubricant_grease_white_lithium_a01_4view.png",
-          "badge": "TripoSR · 0.87",
-          "badge_tone": "teal",
-          "reward": 1.0,
-          "composite": null,
-          "meshes": 1,
-          "faces": null,
-          "vis_sim": null,
-          "note_en": "Approach B Local Mesh (TripoSR MPS, ~21s, 3.62 GiB): vertex-colored single mesh, 0 editable sliders.",
-          "note_th": "แนวทาง B (TripoSR บน M4 MPS, ~21 วิ, 3.62 GiB): เมชชิ้นเดียวมีสี แต่ปรับสไลเดอร์ไม่ได้ (0 สไลเดอร์)",
-          "code": "",
-          "editable": false
-        },
-        {
-          "key": "p7_hunyuan3d",
-          "phase": "Phase 7 (Hunyuan3D)",
-          "label": "Phase 7 Hunyuan3D-2mini-turbo (High-Res Clay · MPS)",
-          "label_th": "Phase 7 Hunyuan3D-2mini (โครงละเอียดสีเทา · MPS)",
-          "glb": "./assets/glb/p7_hunyuan3d/consumable_lubricant_grease_white_lithium_a01.glb",
-          "render_4view": "./assets/renders/p7_hunyuan3d/consumable_lubricant_grease_white_lithium_a01_4view.png",
-          "badge": "Hunyuan3D · 0.91",
-          "badge_tone": "indigo",
-          "reward": 1.0,
-          "composite": null,
-          "meshes": 1,
-          "faces": null,
-          "vis_sim": null,
-          "note_en": "Approach B Local Mesh (Hunyuan3D-2mini-turbo 5-step MPS, ~63s, 5.80 GiB): ultra-sharp sculpted geometry, untextured gray clay, 0 sliders.",
-          "note_th": "แนวทาง B (Hunyuan3D-2mini 5-step MPS, ~63 วิ, 5.80 GiB): รูปทรงคมที่สุดบน SimReady-10 แต่สีเทาล้วนและปรับสไลเดอร์ไม่ได้",
-          "code": "",
-          "editable": false
         }
       ],
       "p4_summary": {
@@ -3594,7 +3474,6 @@
                 "material",
                 "station"
               ],
-              "glb_path": "/Volumes/A/AI Workshop II/results/showcase_assets/phase4/simready-consumable_lubricant_grease_white_lithium_a01_try1.glb",
               "glb_bytes": 104284,
               "mesh_count": 2,
               "vertices": 2976,
@@ -3608,7 +3487,6 @@
               "aspect_sim": null,
               "elapsed_seconds": 3.402
             },
-            "render_path": "/Volumes/A/AI Workshop II/results/figures/phase4_renders/simready-consumable_lubricant_grease_white_lithium_a01_try1_4view.png",
             "render_seconds": 3.059,
             "critic": {
               "visual_sim_256d": 0.9146,
@@ -3715,44 +3593,6 @@
           "note_th": "Phase 6 Visual-GRPO v2 ทำ Pass@1 พุ่ง 90% แต่เกิด 2nd-order conservative collapse บีบโค้ดสั้นลงกว่า 4B-SFT",
           "code": "import sand3d as s3d\n\n\ndef spatula():\n    grip_placed = s3d.at(grip(), x=20.16, y=71.6, z=2.9)\n    return s3d.assembly(\"spatula\", grip_placed)\n\n\ndef grip(w=18.5, d=190, h=9):\n    solid = s3d.extrude(\"grip\", s3d.rect(w=w, d=d), h=h)\n    s3d.material(solid, kind=\"rubber\", color=\"#55585a\")\n    plate_placed = s3d.at(plate(), x=0, y=-144.3, z=-2.9)\n    return s3d.group(\"grip_group\", solid, plate_placed)\n\n\ndef plate(w=53.68, d=106.6, h=14.74, mid=7.4):\n    solid = s3d.extrude(\"plate\", s3d.rect(w=w, d=d), h=mid)\n    s3d.material(solid, kind=\"aluminium\", color=\"#b8bfc4\")\n    return s3d.group(\"plate_group\", solid)",
           "editable": true
-        },
-        {
-          "key": "p7_triposr",
-          "phase": "Phase 7 (TripoSR)",
-          "label": "Phase 7 TripoSR (Fast Vertex-Color Mesh · MPS)",
-          "label_th": "Phase 7 TripoSR (เมชมีสีเร็ว ~21 วิ · MPS)",
-          "glb": "./assets/glb/p7_triposr/kitchenware_spatula_i02.glb",
-          "render_4view": "./assets/renders/p7_triposr/kitchenware_spatula_i02_4view.png",
-          "badge": "TripoSR · 0.87",
-          "badge_tone": "teal",
-          "reward": 1.0,
-          "composite": null,
-          "meshes": 1,
-          "faces": null,
-          "vis_sim": null,
-          "note_en": "Approach B Local Mesh (TripoSR MPS, ~21s, 3.62 GiB): vertex-colored single mesh, 0 editable sliders.",
-          "note_th": "แนวทาง B (TripoSR บน M4 MPS, ~21 วิ, 3.62 GiB): เมชชิ้นเดียวมีสี แต่ปรับสไลเดอร์ไม่ได้ (0 สไลเดอร์)",
-          "code": "",
-          "editable": false
-        },
-        {
-          "key": "p7_hunyuan3d",
-          "phase": "Phase 7 (Hunyuan3D)",
-          "label": "Phase 7 Hunyuan3D-2mini-turbo (High-Res Clay · MPS)",
-          "label_th": "Phase 7 Hunyuan3D-2mini (โครงละเอียดสีเทา · MPS)",
-          "glb": "./assets/glb/p7_hunyuan3d/kitchenware_spatula_i02.glb",
-          "render_4view": "./assets/renders/p7_hunyuan3d/kitchenware_spatula_i02_4view.png",
-          "badge": "Hunyuan3D · 0.91",
-          "badge_tone": "indigo",
-          "reward": 1.0,
-          "composite": null,
-          "meshes": 1,
-          "faces": null,
-          "vis_sim": null,
-          "note_en": "Approach B Local Mesh (Hunyuan3D-2mini-turbo 5-step MPS, ~63s, 5.80 GiB): ultra-sharp sculpted geometry, untextured gray clay, 0 sliders.",
-          "note_th": "แนวทาง B (Hunyuan3D-2mini 5-step MPS, ~63 วิ, 5.80 GiB): รูปทรงคมที่สุดบน SimReady-10 แต่สีเทาล้วนและปรับสไลเดอร์ไม่ได้",
-          "code": "",
-          "editable": false
         }
       ],
       "p4_summary": {
@@ -3875,7 +3715,6 @@
                 "box",
                 "group"
               ],
-              "glb_path": "/Volumes/A/AI Workshop II/results/showcase_assets/phase4/simready-kitchenware_spatula_i02_try3.glb",
               "glb_bytes": 3600,
               "mesh_count": 3,
               "vertices": 72,
@@ -3889,7 +3728,6 @@
               "aspect_sim": null,
               "elapsed_seconds": 2.283
             },
-            "render_path": "/Volumes/A/AI Workshop II/results/figures/phase4_renders/simready-kitchenware_spatula_i02_try3_4view.png",
             "render_seconds": 1.047,
             "critic": {
               "visual_sim_256d": 0.838,
@@ -4015,44 +3853,6 @@
           "note_th": "Phase 6 Visual-GRPO v2 ทำ Pass@1 พุ่ง 90% แต่เกิด 2nd-order conservative collapse บีบโค้ดสั้นลงกว่า 4B-SFT",
           "code": "import sand3d as s3d\n\n\ndef pedestal():\n    base_placed = s3d.at(base(), x=1000, y=1000)\n    return s3d.assembly(\"pedestal\", base_placed)\n\n\ndef base(r=100, h=10):\n    solid = s3d.cylinder(\"foot\", d=2*r, h=h)\n    solid = s3d.at(solid, x=0, y=0)\n    s3d.material(solid, \"wood\" if False else \"plastic\", color=\"#b88b3b\")\n    neck = s3d.at(upper_neck(), x=0, y=0, z=h-1)\n    return s3d.group(\"base_group\", solid, neck)\n\n\ndef upper_neck(r=20, h=100):\n    solid = s3d.cylinder(\"stem\", d=2*r, h=h)\n    solid = s3d.at(solid, x=0, y=0)\n    s3d.material(solid, \"wood\" if False else \"plastic\", color=\"#b88b3b\")\n    return s3d.group(\"upper_neck_group\", solid)\n\n\ndef flared_rim(r=40, h=15):\n    solid = s3d.cylinder(\"rim\", d=2*r, h=h)\n    solid = s3d.at(solid, x=0, y=0)\n    s3d.material(solid, \"wood\" if False else \"plastic\", color=\"#b88b3b\")\n    return s3d.group(\"flared_rim_group\", solid)\n\n\ndef crown(r=20, h=10):\n    solid = s3d.cylinder(\"crown\", d=2*r, h=h)\n    solid = s3d.at(solid, x=0, y=0)\n    s3d.material(solid, \"wood\" if False else \"plastic\", color=\"#b88b3b\")\n    return s3d.group(\"crown_group\", solid)",
           "editable": true
-        },
-        {
-          "key": "p7_triposr",
-          "phase": "Phase 7 (TripoSR)",
-          "label": "Phase 7 TripoSR (Fast Vertex-Color Mesh · MPS)",
-          "label_th": "Phase 7 TripoSR (เมชมีสีเร็ว ~21 วิ · MPS)",
-          "glb": "./assets/glb/p7_triposr/decor_candle_d01.glb",
-          "render_4view": "./assets/renders/p7_triposr/decor_candle_d01_4view.png",
-          "badge": "TripoSR · 0.87",
-          "badge_tone": "teal",
-          "reward": 1.0,
-          "composite": null,
-          "meshes": 1,
-          "faces": null,
-          "vis_sim": null,
-          "note_en": "Approach B Local Mesh (TripoSR MPS, ~21s, 3.62 GiB): vertex-colored single mesh, 0 editable sliders.",
-          "note_th": "แนวทาง B (TripoSR บน M4 MPS, ~21 วิ, 3.62 GiB): เมชชิ้นเดียวมีสี แต่ปรับสไลเดอร์ไม่ได้ (0 สไลเดอร์)",
-          "code": "",
-          "editable": false
-        },
-        {
-          "key": "p7_hunyuan3d",
-          "phase": "Phase 7 (Hunyuan3D)",
-          "label": "Phase 7 Hunyuan3D-2mini-turbo (High-Res Clay · MPS)",
-          "label_th": "Phase 7 Hunyuan3D-2mini (โครงละเอียดสีเทา · MPS)",
-          "glb": "./assets/glb/p7_hunyuan3d/decor_candle_d01.glb",
-          "render_4view": "./assets/renders/p7_hunyuan3d/decor_candle_d01_4view.png",
-          "badge": "Hunyuan3D · 0.91",
-          "badge_tone": "indigo",
-          "reward": 1.0,
-          "composite": null,
-          "meshes": 1,
-          "faces": null,
-          "vis_sim": null,
-          "note_en": "Approach B Local Mesh (Hunyuan3D-2mini-turbo 5-step MPS, ~63s, 5.80 GiB): ultra-sharp sculpted geometry, untextured gray clay, 0 sliders.",
-          "note_th": "แนวทาง B (Hunyuan3D-2mini 5-step MPS, ~63 วิ, 5.80 GiB): รูปทรงคมที่สุดบน SimReady-10 แต่สีเทาล้วนและปรับสไลเดอร์ไม่ได้",
-          "code": "",
-          "editable": false
         }
       ],
       "p4_summary": {
@@ -4108,7 +3908,6 @@
                 "material",
                 "station"
               ],
-              "glb_path": "/Volumes/A/AI Workshop II/results/showcase_assets/phase4/simready-decor_candle_d01_try1.glb",
               "glb_bytes": 113148,
               "mesh_count": 1,
               "vertices": 3168,
@@ -4122,7 +3921,6 @@
               "aspect_sim": null,
               "elapsed_seconds": 2.588
             },
-            "render_path": "/Volumes/A/AI Workshop II/results/figures/phase4_renders/simready-decor_candle_d01_try1_4view.png",
             "render_seconds": 1.824,
             "critic": {
               "visual_sim_256d": 0.8575,
@@ -4229,44 +4027,6 @@
           "note_th": "Phase 6 Visual-GRPO v2 ทำ Pass@1 พุ่ง 90% แต่เกิด 2nd-order conservative collapse บีบโค้ดสั้นลงกว่า 4B-SFT",
           "code": "import sand3d as s3d\n\n\ndef pedestal():\n    base_placed = s3d.at(base(), x=1000, y=1000)\n    return s3d.assembly(\"pedestal\", base_placed)\n\n\ndef base(r=100, h=10):\n    solid = s3d.cylinder(\"foot\", d=2*r, h=h)\n    solid = s3d.at(solid, x=0, y=0, z=0)\n    s3d.material(solid, \"wood\" if False else \"plastic\", color=\"#8b6b4b\")\n    stem = s3d.at(turned_stem(), x=0, y=0, z=h-1)\n    return s3d.group(\"base_group\", solid, stem)\n\n\ndef turned_stem(r=15, h=100):\n    solid = s3d.cylinder(\"stem\", d=2*r, h=h)\n    solid = s3d.at(solid, x=0, y=0, z=0)\n    s3d.material(solid, \"wood\" if False else \"plastic\", color=\"#8b6b4b\")\n    cap = s3d.at(crown(), x=0, y=0, z=h-1)\n    return s3d.group(\"turned_stem_group\", solid, cap)\n\n\ndef crown(r=15, h=10):\n    solid = s3d.cylinder(\"crown\", d=2*r, h=h)\n    solid = s3d.at(solid, x=0, y=0, z=0)\n    s3d.material(solid, \"wood\" if False else \"plastic\", color=\"#8b6b4b\")\n    return s3d.group(\"crown_group\", solid)",
           "editable": true
-        },
-        {
-          "key": "p7_triposr",
-          "phase": "Phase 7 (TripoSR)",
-          "label": "Phase 7 TripoSR (Fast Vertex-Color Mesh · MPS)",
-          "label_th": "Phase 7 TripoSR (เมชมีสีเร็ว ~21 วิ · MPS)",
-          "glb": "./assets/glb/p7_triposr/decor_candle_h01.glb",
-          "render_4view": "./assets/renders/p7_triposr/decor_candle_h01_4view.png",
-          "badge": "TripoSR · 0.87",
-          "badge_tone": "teal",
-          "reward": 1.0,
-          "composite": null,
-          "meshes": 1,
-          "faces": null,
-          "vis_sim": null,
-          "note_en": "Approach B Local Mesh (TripoSR MPS, ~21s, 3.62 GiB): vertex-colored single mesh, 0 editable sliders.",
-          "note_th": "แนวทาง B (TripoSR บน M4 MPS, ~21 วิ, 3.62 GiB): เมชชิ้นเดียวมีสี แต่ปรับสไลเดอร์ไม่ได้ (0 สไลเดอร์)",
-          "code": "",
-          "editable": false
-        },
-        {
-          "key": "p7_hunyuan3d",
-          "phase": "Phase 7 (Hunyuan3D)",
-          "label": "Phase 7 Hunyuan3D-2mini-turbo (High-Res Clay · MPS)",
-          "label_th": "Phase 7 Hunyuan3D-2mini (โครงละเอียดสีเทา · MPS)",
-          "glb": "./assets/glb/p7_hunyuan3d/decor_candle_h01.glb",
-          "render_4view": "./assets/renders/p7_hunyuan3d/decor_candle_h01_4view.png",
-          "badge": "Hunyuan3D · 0.91",
-          "badge_tone": "indigo",
-          "reward": 1.0,
-          "composite": null,
-          "meshes": 1,
-          "faces": null,
-          "vis_sim": null,
-          "note_en": "Approach B Local Mesh (Hunyuan3D-2mini-turbo 5-step MPS, ~63s, 5.80 GiB): ultra-sharp sculpted geometry, untextured gray clay, 0 sliders.",
-          "note_th": "แนวทาง B (Hunyuan3D-2mini 5-step MPS, ~63 วิ, 5.80 GiB): รูปทรงคมที่สุดบน SimReady-10 แต่สีเทาล้วนและปรับสไลเดอร์ไม่ได้",
-          "code": "",
-          "editable": false
         }
       ],
       "p4_summary": {
@@ -4491,44 +4251,6 @@
           "note_th": "Phase 6 Visual-GRPO v2 ทำ Pass@1 พุ่ง 90% แต่เกิด 2nd-order conservative collapse บีบโค้ดสั้นลงกว่า 4B-SFT",
           "code": "import sand3d as s3d\n\n\ndef device():\n    body_placed = s3d.at(body(), x=17)\n    return s3d.assembly(\"device\", body_placed)\n\n\ndef body(w=70, d=12.5, h=15):\n    solid = s3d.extrude(\"case\", s3d.rect(w=w, d=d), h=h)\n    solid = s3d.fillet(solid, r=1.5)\n    s3d.material(solid, \"plastic\", color=\"#21242b\")\n    screen_placed = s3d.at(screen(), x=0, y=0, z=h-1)\n    return s3d.group(\"body_group\", solid, screen_placed)\n\n\ndef screen(w=45, d=1.5, h=1.5):\n    solid = s3d.extrude(\"display\", s3d.rect(w=w, d=d), h=h)\n    s3d.material(solid, \"plastic\", color=\"#21242b\")\n    return s3d.group(\"screen_group\", solid)\n\n\ndef knob(r=10):\n    solid = s3d.cylinder(\"knob\", d=2*r, h=r)\n    solid = s3d.fillet(solid, r=1)\n    s3d.material(solid, \"plastic\", color=\"#21242b\")\n    return s3d.group(\"knob_group\", solid)\n\n\ndef recess(r=10, h=1.5):\n    solid = s3d.cylinder(\"recess\", d=2*r, h=h)\n    s3d.material(solid, \"plastic\", color=\"#21242b\")\n    return s3d.group(\"recess_group\", solid)\n\n\ndef foot(r=1.5, pitch=10):\n    solid = s3d.cylinder(\"foot\", d=r, h=r)\n    s3d.material(solid, \"plastic\", color=\"#21242b\")\n    return s3d.group(\"foot_group\", solid)",
           "editable": true
-        },
-        {
-          "key": "p7_triposr",
-          "phase": "Phase 7 (TripoSR)",
-          "label": "Phase 7 TripoSR (Fast Vertex-Color Mesh · MPS)",
-          "label_th": "Phase 7 TripoSR (เมชมีสีเร็ว ~21 วิ · MPS)",
-          "glb": "./assets/glb/p7_triposr/testingTool_multimeter_c01.glb",
-          "render_4view": "./assets/renders/p7_triposr/testingTool_multimeter_c01_4view.png",
-          "badge": "TripoSR · 0.87",
-          "badge_tone": "teal",
-          "reward": 1.0,
-          "composite": null,
-          "meshes": 1,
-          "faces": null,
-          "vis_sim": null,
-          "note_en": "Approach B Local Mesh (TripoSR MPS, ~21s, 3.62 GiB): vertex-colored single mesh, 0 editable sliders.",
-          "note_th": "แนวทาง B (TripoSR บน M4 MPS, ~21 วิ, 3.62 GiB): เมชชิ้นเดียวมีสี แต่ปรับสไลเดอร์ไม่ได้ (0 สไลเดอร์)",
-          "code": "",
-          "editable": false
-        },
-        {
-          "key": "p7_hunyuan3d",
-          "phase": "Phase 7 (Hunyuan3D)",
-          "label": "Phase 7 Hunyuan3D-2mini-turbo (High-Res Clay · MPS)",
-          "label_th": "Phase 7 Hunyuan3D-2mini (โครงละเอียดสีเทา · MPS)",
-          "glb": "./assets/glb/p7_hunyuan3d/testingTool_multimeter_c01.glb",
-          "render_4view": "./assets/renders/p7_hunyuan3d/testingTool_multimeter_c01_4view.png",
-          "badge": "Hunyuan3D · 0.91",
-          "badge_tone": "indigo",
-          "reward": 1.0,
-          "composite": null,
-          "meshes": 1,
-          "faces": null,
-          "vis_sim": null,
-          "note_en": "Approach B Local Mesh (Hunyuan3D-2mini-turbo 5-step MPS, ~63s, 5.80 GiB): ultra-sharp sculpted geometry, untextured gray clay, 0 sliders.",
-          "note_th": "แนวทาง B (Hunyuan3D-2mini 5-step MPS, ~63 วิ, 5.80 GiB): รูปทรงคมที่สุดบน SimReady-10 แต่สีเทาล้วนและปรับสไลเดอร์ไม่ได้",
-          "code": "",
-          "editable": false
         }
       ],
       "p4_summary": {
@@ -4617,7 +4339,6 @@
                 "group",
                 "material"
               ],
-              "glb_path": "/Volumes/A/AI Workshop II/results/showcase_assets/phase4/simready-testingTool_multimeter_c01_try2.glb",
               "glb_bytes": 36976,
               "mesh_count": 1,
               "vertices": 1056,
@@ -4631,7 +4352,6 @@
               "aspect_sim": null,
               "elapsed_seconds": 2.823
             },
-            "render_path": "/Volumes/A/AI Workshop II/results/figures/phase4_renders/simready-testingTool_multimeter_c01_try2_4view.png",
             "render_seconds": 2.311,
             "critic": {
               "visual_sim_256d": 0.7795,
@@ -4672,7 +4392,6 @@
                 "group",
                 "material"
               ],
-              "glb_path": "/Volumes/A/AI Workshop II/results/showcase_assets/phase4/simready-testingTool_multimeter_c01_try3.glb",
               "glb_bytes": 36976,
               "mesh_count": 1,
               "vertices": 1056,
@@ -4686,7 +4405,6 @@
               "aspect_sim": null,
               "elapsed_seconds": 2.529
             },
-            "render_path": "/Volumes/A/AI Workshop II/results/figures/phase4_renders/simready-testingTool_multimeter_c01_try3_4view.png",
             "render_seconds": 2.103,
             "critic": {
               "visual_sim_256d": 0.7795,
@@ -4812,44 +4530,6 @@
           "note_th": "Phase 6 Visual-GRPO v2 ทำ Pass@1 พุ่ง 90% แต่เกิด 2nd-order conservative collapse บีบโค้ดสั้นลงกว่า 4B-SFT",
           "code": "import sand3d as s3d\n\n\ndef spoon():\n    bowl_placed = s3d.at(bowl(), x=10.5, y=10.5, z=10.5)\n    return s3d.assembly(\"spoon\", bowl_placed)\n\n\ndef bowl(r=45, h=5, floor=1.5):\n    profile = s3d.poly([(0, floor), (r, floor), (r, h-1), (r-1, h-1)])\n    solid = s3d.revolve(\"bowl_wall\", profile)\n    solid = s3d.at(solid, x=0, y=0, z=0)\n    s3d.material(solid, \"aluminium\", color=\"#b8bfc4\")\n    grip = s3d.at(handle(), x=0, y=0, z=0)\n    return s3d.group(\"bowl_group\", solid, grip)\n\n\ndef handle(w=10, h=1.5):\n    solid = s3d.extrude(\"grip\", s3d.rect(w=w, d=h), h=w, both=True)\n    solid = s3d.at(solid, x=0, y=0, z=0)\n    s3d.material(solid, \"aluminium\", color=\"#b8bfc4\")\n    return s3d.group(\"handle_group\", solid)",
           "editable": true
-        },
-        {
-          "key": "p7_triposr",
-          "phase": "Phase 7 (TripoSR)",
-          "label": "Phase 7 TripoSR (Fast Vertex-Color Mesh · MPS)",
-          "label_th": "Phase 7 TripoSR (เมชมีสีเร็ว ~21 วิ · MPS)",
-          "glb": "./assets/glb/p7_triposr/kitchenware_spoon_k01.glb",
-          "render_4view": "./assets/renders/p7_triposr/kitchenware_spoon_k01_4view.png",
-          "badge": "TripoSR · 0.87",
-          "badge_tone": "teal",
-          "reward": 1.0,
-          "composite": null,
-          "meshes": 1,
-          "faces": null,
-          "vis_sim": null,
-          "note_en": "Approach B Local Mesh (TripoSR MPS, ~21s, 3.62 GiB): vertex-colored single mesh, 0 editable sliders.",
-          "note_th": "แนวทาง B (TripoSR บน M4 MPS, ~21 วิ, 3.62 GiB): เมชชิ้นเดียวมีสี แต่ปรับสไลเดอร์ไม่ได้ (0 สไลเดอร์)",
-          "code": "",
-          "editable": false
-        },
-        {
-          "key": "p7_hunyuan3d",
-          "phase": "Phase 7 (Hunyuan3D)",
-          "label": "Phase 7 Hunyuan3D-2mini-turbo (High-Res Clay · MPS)",
-          "label_th": "Phase 7 Hunyuan3D-2mini (โครงละเอียดสีเทา · MPS)",
-          "glb": "./assets/glb/p7_hunyuan3d/kitchenware_spoon_k01.glb",
-          "render_4view": "./assets/renders/p7_hunyuan3d/kitchenware_spoon_k01_4view.png",
-          "badge": "Hunyuan3D · 0.91",
-          "badge_tone": "indigo",
-          "reward": 1.0,
-          "composite": null,
-          "meshes": 1,
-          "faces": null,
-          "vis_sim": null,
-          "note_en": "Approach B Local Mesh (Hunyuan3D-2mini-turbo 5-step MPS, ~63s, 5.80 GiB): ultra-sharp sculpted geometry, untextured gray clay, 0 sliders.",
-          "note_th": "แนวทาง B (Hunyuan3D-2mini 5-step MPS, ~63 วิ, 5.80 GiB): รูปทรงคมที่สุดบน SimReady-10 แต่สีเทาล้วนและปรับสไลเดอร์ไม่ได้",
-          "code": "",
-          "editable": false
         }
       ],
       "p4_summary": {
@@ -4939,7 +4619,6 @@
                 "material",
                 "station"
               ],
-              "glb_path": "/Volumes/A/AI Workshop II/results/showcase_assets/phase4/simready-kitchenware_spoon_k01_try2.glb",
               "glb_bytes": 185536,
               "mesh_count": 1,
               "vertices": 5184,
@@ -4953,7 +4632,6 @@
               "aspect_sim": null,
               "elapsed_seconds": 2.852
             },
-            "render_path": "/Volumes/A/AI Workshop II/results/figures/phase4_renders/simready-kitchenware_spoon_k01_try2_4view.png",
             "render_seconds": 1.036,
             "critic": {
               "visual_sim_256d": 0.7491,
@@ -5097,44 +4775,6 @@
           "editable": true
         },
         {
-          "key": "p7_triposr",
-          "phase": "Phase 7 (TripoSR)",
-          "label": "Phase 7 TripoSR (Fast Vertex-Color Mesh · MPS)",
-          "label_th": "Phase 7 TripoSR (เมชมีสีเร็ว ~21 วิ · MPS)",
-          "glb": "./assets/glb/p7_triposr/tool_hammer_a03.glb",
-          "render_4view": "./assets/renders/p7_triposr/tool_hammer_a03_4view.png",
-          "badge": "TripoSR · 0.87",
-          "badge_tone": "teal",
-          "reward": 1.0,
-          "composite": null,
-          "meshes": 1,
-          "faces": null,
-          "vis_sim": null,
-          "note_en": "Approach B Local Mesh (TripoSR MPS, ~21s, 3.62 GiB): vertex-colored single mesh, 0 editable sliders.",
-          "note_th": "แนวทาง B (TripoSR บน M4 MPS, ~21 วิ, 3.62 GiB): เมชชิ้นเดียวมีสี แต่ปรับสไลเดอร์ไม่ได้ (0 สไลเดอร์)",
-          "code": "",
-          "editable": false
-        },
-        {
-          "key": "p7_hunyuan3d",
-          "phase": "Phase 7 (Hunyuan3D)",
-          "label": "Phase 7 Hunyuan3D-2mini-turbo (High-Res Clay · MPS)",
-          "label_th": "Phase 7 Hunyuan3D-2mini (โครงละเอียดสีเทา · MPS)",
-          "glb": "./assets/glb/p7_hunyuan3d/tool_hammer_a03.glb",
-          "render_4view": "./assets/renders/p7_hunyuan3d/tool_hammer_a03_4view.png",
-          "badge": "Hunyuan3D · 0.91",
-          "badge_tone": "indigo",
-          "reward": 1.0,
-          "composite": null,
-          "meshes": 1,
-          "faces": null,
-          "vis_sim": null,
-          "note_en": "Approach B Local Mesh (Hunyuan3D-2mini-turbo 5-step MPS, ~63s, 5.80 GiB): ultra-sharp sculpted geometry, untextured gray clay, 0 sliders.",
-          "note_th": "แนวทาง B (Hunyuan3D-2mini 5-step MPS, ~63 วิ, 5.80 GiB): รูปทรงคมที่สุดบน SimReady-10 แต่สีเทาล้วนและปรับสไลเดอร์ไม่ได้",
-          "code": "",
-          "editable": false
-        },
-        {
           "key": "v5_ood_hammer",
           "phase": "Track A v5 (OOD)",
           "label": "Track A v5 Unseen OOD (Detached Claws 107mm · Honest Fail)",
@@ -5265,7 +4905,7 @@
               "r_geometry": 0.0,
               "syntax_ok": true,
               "build_ok": false,
-              "error": "  File \"/Volumes/A/AI Workshop II/.venvs/sand3d-bpy/lib/python3.13/site-packages/sand3d/__init__.py\", line 79, in verb |     result = implementation(*args, **kwargs) | TypeError: station() got an unexpected keyword argument 'h'",
+              "error": "  File \"<venv>/site-packages/sand3d/__init__.py\", line 79, in verb |     result = implementation(*args, **kwargs) | TypeError: station() got an unexpected keyword argument 'h'",
               "entry_used": null,
               "s3d_ops_count": 6,
               "s3d_unique_ops": [
@@ -5383,44 +5023,6 @@
           "note_th": "Phase 6 Visual-GRPO v2 ทำ Pass@1 พุ่ง 90% แต่เกิด 2nd-order conservative collapse บีบโค้ดสั้นลงกว่า 4B-SFT",
           "code": "import sand3d as s3d\n\n\ndef shock_absorber():\n    body = s3d.at(body_part(), x=1000)\n    return s3d.assembly(\"shock_absorber\", body)\n\n\ndef body_part(r=30, h=1000):\n    solid = s3d.cylinder(\"body\", d=2*r, h=h-2*r)\n    solid = s3d.at(solid, x=0, z=0, ry=90)\n    s3d.material(solid, \"painted_metal\", color=\"#777b80\")\n    coil = s3d.at(spring_coil(), x=0, z=0, ry=90)\n    return s3d.group(\"body\", solid, coil)\n\n\ndef spring_coil(r=30, wire=4, pitch=40, h=200):\n    solid = s3d.wire(\"coil\", path=[(0,0,0),(0,0,h)], d=wire, fillet=wire)\n    solid = s3d.at(solid, x=0, z=0, ry=90)\n    s3d.material(solid, \"steel\", color=\"#222428\")\n    return s3d.group(\"spring_coil\", solid)\n\n\ndef end_block(r=30, h=20):\n    solid = s3d.cylinder(\"end_block\", d=2*r, h=h)\n    solid = s3d.at(solid, x=0, z=0, ry=90)\n    s3d.material(solid, \"painted_metal\", color=\"#777b80\")\n    return s3d.group(\"end_block\", solid)",
           "editable": true
-        },
-        {
-          "key": "p7_triposr",
-          "phase": "Phase 7 (TripoSR)",
-          "label": "Phase 7 TripoSR (Fast Vertex-Color Mesh · MPS)",
-          "label_th": "Phase 7 TripoSR (เมชมีสีเร็ว ~21 วิ · MPS)",
-          "glb": "./assets/glb/p7_triposr/suspension_strut_assembly_b01.glb",
-          "render_4view": "./assets/renders/p7_triposr/suspension_strut_assembly_b01_4view.png",
-          "badge": "TripoSR · 0.87",
-          "badge_tone": "teal",
-          "reward": 1.0,
-          "composite": null,
-          "meshes": 1,
-          "faces": null,
-          "vis_sim": null,
-          "note_en": "Approach B Local Mesh (TripoSR MPS, ~21s, 3.62 GiB): vertex-colored single mesh, 0 editable sliders.",
-          "note_th": "แนวทาง B (TripoSR บน M4 MPS, ~21 วิ, 3.62 GiB): เมชชิ้นเดียวมีสี แต่ปรับสไลเดอร์ไม่ได้ (0 สไลเดอร์)",
-          "code": "",
-          "editable": false
-        },
-        {
-          "key": "p7_hunyuan3d",
-          "phase": "Phase 7 (Hunyuan3D)",
-          "label": "Phase 7 Hunyuan3D-2mini-turbo (High-Res Clay · MPS)",
-          "label_th": "Phase 7 Hunyuan3D-2mini (โครงละเอียดสีเทา · MPS)",
-          "glb": "./assets/glb/p7_hunyuan3d/suspension_strut_assembly_b01.glb",
-          "render_4view": "./assets/renders/p7_hunyuan3d/suspension_strut_assembly_b01_4view.png",
-          "badge": "Hunyuan3D · 0.91",
-          "badge_tone": "indigo",
-          "reward": 1.0,
-          "composite": null,
-          "meshes": 1,
-          "faces": null,
-          "vis_sim": null,
-          "note_en": "Approach B Local Mesh (Hunyuan3D-2mini-turbo 5-step MPS, ~63s, 5.80 GiB): ultra-sharp sculpted geometry, untextured gray clay, 0 sliders.",
-          "note_th": "แนวทาง B (Hunyuan3D-2mini 5-step MPS, ~63 วิ, 5.80 GiB): รูปทรงคมที่สุดบน SimReady-10 แต่สีเทาล้วนและปรับสไลเดอร์ไม่ได้",
-          "code": "",
-          "editable": false
         }
       ],
       "p4_summary": {
@@ -5510,7 +5112,6 @@
                 "poly",
                 "revolve"
               ],
-              "glb_path": "/Volumes/A/AI Workshop II/results/showcase_assets/phase4/simready-suspension_strut_assembly_b01_try2.glb",
               "glb_bytes": 38008,
               "mesh_count": 1,
               "vertices": 1224,
@@ -5524,7 +5125,6 @@
               "aspect_sim": null,
               "elapsed_seconds": 2.574
             },
-            "render_path": "/Volumes/A/AI Workshop II/results/figures/phase4_renders/simready-suspension_strut_assembly_b01_try2_4view.png",
             "render_seconds": 1.25,
             "critic": {
               "visual_sim_256d": 0.8133,
@@ -5566,7 +5166,6 @@
                 "poly",
                 "revolve"
               ],
-              "glb_path": "/Volumes/A/AI Workshop II/results/showcase_assets/phase4/simready-suspension_strut_assembly_b01_try3.glb",
               "glb_bytes": 38008,
               "mesh_count": 1,
               "vertices": 1224,
@@ -5580,7 +5179,6 @@
               "aspect_sim": null,
               "elapsed_seconds": 2.537
             },
-            "render_path": "/Volumes/A/AI Workshop II/results/figures/phase4_renders/simready-suspension_strut_assembly_b01_try3_4view.png",
             "render_seconds": 1.592,
             "critic": {
               "visual_sim_256d": 0.8133,
@@ -5601,6 +5199,260 @@
     }
   ],
   "gallery": [
+    {
+      "id": "v95-robot-apose",
+      "name": "Robot Hero A-Pose (Pure Thai · Rig-Ready)",
+      "name_th": "หุ่นยนต์นักผจญภัย A-Pose (ไทยล้วน · พร้อม Rig)",
+      "category": "pocket3d_v95",
+      "family": "Pocket3D v9.5 · Auto A-Pose",
+      "target_image": "./assets/figures/e10_v95_robot_apose_rig_ready.png",
+      "default_pair": [
+        "v95_smooth",
+        "v95_voxel96"
+      ],
+      "variants": [
+        {
+          "key": "v95_smooth",
+          "phase": "E10 · v9.5 Smooth",
+          "label": "Pocket3D v9.5 · Smooth 360° Multi-View UV (100% Local AI)",
+          "label_th": "Pocket3D v9.5 · ผิวเรียบ 360° Multi-View UV (AI 100%)",
+          "badge": "Rig-Ready 16K",
+          "badge_tone": "emerald",
+          "glb": "./assets/v95_public/robot_apose_smooth.glb",
+          "render_4view": "./assets/figures/e10_v95_robot_apose_rig_ready.png",
+          "composite": 0.9,
+          "vis_sim": 0.876,
+          "note_en": "100% Local M4 AI generated from Pure Thai prompt ('ตัวละครหุ่นยนต์นักผจญภัยน่ารัก สวมเกราะสีฟ้าขาว') — Zero-click Symmetrical A-Pose, 0.0% non-manifold, 16K faces, grounded Z=0 (1.70m), white visor rescued via binary_fill_holes.",
+          "note_th": "สร้างสด 100% บน M4 จากพรอมป์ไทยล้วน จัดท่า A-Pose หน้าตรงสมมาตรอัตโนมัติ 0.0% Non-Manifold 16K faces เท้าแตะพื้น Z=0 พร้อมส่งต่อ Auto-Rig!",
+          "editable": false
+        },
+        {
+          "key": "v95_voxel96",
+          "phase": "E10 · v9.5 Voxel",
+          "label": "Pocket3D v9.5 · 0.27s Direct Voxel 96³ (Synced Style)",
+          "label_th": "Pocket3D v9.5 · แปลงเป็น Voxel 96³ ใน 0.27 วิ",
+          "badge": "0.27s Voxel 96³",
+          "badge_tone": "teal",
+          "glb": "./assets/v95_public/robot_apose_voxel96.glb",
+          "render_4view": "./assets/figures/e10_v95_robot_apose_rig_ready.png",
+          "composite": 0.87,
+          "vis_sim": 0.876,
+          "note_en": "Converted deterministically from the Smooth 3D mesh in ~0.27s using pure-NumPy 6-neighbor face culling + 2D Greedy Quad Meshing (zero PyTorch required).",
+          "note_th": "แปลงตรงจากโมเดล Smooth 3D ใน ~0.27 วินาที ด้วย pure-NumPy 6-neighbor culling + 2D Greedy Quad Meshing โดยไม่ต้องรัน AI ใหม่",
+          "editable": false
+        }
+      ]
+    },
+    {
+      "id": "v95-tuktuk-th",
+      "name": "Thai Tuk-Tuk (Pure Thai · 9.0/10)",
+      "name_th": "รถตุ๊กตุ๊กไทย (ไทยล้วน · 9.0/10)",
+      "category": "pocket3d_v95",
+      "family": "Pocket3D v9.5 · Pure Thai Cultural 3D",
+      "target_image": "./assets/figures/e10_v9_thai_cactus_tuktuk.png",
+      "default_pair": [
+        "v95_smooth",
+        "v95_voxel96"
+      ],
+      "variants": [
+        {
+          "key": "v95_smooth",
+          "phase": "E10 · v9.5 Smooth",
+          "label": "Pocket3D v9.5 · Smooth 360° UV (9.0/10)",
+          "label_th": "Pocket3D v9.5 · ผิวเรียบ 360° UV (9.0/10)",
+          "badge": "9.0/10 Thai E2E",
+          "badge_tone": "emerald",
+          "glb": "./assets/v95_public/tuktuk_th_smooth.glb",
+          "render_4view": "./assets/figures/e10_v9_thai_cactus_tuktuk.png",
+          "composite": 0.9,
+          "note_en": "100% Local M4 AI from Pure Thai ('รถตุ๊กตุ๊กสามล้อไทยสีน้ำเงินหลังคาสีเหลือง') — WePM-4B Thai Architect (93.3%) preserved Thai cultural structure across all 4 views including rear trunk & bench seat.",
+          "note_th": "สร้างจากคำสั่งไทยล้วน 100% บน M4 — WePM-4B เข้าใจบริบทรถตุ๊กตุ๊กไทยแม่นยำ ครบทั้ง 3 ล้อ หลังคาเหลือง และเบาะนั่งด้านหลัง",
+          "editable": false
+        },
+        {
+          "key": "v95_voxel96",
+          "phase": "E10 · v9.5 Voxel",
+          "label": "Pocket3D v9.5 · Direct Voxel 96³ (8.5/10)",
+          "label_th": "Pocket3D v9.5 · Voxel 96³ (8.5/10)",
+          "badge": "8.5/10 Voxel",
+          "badge_tone": "teal",
+          "glb": "./assets/v95_public/tuktuk_th_voxel96.glb",
+          "render_4view": "./assets/figures/e10_v9_thai_cactus_tuktuk.png",
+          "composite": 0.85,
+          "note_en": "Direct colored 96³ Voxel conversion preserving crisp blue body, yellow canopy, headlights, and three wheels.",
+          "note_th": "แปลงเป็น Voxel 96³ แบบคงสีตัวถังน้ำเงิน หลังคาเหลือง และ 3 ล้อคมชัด",
+          "editable": false
+        }
+      ]
+    },
+    {
+      "id": "v95-bookshelf-mv",
+      "name": "Wooden Bookshelf (Multi-View · 9.0/10)",
+      "name_th": "ชั้นหนังสือไม้ 360° (แก้สีขาวรั่ว · 9.0/10)",
+      "category": "pocket3d_v95",
+      "family": "Pocket3D v9.5 · Leak-Proof Multi-View UV",
+      "target_image": "./assets/figures/e10_v95_multiview_bookshelf_apple.png",
+      "default_pair": [
+        "v95_smooth",
+        "v95_voxel96"
+      ],
+      "variants": [
+        {
+          "key": "v95_smooth",
+          "phase": "E10 · v9.5 Smooth",
+          "label": "Pocket3D v9.5 · Leak-Proof Multi-View UV (3.5 → 9.0/10)",
+          "label_th": "Pocket3D v9.5 · Multi-View UV กันสีขาวรั่ว (3.5 → 9.0/10)",
+          "badge": "0% White Leak",
+          "badge_tone": "emerald",
+          "glb": "./assets/v95_public/bookshelf_mv_smooth.glb",
+          "render_4view": "./assets/figures/e10_v95_multiview_bookshelf_apple.png",
+          "composite": 0.9,
+          "note_en": "Built from Thai prompt 'ชั้นหนังสือ' — v9.5 Interior-Hole Stripper removed 100% of #FFFFFF studio white leaks inside open shelf bays, and Multi-View Back/Top painted real wood grain.",
+          "note_th": "สร้างจากคำว่า 'ชั้นหนังสือ' — ตัวกรองช่องโปร่งฉากขาวของ v9.5 แก้ปัญหาสีขาวรั่วได้ 100% พร้อมวาดลายไม้จริงด้านหลังและด้านบน",
+          "editable": false
+        },
+        {
+          "key": "v95_voxel96",
+          "phase": "E10 · v9.5 Voxel",
+          "label": "Pocket3D v9.5 · Direct Voxel 96³",
+          "label_th": "Pocket3D v9.5 · Voxel 96³",
+          "badge": "Voxel 96³",
+          "badge_tone": "teal",
+          "glb": "./assets/v95_public/bookshelf_mv_voxel96.glb",
+          "render_4view": "./assets/figures/e10_v95_multiview_bookshelf_apple.png",
+          "composite": 0.88,
+          "note_en": "Clean voxelized wooden bookshelf with zero white-void artifacts.",
+          "note_th": "ชั้นหนังสือไม้แบบ Voxel 96³ ไร้อาการสีขาวปนในช่องชั้น",
+          "editable": false
+        }
+      ]
+    },
+    {
+      "id": "v95-apple-mv",
+      "name": "Red Apple 360° (Multi-View · 9.2/10)",
+      "name_th": "แอปเปิ้ลแดงหยดน้ำ 360° (Multi-View · 9.2/10)",
+      "category": "pocket3d_v95",
+      "family": "Pocket3D v9.5 · Leak-Proof Multi-View UV",
+      "target_image": "./assets/figures/e10_v95_multiview_bookshelf_apple.png",
+      "default_pair": [
+        "v95_smooth",
+        "v95_voxel96"
+      ],
+      "variants": [
+        {
+          "key": "v95_smooth",
+          "phase": "E10 · v9.5 Smooth",
+          "label": "Pocket3D v9.5 · 360° Multi-View Back+Top (4.5 → 9.2/10)",
+          "label_th": "Pocket3D v9.5 · Multi-View หน้า+หลัง+บน (4.5 → 9.2/10)",
+          "badge": "9.2/10 360° UV",
+          "badge_tone": "emerald",
+          "glb": "./assets/v95_public/apple_mv_smooth.glb",
+          "render_4view": "./assets/figures/e10_v95_multiview_bookshelf_apple.png",
+          "composite": 0.92,
+          "note_en": "v9.5 orthographic Back & Top Z-Image-Turbo img2img painting eliminates single-view harmonic smearing — glossy red skin & water droplets wrap all around.",
+          "note_th": "การวาด Back และ Top จริงด้วย Z-Image-Turbo img2img ใน v9.5 แก้สีปาดเบลอด้านหลังและด้านบนให้กลายเป็นผิวแดงสดพร้อมหยดน้ำรอบลูก",
+          "editable": false
+        },
+        {
+          "key": "v95_voxel96",
+          "phase": "E10 · v9.5 Voxel",
+          "label": "Pocket3D v9.5 · Direct Voxel 96³",
+          "label_th": "Pocket3D v9.5 · Voxel 96³",
+          "badge": "Voxel 96³",
+          "badge_tone": "teal",
+          "glb": "./assets/v95_public/apple_mv_voxel96.glb",
+          "render_4view": "./assets/figures/e10_v95_multiview_bookshelf_apple.png",
+          "composite": 0.89,
+          "note_en": "Instant 96³ Voxel style synced from the 360° Multi-View red apple.",
+          "note_th": "แปลงเป็น Voxel 96³ คงสีแดงสด ก้าน และใบเขียวครบทุกด้าน",
+          "editable": false
+        }
+      ]
+    },
+    {
+      "id": "v95-fan-th",
+      "name": "Electric Table Fan (Pure Thai 'พัดลม')",
+      "name_th": "พัดลมตั้งโต๊ะ (ไทยคำเดียว 'พัดลม' · 8.5/10)",
+      "category": "pocket3d_v95",
+      "family": "Pocket3D v9.5 · Concrete 3D Expansion",
+      "target_image": "./assets/figures/e10_v95_fan_before_after.png",
+      "default_pair": [
+        "v95_smooth",
+        "v95_voxel96"
+      ],
+      "variants": [
+        {
+          "key": "v95_smooth",
+          "phase": "E10 · v9.5 Smooth",
+          "label": "Pocket3D v9.5 · Fixed Homonym Trap (0 → 8.5/10)",
+          "label_th": "Pocket3D v9.5 · แก้คำกำกวม 'พัดลม'→ดอกไม้ (0 → 8.5/10)",
+          "badge": "8.5/10 Fixed",
+          "badge_tone": "emerald",
+          "glb": "./assets/v95_public/fan_th_smooth.glb",
+          "render_4view": "./assets/figures/e10_v95_fan_before_after.png",
+          "composite": 0.85,
+          "note_en": "Single Thai word 'พัดลม' after upgrading WePM-4B concrete physical 3D part expansion & Pre-3D SigLIP vision self-correction (replaced earlier 0/10 yellow flower hallucination).",
+          "note_th": "คำไทยคำเดียว 'พัดลม' หลังอัปเกรด WePM-4B แตกชิ้นส่วนกายภาพ 3D จริง + Pre-3D Vision Gate แก้บั๊กดอกไม้เหลืองได้สำเร็จ",
+          "editable": false
+        },
+        {
+          "key": "v95_voxel96",
+          "phase": "E10 · v9.5 Voxel",
+          "label": "Pocket3D v9.5 · Direct Voxel 96³",
+          "label_th": "Pocket3D v9.5 · Voxel 96³",
+          "badge": "Voxel 96³",
+          "badge_tone": "teal",
+          "glb": "./assets/v95_public/fan_th_voxel96.glb",
+          "render_4view": "./assets/figures/e10_v95_fan_before_after.png",
+          "composite": 0.83,
+          "note_en": "Direct 96³ Voxel style of the electric table fan with protective cage, blades, neck, and control base.",
+          "note_th": "พัดลมตั้งโต๊ะแบบ Voxel 96³ ครบตะแกรง ใบพัด คอ และฐานปุ่มกด",
+          "editable": false
+        }
+      ]
+    },
+    {
+      "id": "v95-vespa",
+      "name": "Vintage Mint Vespa (9.2/10 vs 7B 1.5/10)",
+      "name_th": "เวสป้าเขียวมิ้นต์ (9.2/10 เทียบ 7B 1.5/10)",
+      "category": "pocket3d_v95",
+      "family": "Pocket3D v9.5 · E10 Hard Benchmark",
+      "target_image": "./assets/figures/e10_hybrid_vs_blind7b.png",
+      "default_pair": [
+        "v95_smooth",
+        "v95_voxel96"
+      ],
+      "variants": [
+        {
+          "key": "v95_smooth",
+          "phase": "E10 · v9.5 Smooth",
+          "label": "Pocket3D v9.5 · Smooth 360° UV (9.2/10)",
+          "label_th": "Pocket3D v9.5 · ผิวเรียบ 360° UV (9.2/10)",
+          "badge": "9.2/10 vs 1.5/10",
+          "badge_tone": "emerald",
+          "glb": "./assets/v95_public/vespa_smooth.glb",
+          "render_4view": "./assets/figures/e10_hybrid_vs_blind7b.png",
+          "composite": 0.92,
+          "note_en": "Exact hard E09 benchmark prompt where blind 7B Voxel-Code scored 1.5/10 — Pocket3D v9.5 hits 9.2/10 Smooth + live CIELAB Thai/EN recolor support (<0.55s).",
+          "note_th": "โจทย์หินเดียวกับ E09 ที่โมเดล 7B เดิมได้ 1.5/10 — v9.5 ทำได้ 9.2/10 พร้อมรองรับการเปลี่ยนสีสดด้วยภาษาไทย (<0.55 วิ)",
+          "editable": false
+        },
+        {
+          "key": "v95_voxel96",
+          "phase": "E10 · v9.5 Voxel",
+          "label": "Pocket3D v9.5 · Direct Voxel 96³ (8.8/10)",
+          "label_th": "Pocket3D v9.5 · Voxel 96³ (8.8/10)",
+          "badge": "8.8/10 Voxel",
+          "badge_tone": "teal",
+          "glb": "./assets/v95_public/vespa_voxel96.glb",
+          "render_4view": "./assets/figures/e10_hybrid_vs_blind7b.png",
+          "composite": 0.88,
+          "note_en": "Direct 0.27s 96³ Voxel conversion scoring 8.8/10 vs 1.5/10 from blind 7B Voxel-Code.",
+          "note_th": "แปลงเป็น Voxel 96³ ใน 0.27 วิ ได้ 8.8/10 เทียบกับ 1.5/10 จาก 7B Voxel-Code",
+          "editable": false
+        }
+      ]
+    },
     {
       "id": "v5-pokeball_v5",
       "slug": "pokeball_v5",
@@ -6459,44 +6311,6 @@
           "note_th": "Phase 6 Visual-GRPO v2 ทำ Pass@1 พุ่ง 90% แต่เกิด 2nd-order conservative collapse บีบโค้ดสั้นลงกว่า 4B-SFT",
           "code": "import sand3d as s3d\n\n\ndef spatula():\n    handle = s3d.at(gold_handle(), y=70.84, z=-2.03)\n    blade = s3d.at(dark_blade(), y=-18.16, z=-0.6)\n    return s3d.assembly(\"spatula\", handle, blade)\n\n\ndef gold_handle(w=18.29, d=94, h=4.06, end_w=14, shoulder=8):\n    plan = [(-d/2, end_w), (-d/2+shoulder, w), (d/2-shoulder, w), (d/2, end_w)]\n    top = [(-d/2, h), (d/2, h-0.4)]\n    bottom = [(y, h-z) for y, z in top]\n    solid = s3d.body(\"gold\", plan=plan, top=top, bottom=bottom, n=5.6)\n    s3d.material(solid, \"plastic\", color=\"#efd58b\")\n    return s3d.group(\"gold_handle\", solid)\n\n\ndef dark_blade(w=18.29, d=94, h=1.03):\n    solid = s3d.box(\"dark\", w=w, d=d, h=h)\n    s3d.material(solid, \"plastic\", color=\"#262b2b\")\n    return s3d.group(\"dark_blade\", solid)",
           "editable": true
-        },
-        {
-          "key": "p7_triposr",
-          "phase": "Phase 7 (TripoSR)",
-          "label": "Phase 7 TripoSR (Fast Vertex-Color Mesh · MPS)",
-          "label_th": "Phase 7 TripoSR (เมชมีสีเร็ว ~21 วิ · MPS)",
-          "glb": "./assets/glb/p7_triposr/kitchenware_spatula_h01.glb",
-          "render_4view": "./assets/renders/p7_triposr/kitchenware_spatula_h01_4view.png",
-          "badge": "TripoSR · 0.87",
-          "badge_tone": "teal",
-          "reward": 1.0,
-          "composite": null,
-          "meshes": 1,
-          "faces": null,
-          "vis_sim": null,
-          "note_en": "Approach B Local Mesh (TripoSR MPS, ~21s, 3.62 GiB): vertex-colored single mesh, 0 editable sliders.",
-          "note_th": "แนวทาง B (TripoSR บน M4 MPS, ~21 วิ, 3.62 GiB): เมชชิ้นเดียวมีสี แต่ปรับสไลเดอร์ไม่ได้ (0 สไลเดอร์)",
-          "code": "",
-          "editable": false
-        },
-        {
-          "key": "p7_hunyuan3d",
-          "phase": "Phase 7 (Hunyuan3D)",
-          "label": "Phase 7 Hunyuan3D-2mini-turbo (High-Res Clay · MPS)",
-          "label_th": "Phase 7 Hunyuan3D-2mini (โครงละเอียดสีเทา · MPS)",
-          "glb": "./assets/glb/p7_hunyuan3d/kitchenware_spatula_h01.glb",
-          "render_4view": "./assets/renders/p7_hunyuan3d/kitchenware_spatula_h01_4view.png",
-          "badge": "Hunyuan3D · 0.91",
-          "badge_tone": "indigo",
-          "reward": 1.0,
-          "composite": null,
-          "meshes": 1,
-          "faces": null,
-          "vis_sim": null,
-          "note_en": "Approach B Local Mesh (Hunyuan3D-2mini-turbo 5-step MPS, ~63s, 5.80 GiB): ultra-sharp sculpted geometry, untextured gray clay, 0 sliders.",
-          "note_th": "แนวทาง B (Hunyuan3D-2mini 5-step MPS, ~63 วิ, 5.80 GiB): รูปทรงคมที่สุดบน SimReady-10 แต่สีเทาล้วนและปรับสไลเดอร์ไม่ได้",
-          "code": "",
-          "editable": false
         }
       ],
       "p4_summary": {
@@ -6551,7 +6365,6 @@
                 "material",
                 "station"
               ],
-              "glb_path": "/Volumes/A/AI Workshop II/results/showcase_assets/phase4/simready-kitchenware_spatula_h01_try1.glb",
               "glb_bytes": 195896,
               "mesh_count": 1,
               "vertices": 5472,
@@ -6565,7 +6378,6 @@
               "aspect_sim": null,
               "elapsed_seconds": 2.779
             },
-            "render_path": "/Volumes/A/AI Workshop II/results/figures/phase4_renders/simready-kitchenware_spatula_h01_try1_4view.png",
             "render_seconds": 1.184,
             "critic": {
               "visual_sim_256d": 0.7216,
@@ -6608,7 +6420,6 @@
                 "poly",
                 "spline"
               ],
-              "glb_path": "/Volumes/A/AI Workshop II/results/showcase_assets/phase4/simready-kitchenware_spatula_h01_try2.glb",
               "glb_bytes": 2664,
               "mesh_count": 2,
               "vertices": 48,
@@ -6622,7 +6433,6 @@
               "aspect_sim": null,
               "elapsed_seconds": 2.301
             },
-            "render_path": "/Volumes/A/AI Workshop II/results/figures/phase4_renders/simready-kitchenware_spatula_h01_try2_4view.png",
             "render_seconds": 1.056,
             "critic": {
               "visual_sim_256d": 0.7421,
@@ -6802,44 +6612,6 @@
           "note_th": "Phase 6 Visual-GRPO v2 ทำ Pass@1 พุ่ง 90% แต่เกิด 2nd-order conservative collapse บีบโค้ดสั้นลงกว่า 4B-SFT",
           "code": "import sand3d as s3d\n\n\ndef bottle():\n    body_placed = s3d.at(body(), x=10.5, y=10.5)\n    return s3d.assembly(\"bottle\", body_placed)\n\n\ndef body(r=40, h=100):\n    solid = s3d.cylinder(\"body\", d=2*r, h=h)\n    solid = s3d.at(solid, x=0, y=0, z=0)\n    s3d.material(solid, \"glass\", color=\"#204000\")\n    neck = s3d.at(cap(), x=0, y=0, z=h-1)\n    return s3d.group(\"body_group\", solid, neck)\n\n\ndef cap(r=12, h=10):\n    solid = s3d.cylinder(\"cap\", d=2*r, h=h)\n    solid = s3d.at(solid, x=0, y=0, z=0)\n    s3d.material(solid, \"glass\", color=\"#204000\")\n    return s3d.group(\"cap_group\", solid)",
           "editable": true
-        },
-        {
-          "key": "p7_triposr",
-          "phase": "Phase 7 (TripoSR)",
-          "label": "Phase 7 TripoSR (Fast Vertex-Color Mesh · MPS)",
-          "label_th": "Phase 7 TripoSR (เมชมีสีเร็ว ~21 วิ · MPS)",
-          "glb": "./assets/glb/p7_triposr/food_beverage_beerBottle_h01.glb",
-          "render_4view": "./assets/renders/p7_triposr/food_beverage_beerBottle_h01_4view.png",
-          "badge": "TripoSR · 0.87",
-          "badge_tone": "teal",
-          "reward": 1.0,
-          "composite": null,
-          "meshes": 1,
-          "faces": null,
-          "vis_sim": null,
-          "note_en": "Approach B Local Mesh (TripoSR MPS, ~21s, 3.62 GiB): vertex-colored single mesh, 0 editable sliders.",
-          "note_th": "แนวทาง B (TripoSR บน M4 MPS, ~21 วิ, 3.62 GiB): เมชชิ้นเดียวมีสี แต่ปรับสไลเดอร์ไม่ได้ (0 สไลเดอร์)",
-          "code": "",
-          "editable": false
-        },
-        {
-          "key": "p7_hunyuan3d",
-          "phase": "Phase 7 (Hunyuan3D)",
-          "label": "Phase 7 Hunyuan3D-2mini-turbo (High-Res Clay · MPS)",
-          "label_th": "Phase 7 Hunyuan3D-2mini (โครงละเอียดสีเทา · MPS)",
-          "glb": "./assets/glb/p7_hunyuan3d/food_beverage_beerBottle_h01.glb",
-          "render_4view": "./assets/renders/p7_hunyuan3d/food_beverage_beerBottle_h01_4view.png",
-          "badge": "Hunyuan3D · 0.91",
-          "badge_tone": "indigo",
-          "reward": 1.0,
-          "composite": null,
-          "meshes": 1,
-          "faces": null,
-          "vis_sim": null,
-          "note_en": "Approach B Local Mesh (Hunyuan3D-2mini-turbo 5-step MPS, ~63s, 5.80 GiB): ultra-sharp sculpted geometry, untextured gray clay, 0 sliders.",
-          "note_th": "แนวทาง B (Hunyuan3D-2mini 5-step MPS, ~63 วิ, 5.80 GiB): รูปทรงคมที่สุดบน SimReady-10 แต่สีเทาล้วนและปรับสไลเดอร์ไม่ได้",
-          "code": "",
-          "editable": false
         }
       ],
       "p4_summary": {
@@ -6964,7 +6736,6 @@
                 "material",
                 "station"
               ],
-              "glb_path": "/Volumes/A/AI Workshop II/results/showcase_assets/phase4/simready-food_beverage_beerBottle_h01_try3.glb",
               "glb_bytes": 109596,
               "mesh_count": 1,
               "vertices": 3072,
@@ -6978,7 +6749,6 @@
               "aspect_sim": null,
               "elapsed_seconds": 3.141
             },
-            "render_path": "/Volumes/A/AI Workshop II/results/figures/phase4_renders/simready-food_beverage_beerBottle_h01_try3_4view.png",
             "render_seconds": 1.401,
             "critic": {
               "visual_sim_256d": 0.7237,
@@ -7085,44 +6855,6 @@
           "note_th": "Phase 6 Visual-GRPO v2 ทำ Pass@1 พุ่ง 90% แต่เกิด 2nd-order conservative collapse บีบโค้ดสั้นลงกว่า 4B-SFT",
           "code": "import sand3d as s3d\n\n\ndef container():\n    body_placed = s3d.at(body(), x=100, y=100)\n    return s3d.assembly(\"container\", body_placed)\n\n\ndef body(r=100, h=180):\n    solid = s3d.cylinder(\"body\", d=2*r, h=h)\n    s3d.material(solid, \"plastic\", color=\"#b8bfc4\")\n    cap = s3d.at(band(), x=0, y=0, z=h-1)\n    return s3d.group(\"body_group\", solid, cap)\n\n\ndef band(r=100, h=5):\n    solid = s3d.cylinder(\"band\", d=2*r, h=h)\n    s3d.material(solid, \"plastic\", color=\"#b8bfc4\")\n    return s3d.group(\"band_group\", solid)\n\n\ndef cap(r=80, h=20):\n    solid = s3d.cylinder(\"cap\", d=2*r, h=h)\n    s3d.material(solid, \"plastic\", color=\"#b8bfc4\")\n    return s3d.group(\"cap_group\", solid)",
           "editable": true
-        },
-        {
-          "key": "p7_triposr",
-          "phase": "Phase 7 (TripoSR)",
-          "label": "Phase 7 TripoSR (Fast Vertex-Color Mesh · MPS)",
-          "label_th": "Phase 7 TripoSR (เมชมีสีเร็ว ~21 วิ · MPS)",
-          "glb": "./assets/glb/p7_triposr/consumable_lubricant_grease_white_lithium_a01.glb",
-          "render_4view": "./assets/renders/p7_triposr/consumable_lubricant_grease_white_lithium_a01_4view.png",
-          "badge": "TripoSR · 0.87",
-          "badge_tone": "teal",
-          "reward": 1.0,
-          "composite": null,
-          "meshes": 1,
-          "faces": null,
-          "vis_sim": null,
-          "note_en": "Approach B Local Mesh (TripoSR MPS, ~21s, 3.62 GiB): vertex-colored single mesh, 0 editable sliders.",
-          "note_th": "แนวทาง B (TripoSR บน M4 MPS, ~21 วิ, 3.62 GiB): เมชชิ้นเดียวมีสี แต่ปรับสไลเดอร์ไม่ได้ (0 สไลเดอร์)",
-          "code": "",
-          "editable": false
-        },
-        {
-          "key": "p7_hunyuan3d",
-          "phase": "Phase 7 (Hunyuan3D)",
-          "label": "Phase 7 Hunyuan3D-2mini-turbo (High-Res Clay · MPS)",
-          "label_th": "Phase 7 Hunyuan3D-2mini (โครงละเอียดสีเทา · MPS)",
-          "glb": "./assets/glb/p7_hunyuan3d/consumable_lubricant_grease_white_lithium_a01.glb",
-          "render_4view": "./assets/renders/p7_hunyuan3d/consumable_lubricant_grease_white_lithium_a01_4view.png",
-          "badge": "Hunyuan3D · 0.91",
-          "badge_tone": "indigo",
-          "reward": 1.0,
-          "composite": null,
-          "meshes": 1,
-          "faces": null,
-          "vis_sim": null,
-          "note_en": "Approach B Local Mesh (Hunyuan3D-2mini-turbo 5-step MPS, ~63s, 5.80 GiB): ultra-sharp sculpted geometry, untextured gray clay, 0 sliders.",
-          "note_th": "แนวทาง B (Hunyuan3D-2mini 5-step MPS, ~63 วิ, 5.80 GiB): รูปทรงคมที่สุดบน SimReady-10 แต่สีเทาล้วนและปรับสไลเดอร์ไม่ได้",
-          "code": "",
-          "editable": false
         }
       ],
       "p4_summary": {
@@ -7177,7 +6909,6 @@
                 "material",
                 "station"
               ],
-              "glb_path": "/Volumes/A/AI Workshop II/results/showcase_assets/phase4/simready-consumable_lubricant_grease_white_lithium_a01_try1.glb",
               "glb_bytes": 104284,
               "mesh_count": 2,
               "vertices": 2976,
@@ -7191,7 +6922,6 @@
               "aspect_sim": null,
               "elapsed_seconds": 3.402
             },
-            "render_path": "/Volumes/A/AI Workshop II/results/figures/phase4_renders/simready-consumable_lubricant_grease_white_lithium_a01_try1_4view.png",
             "render_seconds": 3.059,
             "critic": {
               "visual_sim_256d": 0.9146,
@@ -7298,44 +7028,6 @@
           "note_th": "Phase 6 Visual-GRPO v2 ทำ Pass@1 พุ่ง 90% แต่เกิด 2nd-order conservative collapse บีบโค้ดสั้นลงกว่า 4B-SFT",
           "code": "import sand3d as s3d\n\n\ndef spatula():\n    grip_placed = s3d.at(grip(), x=20.16, y=71.6, z=2.9)\n    return s3d.assembly(\"spatula\", grip_placed)\n\n\ndef grip(w=18.5, d=190, h=9):\n    solid = s3d.extrude(\"grip\", s3d.rect(w=w, d=d), h=h)\n    s3d.material(solid, kind=\"rubber\", color=\"#55585a\")\n    plate_placed = s3d.at(plate(), x=0, y=-144.3, z=-2.9)\n    return s3d.group(\"grip_group\", solid, plate_placed)\n\n\ndef plate(w=53.68, d=106.6, h=14.74, mid=7.4):\n    solid = s3d.extrude(\"plate\", s3d.rect(w=w, d=d), h=mid)\n    s3d.material(solid, kind=\"aluminium\", color=\"#b8bfc4\")\n    return s3d.group(\"plate_group\", solid)",
           "editable": true
-        },
-        {
-          "key": "p7_triposr",
-          "phase": "Phase 7 (TripoSR)",
-          "label": "Phase 7 TripoSR (Fast Vertex-Color Mesh · MPS)",
-          "label_th": "Phase 7 TripoSR (เมชมีสีเร็ว ~21 วิ · MPS)",
-          "glb": "./assets/glb/p7_triposr/kitchenware_spatula_i02.glb",
-          "render_4view": "./assets/renders/p7_triposr/kitchenware_spatula_i02_4view.png",
-          "badge": "TripoSR · 0.87",
-          "badge_tone": "teal",
-          "reward": 1.0,
-          "composite": null,
-          "meshes": 1,
-          "faces": null,
-          "vis_sim": null,
-          "note_en": "Approach B Local Mesh (TripoSR MPS, ~21s, 3.62 GiB): vertex-colored single mesh, 0 editable sliders.",
-          "note_th": "แนวทาง B (TripoSR บน M4 MPS, ~21 วิ, 3.62 GiB): เมชชิ้นเดียวมีสี แต่ปรับสไลเดอร์ไม่ได้ (0 สไลเดอร์)",
-          "code": "",
-          "editable": false
-        },
-        {
-          "key": "p7_hunyuan3d",
-          "phase": "Phase 7 (Hunyuan3D)",
-          "label": "Phase 7 Hunyuan3D-2mini-turbo (High-Res Clay · MPS)",
-          "label_th": "Phase 7 Hunyuan3D-2mini (โครงละเอียดสีเทา · MPS)",
-          "glb": "./assets/glb/p7_hunyuan3d/kitchenware_spatula_i02.glb",
-          "render_4view": "./assets/renders/p7_hunyuan3d/kitchenware_spatula_i02_4view.png",
-          "badge": "Hunyuan3D · 0.91",
-          "badge_tone": "indigo",
-          "reward": 1.0,
-          "composite": null,
-          "meshes": 1,
-          "faces": null,
-          "vis_sim": null,
-          "note_en": "Approach B Local Mesh (Hunyuan3D-2mini-turbo 5-step MPS, ~63s, 5.80 GiB): ultra-sharp sculpted geometry, untextured gray clay, 0 sliders.",
-          "note_th": "แนวทาง B (Hunyuan3D-2mini 5-step MPS, ~63 วิ, 5.80 GiB): รูปทรงคมที่สุดบน SimReady-10 แต่สีเทาล้วนและปรับสไลเดอร์ไม่ได้",
-          "code": "",
-          "editable": false
         }
       ],
       "p4_summary": {
@@ -7458,7 +7150,6 @@
                 "box",
                 "group"
               ],
-              "glb_path": "/Volumes/A/AI Workshop II/results/showcase_assets/phase4/simready-kitchenware_spatula_i02_try3.glb",
               "glb_bytes": 3600,
               "mesh_count": 3,
               "vertices": 72,
@@ -7472,7 +7163,6 @@
               "aspect_sim": null,
               "elapsed_seconds": 2.283
             },
-            "render_path": "/Volumes/A/AI Workshop II/results/figures/phase4_renders/simready-kitchenware_spatula_i02_try3_4view.png",
             "render_seconds": 1.047,
             "critic": {
               "visual_sim_256d": 0.838,
@@ -7598,44 +7288,6 @@
           "note_th": "Phase 6 Visual-GRPO v2 ทำ Pass@1 พุ่ง 90% แต่เกิด 2nd-order conservative collapse บีบโค้ดสั้นลงกว่า 4B-SFT",
           "code": "import sand3d as s3d\n\n\ndef pedestal():\n    base_placed = s3d.at(base(), x=1000, y=1000)\n    return s3d.assembly(\"pedestal\", base_placed)\n\n\ndef base(r=100, h=10):\n    solid = s3d.cylinder(\"foot\", d=2*r, h=h)\n    solid = s3d.at(solid, x=0, y=0)\n    s3d.material(solid, \"wood\" if False else \"plastic\", color=\"#b88b3b\")\n    neck = s3d.at(upper_neck(), x=0, y=0, z=h-1)\n    return s3d.group(\"base_group\", solid, neck)\n\n\ndef upper_neck(r=20, h=100):\n    solid = s3d.cylinder(\"stem\", d=2*r, h=h)\n    solid = s3d.at(solid, x=0, y=0)\n    s3d.material(solid, \"wood\" if False else \"plastic\", color=\"#b88b3b\")\n    return s3d.group(\"upper_neck_group\", solid)\n\n\ndef flared_rim(r=40, h=15):\n    solid = s3d.cylinder(\"rim\", d=2*r, h=h)\n    solid = s3d.at(solid, x=0, y=0)\n    s3d.material(solid, \"wood\" if False else \"plastic\", color=\"#b88b3b\")\n    return s3d.group(\"flared_rim_group\", solid)\n\n\ndef crown(r=20, h=10):\n    solid = s3d.cylinder(\"crown\", d=2*r, h=h)\n    solid = s3d.at(solid, x=0, y=0)\n    s3d.material(solid, \"wood\" if False else \"plastic\", color=\"#b88b3b\")\n    return s3d.group(\"crown_group\", solid)",
           "editable": true
-        },
-        {
-          "key": "p7_triposr",
-          "phase": "Phase 7 (TripoSR)",
-          "label": "Phase 7 TripoSR (Fast Vertex-Color Mesh · MPS)",
-          "label_th": "Phase 7 TripoSR (เมชมีสีเร็ว ~21 วิ · MPS)",
-          "glb": "./assets/glb/p7_triposr/decor_candle_d01.glb",
-          "render_4view": "./assets/renders/p7_triposr/decor_candle_d01_4view.png",
-          "badge": "TripoSR · 0.87",
-          "badge_tone": "teal",
-          "reward": 1.0,
-          "composite": null,
-          "meshes": 1,
-          "faces": null,
-          "vis_sim": null,
-          "note_en": "Approach B Local Mesh (TripoSR MPS, ~21s, 3.62 GiB): vertex-colored single mesh, 0 editable sliders.",
-          "note_th": "แนวทาง B (TripoSR บน M4 MPS, ~21 วิ, 3.62 GiB): เมชชิ้นเดียวมีสี แต่ปรับสไลเดอร์ไม่ได้ (0 สไลเดอร์)",
-          "code": "",
-          "editable": false
-        },
-        {
-          "key": "p7_hunyuan3d",
-          "phase": "Phase 7 (Hunyuan3D)",
-          "label": "Phase 7 Hunyuan3D-2mini-turbo (High-Res Clay · MPS)",
-          "label_th": "Phase 7 Hunyuan3D-2mini (โครงละเอียดสีเทา · MPS)",
-          "glb": "./assets/glb/p7_hunyuan3d/decor_candle_d01.glb",
-          "render_4view": "./assets/renders/p7_hunyuan3d/decor_candle_d01_4view.png",
-          "badge": "Hunyuan3D · 0.91",
-          "badge_tone": "indigo",
-          "reward": 1.0,
-          "composite": null,
-          "meshes": 1,
-          "faces": null,
-          "vis_sim": null,
-          "note_en": "Approach B Local Mesh (Hunyuan3D-2mini-turbo 5-step MPS, ~63s, 5.80 GiB): ultra-sharp sculpted geometry, untextured gray clay, 0 sliders.",
-          "note_th": "แนวทาง B (Hunyuan3D-2mini 5-step MPS, ~63 วิ, 5.80 GiB): รูปทรงคมที่สุดบน SimReady-10 แต่สีเทาล้วนและปรับสไลเดอร์ไม่ได้",
-          "code": "",
-          "editable": false
         }
       ],
       "p4_summary": {
@@ -7691,7 +7343,6 @@
                 "material",
                 "station"
               ],
-              "glb_path": "/Volumes/A/AI Workshop II/results/showcase_assets/phase4/simready-decor_candle_d01_try1.glb",
               "glb_bytes": 113148,
               "mesh_count": 1,
               "vertices": 3168,
@@ -7705,7 +7356,6 @@
               "aspect_sim": null,
               "elapsed_seconds": 2.588
             },
-            "render_path": "/Volumes/A/AI Workshop II/results/figures/phase4_renders/simready-decor_candle_d01_try1_4view.png",
             "render_seconds": 1.824,
             "critic": {
               "visual_sim_256d": 0.8575,
@@ -7812,44 +7462,6 @@
           "note_th": "Phase 6 Visual-GRPO v2 ทำ Pass@1 พุ่ง 90% แต่เกิด 2nd-order conservative collapse บีบโค้ดสั้นลงกว่า 4B-SFT",
           "code": "import sand3d as s3d\n\n\ndef pedestal():\n    base_placed = s3d.at(base(), x=1000, y=1000)\n    return s3d.assembly(\"pedestal\", base_placed)\n\n\ndef base(r=100, h=10):\n    solid = s3d.cylinder(\"foot\", d=2*r, h=h)\n    solid = s3d.at(solid, x=0, y=0, z=0)\n    s3d.material(solid, \"wood\" if False else \"plastic\", color=\"#8b6b4b\")\n    stem = s3d.at(turned_stem(), x=0, y=0, z=h-1)\n    return s3d.group(\"base_group\", solid, stem)\n\n\ndef turned_stem(r=15, h=100):\n    solid = s3d.cylinder(\"stem\", d=2*r, h=h)\n    solid = s3d.at(solid, x=0, y=0, z=0)\n    s3d.material(solid, \"wood\" if False else \"plastic\", color=\"#8b6b4b\")\n    cap = s3d.at(crown(), x=0, y=0, z=h-1)\n    return s3d.group(\"turned_stem_group\", solid, cap)\n\n\ndef crown(r=15, h=10):\n    solid = s3d.cylinder(\"crown\", d=2*r, h=h)\n    solid = s3d.at(solid, x=0, y=0, z=0)\n    s3d.material(solid, \"wood\" if False else \"plastic\", color=\"#8b6b4b\")\n    return s3d.group(\"crown_group\", solid)",
           "editable": true
-        },
-        {
-          "key": "p7_triposr",
-          "phase": "Phase 7 (TripoSR)",
-          "label": "Phase 7 TripoSR (Fast Vertex-Color Mesh · MPS)",
-          "label_th": "Phase 7 TripoSR (เมชมีสีเร็ว ~21 วิ · MPS)",
-          "glb": "./assets/glb/p7_triposr/decor_candle_h01.glb",
-          "render_4view": "./assets/renders/p7_triposr/decor_candle_h01_4view.png",
-          "badge": "TripoSR · 0.87",
-          "badge_tone": "teal",
-          "reward": 1.0,
-          "composite": null,
-          "meshes": 1,
-          "faces": null,
-          "vis_sim": null,
-          "note_en": "Approach B Local Mesh (TripoSR MPS, ~21s, 3.62 GiB): vertex-colored single mesh, 0 editable sliders.",
-          "note_th": "แนวทาง B (TripoSR บน M4 MPS, ~21 วิ, 3.62 GiB): เมชชิ้นเดียวมีสี แต่ปรับสไลเดอร์ไม่ได้ (0 สไลเดอร์)",
-          "code": "",
-          "editable": false
-        },
-        {
-          "key": "p7_hunyuan3d",
-          "phase": "Phase 7 (Hunyuan3D)",
-          "label": "Phase 7 Hunyuan3D-2mini-turbo (High-Res Clay · MPS)",
-          "label_th": "Phase 7 Hunyuan3D-2mini (โครงละเอียดสีเทา · MPS)",
-          "glb": "./assets/glb/p7_hunyuan3d/decor_candle_h01.glb",
-          "render_4view": "./assets/renders/p7_hunyuan3d/decor_candle_h01_4view.png",
-          "badge": "Hunyuan3D · 0.91",
-          "badge_tone": "indigo",
-          "reward": 1.0,
-          "composite": null,
-          "meshes": 1,
-          "faces": null,
-          "vis_sim": null,
-          "note_en": "Approach B Local Mesh (Hunyuan3D-2mini-turbo 5-step MPS, ~63s, 5.80 GiB): ultra-sharp sculpted geometry, untextured gray clay, 0 sliders.",
-          "note_th": "แนวทาง B (Hunyuan3D-2mini 5-step MPS, ~63 วิ, 5.80 GiB): รูปทรงคมที่สุดบน SimReady-10 แต่สีเทาล้วนและปรับสไลเดอร์ไม่ได้",
-          "code": "",
-          "editable": false
         }
       ],
       "p4_summary": {
@@ -8074,44 +7686,6 @@
           "note_th": "Phase 6 Visual-GRPO v2 ทำ Pass@1 พุ่ง 90% แต่เกิด 2nd-order conservative collapse บีบโค้ดสั้นลงกว่า 4B-SFT",
           "code": "import sand3d as s3d\n\n\ndef device():\n    body_placed = s3d.at(body(), x=17)\n    return s3d.assembly(\"device\", body_placed)\n\n\ndef body(w=70, d=12.5, h=15):\n    solid = s3d.extrude(\"case\", s3d.rect(w=w, d=d), h=h)\n    solid = s3d.fillet(solid, r=1.5)\n    s3d.material(solid, \"plastic\", color=\"#21242b\")\n    screen_placed = s3d.at(screen(), x=0, y=0, z=h-1)\n    return s3d.group(\"body_group\", solid, screen_placed)\n\n\ndef screen(w=45, d=1.5, h=1.5):\n    solid = s3d.extrude(\"display\", s3d.rect(w=w, d=d), h=h)\n    s3d.material(solid, \"plastic\", color=\"#21242b\")\n    return s3d.group(\"screen_group\", solid)\n\n\ndef knob(r=10):\n    solid = s3d.cylinder(\"knob\", d=2*r, h=r)\n    solid = s3d.fillet(solid, r=1)\n    s3d.material(solid, \"plastic\", color=\"#21242b\")\n    return s3d.group(\"knob_group\", solid)\n\n\ndef recess(r=10, h=1.5):\n    solid = s3d.cylinder(\"recess\", d=2*r, h=h)\n    s3d.material(solid, \"plastic\", color=\"#21242b\")\n    return s3d.group(\"recess_group\", solid)\n\n\ndef foot(r=1.5, pitch=10):\n    solid = s3d.cylinder(\"foot\", d=r, h=r)\n    s3d.material(solid, \"plastic\", color=\"#21242b\")\n    return s3d.group(\"foot_group\", solid)",
           "editable": true
-        },
-        {
-          "key": "p7_triposr",
-          "phase": "Phase 7 (TripoSR)",
-          "label": "Phase 7 TripoSR (Fast Vertex-Color Mesh · MPS)",
-          "label_th": "Phase 7 TripoSR (เมชมีสีเร็ว ~21 วิ · MPS)",
-          "glb": "./assets/glb/p7_triposr/testingTool_multimeter_c01.glb",
-          "render_4view": "./assets/renders/p7_triposr/testingTool_multimeter_c01_4view.png",
-          "badge": "TripoSR · 0.87",
-          "badge_tone": "teal",
-          "reward": 1.0,
-          "composite": null,
-          "meshes": 1,
-          "faces": null,
-          "vis_sim": null,
-          "note_en": "Approach B Local Mesh (TripoSR MPS, ~21s, 3.62 GiB): vertex-colored single mesh, 0 editable sliders.",
-          "note_th": "แนวทาง B (TripoSR บน M4 MPS, ~21 วิ, 3.62 GiB): เมชชิ้นเดียวมีสี แต่ปรับสไลเดอร์ไม่ได้ (0 สไลเดอร์)",
-          "code": "",
-          "editable": false
-        },
-        {
-          "key": "p7_hunyuan3d",
-          "phase": "Phase 7 (Hunyuan3D)",
-          "label": "Phase 7 Hunyuan3D-2mini-turbo (High-Res Clay · MPS)",
-          "label_th": "Phase 7 Hunyuan3D-2mini (โครงละเอียดสีเทา · MPS)",
-          "glb": "./assets/glb/p7_hunyuan3d/testingTool_multimeter_c01.glb",
-          "render_4view": "./assets/renders/p7_hunyuan3d/testingTool_multimeter_c01_4view.png",
-          "badge": "Hunyuan3D · 0.91",
-          "badge_tone": "indigo",
-          "reward": 1.0,
-          "composite": null,
-          "meshes": 1,
-          "faces": null,
-          "vis_sim": null,
-          "note_en": "Approach B Local Mesh (Hunyuan3D-2mini-turbo 5-step MPS, ~63s, 5.80 GiB): ultra-sharp sculpted geometry, untextured gray clay, 0 sliders.",
-          "note_th": "แนวทาง B (Hunyuan3D-2mini 5-step MPS, ~63 วิ, 5.80 GiB): รูปทรงคมที่สุดบน SimReady-10 แต่สีเทาล้วนและปรับสไลเดอร์ไม่ได้",
-          "code": "",
-          "editable": false
         }
       ],
       "p4_summary": {
@@ -8200,7 +7774,6 @@
                 "group",
                 "material"
               ],
-              "glb_path": "/Volumes/A/AI Workshop II/results/showcase_assets/phase4/simready-testingTool_multimeter_c01_try2.glb",
               "glb_bytes": 36976,
               "mesh_count": 1,
               "vertices": 1056,
@@ -8214,7 +7787,6 @@
               "aspect_sim": null,
               "elapsed_seconds": 2.823
             },
-            "render_path": "/Volumes/A/AI Workshop II/results/figures/phase4_renders/simready-testingTool_multimeter_c01_try2_4view.png",
             "render_seconds": 2.311,
             "critic": {
               "visual_sim_256d": 0.7795,
@@ -8255,7 +7827,6 @@
                 "group",
                 "material"
               ],
-              "glb_path": "/Volumes/A/AI Workshop II/results/showcase_assets/phase4/simready-testingTool_multimeter_c01_try3.glb",
               "glb_bytes": 36976,
               "mesh_count": 1,
               "vertices": 1056,
@@ -8269,7 +7840,6 @@
               "aspect_sim": null,
               "elapsed_seconds": 2.529
             },
-            "render_path": "/Volumes/A/AI Workshop II/results/figures/phase4_renders/simready-testingTool_multimeter_c01_try3_4view.png",
             "render_seconds": 2.103,
             "critic": {
               "visual_sim_256d": 0.7795,
@@ -8395,44 +7965,6 @@
           "note_th": "Phase 6 Visual-GRPO v2 ทำ Pass@1 พุ่ง 90% แต่เกิด 2nd-order conservative collapse บีบโค้ดสั้นลงกว่า 4B-SFT",
           "code": "import sand3d as s3d\n\n\ndef spoon():\n    bowl_placed = s3d.at(bowl(), x=10.5, y=10.5, z=10.5)\n    return s3d.assembly(\"spoon\", bowl_placed)\n\n\ndef bowl(r=45, h=5, floor=1.5):\n    profile = s3d.poly([(0, floor), (r, floor), (r, h-1), (r-1, h-1)])\n    solid = s3d.revolve(\"bowl_wall\", profile)\n    solid = s3d.at(solid, x=0, y=0, z=0)\n    s3d.material(solid, \"aluminium\", color=\"#b8bfc4\")\n    grip = s3d.at(handle(), x=0, y=0, z=0)\n    return s3d.group(\"bowl_group\", solid, grip)\n\n\ndef handle(w=10, h=1.5):\n    solid = s3d.extrude(\"grip\", s3d.rect(w=w, d=h), h=w, both=True)\n    solid = s3d.at(solid, x=0, y=0, z=0)\n    s3d.material(solid, \"aluminium\", color=\"#b8bfc4\")\n    return s3d.group(\"handle_group\", solid)",
           "editable": true
-        },
-        {
-          "key": "p7_triposr",
-          "phase": "Phase 7 (TripoSR)",
-          "label": "Phase 7 TripoSR (Fast Vertex-Color Mesh · MPS)",
-          "label_th": "Phase 7 TripoSR (เมชมีสีเร็ว ~21 วิ · MPS)",
-          "glb": "./assets/glb/p7_triposr/kitchenware_spoon_k01.glb",
-          "render_4view": "./assets/renders/p7_triposr/kitchenware_spoon_k01_4view.png",
-          "badge": "TripoSR · 0.87",
-          "badge_tone": "teal",
-          "reward": 1.0,
-          "composite": null,
-          "meshes": 1,
-          "faces": null,
-          "vis_sim": null,
-          "note_en": "Approach B Local Mesh (TripoSR MPS, ~21s, 3.62 GiB): vertex-colored single mesh, 0 editable sliders.",
-          "note_th": "แนวทาง B (TripoSR บน M4 MPS, ~21 วิ, 3.62 GiB): เมชชิ้นเดียวมีสี แต่ปรับสไลเดอร์ไม่ได้ (0 สไลเดอร์)",
-          "code": "",
-          "editable": false
-        },
-        {
-          "key": "p7_hunyuan3d",
-          "phase": "Phase 7 (Hunyuan3D)",
-          "label": "Phase 7 Hunyuan3D-2mini-turbo (High-Res Clay · MPS)",
-          "label_th": "Phase 7 Hunyuan3D-2mini (โครงละเอียดสีเทา · MPS)",
-          "glb": "./assets/glb/p7_hunyuan3d/kitchenware_spoon_k01.glb",
-          "render_4view": "./assets/renders/p7_hunyuan3d/kitchenware_spoon_k01_4view.png",
-          "badge": "Hunyuan3D · 0.91",
-          "badge_tone": "indigo",
-          "reward": 1.0,
-          "composite": null,
-          "meshes": 1,
-          "faces": null,
-          "vis_sim": null,
-          "note_en": "Approach B Local Mesh (Hunyuan3D-2mini-turbo 5-step MPS, ~63s, 5.80 GiB): ultra-sharp sculpted geometry, untextured gray clay, 0 sliders.",
-          "note_th": "แนวทาง B (Hunyuan3D-2mini 5-step MPS, ~63 วิ, 5.80 GiB): รูปทรงคมที่สุดบน SimReady-10 แต่สีเทาล้วนและปรับสไลเดอร์ไม่ได้",
-          "code": "",
-          "editable": false
         }
       ],
       "p4_summary": {
@@ -8522,7 +8054,6 @@
                 "material",
                 "station"
               ],
-              "glb_path": "/Volumes/A/AI Workshop II/results/showcase_assets/phase4/simready-kitchenware_spoon_k01_try2.glb",
               "glb_bytes": 185536,
               "mesh_count": 1,
               "vertices": 5184,
@@ -8536,7 +8067,6 @@
               "aspect_sim": null,
               "elapsed_seconds": 2.852
             },
-            "render_path": "/Volumes/A/AI Workshop II/results/figures/phase4_renders/simready-kitchenware_spoon_k01_try2_4view.png",
             "render_seconds": 1.036,
             "critic": {
               "visual_sim_256d": 0.7491,
@@ -8680,44 +8210,6 @@
           "editable": true
         },
         {
-          "key": "p7_triposr",
-          "phase": "Phase 7 (TripoSR)",
-          "label": "Phase 7 TripoSR (Fast Vertex-Color Mesh · MPS)",
-          "label_th": "Phase 7 TripoSR (เมชมีสีเร็ว ~21 วิ · MPS)",
-          "glb": "./assets/glb/p7_triposr/tool_hammer_a03.glb",
-          "render_4view": "./assets/renders/p7_triposr/tool_hammer_a03_4view.png",
-          "badge": "TripoSR · 0.87",
-          "badge_tone": "teal",
-          "reward": 1.0,
-          "composite": null,
-          "meshes": 1,
-          "faces": null,
-          "vis_sim": null,
-          "note_en": "Approach B Local Mesh (TripoSR MPS, ~21s, 3.62 GiB): vertex-colored single mesh, 0 editable sliders.",
-          "note_th": "แนวทาง B (TripoSR บน M4 MPS, ~21 วิ, 3.62 GiB): เมชชิ้นเดียวมีสี แต่ปรับสไลเดอร์ไม่ได้ (0 สไลเดอร์)",
-          "code": "",
-          "editable": false
-        },
-        {
-          "key": "p7_hunyuan3d",
-          "phase": "Phase 7 (Hunyuan3D)",
-          "label": "Phase 7 Hunyuan3D-2mini-turbo (High-Res Clay · MPS)",
-          "label_th": "Phase 7 Hunyuan3D-2mini (โครงละเอียดสีเทา · MPS)",
-          "glb": "./assets/glb/p7_hunyuan3d/tool_hammer_a03.glb",
-          "render_4view": "./assets/renders/p7_hunyuan3d/tool_hammer_a03_4view.png",
-          "badge": "Hunyuan3D · 0.91",
-          "badge_tone": "indigo",
-          "reward": 1.0,
-          "composite": null,
-          "meshes": 1,
-          "faces": null,
-          "vis_sim": null,
-          "note_en": "Approach B Local Mesh (Hunyuan3D-2mini-turbo 5-step MPS, ~63s, 5.80 GiB): ultra-sharp sculpted geometry, untextured gray clay, 0 sliders.",
-          "note_th": "แนวทาง B (Hunyuan3D-2mini 5-step MPS, ~63 วิ, 5.80 GiB): รูปทรงคมที่สุดบน SimReady-10 แต่สีเทาล้วนและปรับสไลเดอร์ไม่ได้",
-          "code": "",
-          "editable": false
-        },
-        {
           "key": "v5_ood_hammer",
           "phase": "Track A v5 (OOD)",
           "label": "Track A v5 Unseen OOD (Detached Claws 107mm · Honest Fail)",
@@ -8848,7 +8340,7 @@
               "r_geometry": 0.0,
               "syntax_ok": true,
               "build_ok": false,
-              "error": "  File \"/Volumes/A/AI Workshop II/.venvs/sand3d-bpy/lib/python3.13/site-packages/sand3d/__init__.py\", line 79, in verb |     result = implementation(*args, **kwargs) | TypeError: station() got an unexpected keyword argument 'h'",
+              "error": "  File \"<venv>/site-packages/sand3d/__init__.py\", line 79, in verb |     result = implementation(*args, **kwargs) | TypeError: station() got an unexpected keyword argument 'h'",
               "entry_used": null,
               "s3d_ops_count": 6,
               "s3d_unique_ops": [
@@ -8966,44 +8458,6 @@
           "note_th": "Phase 6 Visual-GRPO v2 ทำ Pass@1 พุ่ง 90% แต่เกิด 2nd-order conservative collapse บีบโค้ดสั้นลงกว่า 4B-SFT",
           "code": "import sand3d as s3d\n\n\ndef shock_absorber():\n    body = s3d.at(body_part(), x=1000)\n    return s3d.assembly(\"shock_absorber\", body)\n\n\ndef body_part(r=30, h=1000):\n    solid = s3d.cylinder(\"body\", d=2*r, h=h-2*r)\n    solid = s3d.at(solid, x=0, z=0, ry=90)\n    s3d.material(solid, \"painted_metal\", color=\"#777b80\")\n    coil = s3d.at(spring_coil(), x=0, z=0, ry=90)\n    return s3d.group(\"body\", solid, coil)\n\n\ndef spring_coil(r=30, wire=4, pitch=40, h=200):\n    solid = s3d.wire(\"coil\", path=[(0,0,0),(0,0,h)], d=wire, fillet=wire)\n    solid = s3d.at(solid, x=0, z=0, ry=90)\n    s3d.material(solid, \"steel\", color=\"#222428\")\n    return s3d.group(\"spring_coil\", solid)\n\n\ndef end_block(r=30, h=20):\n    solid = s3d.cylinder(\"end_block\", d=2*r, h=h)\n    solid = s3d.at(solid, x=0, z=0, ry=90)\n    s3d.material(solid, \"painted_metal\", color=\"#777b80\")\n    return s3d.group(\"end_block\", solid)",
           "editable": true
-        },
-        {
-          "key": "p7_triposr",
-          "phase": "Phase 7 (TripoSR)",
-          "label": "Phase 7 TripoSR (Fast Vertex-Color Mesh · MPS)",
-          "label_th": "Phase 7 TripoSR (เมชมีสีเร็ว ~21 วิ · MPS)",
-          "glb": "./assets/glb/p7_triposr/suspension_strut_assembly_b01.glb",
-          "render_4view": "./assets/renders/p7_triposr/suspension_strut_assembly_b01_4view.png",
-          "badge": "TripoSR · 0.87",
-          "badge_tone": "teal",
-          "reward": 1.0,
-          "composite": null,
-          "meshes": 1,
-          "faces": null,
-          "vis_sim": null,
-          "note_en": "Approach B Local Mesh (TripoSR MPS, ~21s, 3.62 GiB): vertex-colored single mesh, 0 editable sliders.",
-          "note_th": "แนวทาง B (TripoSR บน M4 MPS, ~21 วิ, 3.62 GiB): เมชชิ้นเดียวมีสี แต่ปรับสไลเดอร์ไม่ได้ (0 สไลเดอร์)",
-          "code": "",
-          "editable": false
-        },
-        {
-          "key": "p7_hunyuan3d",
-          "phase": "Phase 7 (Hunyuan3D)",
-          "label": "Phase 7 Hunyuan3D-2mini-turbo (High-Res Clay · MPS)",
-          "label_th": "Phase 7 Hunyuan3D-2mini (โครงละเอียดสีเทา · MPS)",
-          "glb": "./assets/glb/p7_hunyuan3d/suspension_strut_assembly_b01.glb",
-          "render_4view": "./assets/renders/p7_hunyuan3d/suspension_strut_assembly_b01_4view.png",
-          "badge": "Hunyuan3D · 0.91",
-          "badge_tone": "indigo",
-          "reward": 1.0,
-          "composite": null,
-          "meshes": 1,
-          "faces": null,
-          "vis_sim": null,
-          "note_en": "Approach B Local Mesh (Hunyuan3D-2mini-turbo 5-step MPS, ~63s, 5.80 GiB): ultra-sharp sculpted geometry, untextured gray clay, 0 sliders.",
-          "note_th": "แนวทาง B (Hunyuan3D-2mini 5-step MPS, ~63 วิ, 5.80 GiB): รูปทรงคมที่สุดบน SimReady-10 แต่สีเทาล้วนและปรับสไลเดอร์ไม่ได้",
-          "code": "",
-          "editable": false
         }
       ],
       "p4_summary": {
@@ -9093,7 +8547,6 @@
                 "poly",
                 "revolve"
               ],
-              "glb_path": "/Volumes/A/AI Workshop II/results/showcase_assets/phase4/simready-suspension_strut_assembly_b01_try2.glb",
               "glb_bytes": 38008,
               "mesh_count": 1,
               "vertices": 1224,
@@ -9107,7 +8560,6 @@
               "aspect_sim": null,
               "elapsed_seconds": 2.574
             },
-            "render_path": "/Volumes/A/AI Workshop II/results/figures/phase4_renders/simready-suspension_strut_assembly_b01_try2_4view.png",
             "render_seconds": 1.25,
             "critic": {
               "visual_sim_256d": 0.8133,
@@ -9149,7 +8601,6 @@
                 "poly",
                 "revolve"
               ],
-              "glb_path": "/Volumes/A/AI Workshop II/results/showcase_assets/phase4/simready-suspension_strut_assembly_b01_try3.glb",
               "glb_bytes": 38008,
               "mesh_count": 1,
               "vertices": 1224,
@@ -9163,7 +8614,6 @@
               "aspect_sim": null,
               "elapsed_seconds": 2.537
             },
-            "render_path": "/Volumes/A/AI Workshop II/results/figures/phase4_renders/simready-suspension_strut_assembly_b01_try3_4view.png",
             "render_seconds": 1.592,
             "critic": {
               "visual_sim_256d": 0.8133,
@@ -9180,108 +8630,6 @@
             "code_preview": "import sand3d as s3d\n\n\ndef bearing():\n    body = s3d.at(ring_body(), x=-0.1176, y=-0.0113, z=0)\n    return s3d.assembly(\"bearing\", body)\n\n\ndef ring_body(outer_r=11.66, bore_r=5.8, h=7.193, rim_w=1.0, inner_r=8.85, trough_z=5.85, bottom_z=0.7, inner_face_z=6.8, groove_r=7.4, groove_w=1.0, groove_depth=0.45, bevel=0.25):\n    profile = s3d.poly([(bore_r, bevel), (bore_r + bevel, 0), (inner_r, 0), (inner_r, bottom_z), (outer_r-rim_w, bottom_z), (outer_r-rim_w, 0), (outer_r, 0), (outer_r, h-bevel), (outer_r-rim_w, h-bevel), (outer_r-rim_w, trough_z), (inner_r, trough_z), (inner_r, h), (groove_r+gro"
           }
         ]
-      }
-    },
-    {
-      "id": "room-music-studio",
-      "slug": "room-music-studio",
-      "category": "track_b_rooms",
-      "name": "Music Rehearsal Room (785K)",
-      "name_th": "ห้องซ้อมดนตรี (Objaverse 785K)",
-      "family": "v4 Exploratory · Track B Backlog",
-      "target_image": "./assets/renders/rooms/music_rehearsal_room_v2_iso.png",
-      "variants": [
-        {
-          "key": "room_v2",
-          "phase": "v4 Track B (Backlog)",
-          "label": "Open-Vocabulary 785K Scene Composer (Cycles PBR)",
-          "label_th": "ฉาก Isometric 3D จากคลังศิลปิน 785K (พักไว้ใน Backlog)",
-          "glb": "./assets/glb/rooms/music_rehearsal_room_v2_best.glb",
-          "render_4view": "./assets/renders/rooms/music_rehearsal_room_v2_iso.png",
-          "badge": "Track B · Backlog",
-          "badge_tone": "warn",
-          "reward": 1.0,
-          "composite": 0.9,
-          "meshes": null,
-          "faces": null,
-          "vis_sim": null,
-          "note_en": "Open-Vocabulary Path 2 breakthrough: retrieved real grand piano, drum kit, guitar amp, electric guitar, KRK studio monitors & saxophone from Objaverse 785K with 0 collisions!",
-          "note_th": "ผลงานทดลอง Path 2 (Objaverse 785K): ดึงโมเดลศิลปินจริงทั้งแกรนด์เปียโน กลองชุด แอมป์ กีตาร์ ลำโพงสตูดิโอ และแซกโซโฟนมาจัดวางไม่ชนกัน (OOB=0, Col=0)",
-          "code": "{\n  \"room\": {\n    \"width_mm\": 4000.0,\n    \"depth_mm\": 3800.0,\n    \"height_mm\": 2400.0,\n    \"lighting\": \"cozy\",\n    \"wall_color\": \"#2f3542\",\n    \"floor_color\": \"#6b4f35\",\n    \"floor_material\": \"walnut\",\n    \"trim_color\": \"#1e222a\",\n    \"window_wall\": \"none\",\n    \"neon_strip\": true,\n    \"neon_color\": \"#a855f7\"\n  },\n  \"items\": [\n    {\n      \"name\": \"grand_piano_1\",\n      \"search_query\": \"grand piano\",\n      \"lvis_hint\": \"piano\",\n      \"zone\": \"back_center\",\n      \"w_mm\": 1920.0,\n      \"d_mm\": 1400.0,\n      \"h_mm\": 1200.0,\n      \"wall_prefer\": true,\n      \"uid\": \"f8f17f86486d4a15a8404b345fa76de0\",\n      \"caption\": \"A white grand piano.\",\n      \"lvis\": \"piano\",\n      \"glb_path\": \"/Volumes/A/AI Workshop II/cache/objaverse/glbs/f8f17f86486d4a15a8404b345fa76de0.glb\",\n      \"x_mm\": 0.0,\n      \"y_mm\": 1145.0,\n      \"yaw_deg\": 0.0\n    },\n    {\n      \"name\": \"drum_kit_1\",\n      \"search_query\": \"drum kit cymbals\",\n      \"lvis_hint\": \"drum\",\n      \"zone\": \"back_left\",\n      \"w_mm\": 1450.0,\n      \"d_mm\": 1200.0,\n      \"h_mm\": 1250.0,\n      \"wall_prefer\": true,\n      \"uid\": \"8ae3c19e5ad34d2d8e37ba0c88a80e72\",\n      \"caption\": \"A drum set with cymbals.\",\n      \"lvis\": \"drum (musical instrument)\",\n      \"glb_path\": \"/Volumes/A/AI Workshop II/cache/objaverse/glbs/8ae3c19e5ad34d2d8e37ba0c88a80e72.glb\",\n      \"x_mm\": -1345.0,\n      \"y_mm\": -445.0,\n      \"yaw_deg\": 90.0\n    },\n    {\n      \"name\": \"cello_1\",\n      \"search_query\": \"cello\",\n      \"lvis_hint\": \"cello\",\n      \"zone\": \"right_center\",\n      \"w_mm\": 1200.0,\n      \"d_mm\": 600.0,\n      \"h_mm\": 1000.0,\n      \"wall_prefer\": true,\n      \"uid\": \"62898588e87c4edcba25de3c20a8bfd7\",\n      \"caption\": \"A cello and a violin.\",\n      \"lvis\": \"violin\",\n      \"glb_path\": \"/Volumes/A/AI Workshop II/cache/objaverse/glbs/62898588e87c4edcba25de3c20a8bfd7.glb\",\n      \"x_mm\": -1645.0,\n      \"y_mm\": 1210.0,\n      \"yaw_deg\": 90.0\n    },\n    {\n      \"name\": \"amplifier_1\",\n      \"search_query\": \"guitar amplifier\",\n      \"lvis_hint\": \"amplifier\",\n      \"zone\": \"left_center\",\n      \"w_mm\": 600.0,\n      \"d_mm\": 300.0,\n      \"h_mm\": 1200.0,\n      \"wall_prefer\": true,\n      \"uid\": \"087b5a3601b040aa96adce426f8e685d\",\n      \"caption\": \"A black guitar amplifier and speaker cabinet.\",\n      \"lvis\": \"amplifier\",\n      \"glb_path\": \"/Volumes/A/AI Workshop II/cache/objaverse/glbs/087b5a3601b040aa96adce426f8e685d.glb\",\n      \"x_mm\": 1450.0,\n      \"y_mm\": 1695.0,\n      \"yaw_deg\": 0.0\n    },\n    {\n      \"name\": \"electric_guitar_1\",\n      \"search_query\": \"electric guitar\",\n      \"lvis_hint\": \"guitar\",\n      \"zone\": \"left_back\",\n      \"w_mm\": 450.0,\n      \"d_mm\": 350.0,\n      \"h_mm\": 1050.0,\n      \"wall_prefer\": true,\n      \"uid\": \"7c4b6cf6ac4745568c4553a5702501d0\",\n      \"caption\": \"Red electric guitar.\",\n      \"lvis\": \"guitar\",\n      \"glb_path\": \"/Volumes/A/AI Workshop II/cache/objaverse/glbs/7c4b6cf6ac4745568c4553a5702501d0.glb\",\n      \"x_mm\": -1635.0,\n      \"y_mm\": -1585.0,\n      \"yaw_deg\": 0.0\n    },\n    {\n      \"name\": \"saxophone_1\",\n      \"search_query\": \"saxophone\",\n      \"lvis_hint\": \"saxophone\",\n      \"zone\": \"front_center\",\n      \"w_mm\": 400.0,\n      \"d_mm\": 200.0,\n      \"h_mm\": 800.0,\n      \"wall_prefer\": false,\n      \"uid\": \"221449dda3b54ec481584509a9e12863\",\n      \"caption\": \"Gold-yellow saxophone.\",\n      \"lvis\": \"saxophone\",\n      \"glb_path\": \"/Volumes/A/AI Workshop II/cache/objaverse/glbs/221449dda3b54ec481584509a9e12863.glb\",\n      \"x_mm\": 80.0,\n      \"y_mm\": -1540.0,\n      \"yaw_deg\": 180.0\n    },\n    {\n      \"name\": \"violin_1\",\n      \"search_query\": \"violin\",\n      \"lvis_hint\": \"violin\",\n      \"zone\": \"front_right\",\n      \"w_mm\": 300.0,\n      \"d_mm\": 180.0,\n      \"h_mm\": 700.0,\n      \"wall_prefer\": false,\n      \"uid\": \"a9c54b85471245beb10799fd43bfecb9\",\n      \"caption\": \"Orange violin – royalty-free.\",\n      \"lvis\": \"violin\",\n      \"glb_path\": \"/Volumes/A/AI Workshop II/cache/objaverse/glbs/a9c54b85471245beb10799fd43bfecb9.glb\",\n      \"x_mm\": 1650.0,\n      \"y_mm\": -1570.0,\n      \"yaw_deg\": 315.0\n    },\n    {\n      \"name\": \"microphone_stand_1\",\n      \"search_query\": \"microphone stand\",\n      \"lvis_hint\": \"microphone\",\n      \"zone\": \"in_front_of:drum_kit_1\",\n      \"w_mm\": 300.0,\n      \"d_mm\": 180.0,\n      \"h_mm\": 1000.0,\n      \"wall_prefer\": false,\n      \"uid\": \"5850c7d450e64f8086e898bd8388227e\",\n      \"caption\": \"Microphone on a stand.\",\n      \"lvis\": \"microphone\",\n      \"glb_path\": \"/Volumes/A/AI Workshop II/cache/objaverse/glbs/5850c7d450e64f8086e898bd8388227e.glb\",\n      \"x_mm\": -475.0,\n      \"y_mm\": -445.0,\n      \"yaw_deg\": 270.0\n    },\n    {\n      \"name\": \"studio_speaker_1\",\n      \"search_query\": \"studio speaker\",\n      \"lvis_hint\": \"speaker\",\n      \"zone\": \"in_front_of:electric_guitar_1\",\n      \"w_mm\": 300.0,\n      \"d_mm\": 180.0,\n      \"h_mm\": 1000.0,\n      \"wall_prefer\": false,\n      \"uid\": \"7609bd23a74f408694fb4847ae69b3dd\",\n      \"caption\": \"A pair of KRK Rokit studio monitor speakers with yellow speaker cones and KRK logos.\",\n      \"lvis\": \"speaker (stero equipment)\",\n      \"glb_path\": \"/Volumes/A/AI Workshop II/cache/objaverse/glbs/7609bd23a74f408694fb4847ae69b3dd.glb\",\n      \"x_mm\": -1050.0,\n      \"y_mm\": -1670.0,\n      \"yaw_deg\": 0.0\n    }\n  ]\n}",
-          "editable": false
-        }
-      ],
-      "p4_summary": {
-        "best_ok": true,
-        "best_composite": 0.9
-      }
-    },
-    {
-      "id": "room-library",
-      "slug": "room-library",
-      "category": "track_b_rooms",
-      "name": "Classic Warm Library (Audit)",
-      "name_th": "ห้องสมุดอบอุ่น (Track B Backlog)",
-      "family": "v4 Exploratory · Track B Backlog",
-      "target_image": "./assets/renders/rooms/library_v2_fixed_iso.png",
-      "variants": [
-        {
-          "key": "room_v2",
-          "phase": "v4 Track B (Backlog)",
-          "label": "Open-Vocabulary 785K Scene Composer (Cycles PBR)",
-          "label_th": "ฉาก Isometric 3D จากคลังศิลปิน 785K (พักไว้ใน Backlog)",
-          "glb": "./assets/glb/rooms/library_v2_fixed_best.glb",
-          "render_4view": "./assets/renders/rooms/library_v2_fixed_iso.png",
-          "badge": "Track B · Backlog",
-          "badge_tone": "warn",
-          "reward": 1.0,
-          "composite": 0.9,
-          "meshes": null,
-          "faces": null,
-          "vis_sim": null,
-          "note_en": "Track B Audit artifact (paused in backlog): solved ping-pong table mismatch, yet honest audit noted single-wall bookshelves & hardcoded frame/window shell — logged in TRACK_B_ISOMETRIC_BACKLOG.md.",
-          "note_th": "ผลงานทดลอง Track B (พักไว้ใน Backlog): แก้โต๊ะปิงปองออกแล้ว แต่ผล Audit พบว่าชั้นหนังสือยังชิดผนังฝั่งเดียวและกรอบรูป/หน้าต่างฮาร์ดโค้ดซ้ำทุกห้อง",
-          "code": "{\n  \"room\": {\n    \"width_mm\": 4000.0,\n    \"depth_mm\": 3800.0,\n    \"height_mm\": 2450.0,\n    \"lighting\": \"cozy\",\n    \"wall_color\": \"#efe6d5\",\n    \"floor_color\": \"#b98a58\",\n    \"floor_material\": \"oak\",\n    \"trim_color\": \"#b98a58\",\n    \"window_wall\": \"back\",\n    \"neon_strip\": false,\n    \"neon_color\": \"#8b5cf6\"\n  },\n  \"items\": [\n    {\n      \"name\": \"desk_1\",\n      \"search_query\": \"wooden study table\",\n      \"lvis_hint\": \"desk\",\n      \"placement\": \"floor\",\n      \"zone\": \"center\",\n      \"w_mm\": 1400,\n      \"d_mm\": 720,\n      \"h_mm\": 780,\n      \"wall_prefer\": true,\n      \"uid\": \"8fda709c6b2646a49f884d130c0c86da\",\n      \"source\": \"objaverse_785k\",\n      \"caption\": \"A wooden table.\",\n      \"lvis\": \"desk\",\n      \"glb_path\": \"/Volumes/A/AI Workshop II/cache/objaverse/glbs/8fda709c6b2646a49f884d130c0c86da.glb\",\n      \"real_w_mm\": 1400.0,\n      \"real_d_mm\": 743.7,\n      \"real_h_mm\": 665.0,\n      \"x_mm\": 120.0,\n      \"y_mm\": -140.0,\n      \"yaw_deg\": 0.0\n    },\n    {\n      \"name\": \"bookcase_1\",\n      \"search_query\": \"wooden bookcase\",\n      \"lvis_hint\": \"bookshelf\",\n      \"placement\": \"floor\",\n      \"zone\": \"back_left\",\n      \"w_mm\": 1000,\n      \"d_mm\": 400,\n      \"h_mm\": 1950,\n      \"wall_prefer\": true,\n      \"uid\": \"b43c45317fd74a4aa9ba443b9a355ea3\",\n      \"source\": \"objaverse_785k\",\n      \"caption\": \"A wooden bookcase.\",\n      \"lvis\": \"bookcase\",\n      \"glb_path\": \"/Volumes/A/AI Workshop II/cache/objaverse/glbs/b43c45317fd74a4aa9ba443b9a355ea3.glb\",\n      \"real_w_mm\": 1000.0,\n      \"real_d_mm\": 414.7,\n      \"real_h_mm\": 1829.7,\n      \"x_mm\": -1320.0,\n      \"y_mm\": 1627.7,\n      \"yaw_deg\": 0.0\n    },\n    {\n      \"name\": \"bookcase_2\",\n      \"search_query\": \"wooden bookcase\",\n      \"lvis_hint\": \"bookshelf\",\n      \"placement\": \"floor\",\n      \"zone\": \"back_right\",\n      \"w_mm\": 1000,\n      \"d_mm\": 400,\n      \"h_mm\": 1950,\n      \"wall_prefer\": true,\n      \"uid\": \"75aa9519195647d99cf1e2d4863dbe87\",\n      \"source\": \"objaverse_785k\",\n      \"caption\": \"A large wooden bookcase.\",\n      \"lvis\": \"bookcase\",\n      \"glb_path\": \"/Volumes/A/AI Workshop II/cache/objaverse/glbs/75aa9519195647d99cf1e2d4863dbe87.glb\",\n      \"real_w_mm\": 1000.0,\n      \"real_d_mm\": 176.9,\n      \"real_h_mm\": 1176.1,\n      \"x_mm\": 1320.0,\n      \"y_mm\": 1746.5,\n      \"yaw_deg\": 0.0\n    },\n    {\n      \"name\": \"chair_1\",\n      \"search_query\": \"leather armchair\",\n      \"lvis_hint\": \"chair\",\n      \"placement\": \"floor\",\n      \"zone\": \"in_front_of:desk_1\",\n      \"w_mm\": 650,\n      \"d_mm\": 650,\n      \"h_mm\": 880,\n      \"wall_prefer\": false,\n      \"uid\": \"e3edad5c3f1a4fc7bfc8e3ee1bc0e521\",\n      \"source\": \"objaverse_785k\",\n      \"caption\": \"A dark blue leather armchair with wooden legs and a cushioned backrest and seat.\",\n      \"lvis\": \"armchair\",\n      \"glb_path\": \"/Volumes/A/AI Workshop II/cache/objaverse/glbs/e3edad5c3f1a4fc7bfc8e3ee1bc0e521.glb\",\n      \"real_w_mm\": 650.0,\n      \"real_d_mm\": 593.0,\n      \"real_h_mm\": 529.4,\n      \"x_mm\": 120.0,\n      \"y_mm\": -988.4,\n      \"yaw_deg\": 180.0\n    },\n    {\n      \"name\": \"lamp_1\",\n      \"search_query\": \"standing floor lamp\",\n      \"lvis_hint\": \"lamp\",\n      \"placement\": \"floor\",\n      \"zone\": \"in_front_of:desk_1\",\n      \"w_mm\": 400,\n      \"d_mm\": 400,\n      \"h_mm\": 1600,\n      \"wall_prefer\": false,\n      \"uid\": \"0bf27e0d2abf4a8e84aefe9003ebbc9c\",\n      \"source\": \"objaverse_785k\",\n      \"caption\": \"A floor lamp with a cylindrical beige lampshade, wooden stand, and circular base.\",\n      \"lvis\": \"table lamp\",\n      \"glb_path\": \"/Volumes/A/AI Workshop II/cache/objaverse/glbs/0bf27e0d2abf4a8e84aefe9003ebbc9c.glb\",\n      \"real_w_mm\": 400.0,\n      \"real_d_mm\": 400.0,\n      \"real_h_mm\": 1211.5,\n      \"x_mm\": -340.0,\n      \"y_mm\": 1635.0,\n      \"yaw_deg\": 0.0\n    },\n    {\n      \"name\": \"potted_plant_1\",\n      \"search_query\": \"potted plant\",\n      \"lvis_hint\": \"plant\",\n      \"placement\": \"on_top_of:desk_1\",\n      \"zone\": \"in_front_of:desk_1\",\n      \"w_mm\": 180,\n      \"d_mm\": 180,\n      \"h_mm\": 360,\n      \"wall_prefer\": false,\n      \"uid\": \"973aca271701469d89b546000d7705f4\",\n      \"source\": \"objaverse_785k\",\n      \"caption\": \"A potted plant.\",\n      \"lvis\": \"pot\",\n      \"glb_path\": \"/Volumes/A/AI Workshop II/cache/objaverse/glbs/973aca271701469d89b546000d7705f4.glb\",\n      \"real_w_mm\": 177.1,\n      \"real_d_mm\": 180.0,\n      \"real_h_mm\": 190.7,\n      \"x_mm\": 120.0,\n      \"y_mm\": -140.0,\n      \"yaw_deg\": 0.0,\n      \"parent_name\": \"desk_1\"\n    }\n  ]\n}",
-          "editable": false
-        }
-      ],
-      "p4_summary": {
-        "best_ok": true,
-        "best_composite": 0.9
-      }
-    },
-    {
-      "id": "room-garage",
-      "slug": "room-garage",
-      "category": "track_b_rooms",
-      "name": "Motorcycle Garage (Audit)",
-      "name_th": "โรงรถซ่อมมอเตอร์ไซค์ (Track B Backlog)",
-      "family": "v4 Exploratory · Track B Backlog",
-      "target_image": "./assets/renders/rooms/garage_v2_fixed_iso.png",
-      "variants": [
-        {
-          "key": "room_v2",
-          "phase": "v4 Track B (Backlog)",
-          "label": "Open-Vocabulary 785K Scene Composer (Cycles PBR)",
-          "label_th": "ฉาก Isometric 3D จากคลังศิลปิน 785K (พักไว้ใน Backlog)",
-          "glb": "./assets/glb/rooms/garage_v2_fixed_best.glb",
-          "render_4view": "./assets/renders/rooms/garage_v2_fixed_iso.png",
-          "badge": "Track B · Backlog",
-          "badge_tone": "warn",
-          "reward": 1.0,
-          "composite": 0.9,
-          "meshes": null,
-          "faces": null,
-          "vis_sim": null,
-          "note_en": "Track B Audit artifact (paused in backlog): real green motorcycle, workbench, red tool chest & compressor, yet honest audit noted oil-drum wall clipping & shared window shell.",
-          "note_th": "ผลงานทดลอง Track B (พักไว้ใน Backlog): ได้มอเตอร์ไซค์ โต๊ะช่าง ตู้เครื่องมือ และปั๊มลมจริง แต่ถังน้ำมันยังเบียดกำแพงและผังห้องคล้ายเดิม — จดคิวรอซ่อมใน Track B Backlog",
-          "code": "{\n  \"room\": {\n    \"width_mm\": 4000.0,\n    \"depth_mm\": 3800.0,\n    \"height_mm\": 2450.0,\n    \"lighting\": \"daylight\",\n    \"wall_color\": \"#cfd5dc\",\n    \"floor_color\": \"#848a91\",\n    \"floor_material\": \"concrete\",\n    \"trim_color\": \"#646b73\",\n    \"window_wall\": \"back\",\n    \"neon_strip\": false,\n    \"neon_color\": \"#8b5cf6\"\n  },\n  \"items\": [\n    {\n      \"name\": \"motorcycle_1\",\n      \"search_query\": \"motorcycle\",\n      \"lvis_hint\": \"motorcycle\",\n      \"placement\": \"floor\",\n      \"zone\": \"back_right\",\n      \"w_mm\": 1950,\n      \"d_mm\": 800,\n      \"h_mm\": 1100,\n      \"wall_prefer\": true,\n      \"uid\": \"96e9fcb1e73c46b4b63fc06cfe424648\",\n      \"source\": \"objaverse_785k\",\n      \"caption\": \"Green motorcycle\",\n      \"lvis\": \"motorcycle\",\n      \"glb_path\": \"/Volumes/A/AI Workshop II/cache/objaverse/glbs/96e9fcb1e73c46b4b63fc06cfe424648.glb\",\n      \"real_w_mm\": 1904.1,\n      \"real_d_mm\": 668.1,\n      \"real_h_mm\": 1100.0,\n      \"x_mm\": 868.0,\n      \"y_mm\": 1501.0,\n      \"yaw_deg\": 0.0\n    },\n    {\n      \"name\": \"wooden_workbench_1\",\n      \"search_query\": \"wooden workbench\",\n      \"lvis_hint\": \"workbench\",\n      \"placement\": \"floor\",\n      \"zone\": \"back_left\",\n      \"w_mm\": 1000,\n      \"d_mm\": 400,\n      \"h_mm\": 1950,\n      \"wall_prefer\": true,\n      \"uid\": \"0a656f820321440499546896e0ae29b2\",\n      \"source\": \"objaverse_785k\",\n      \"caption\": \"A weathered wooden workbench with various attached metal tools and two gas cylinders.\",\n      \"lvis\": \"\",\n      \"glb_path\": \"/Volumes/A/AI Workshop II/cache/objaverse/glbs/0a656f820321440499546896e0ae29b2.glb\",\n      \"real_w_mm\": 549.2,\n      \"real_d_mm\": 1000.0,\n      \"real_h_mm\": 761.6,\n      \"x_mm\": -1545.4,\n      \"y_mm\": 1335.0,\n      \"yaw_deg\": 0.0\n    },\n    {\n      \"name\": \"red_rolling_tool_cabinet_1\",\n      \"search_query\": \"red tool chest\",\n      \"lvis_hint\": \"cabinet\",\n      \"placement\": \"floor\",\n      \"zone\": \"front_center\",\n      \"w_mm\": 950,\n      \"d_mm\": 550,\n      \"h_mm\": 1050,\n      \"wall_prefer\": true,\n      \"uid\": \"aff5e7e9545a4bf3b4366fc1102a20a9\",\n      \"source\": \"objaverse_785k\",\n      \"caption\": \"A red tool chest with drawers, wheels, and tools including a hammer.\",\n      \"lvis\": \"file cabinet\",\n      \"glb_path\": \"/Volumes/A/AI Workshop II/cache/objaverse/glbs/aff5e7e9545a4bf3b4366fc1102a20a9.glb\",\n      \"real_w_mm\": 950,\n      \"real_d_mm\": 550,\n      \"real_h_mm\": 1050,\n      \"x_mm\": 100.0,\n      \"y_mm\": -1345.0,\n      \"yaw_deg\": 180.0\n    },\n    {\n      \"name\": \"air_compressor_1\",\n      \"search_query\": \"air compressor\",\n      \"lvis_hint\": \"compressor\",\n      \"placement\": \"floor\",\n      \"zone\": \"front_right\",\n      \"w_mm\": 800,\n      \"d_mm\": 400,\n      \"h_mm\": 1200,\n      \"wall_prefer\": true,\n      \"uid\": \"2f45d519fc934e1bab5c9234fa33e6bf\",\n      \"source\": \"objaverse_785k\",\n      \"caption\": \"A small air compressor with a hose attached.\",\n      \"lvis\": \"vacuum cleaner\",\n      \"glb_path\": \"/Volumes/A/AI Workshop II/cache/objaverse/glbs/2f45d519fc934e1bab5c9234fa33e6bf.glb\",\n      \"real_w_mm\": 572.4,\n      \"real_d_mm\": 800.0,\n      \"real_h_mm\": 659.6,\n      \"x_mm\": 1333.8,\n      \"y_mm\": -280.0,\n      \"yaw_deg\": 315.0\n    },\n    {\n      \"name\": \"steel_oil_drum_1\",\n      \"search_query\": \"metal oil barrel\",\n      \"lvis_hint\": \"drum\",\n      \"placement\": \"floor\",\n      \"zone\": \"left_front\",\n      \"w_mm\": 800,\n      \"d_mm\": 400,\n      \"h_mm\": 1000,\n      \"wall_prefer\": true,\n      \"uid\": \"6f65266bd7324836a84a10ef7e08a31a\",\n      \"source\": \"objaverse_785k\",\n      \"caption\": \"Yellow metal oil barrel.\",\n      \"lvis\": \"drum (musical instrument)\",\n      \"glb_path\": \"/Volumes/A/AI Workshop II/cache/objaverse/glbs/6f65266bd7324836a84a10ef7e08a31a.glb\",\n      \"real_w_mm\": 800,\n      \"real_d_mm\": 400,\n      \"real_h_mm\": 1000,\n      \"x_mm\": -1735.0,\n      \"y_mm\": -1300.0,\n      \"yaw_deg\": 90.0\n    },\n    {\n      \"name\": \"metal_shelving_rack_1\",\n      \"search_query\": \"metal shelving rack\",\n      \"lvis_hint\": \"rack\",\n      \"placement\": \"floor\",\n      \"zone\": \"left_center\",\n      \"w_mm\": 1200,\n      \"d_mm\": 600,\n      \"h_mm\": 1000,\n      \"wall_prefer\": true,\n      \"uid\": \"2f049c79a6094ff3b804b247b3328f09\",\n      \"source\": \"objaverse_785k\",\n      \"caption\": \"A metal shelving rack system.\",\n      \"lvis\": \"\",\n      \"glb_path\": \"/Volumes/A/AI Workshop II/cache/objaverse/glbs/2f049c79a6094ff3b804b247b3328f09.glb\",\n      \"real_w_mm\": 864.9,\n      \"real_d_mm\": 364.9,\n      \"real_h_mm\": 1000.0,\n      \"x_mm\": -1752.5,\n      \"y_mm\": 0.0,\n      \"yaw_deg\": 90.0\n    },\n    {\n      \"name\": \"workshop_stool_1\",\n      \"search_query\": \"workshop stool\",\n      \"lvis_hint\": \"stool\",\n      \"placement\": \"floor\",\n      \"zone\": \"in_front_of:wooden_workbench_1\",\n      \"w_mm\": 650,\n      \"d_mm\": 650,\n      \"h_mm\": 880,\n      \"wall_prefer\": true,\n      \"uid\": \"e728b8c49c8842c99efb8b971e75c939\",\n      \"source\": \"objaverse_785k\",\n      \"caption\": \"Small wooden stool.\",\n      \"lvis\": \"step stool\",\n      \"glb_path\": \"/Volumes/A/AI Workshop II/cache/objaverse/glbs/e728b8c49c8842c99efb8b971e75c939.glb\",\n      \"real_w_mm\": 418.1,\n      \"real_d_mm\": 415.8,\n      \"real_h_mm\": 880.0,\n      \"x_mm\": -840.0,\n      \"y_mm\": 1627.1,\n      \"yaw_deg\": 0.0\n    },\n    {\n      \"name\": \"toolbox_1\",\n      \"search_query\": \"red toolbox\",\n      \"lvis_hint\": \"toolbox\",\n      \"placement\": \"on_top_of:wooden_workbench_1\",\n      \"w_mm\": 360.0,\n      \"d_mm\": 220.0,\n      \"h_mm\": 220.0,\n      \"uid\": \"200a6976e0a94c1f9c2ec4f64e0f3272\",\n      \"caption\": \"A red toolbox with a handle.\",\n      \"glb_path\": \"/Volumes/A/AI Workshop II/cache/objaverse/glbs/200a6976e0a94c1f9c2ec4f64e0f3272.glb\",\n      \"real_w_mm\": 360,\n      \"real_d_mm\": 220,\n      \"real_h_mm\": 220,\n      \"parent_name\": \"wooden_workbench_1\",\n      \"x_mm\": -1545.4,\n      \"y_mm\": 1335.0,\n      \"yaw_deg\": 0.0\n    }\n  ]\n}",
-          "editable": false
-        }
-      ],
-      "p4_summary": {
-        "best_ok": true,
-        "best_composite": 0.9
       }
     }
   ],
