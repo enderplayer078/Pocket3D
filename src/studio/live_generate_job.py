@@ -41,6 +41,11 @@ from verifier.verify_sand3d import extract_python_code  # noqa: E402
 
 MODELS_DIR = ROOT / "models"
 WEPM_4B_SFT = MODELS_DIR / "WePM-4B-MLX-Pocket3D-SFT"
+WEPM_4B_E11_ROUTER = (
+    MODELS_DIR / "WePM-4B-v9-WiSE25-MLX"
+    if (MODELS_DIR / "WePM-4B-v9-WiSE25-MLX").is_dir()
+    else WEPM_4B_SFT
+)
 MESH_PYTHON = ROOT / ".venvs" / "mesh3d" / "bin" / "python"
 MESH_RUNNER = ROOT / "src" / "mesh_3d" / "run_mesh_engine.py"
 
@@ -213,15 +218,15 @@ def cmd_generate(args: argparse.Namespace) -> None:
         print("__LIVE_JSON__" + json.dumps(final_p, ensure_ascii=False), flush=True)
         return
 
-    # ------------------------------------------------------------ Step 1: Smart Hybrid v6 Director / Router
+    # ------------------------------------------------------------ Step 1: E11 WePM-4B WiSE25 Smart Auto Router
     _write_progress(
         prog_path,
         {
             "status": "running",
             "step": 1,
             "total_steps": 4,
-            "stage_en": "Smart Hybrid v6 Router analyzing prompt & 2D image (CAD Sliders vs Hunyuan3D Aligned UV)...",
-            "stage_th": "Smart Hybrid v6 Router กำลังวิเคราะห์โจทย์และภาพ 2D (แยกสาย CAD สไลเดอร์ vs Hunyuan3D UV 1024px)...",
+            "stage_en": "E11 WePM-4B WiSE25 Router analyzing prompt & 2D image (CAD Sliders vs Pocket3D v9.5+ 360° UV)...",
+            "stage_th": "E11 WePM-4B WiSE25 Router กำลังวิเคราะห์โจทย์และภาพ 2D (แยกสาย CAD สไลเดอร์ vs Pocket3D v9.5+ 360° UV)...",
         },
     )
 
@@ -234,8 +239,9 @@ def cmd_generate(args: argparse.Namespace) -> None:
         or bool(ORGANIC_SCULPTED_RE.search(args.prompt or ""))
         or bool(CAD_STRUCTURED_RE.search(args.prompt or ""))
     )
-    if route_mode == "auto" and not fast_det and WEPM_4B_SFT.is_dir():
-        with PocketVLM(model_dir=WEPM_4B_SFT, quantize_bits=4) as router_vlm:
+    router_model_dir = WEPM_4B_E11_ROUTER if (img_path is None and WEPM_4B_E11_ROUTER.is_dir()) else WEPM_4B_SFT
+    if route_mode == "auto" and not fast_det and router_model_dir.is_dir():
+        with PocketVLM(model_dir=router_model_dir, quantize_bits=4) as router_vlm:
             decision = decide_hybrid_route(
                 router_vlm,
                 prompt=args.prompt,

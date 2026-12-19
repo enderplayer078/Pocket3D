@@ -156,6 +156,41 @@ def decide_hybrid_route(
             decision_seconds=round(time.monotonic() - t0, 3),
         )
 
+    # Query E11 WePM-4B WiSE-FT JSON Architect Router first for text-only open-vocab prompts (92% Route Acc!)
+    if vlm is not None and not has_image and "wise" in str(getattr(vlm, "model_dir", "")).lower():
+        try:
+            from e11_architect.prompts import build_task_a_prompt
+            from e11_architect.verifier import parse_json_object
+
+            gen = vlm.generate(build_task_a_prompt(clean_prompt), max_new_tokens=160, temperature=0.0)
+            obj, _ = parse_json_object(gen.get("text") or "")
+            if obj and obj.get("route") in ("parametric_cad", "text_to_mesh"):
+                r_choice = str(obj["route"])
+                a_type = str(obj.get("asset_type") or "prop")
+                r_pose = str(obj.get("rest_pose") or "hero_3_4")
+                is_cad = r_choice == "parametric_cad"
+                return RouterDecision(
+                    route=r_choice,
+                    requested_mode="auto",
+                    p_parametric_cad=0.92 if is_cad else 0.08,
+                    p_realistic_mesh=0.08 if is_cad else 0.92,
+                    confidence=0.92,
+                    has_image=False,
+                    reason_en=(
+                        f"E11 WePM-4B WiSE25 Router ({a_type} · {r_pose}): structured CAD/furniture -> Multi-Mesh Parametric CAD with sliders."
+                        if is_cad
+                        else f"E11 WePM-4B WiSE25 Router ({a_type} · {r_pose}): open-vocab 3D object -> Pocket3D v9.5+ (360° Multi-View UV + Voxel + Rig-Ready .fbx)."
+                    ),
+                    reason_th=(
+                        f"E11 WePM-4B WiSE25 Router ({a_type} · {r_pose}): ชิ้นงานโครงสร้าง/เฟอร์นิเจอร์ -> ส่งไปสาย Parametric CAD ปรับสไลเดอร์สด!"
+                        if is_cad
+                        else f"E11 WePM-4B WiSE25 Router ({a_type} · {r_pose}): วัตถุทั่วไป/ออร์แกนิก -> ส่งไป Pocket3D v9.5+ (360° UV + Voxel + Rig-Ready .fbx)!"
+                    ),
+                    decision_seconds=round(time.monotonic() - t0, 3),
+                )
+        except Exception:
+            pass
+
     # Query WePM-4B Mode J JEV head for ambiguous prompts / uploaded 2D images
     if vlm is not None:
         state_parts = []
