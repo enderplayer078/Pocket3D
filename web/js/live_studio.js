@@ -704,12 +704,12 @@ export function initLiveStudio(getLang, openLightbox, onModeChange = null) {
       const th = getLang() === "th";
       if (rt === "auto") {
         genModeSummary.textContent = th
-          ? "พิมพ์คำอธิบายไทย/อังกฤษได้เลย — ระบบคัดแยกอัตโนมัติ: เฟอร์นิเจอร์/ระบุ ซม.-มม. → Multi-Mesh CAD + สไลเดอร์ | ตัวละคร/สัตว์/ของทั่วไป → 360° Smooth + Voxel + Rig-Ready .fbx"
-          : "Smart Auto Mode: Furniture / cm-mm prompts → Multi-Mesh CAD + Live Sliders | Characters, animals & general objects → Pocket3D v9.5 (360° UV + Voxel + Rig-Ready .fbx).";
+          ? "พิมพ์คำอธิบายไทย/อังกฤษได้เลย — ระบบคัดแยกอัตโนมัติ: เฟอร์นิเจอร์/ระบุ ซม.-มม. → Multi-Mesh CAD + สไลเดอร์ | ตัวละคร/สัตว์/ของทั่วไป → Pocket3D v9.5+ (Multi-Mesh 360° UV + Voxel + Rig-Ready .fbx)"
+          : "Smart Auto Mode: Furniture / cm-mm prompts → Multi-Mesh CAD + Live Sliders | Characters, animals & general objects → Pocket3D v9.5+ (E12 Auto Multi-Mesh 360° UV + Voxel + Rig-Ready .fbx).";
       } else if (rt === "text_to_mesh" || rt === "realistic_mesh") {
         genModeSummary.textContent = th
-          ? "บังคับโหมด Pocket3D v9.5 (1-Mesh 360° Multi-View UV + ปุ่มสลับ Voxel + เปลี่ยนสีสด + Rig-Ready .fbx)"
-          : "Forced Pocket3D v9.5 mode: 1-Mesh 360° Multi-View UV + Instant Voxel + Live Recolor + Rig-Ready .fbx.";
+          ? "บังคับโหมด Pocket3D v9.5+ (E12 Auto Multi-Mesh 360° UV + ปุ่มสลับ Voxel + เปลี่ยนสีรายชิ้น + Rig-Ready .fbx)"
+          : "Forced Pocket3D v9.5+ mode: E12 Auto Multi-Mesh 360° UV + Instant Voxel + Part-Exact Recolor + Rig-Ready .fbx.";
       } else if (rt === "multipart_v5" || rt === "parametric_cad") {
         genModeSummary.textContent = th
           ? "โหมด CAD สไลเดอร์มิลลิเมตรแม่นยำ (หลาย Mesh แยกชิ้น · Track A v5 / RAG-3877)"
@@ -1688,6 +1688,45 @@ export function initLiveStudio(getLang, openLightbox, onModeChange = null) {
 
   // ------------------------------------------------------------------ Initial Boot (Live M4 Server OR Static GitHub Pages Mode)
   const STATIC_V95_PRESETS = [
+    {
+      id: "pub_e12_vespa_recolor",
+      name_en: "E12 · 5-Mesh Red Vespa (Solves F16 · 8.4/10)",
+      name_th: "E12 · เวสป้าแดงเบาะดำ 5-Mesh (แก้ F16 · 8.4/10)",
+      family: "E12 · Auto Multi-Mesh Part-Exact Recolor (0.48s)",
+      category: "pocket3d_v9",
+      desc_en: "Auto-segmented from 1-mesh into 5 semantic 3D sub-meshes in 0.482s (0 Colab Units) via Shadow-Invariant CIELAB + Crease-Aware 3D Potts MRF, then recolored strictly per sub-mesh in 0.95s — solving F16 (4.8→5.8→8.4/10: vivid red body, matte-black seat, razor-sharp chrome headlight & black tires)!",
+      desc_th: "แยกจาก 1-Mesh เป็น Multi-Mesh 5 ชิ้นอัตโนมัติใน 0.482 วิ (0 Colab Units) แล้วเปลี่ยนสีรายชิ้นใน 0.95 วิ แก้บั๊ก F16 ขาดลอย (4.8→5.8→8.4/10: ตัวรถแดงสด เบาะดำด้าน ไฟหน้าโครเมียมและล้อยางดำสะอาดกริบ)!",
+      code: "",
+      params: [],
+      glb_url: "./assets/v95_public/e12_vespa_recolor_smooth.glb",
+      voxel_glb_url: "./assets/v95_public/e12_vespa_recolor_voxel96.glb",
+    },
+    {
+      id: "pub_e12_box_th",
+      name_en: "E12 · Thai Wooden Box (Text-Only Zero Img · 9.0/10)",
+      name_th: "E12 · กล่องไม้ตัวล็อกโครเมียม (ไทยล้วนไร้รูป · 9.0/10)",
+      family: "E12 · Router v9.6 + Multi-Mesh (2 Sub-Meshes)",
+      category: "pocket3d_v9",
+      desc_en: "100% Local M4 AI from 1-word Thai prompt 'กล่อง' with ZERO reference image & ZERO glossary (Speech→Text→3D ready): natural oak wood grain, dead-flat planar faces, recessed framing, chrome toggle latch & symmetrical side handles (9.0/10 vs old flat-gray CAD cube)!",
+      desc_th: "สร้างสด 100% บน M4 จากคำไทยคำเดียว 'กล่อง' แบบไร้รูปอ้างอิงและไร้ Glossary (พร้อมต่อ Speech→Text→3D): ลายไม้โอ๊คจริง ผนังเรียบคม ตัวล็อกโครเมียมและหูหิ้ว 2 ข้างสมมาตร 9.0/10!",
+      code: "",
+      params: [],
+      glb_url: "./assets/v95_public/e12_box_th_smooth.glb",
+      voxel_glb_url: "./assets/v95_public/e12_box_th_voxel96.glb",
+    },
+    {
+      id: "pub_e12_pcb_th",
+      name_en: "E12 · Thai Green PCB (Text-Only Zero Img · 8.2/10)",
+      name_th: "E12 · แผงวงจร PCB สีเขียว (ไทยล้วนไร้รูป · 8.2/10)",
+      family: "E12 · Router v9.6 + Multi-Mesh (2 Sub-Meshes)",
+      category: "pocket3d_v9",
+      desc_en: "100% Local M4 AI from 1-word Thai prompt 'แผงวงจร' with ZERO reference image: emerald solder mask, 3D raised capacitors, black IC pin-header block, copper traces & 4 gold corner holes, auto-split into 2 sub-meshes in 0.462s (8.2/10 vs old flat-gray CAD slab)!",
+      desc_th: "สร้างสด 100% บน M4 จากคำไทยคำเดียว 'แผงวงจร' ไร้รูปอ้างอิง: แผงเขียวมีคาปาซิเตอร์นูน 3D, ชิป IC ดำ, ลายทองแดง และรูยึดมุมทอง แยก 2 sub-meshes อัตโนมัติใน 0.462 วิ (8.2/10)!",
+      code: "",
+      params: [],
+      glb_url: "./assets/v95_public/e12_pcb_th_smooth.glb",
+      voxel_glb_url: "./assets/v95_public/e12_pcb_th_voxel96.glb",
+    },
     {
       id: "pub_e11_iron_th",
       name_en: "E11 · Thai Steam Iron (Zero-Glossary WiSE25 · 8.7/10)",

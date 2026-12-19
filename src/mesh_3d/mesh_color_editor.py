@@ -44,8 +44,8 @@ def _perceptual_color_name(hx: str) -> tuple[str, str]:
     h, s, v = colorsys.rgb_to_hsv(r / 255.0, g / 255.0, b / 255.0)
     h_deg = h * 360.0
 
-    # Achromatic (true grays / blacks / whites)
-    if v < 0.16:
+    # Achromatic (true grays / blacks / whites — dark rubber/tires with subtle bounce tint stay 'black'!)
+    if v < 0.20 or (v < 0.27 and s < 0.32):
         return ("black", "ดำ")
     if s < 0.12:
         if v > 0.85:
@@ -212,9 +212,62 @@ def _kmeans_lab(pts: np.ndarray, k: int, seed: int = 42) -> tuple[np.ndarray, np
     return assign, centers
 
 
+def _load_multimesh_scene(glb_path: Path) -> tuple[trimesh.Scene | None, list[tuple[str, trimesh.Trimesh, Image.Image]]]:
+    """Return (scene, [(name, geom, tex_pil), ...]) if glb_path is a TRUE Multi-Mesh UV scene (>=2 textured parts)."""
+    loaded = trimesh.load(str(glb_path))
+    if not isinstance(loaded, trimesh.Scene):
+        return None, []
+    parts: list[tuple[str, trimesh.Trimesh, Image.Image]] = []
+    for gname, geom in loaded.geometry.items():
+        if not isinstance(geom, trimesh.Trimesh) or len(geom.faces) == 0:
+            continue
+        mat = getattr(getattr(geom, "visual", None), "material", None)
+        tex = getattr(mat, "baseColorTexture", None) or getattr(mat, "image", None)
+        if tex is not None:
+            parts.append((gname, geom, tex.convert("RGB")))
+    if len(parts) >= 2:
+        return loaded, parts
+    return None, []
+
+
 def extract_dominant_uv_clusters(glb_path: str | Path, n_clusters: int = 8, seed: int = 42) -> list[dict[str, Any]]:
-    """Extract top K perceptual color regions from a UV-textured `.glb` (sampling actual mesh UV coords!)."""
-    mesh, tex_pil = _load_glb_mesh_and_texture(Path(glb_path))
+    """Extract top K perceptual color regions from a UV-textured `.glb` (Multi-Mesh part-native or 1-Mesh k-means)."""
+    p = Path(glb_path)
+    scene, mm_parts = _load_multimesh_scene(p)
+    if scene is not None and len(mm_parts) >= 2:
+        total_faces = sum(len(g.faces) for _, g, _ in mm_parts)
+        out_clusters: list[dict[str, Any]] = []
+        for idx, (gname, geom, tex_pil) in enumerate(mm_parts):
+            arr = np.asarray(tex_pil, dtype=np.uint8)
+            H, W = arr.shape[:2]
+            uv = getattr(geom.visual, "uv", None)
+            if uv is not None and len(uv) > 0:
+                c_uv = uv[geom.faces].mean(axis=1)
+                u = np.mod(c_uv[:, 0], 1.0)
+                v = np.mod(c_uv[:, 1], 1.0)
+                px = np.clip((u * (W - 1)).astype(np.int32), 0, W - 1)
+                py = np.clip(((1.0 - v) * (H - 1)).astype(np.int32), 0, H - 1)
+                sample_rgb = arr[py, px]
+            else:
+                sample_rgb = arr.reshape(-1, 3)
+            lab = _srgb_u8_to_lab(sample_rgb)
+            med_lab = np.median(lab, axis=0).astype(np.float32)
+            hx = _rgb_to_hex(_lab_to_srgb_u8(med_lab))
+            en_name, th_name = _perceptual_color_name(hx)
+            out_clusters.append({
+                "id": f"part_{idx}",
+                "part_name": gname,
+                "hex": hx,
+                "name_en": en_name,
+                "name_th": th_name,
+                "area_pct": round(100.0 * len(geom.faces) / max(total_faces, 1), 1),
+                "faces": int(len(geom.faces)),
+                "multimesh": True,
+            })
+        out_clusters.sort(key=lambda c: -float(c["area_pct"]))
+        return out_clusters
+
+    mesh, tex_pil = _load_glb_mesh_and_texture(p)
     arr = np.asarray(tex_pil, dtype=np.uint8)
     H, W = arr.shape[:2]
 
@@ -421,9 +474,91 @@ def apply_recolor_to_glb(
     voxel_res: int = 96,
     all_clusters: list[dict[str, Any]] | None = None,
 ) -> dict[str, Any]:
-    """Recolor a UV-textured `.glb` in ~0.25s and optionally rebuild its synced Direct Voxel `.glb`."""
+    """Recolor a UV-textured `.glb` (E12 Part-Exact for Multi-Mesh `.glb`s, CIELAB Gaussian for legacy 1-mesh) + sync Voxel."""
     t0 = time.monotonic()
-    mesh, tex_pil = _load_glb_mesh_and_texture(Path(in_glb))
+    in_p = Path(in_glb)
+    out_p = Path(out_glb)
+    out_p.parent.mkdir(parents=True, exist_ok=True)
+
+    # E12 Multi-Mesh Part-Exact Recolor Path (0.000% cross-part spillover, solves F16!)
+    scene, mm_parts = _load_multimesh_scene(in_p)
+    if scene is not None and len(mm_parts) >= 2:
+        from src.mesh_3d.part_segmenter import _recolor_part_texture_exact, _sample_face_lab
+
+        part_meds: list[tuple[str, trimesh.Trimesh, Image.Image, np.ndarray, str]] = []
+        for gname, geom, tex_pil in mm_parts:
+            flab = _sample_face_lab(geom, tex_pil)
+            mlab = np.median(flab, axis=0).astype(np.float32)
+            part_meds.append((gname, geom, tex_pil, mlab, _rgb_to_hex(_lab_to_srgb_u8(mlab)).upper()))
+
+        edited_parts: list[str] = []
+        for e in edits:
+            fh = str(e.get("from_hex") or "").strip().upper()
+            th = str(e.get("to_hex") or "").strip().upper()
+            part_hint = str(e.get("part_name") or "").strip()
+            if not re.fullmatch(r"#[0-9A-F]{6}", th):
+                continue
+            if fh == th and not part_hint:
+                continue
+            f_lab = _srgb_u8_to_lab(np.array(_hex_to_rgb(fh), dtype=np.uint8)) if re.fullmatch(r"#[0-9A-F]{6}", fh) else None
+
+            matched = []
+            for item in part_meds:
+                gname, geom, tex_pil, mlab, phx = item
+                if part_hint and (part_hint == gname or part_hint in gname):
+                    matched.append(item)
+                elif f_lab is not None and (phx == fh or float(np.linalg.norm(mlab - f_lab)) < 14.0):
+                    # Protect deep black tires (L<22) unless user explicitly targeted a dark cluster (L<26)
+                    if float(mlab[0]) < 22.0 and float(f_lab[0]) >= 26.0:
+                        continue
+                    matched.append(item)
+            if not matched and f_lab is not None:
+                # Fallback to single nearest sub-mesh if deltaE < 22
+                best = min(part_meds, key=lambda it: float(np.linalg.norm(it[3] - f_lab)))
+                if float(np.linalg.norm(best[3] - f_lab)) < 22.0:
+                    matched = [best]
+
+            for gname, geom, tex_pil, mlab, _ in matched:
+                if gname in edited_parts:
+                    continue
+                new_tex = _recolor_part_texture_exact(tex_pil, mlab, th)
+                mat = geom.visual.material
+                if hasattr(mat, "baseColorTexture") and mat.baseColorTexture is not None:
+                    mat.baseColorTexture = new_tex
+                elif hasattr(mat, "image"):
+                    mat.image = new_tex
+                edited_parts.append(gname)
+
+        scene.export(str(out_p))
+        mesh_dt = round(time.monotonic() - t0, 3)
+
+        vox_stats = {}
+        if out_voxel_glb is not None:
+            from src.voxel_3d.mesh_to_voxel import glb_to_voxel_canvas
+
+            canvas, vstats = glb_to_voxel_canvas(out_p, res=voxel_res, n_colors=48)
+            vmesh, mstats = canvas.to_culled_greedy_trimesh(scale_m=0.35)
+            vp = Path(out_voxel_glb)
+            vp.parent.mkdir(parents=True, exist_ok=True)
+            vmesh.export(str(vp))
+            vox_stats = {**vstats, **mstats}
+
+        return {
+            "ok": True,
+            "mode": "multimesh_part_exact_e12",
+            "mesh_count": len(mm_parts),
+            "edited_parts": edited_parts,
+            "in_glb": str(in_glb),
+            "out_glb": str(out_p),
+            "out_voxel_glb": str(out_voxel_glb) if out_voxel_glb else None,
+            "edits": edits,
+            "mesh_recolor_seconds": mesh_dt,
+            "total_seconds": round(time.monotonic() - t0, 3),
+            "voxel_stats": vox_stats,
+        }
+
+    # Legacy 1-Mesh CIELAB Gaussian Recolor Path
+    mesh, tex_pil = _load_glb_mesh_and_texture(in_p)
     edited_froms = {str(e.get("from_hex", "")).strip().upper() for e in edits}
     clusters = all_clusters if all_clusters is not None else extract_dominant_uv_clusters(in_glb)
     untouched = [c["hex"].upper() for c in clusters if c["hex"].upper() not in edited_froms]
@@ -435,8 +570,6 @@ def apply_recolor_to_glb(
     elif hasattr(mat, "image"):
         mat.image = new_tex
 
-    out_p = Path(out_glb)
-    out_p.parent.mkdir(parents=True, exist_ok=True)
     mesh.export(str(out_p))
     mesh_dt = round(time.monotonic() - t0, 3)
 

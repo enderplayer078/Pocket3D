@@ -35,9 +35,8 @@ ORGANIC_SCULPTED_RE = re.compile(
 )
 
 CAD_STRUCTURED_RE = re.compile(
-    r"(table|โต๊ะ|chair|เก้าอี้|stool|สตูล|desk|shelf|ชั้นวาง|bookshelf|ชั้นหนังสือ|cabinet|ตู้เก็บของ|sofa|โซฟา|couch|bed|เตียง|"
-    r"lamp|โคมไฟ|bottle|ขวด|hammer|ค้อน|spatula|ตะหลิว|spoon|ช้อน|candle|เทียน|"
-    r"retro\s*camera|กล้องฟิล์ม|flange|gear|เฟือง|bolt|น็อต|bracket|wrench|ประแจ|multimeter|มิเตอร์)",
+    r"(table|โต๊ะ|chair|เก้าอี้|stool|สตูล|desk|shelf|ชั้นวาง|bookshelf|ชั้นหนังสือ|cabinet|ตู้เก็บของ|ตู้เสื้อผ้า|ตู้ลิ้นชัก|sofa|โซฟา|couch|bed|เตียง|"
+    r"lamp|โคมไฟ|flange|หน้าแปลน|gear|เฟือง|bolt|น็อต|bracket|ฉากเหล็ก)",
     flags=re.IGNORECASE,
 )
 
@@ -168,23 +167,26 @@ def decide_hybrid_route(
                 r_choice = str(obj["route"])
                 a_type = str(obj.get("asset_type") or "prop")
                 r_pose = str(obj.get("rest_pose") or "hero_3_4")
-                is_cad = r_choice == "parametric_cad"
+                # Only route to parametric_cad when exact mm/cm dimensions were requested OR it's structured furniture;
+                # general props without dimensions (e.g. 'แผงวงจร', 'กล่อง', 'ร่ม') get far higher visual fidelity in v9.5+!
+                is_cad = (r_choice == "parametric_cad") and (has_measurements or a_type == "furniture")
+                final_route = "parametric_cad" if is_cad else "text_to_mesh"
                 return RouterDecision(
-                    route=r_choice,
+                    route=final_route,
                     requested_mode="auto",
                     p_parametric_cad=0.92 if is_cad else 0.08,
                     p_realistic_mesh=0.08 if is_cad else 0.92,
                     confidence=0.92,
                     has_image=False,
                     reason_en=(
-                        f"E11 WePM-4B WiSE25 Router ({a_type} · {r_pose}): structured CAD/furniture -> Multi-Mesh Parametric CAD with sliders."
+                        f"E11 WePM-4B WiSE25 Router ({a_type} · {r_pose}): structured furniture / exact-mm CAD -> Multi-Mesh Parametric CAD with sliders."
                         if is_cad
-                        else f"E11 WePM-4B WiSE25 Router ({a_type} · {r_pose}): open-vocab 3D object -> Pocket3D v9.5+ (360° Multi-View UV + Voxel + Rig-Ready .fbx)."
+                        else f"E11 WePM-4B WiSE25 Router ({a_type} · {r_pose}): open-vocab 3D object -> Pocket3D v9.5+ (360° UV + Auto Multi-Mesh Split + Voxel + Rig)."
                     ),
                     reason_th=(
-                        f"E11 WePM-4B WiSE25 Router ({a_type} · {r_pose}): ชิ้นงานโครงสร้าง/เฟอร์นิเจอร์ -> ส่งไปสาย Parametric CAD ปรับสไลเดอร์สด!"
+                        f"E11 WePM-4B WiSE25 Router ({a_type} · {r_pose}): เฟอร์นิเจอร์/งานระบุขนาด มม. -> ส่งไปสาย Parametric CAD ปรับสไลเดอร์สด!"
                         if is_cad
-                        else f"E11 WePM-4B WiSE25 Router ({a_type} · {r_pose}): วัตถุทั่วไป/ออร์แกนิก -> ส่งไป Pocket3D v9.5+ (360° UV + Voxel + Rig-Ready .fbx)!"
+                        else f"E11 WePM-4B WiSE25 Router ({a_type} · {r_pose}): วัตถุทั่วไป/ดีเทลซับซ้อน -> ส่งไป Pocket3D v9.5+ (360° UV สีครบ + แยก Multi-Mesh + Voxel + Rig)!"
                     ),
                     decision_seconds=round(time.monotonic() - t0, 3),
                 )

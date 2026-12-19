@@ -2633,5 +2633,71 @@
       "WiSE_FT_zero_cost_pareto_frontier",
       "F16_single_uv_cielab_spillover_dropout_tradeoff"
     ]
+  },
+  "E12_multimesh_part_segmentation": {
+    "date": "2026-12-19",
+    "hardware": "MacBook Air M4 16GB (100% Local CPU NumPy+SciPy + MLX/MPS E2E)",
+    "colab_units_used": 0.0,
+    "colab_units_remaining": 431.35,
+    "method": "Welded-Manifold Centroid-UV Shadow-Invariant CIELAB Prototyping + Crease-Aware 3D Potts MRF + Part-Exact Isolated PBR Texture Recolor + Auto Router v9.6",
+    "router_v96_check_pass": "6/6",
+    "segmentation_benchmark_55k_faces": {
+      "vespa": {
+        "mesh_count": 5,
+        "segment_seconds": 0.482,
+        "size_mb": 2.24,
+        "seg_visual_qa_10": 7.8,
+        "recolor_seconds_with_voxel": 0.95,
+        "recolor_visual_qa_10": 8.4,
+        "f16_delta_vs_e11": 2.6
+      },
+      "elephant": {
+        "mesh_count": 3,
+        "segment_seconds": 0.319,
+        "size_mb": 2.02,
+        "seg_visual_qa_10": 7.8,
+        "recolor_seconds_with_voxel": 0.675,
+        "recolor_visual_qa_10": 7.9
+      },
+      "tuktuk": {
+        "mesh_count": 3,
+        "segment_seconds": 0.358,
+        "size_mb": 2.22,
+        "seg_visual_qa_10": 7.0
+      },
+      "cactus": {
+        "mesh_count": 4,
+        "segment_seconds": 0.38,
+        "size_mb": 2.18,
+        "seg_visual_qa_10": 7.8
+      }
+    },
+    "real_e2e_text_only_proofs": {
+      "e12_pcb_th": {
+        "prompt": "แผงวงจร",
+        "use_glossary": false,
+        "mesh_count": 2,
+        "segment_seconds": 0.462,
+        "peak_memory_gib": 6.011,
+        "total_seconds": 483.58,
+        "visual_qa_10": 8.2,
+        "verdict": "STRONG_PASS"
+      },
+      "e12_box_th": {
+        "prompt": "กล่อง",
+        "use_glossary": false,
+        "mesh_count": 2,
+        "segment_seconds": 0.301,
+        "peak_memory_gib": 6.393,
+        "total_seconds": 378.56,
+        "visual_qa_10": 9.0,
+        "verdict": "EXCELLENT_PASS"
+      }
+    },
+    "figure": "results/figures/e12_multimesh_f16_fix.png",
+    "report": "docs/experiments/E12_multimesh_part_segmentation.md",
+    "resolves": [
+      "F16_single_uv_cielab_spillover_dropout_tradeoff"
+    ]
   }
 }

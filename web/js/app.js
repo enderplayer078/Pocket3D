@@ -347,6 +347,10 @@ function renderFiguresGrid(data) {
   const grid = document.getElementById("figures-grid");
   if (!grid) return;
   const EXTRA_FIGS = {
+    e12_multimesh_f16_fix: ["./assets/figures/e12_multimesh_f16_fix.png", "E12 Auto Multi-Mesh · [0 Colab Units · 0.30–0.48s M4 CPU] Solves F16 (Vespa 4.8→8.4/10) + Text-Only Thai Box (9.0/10) & PCB (8.2/10)"],
+    e12_vespa_recolor: ["./assets/figures/e12_vespa_recolor_4view.png", "E12 Multi-Mesh Recolor · [5 Sub-Meshes · 0.95s] Vespa Red Body + Matte-Black Seat + Clean Chrome/Tires (8.4/10 · Solves F16)"],
+    e12_box_th: ["./assets/figures/e12_box_th_4view.png", "E12 Router v9.6 + Multi-Mesh · [100% Local AI · Zero Ref Image] Pure Thai 'กล่อง' Wooden Chest (9.0/10 · 2 Sub-Meshes)"],
+    e12_pcb_th: ["./assets/figures/e12_pcb_th_4view.png", "E12 Router v9.6 + Multi-Mesh · [100% Local AI · Zero Ref Image] Pure Thai 'แผงวงจร' Green PCB (8.2/10 · 2 Sub-Meshes)"],
     e11_wise_ft_pareto: ["./assets/figures/e11_wise_ft_pareto.png", "E11 WePM-4B WiSE-FT · [5.58 Colab Units + 0-Unit Sweep] 7-Model Zero-Glossary Ablation & Pareto Curve (0.876 Mean · 1.67% Leak)"],
     e11_iron_th_zerogloss: ["./assets/figures/e11_iron_th_zerogloss_4view.png", "E11 WePM-4B WiSE25 · [100% Local AI · Zero Glossary] Pure Thai 'เตารีด' Steam Iron (8.7/10 vs Ironing Board / Ladder)"],
     e11_recolor_elephant: ["./assets/figures/e11_recolor_elephant_neg_th_4view.png", "E11 WePM-4B WiSE45 · [100% Local AI · 0.566s] Negative-Constraint Thai Recolor: Sky Blue Body Keeping Pink Ears (8.4/10)"],
@@ -428,16 +432,16 @@ function renderFailures(data) {
     },
     {
       id: "F16",
-      phase: "E11 · Documented Boundary",
-      tone: "warn",
+      phase: "E11 → E12 · Solved via Multi-Mesh",
+      tone: "teal",
       title_en: "Single-UV CIELAB Color Spillover-vs-Dropout Tradeoff on Overlapping Shades",
       title_th: "ข้อจำกัดการทับซ้อนช่วงสี CIELAB บน Single-UV เมื่อเงาเข้มชนสีโลหะ/เบาะ (F16)",
       symptom_en: "Even when WiSE45 planned 6/6 exact clusters (F1=1.000, 0% VLM leakage) on Vespa multi-part recolor, wide σ_ab=22 spilled red onto chrome/headlight/seat (4.8/10); tightening σ_ab cleaned chrome/headlight (5.8/10) but dropped shadowed mint patches out of the mask.",
       symptom_th: "แม้ WiSE45 จะเลือก 6/6 คลัสเตอร์ถูก 100% บนเวสป้า แต่รัศมี Gaussian กว้าง (σ_ab=22) ทำให้สีแดงล้นเปื้อนไฟหน้า/โครเมียม (4.8/10) และพอบีบรัศมีแคบลง ไฟหน้าสะอาดขึ้น (5.8/10) แต่เงามิ้นต์บางส่วนหลุดจากมาสก์",
       root_cause_en: "On a single baked UV atlas, dark shadowed mint paint (#314640) shares the same low-chroma CIELAB neighborhood as chrome highlights and dark brown seat pixels, so pixel-color masking alone cannot separate distinct physical parts.",
       root_cause_th: "บน UV แผ่นเดียว สีเขียวมิ้นต์ในเงามืด (#314640) อยู่ใกล้ช่วงสี CIELAB เดียวกับโครเมียมและเบาะน้ำตาลเข้ม ทำให้การแบ่งด้วยสีพิกเซลล้วนแยกชิ้นส่วนที่สีใกล้กันได้ไม่ขาด",
-      fix_en: "Added chroma-adaptive bandwidth + untouched-cluster repulsion in mesh_color_editor.py (Elephant well-separated palette hits 8.4/10 in 0.566s; Vespa improved 4.8→5.8/10) and logged spatial 3D/SAM2 UV part segmentation as next-gen upgrade.",
-      fix_th: "เพิ่ม chroma-adaptive bandwidth + แรงผลัก untouched-cluster ใน mesh_color_editor.py (ช้างสีแยกชัดได้ 8.4/10 ใน 0.566 วิ, เวสป้าดีขึ้น 4.8→5.8/10) และบันทึกแนวทางอัปเกรดเป็น Spatial UV Part Mask (SAM2/PartField) ในขั้นต่อไป",
+      fix_en: "SOLVED in E12 (0 Colab Units, 0.30–0.48s M4 CPU): Built Welded-Manifold Shadow-Invariant CIELAB + Crease-Aware 3D Potts MRF (part_segmenter.py) that auto-splits 1-mesh .glb into K isolated Multi-Mesh sub-meshes with separate PBR textures. Part-Exact Recolor boosted Vespa 4.8 → 5.8 → 8.4/10 (+2.6 pts, matte-black seat, zero chrome/tire bleed, 0.95s + Voxel sync)!",
+      fix_th: "แก้ขาดแล้วใน E12 (0 Colab Units · 0.30–0.48 วิบน M4 CPU): พัฒนา Welded-Manifold CIELAB + Crease-Aware 3D Potts MRF (part_segmenter.py) แยก 1-mesh เป็น Multi-Mesh แยกวัสดุอัตโนมัติ แล้วเปลี่ยนสีเฉพาะชิ้นส่วน ดันคะแนน Vespa พุ่ง 4.8 → 5.8 → 8.4/10 (+2.6 คะแนน เบาะดำด้าน ไฟหน้าโครเมียม/ล้อยางสะอาดกริบใน 0.95 วิ)!",
     },
     {
       id: "F13",

@@ -44,6 +44,7 @@ WEPM_4B_MLX = (
 )
 MESH_TO_VOXEL_SCRIPT = ROOT / "src" / "voxel_3d" / "mesh_to_voxel.py"
 COLOR_EDITOR_SCRIPT = ROOT / "src" / "mesh_3d" / "mesh_color_editor.py"
+PART_SEGMENT_SCRIPT = ROOT / "src" / "mesh_3d" / "part_segmenter.py"
 SAND3D_PYTHON = ROOT / ".venvs" / "sand3d-bpy" / "bin" / "python"
 RIG_PREP_SCRIPT = ROOT / "src" / "mesh_3d" / "rig_ready_prep.py"
 
@@ -609,10 +610,42 @@ def run_text_to_3d(
             mv_seconds = round(time.monotonic() - t_mv, 2)
 
         if uv_res and uv_res.get("ok") and out_glb.is_file():
+            # E12: Auto 1-Mesh -> Multi-Mesh 3D Part Segmentation (~0.4s pure NumPy+SciPy, solves F16!)
+            if PART_SEGMENT_SCRIPT.is_file():
+                _prog(
+                    4,
+                    "Step 3E (E12): Splitting watertight UV mesh into semantic Multi-Mesh 3D parts (~0.4s)...",
+                    "ขั้น 3E (E12): กำลังแยกชิ้นส่วนเมช 3D ออกเป็น Multi-Mesh อัตโนมัติตามวัสดุและรอยต่อ (~0.4 วิ)...",
+                    extra={"expanded_prompt": studio_prompt},
+                )
+                p_seg = subprocess.run(
+                    [str(MESH_PYTHON), "-u", str(PART_SEGMENT_SCRIPT), "--in-glb", str(out_glb), "--out-glb", str(out_glb)],
+                    capture_output=True, text=True, timeout=60, env=env,
+                )
+                for ln in p_seg.stdout.splitlines():
+                    if ln.startswith("__PART_SEGMENT__"):
+                        try:
+                            seg_res = json.loads(ln[len("__PART_SEGMENT__") :])
+                            if seg_res.get("ok") and int(seg_res.get("mesh_count") or 0) >= 2:
+                                uv_res["mesh_count"] = int(seg_res["mesh_count"])
+                                uv_res["segment_seconds"] = float(seg_res.get("segment_seconds") or 0.0)
+                                uv_res["parts"] = seg_res.get("parts") or []
+                                (out_dir / f"{item_id}_parts.json").write_text(
+                                    json.dumps(seg_res, indent=2, ensure_ascii=False), encoding="utf-8"
+                                )
+                                print(
+                                    f"  [E12 Multi-Mesh] Split into {seg_res['mesh_count']} semantic sub-meshes in {seg_res['segment_seconds']}s!",
+                                    flush=True,
+                                )
+                        except Exception:
+                            pass
             uv_res["multiview_seconds"] = mv_seconds
             uv_res["multiview_audit"] = mv_audit
             uv_res["total_seconds"] = round(
-                float(hy_res.get("total_seconds") or 0.0) + float(uv_res.get("total_texture_seconds") or 0.0) + mv_seconds,
+                float(hy_res.get("total_seconds") or 0.0)
+                + float(uv_res.get("total_texture_seconds") or 0.0)
+                + mv_seconds
+                + float(uv_res.get("segment_seconds") or 0.0),
                 2,
             )
             uv_res["peak_memory_gib"] = float(hy_res.get("peak_memory_gib") or 0.0)
