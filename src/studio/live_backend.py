@@ -291,6 +291,20 @@ class LiveStudioBackend:
                 False,
             ),
             (
+                "WePM-4B-v9-WiSE25-MLX",
+                "WePM-4B v9 WiSE-FT λ=0.25 (E11 Champion · 0.876 Mean · 92% Route · 1.67% Leak)",
+                "WePM-4B v9 WiSE-FT λ=0.25 (แชมป์ E11 · 0.876 รวม · Route 92% · รั่ว 1.67%)",
+                "4B-E11 · ~4.06 GiB",
+                True,
+            ),
+            (
+                "WePM-4B-v9-WiSE45-MLX",
+                "WePM-4B v9 WiSE-FT λ=0.45 (E11 Recolor Specialist · 98.1% F1 · 0.879 Shading)",
+                "WePM-4B v9 WiSE-FT λ=0.45 (แชมป์เปลี่ยนสี E11 · F1 98.1% · แสงเงา 0.879)",
+                "4B-E11 · ~4.06 GiB",
+                False,
+            ),
+            (
                 "Qwen2.5-Coder-7B-Instruct-4bit",
                 "Qwen2.5-Coder-7B 4-bit (Base Retrieve-then-Edit & Room Planner)",
                 "Qwen2.5-Coder-7B 4-bit (โมเดลพื้นฐาน Retrieve-then-Edit และวางผังห้อง)",

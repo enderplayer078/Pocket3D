@@ -36,7 +36,12 @@ MESH_RUNNER = ROOT / "src" / "mesh_3d" / "run_mesh_engine.py"
 COLOR_TRANSFER_SCRIPT = ROOT / "src" / "mesh_3d" / "color_transfer.py"
 ALIGNED_UV_SCRIPT = ROOT / "src" / "mesh_3d" / "silhouette_texture.py"
 QWEN25_CODER_7B = ROOT / "models" / "Qwen2.5-Coder-7B-Instruct-4bit"
-WEPM_4B_MLX = ROOT / "models" / "WePocketModel1.0-4B-MLX"
+WEPM_4B_BASE_MLX = ROOT / "models" / "WePocketModel1.0-4B-MLX"
+WEPM_4B_MLX = (
+    ROOT / "models" / "WePM-4B-v9-WiSE25-MLX"
+    if (ROOT / "models" / "WePM-4B-v9-WiSE25-MLX").is_dir()
+    else WEPM_4B_BASE_MLX
+)
 MESH_TO_VOXEL_SCRIPT = ROOT / "src" / "voxel_3d" / "mesh_to_voxel.py"
 COLOR_EDITOR_SCRIPT = ROOT / "src" / "mesh_3d" / "mesh_color_editor.py"
 SAND3D_PYTHON = ROOT / ".venvs" / "sand3d-bpy" / "bin" / "python"
@@ -126,17 +131,38 @@ def expand_prompt_for_3d_render(
     asset_type: str = "prop",
     rest_pose: str = "hero_3_4",
     model_dir: Path = WEPM_4B_MLX,
+    use_glossary: bool = True,
 ) -> tuple[str, str, float]:
-    """Translate Thai/English prompt into (core_object_description, full_studio_prompt, peak_gib) using WePM-4B-MLX.
+    """Translate Thai/English prompt into (core_object_description, full_studio_prompt, peak_gib) using WePM-4B-v9-WiSE25.
 
-    Critically forces WePM-4B to focus 100% of its output on concrete physical 3D parts, materials, and colors
-    (never wasting tokens repeating camera/background boilerplate!) so 1-word Thai nouns like 'พัดลม' become
-    unambiguous physical 3D objects instead of English homonyms ('a fan' -> yellow flower).
+    When `use_glossary=False` and using an E11 WiSE-FT model, runs pure zero-glossary JSON planning
+    (`build_task_a_prompt`). Production Live Studio keeps optional Thai homonym safety hints when `use_glossary=True`.
     """
     from local_vlm.wepm_client import PocketVLM
+    from e11_architect.prompts import build_task_a_prompt
+    from e11_architect.verifier import parse_json_object
 
     has_thai = any("\u0e00" <= ch <= "\u0e7f" for ch in prompt)
-    glossary_hints = [f"'{th}' MUST be described as '{en}'" for th, en in _THAI_3D_GLOSSARY if th in prompt]
+    glossary_hints = [f"'{th}' MUST be described as '{en}'" for th, en in _THAI_3D_GLOSSARY if th in prompt] if use_glossary else []
+
+    if not has_ref_image and not glossary_hints and "WiSE" in model_dir.name:
+        full_req = build_task_a_prompt(prompt)
+        with PocketVLM(model_dir=model_dir, quantize_bits=4) as vlm:
+            gen = vlm.generate(full_req, max_new_tokens=180, temperature=0.0)
+            peak = vlm.peak_memory_gib()
+        obj, _ = parse_json_object(gen.get("text") or "")
+        core = str((obj or {}).get("core_3d_desc") or "").strip()
+        if obj:
+            if obj.get("asset_type") in ("character", "creature", "vehicle", "furniture", "prop"):
+                asset_type = obj["asset_type"]
+            if obj.get("rest_pose") in ("a_pose_front", "neutral_standing", "hero_3_4"):
+                rest_pose = obj["rest_pose"]
+        core = _extract_core_subject_for_multiview(core)
+        if len(core) < 10:
+            core = f"A realistic standalone 3D {prompt} with clear recognizable parts and natural materials"
+        studio = _compose_studio_prompt(core, asset_type=asset_type, rest_pose=rest_pose, has_ref_image=has_ref_image)
+        return core, studio, peak
+
     hint_block = ("\nImportant Thai glossary: " + "; ".join(glossary_hints) + ".") if glossary_hints else ""
 
     sys_p = (
@@ -307,6 +333,7 @@ def run_text_to_3d(
     steps: int = 8,
     seed: int = 42,
     multiview_paint: bool = True,
+    use_glossary: bool = True,
     progress_cb=None,
 ) -> dict[str, Any]:
     """Full Local Text(+Optional 2D Image) -> Z-Image-Turbo 4-bit MLX -> Hybrid Hunyuan3D+Color / TripoSR / Hunyuan3D."""
@@ -335,7 +362,7 @@ def run_text_to_3d(
     )
     t_p = time.monotonic()
     core_desc, studio_prompt, llm_peak = expand_prompt_for_3d_render(
-        prompt, has_ref_image=has_img, asset_type=asset_type, rest_pose=rest_pose
+        prompt, has_ref_image=has_img, asset_type=asset_type, rest_pose=rest_pose, use_glossary=use_glossary
     )
     prompt_s = round(time.monotonic() - t_p, 2)
     print(f"  [Text->3D] Auto-classified={asset_type}/{rest_pose} | Core ({prompt_s}s): {core_desc}", flush=True)

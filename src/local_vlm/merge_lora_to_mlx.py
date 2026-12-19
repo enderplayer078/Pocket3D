@@ -67,8 +67,11 @@ def load_adapter_deltas(adapter_dir: Path) -> tuple[dict[str, dict], float, bool
     return mapped, scale, use_dora
 
 
-def merge_into_mlx(adapter_dir: Path, out_dir: Path, base_dir: Path = BASE_MLX_DIR) -> None:
+def merge_into_mlx(adapter_dir: Path, out_dir: Path, base_dir: Path = BASE_MLX_DIR, scale_mult: float = 1.0) -> None:
     mapped, scale, use_dora = load_adapter_deltas(adapter_dir)
+    scale = scale * float(scale_mult)
+    if scale_mult != 1.0:
+        print(f"Applying WiSE-FT scale multiplier: lambda={scale_mult:.3f} (effective scale={scale:.4f})")
     out_dir.mkdir(parents=True, exist_ok=True)
 
     # Copy lightweight metadata & runtime files (symlink or copy)
@@ -123,6 +126,7 @@ def merge_into_mlx(adapter_dir: Path, out_dir: Path, base_dir: Path = BASE_MLX_D
                 "merged_layers": merged_count,
                 "max_abs_weight_delta": round(max_delta, 6),
                 "use_dora": use_dora,
+                "wise_ft_lambda": float(scale_mult),
             },
             indent=2,
         ),
@@ -136,5 +140,6 @@ if __name__ == "__main__":
     ap.add_argument("--adapter", type=Path, required=True)
     ap.add_argument("--out", type=Path, required=True)
     ap.add_argument("--base", type=Path, default=BASE_MLX_DIR)
+    ap.add_argument("--scale-mult", type=float, default=1.0, help="WiSE-FT interpolation lambda (0..1)")
     args = ap.parse_args()
-    merge_into_mlx(args.adapter, args.out, args.base)
+    merge_into_mlx(args.adapter, args.out, args.base, scale_mult=args.scale_mult)

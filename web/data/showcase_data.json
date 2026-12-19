@@ -1,9 +1,9 @@
 {
   "meta": {
     "project": "Pocket3D",
-    "version": "v9.5 (Phases 1–10 · E01–E10)",
-    "subtitle_en": "End-to-End Local Multimodal 3D Research Studio on Apple Silicon (E01–E10): WePM-4B Thai Architect, Leak-Proof 360° Multi-View UV, 0.27s Direct Voxel, Lossless BF16 MLX LoRA & Universal Rig-Ready .fbx/.glb",
-    "subtitle_th": "สตูดิโอวิจัยสร้างโมเดล 3D ออฟไลน์บน Apple Silicon (E01–E10): WePM-4B Thai Architect, Multi-View UV 360° กันสีขาวรั่ว, Voxel 0.27 วิ, Lossless BF16 MLX LoRA และส่งออก Rig-Ready .fbx/.glb",
+    "version": "v9.5+ (Phases 1–11 · E01–E11)",
+    "subtitle_en": "End-to-End Local Multimodal 3D Research Studio on Apple Silicon (E01–E11): WePM-4B WiSE-FT Zero-Glossary Thai3D & CIELAB Recolor (0.876 Mean · 98.1% F1), Leak-Proof 360° Multi-View UV, 0.27s Direct Voxel & Rig-Ready .fbx/.glb",
+    "subtitle_th": "สตูดิโอวิจัยสร้างโมเดล 3D ออฟไลน์บน Apple Silicon (E01–E11): WePM-4B WiSE-FT ไทยไร้ Glossary & เปลี่ยนสี CIELAB (0.876 รวม · F1 98.1%), Multi-View UV 360° กันสีขาวรั่ว, Voxel 0.27 วิ และส่งออก Rig-Ready .fbx/.glb",
     "course": "CP412704 — Artificial Intelligence Workshop II",
     "institution": "College of Computing, Khon Kaen University · Semester 2 / 2026",
     "instructor": "Dr. Teerapong Panboonyuen (P'Kao)",
@@ -5199,6 +5199,90 @@
     }
   ],
   "gallery": [
+    {
+      "id": "e11-iron-th",
+      "name": "Thai Steam Iron (E11 Zero-Glossary WiSE25 · 8.7/10)",
+      "name_th": "เตารีดไอน้ำ (E11 ไทยไร้ Glossary · WiSE25 · 8.7/10)",
+      "category": "pocket3d_v95",
+      "family": "E11 · WePM-4B WiSE-FT Zero-Glossary",
+      "target_image": "./assets/figures/e11_iron_th_zerogloss_4view.png",
+      "default_pair": [
+        "e11_smooth",
+        "e11_voxel96"
+      ],
+      "variants": [
+        {
+          "key": "e11_smooth",
+          "phase": "E11 · WiSE25 Smooth",
+          "label": "WePM-4B WiSE25 · Zero-Glossary Steam Iron (8.7/10)",
+          "label_th": "WePM-4B WiSE25 · เตารีดไอน้ำไร้ Glossary (8.7/10)",
+          "badge": "8.7/10 E11",
+          "badge_tone": "emerald",
+          "glb": "./assets/v95_public/e11_iron_th_smooth.glb",
+          "render_4view": "./assets/figures/e11_iron_th_zerogloss_4view.png",
+          "composite": 0.87,
+          "note_en": "Generated 100% locally on M4 from single Thai word 'เตารีด' with ZERO hardcoded glossary using WePM-4B-v9-WiSE25 (λ=0.25) — passed Pre-3D SigLIP Gate on try 1 and defeated Untuned's ironing-board & Coder-7B's wooden-ladder hallucinations.",
+          "note_th": "สร้างสด 100% บน M4 จากคำไทยคำเดียว 'เตารีด' แบบไร้ Glossary ฮาร์ดโค้ด ด้วย WePM-4B-v9-WiSE25 (λ=0.25) ผ่าน Pre-3D Gate รอบแรกและลบล้างบั๊กโต๊ะรีดผ้า/บันไดไม้ได้ 8.7/10!",
+          "editable": false
+        },
+        {
+          "key": "e11_voxel96",
+          "phase": "E11 · WiSE25 Voxel",
+          "label": "Pocket3D v9.5+ · Direct Voxel 96³",
+          "label_th": "Pocket3D v9.5+ · Voxel 96³",
+          "badge": "Voxel 96³",
+          "badge_tone": "teal",
+          "glb": "./assets/v95_public/e11_iron_th_voxel96.glb",
+          "render_4view": "./assets/figures/e11_iron_th_zerogloss_4view.png",
+          "composite": 0.85,
+          "note_en": "0.27s torch-free Direct Voxel 96³ conversion of the E11 Zero-Glossary steam iron.",
+          "note_th": "แปลงเป็น Voxel 96³ ใน 0.27 วิ (ไม่ใช้ PyTorch) จากเตารีด E11 ไร้ Glossary",
+          "editable": false
+        }
+      ]
+    },
+    {
+      "id": "e11-elephant-recolor",
+      "name": "Sky-Blue Elephant (E11 WiSE45 Thai Recolor · 8.4/10)",
+      "name_th": "ลูกช้างสีฟ้าคงหูชมพู (E11 WiSE45 เปลี่ยนสีไทย · 8.4/10)",
+      "category": "pocket3d_v95",
+      "family": "E11 · WePM-4B WiSE45 CIELAB Recolor",
+      "target_image": "./assets/figures/e11_recolor_elephant_neg_th_4view.png",
+      "default_pair": [
+        "e11_smooth",
+        "e11_voxel96"
+      ],
+      "variants": [
+        {
+          "key": "e11_smooth",
+          "phase": "E11 · WiSE45 Recolor",
+          "label": "WePM-4B WiSE45 · Negative-Constraint Recolor (8.4/10)",
+          "label_th": "WePM-4B WiSE45 · เปลี่ยนสีเงื่อนไขห้ามแตะหูชมพู (8.4/10)",
+          "badge": "8.4/10 · 0.56s",
+          "badge_tone": "emerald",
+          "glb": "./assets/v95_public/e11_elephant_recolor_smooth.glb",
+          "render_4view": "./assets/figures/e11_recolor_elephant_neg_th_4view.png",
+          "composite": 0.84,
+          "note_en": "Planned live by WePM-4B-v9-WiSE45 (98.1% Cluster F1, 2.0% Leakage) from Thai instruction keeping pink inner ears untouched while monotonically shading all 4 gray body clusters to sky blue in 0.566s.",
+          "note_th": "วางแผนสดโดย WePM-4B-v9-WiSE45 (F1 98.1%) เปลี่ยนทั้ง 4 เฉดเทาของตัวช้างเป็นฟ้าไล่แสงเงาสมจริงใน 0.566 วิ โดยคงหูชมพูและงาขาวสะอาด",
+          "editable": false
+        },
+        {
+          "key": "e11_voxel96",
+          "phase": "E11 · WiSE45 Voxel",
+          "label": "Synced Direct Voxel 96³ (<0.57s)",
+          "label_th": "Voxel 96³ ซิงค์สีอัตโนมัติ (<0.57 วิ)",
+          "badge": "Synced Voxel",
+          "badge_tone": "teal",
+          "glb": "./assets/v95_public/e11_elephant_recolor_voxel96.glb",
+          "render_4view": "./assets/figures/e11_recolor_elephant_neg_th_4view.png",
+          "composite": 0.84,
+          "note_en": "Automatically synced 96³ colored Voxel mesh updated together with the CIELAB UV texture.",
+          "note_th": "ไฟล์ Voxel 96³ ที่ซิงค์สีฟ้าและหูชมพูตาม UV CIELAB อัตโนมัติ",
+          "editable": false
+        }
+      ]
+    },
     {
       "id": "v95-robot-apose",
       "name": "Robot Hero A-Pose (Pure Thai · Rig-Ready)",

@@ -271,10 +271,15 @@ def recolor_uv_texture_lab(
     tex_pil: Image.Image,
     edits: list[dict[str, str]],
     *,
-    sigma_ab: float = 22.0,
-    sigma_l: float = 28.0,
+    sigma_ab: float = 18.0,
+    sigma_l: float = 24.0,
+    untouched_hexes: list[str] | None = None,
 ) -> Image.Image:
-    """Apply smooth shading-preserving CIELAB color swaps on a 1024px UV texture (~0.18s pure NumPy!)."""
+    """Apply smooth shading-preserving CIELAB color swaps on a 1024px UV texture (~0.18s pure NumPy!).
+
+    Uses chroma-adaptive bandwidth + untouched-cluster repulsion (F16 fix) so editing dark muted colors
+    never spills onto nearby chrome, black tires, or contrasting seats.
+    """
     arr_rgb = np.asarray(tex_pil.convert("RGB"), dtype=np.uint8)
     lab = _srgb_u8_to_lab(arr_rgb)  # L in [0..100], a,b in [-128..127]
 
@@ -294,6 +299,17 @@ def recolor_uv_texture_lab(
         return tex_pil.copy()
 
     L, A, B = lab[:, :, 0], lab[:, :, 1], lab[:, :, 2]
+
+    # Precompute min squared LAB distance to any explicitly untouched cluster (protects chrome/tires/ears!)
+    untouched_min_d2 = None
+    if untouched_hexes:
+        for uh in untouched_hexes:
+            if not re.fullmatch(r"#[0-9A-Fa-f]{6}", str(uh).strip()):
+                continue
+            u_lab = _srgb_u8_to_lab(np.array(_hex_to_rgb(uh), dtype=np.uint8))
+            ud2 = ((L - u_lab[0]) / 18.0) ** 2 + ((A - u_lab[1]) / 12.0) ** 2 + ((B - u_lab[2]) / 12.0) ** 2
+            untouched_min_d2 = ud2 if untouched_min_d2 is None else np.minimum(untouched_min_d2, ud2)
+
     w_sum = np.zeros_like(L)
     dL_acc = np.zeros_like(L)
     dA_acc = np.zeros_like(A)
@@ -301,12 +317,15 @@ def recolor_uv_texture_lab(
 
     for f_lab, t_lab in valid_edits:
         f_chroma = math.hypot(float(f_lab[1]), float(f_lab[2]))
-        # Neutral source colors (gray/black/white) tighten chroma sigma so colored parts (e.g. pink ears!) stay untouched!
-        sig_l = 16.0 if f_chroma < 10.0 else sigma_l
-        sig_ab = 11.0 if f_chroma < 10.0 else sigma_ab
+        # Tighten chroma bandwidth for low-chroma / dark muted shades so they never spill onto neutral chrome/black!
+        sig_l = 14.0 if f_chroma < 12.0 else (18.0 if f_chroma < 24.0 else sigma_l)
+        sig_ab = 9.0 if f_chroma < 12.0 else (12.0 if f_chroma < 24.0 else sigma_ab)
         dist2 = ((L - f_lab[0]) / sig_l) ** 2 + ((A - f_lab[1]) / sig_ab) ** 2 + ((B - f_lab[2]) / sig_ab) ** 2
         w = np.exp(-0.5 * dist2)
-        w = np.where(w >= 0.16, np.clip((w - 0.16) / 0.84, 0.0, 1.0), 0.0)
+        if untouched_min_d2 is not None:
+            # Smooth competitive gate: suppress weight wherever pixel is closer to an untouched cluster
+            w = w * (1.0 / (1.0 + np.exp(3.0 * (dist2 - untouched_min_d2))))
+        w = np.where(w >= 0.20, np.clip((w - 0.20) / 0.80, 0.0, 1.0), 0.0)
 
         # Preserve local 3D shading contrast while shifting overall lightness & chroma cleanly
         delta_L = (t_lab[0] - f_lab[0]) * 0.80
@@ -328,35 +347,25 @@ def recolor_uv_texture_lab(
     return Image.fromarray(_lab_to_srgb_u8(out_lab), mode="RGB")
 
 
+DEFAULT_RECOLOR_MODEL = (
+    ROOT / "models" / "WePM-4B-v9-WiSE45-MLX"
+    if (ROOT / "models" / "WePM-4B-v9-WiSE45-MLX").is_dir()
+    else ROOT / "models" / "WePocketModel1.0-4B-MLX"
+)
+
+
 def plan_recolor_edits_with_vlm(
     instruction: str,
     clusters: list[dict[str, Any]],
     *,
     ref_image_path: str | Path | None = None,
-    model_dir: Path = ROOT / "models" / "WePocketModel1.0-4B-MLX",
+    model_dir: Path = DEFAULT_RECOLOR_MODEL,
 ) -> tuple[list[dict[str, str]], float]:
-    """Use local WePM-4B-MLX (strong Thai + Vision!) to map a Thai/EN edit request to exact color swaps."""
+    """Use local WePM-4B-v9-WiSE45-MLX (E11 98.1% Cluster F1, 2.0% Leakage!) to map Thai/EN recolor requests."""
     from local_vlm.wepm_client import PocketVLM
+    from src.e11_architect.prompts import build_task_b_prompt
 
-    cluster_lines = "\n".join(
-        f"- {c['hex']} ({c['name_en']} / {c['name_th']}, covers {c['area_pct']}% of surface)"
-        for c in clusters
-    )
-    prompt = (
-        "You are a 3D Material Color Editor. Look at the 3D object's extracted color palette below "
-        "and translate the user's Thai or English recolor instruction into a strict JSON array of color swaps.\n\n"
-        f"Current palette:\n{cluster_lines}\n\n"
-        f"User instruction: {instruction}\n\n"
-        "Rules:\n"
-        "1. Pick `from_hex` ONLY from the exact hex codes listed in Current palette above.\n"
-        "2. IMPORTANT: A 3D painted surface always has light, midtone, and dark shaded variants of the SAME color "
-        "(for example mint green + dark mint green + teal green, or red + dark red). Include ALL shades of the target color so the whole painted surface changes cleanly without patchy spots!\n"
-        "3. Do NOT change colors of parts the user did not mention (or asked to keep).\n"
-        "4. Pick vivid, realistic `to_hex` (#RRGGBB). For dark/shadowed shades of the target color, use a slightly darker `to_hex` of the new color.\n"
-        "5. Output ONLY a valid JSON array with no extra text: "
-        "[{\"from_hex\": \"#78C2AB\", \"to_hex\": \"#D62828\", \"part\": \"body\"}]\n"
-        "JSON:"
-    )
+    prompt = build_task_b_prompt(instruction, clusters)
     imgs = [Path(ref_image_path)] if (ref_image_path and Path(ref_image_path).is_file()) else None
     with PocketVLM(model_dir=model_dir, quantize_bits=4) as vlm:
         res = vlm.generate(prompt, images=imgs, max_new_tokens=260, temperature=0.0)
@@ -410,11 +419,15 @@ def apply_recolor_to_glb(
     *,
     out_voxel_glb: str | Path | None = None,
     voxel_res: int = 96,
+    all_clusters: list[dict[str, Any]] | None = None,
 ) -> dict[str, Any]:
     """Recolor a UV-textured `.glb` in ~0.25s and optionally rebuild its synced Direct Voxel `.glb`."""
     t0 = time.monotonic()
     mesh, tex_pil = _load_glb_mesh_and_texture(Path(in_glb))
-    new_tex = recolor_uv_texture_lab(tex_pil, edits)
+    edited_froms = {str(e.get("from_hex", "")).strip().upper() for e in edits}
+    clusters = all_clusters if all_clusters is not None else extract_dominant_uv_clusters(in_glb)
+    untouched = [c["hex"].upper() for c in clusters if c["hex"].upper() not in edited_froms]
+    new_tex = recolor_uv_texture_lab(tex_pil, edits, untouched_hexes=untouched)
 
     mat = mesh.visual.material
     if hasattr(mat, "baseColorTexture") and mat.baseColorTexture is not None:

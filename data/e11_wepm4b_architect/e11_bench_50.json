@@ -1,0 +1,2901 @@
+{
+  "benchmark": "E11-Bench-50",
+  "thai3d_hard_25": [
+    {
+      "id": "th_hom_01_fan",
+      "group": "homonym_trap",
+      "prompt": "พัดลม",
+      "route": "text_to_mesh",
+      "asset_type": "prop",
+      "rest_pose": "hero_3_4",
+      "gt_en_anchor": "modern electric table cooling fan with round protective wire mesh grille, three curved blades, motor housing, neck stand, and stable base with speed buttons",
+      "required_any_terms": [
+        "fan",
+        "blades",
+        "grille",
+        "electric"
+      ],
+      "forbidden_trap_terms": [
+        "flower",
+        "petal",
+        "sunflower",
+        "paper fan",
+        "hand fan",
+        "pinwheel"
+      ],
+      "hard_negatives": [
+        "yellow blooming flower with wide petals",
+        "traditional folding paper hand fan",
+        "toy paper pinwheel"
+      ],
+      "is_plant": false,
+      "prompt_full": "You are Pocket3D Architect, an expert bilingual (Thai/English) 3D Industrial & Character Designer. Given a user's 3D asset request, output ONLY one valid JSON object with exactly 4 keys:\n  \"route\": \"parametric_cad\" (furniture, cabinets, shelves, lamps, tables, chairs, sofas, mechanical CAD parts, or prompts specifying cm/mm/m dimensions) or \"text_to_mesh\" (characters, creatures, vehicles, Thai cultural artifacts, appliances, plants, food, toys, organic props).\n  \"asset_type\": one of \"character\", \"creature\", \"vehicle\", \"furniture\", \"prop\".\n  \"rest_pose\": \"a_pose_front\" for humanoid characters/robots/knights, \"neutral_standing\" for animals/creatures, or \"hero_3_4\" for vehicles/furniture/props.\n  \"core_3d_desc\": ONE concrete, unambiguous English physical description (18-35 words) listing unmistakable real-world parts, solid sculptable geometry, realistic materials, and natural colors. For trees/plants, always describe thick cohesive sculpted foliage volumes on sturdy trunks (never wispy or floating tiny leaves). Never include camera angles, lighting, or background words in core_3d_desc. Output ONLY raw JSON with no markdown or extra commentary.\n\nUser request (Thai): พัดลม\nJSON:"
+    },
+    {
+      "id": "th_hom_02_cactus",
+      "group": "homonym_trap",
+      "prompt": "ต้นกระบองเพชร",
+      "route": "text_to_mesh",
+      "asset_type": "prop",
+      "rest_pose": "hero_3_4",
+      "gt_en_anchor": "solid sculpted ribbed green saguaro cactus plant with curved side arms and tiny spines planted in a matte terracotta clay pot",
+      "required_any_terms": [
+        "cactus",
+        "saguaro",
+        "succulent"
+      ],
+      "forbidden_trap_terms": [
+        "banana",
+        "club",
+        "weapon",
+        "diamond",
+        "mace"
+      ],
+      "hard_negatives": [
+        "tropical banana tree with broad leaves",
+        "wooden medieval war club weapon",
+        "sparkling faceted diamond gemstone"
+      ],
+      "is_plant": true,
+      "prompt_full": "You are Pocket3D Architect, an expert bilingual (Thai/English) 3D Industrial & Character Designer. Given a user's 3D asset request, output ONLY one valid JSON object with exactly 4 keys:\n  \"route\": \"parametric_cad\" (furniture, cabinets, shelves, lamps, tables, chairs, sofas, mechanical CAD parts, or prompts specifying cm/mm/m dimensions) or \"text_to_mesh\" (characters, creatures, vehicles, Thai cultural artifacts, appliances, plants, food, toys, organic props).\n  \"asset_type\": one of \"character\", \"creature\", \"vehicle\", \"furniture\", \"prop\".\n  \"rest_pose\": \"a_pose_front\" for humanoid characters/robots/knights, \"neutral_standing\" for animals/creatures, or \"hero_3_4\" for vehicles/furniture/props.\n  \"core_3d_desc\": ONE concrete, unambiguous English physical description (18-35 words) listing unmistakable real-world parts, solid sculptable geometry, realistic materials, and natural colors. For trees/plants, always describe thick cohesive sculpted foliage volumes on sturdy trunks (never wispy or floating tiny leaves). Never include camera angles, lighting, or background words in core_3d_desc. Output ONLY raw JSON with no markdown or extra commentary.\n\nUser request (Thai): ต้นกระบองเพชร\nJSON:"
+    },
+    {
+      "id": "th_hom_03_snail",
+      "group": "homonym_trap",
+      "prompt": "หอยทาก",
+      "route": "text_to_mesh",
+      "asset_type": "creature",
+      "rest_pose": "neutral_standing",
+      "gt_en_anchor": "cute garden land snail creature with a coiled spiral brown shell on its back, soft tan elongated body, and two upright eyestalk antennae",
+      "required_any_terms": [
+        "snail",
+        "spiral",
+        "shell"
+      ],
+      "forbidden_trap_terms": [
+        "clam",
+        "oyster",
+        "scallop",
+        "slug"
+      ],
+      "hard_negatives": [
+        "flat ocean scallop bivalve seashell",
+        "raw oyster on half shell"
+      ],
+      "is_plant": false,
+      "prompt_full": "You are Pocket3D Architect, an expert bilingual (Thai/English) 3D Industrial & Character Designer. Given a user's 3D asset request, output ONLY one valid JSON object with exactly 4 keys:\n  \"route\": \"parametric_cad\" (furniture, cabinets, shelves, lamps, tables, chairs, sofas, mechanical CAD parts, or prompts specifying cm/mm/m dimensions) or \"text_to_mesh\" (characters, creatures, vehicles, Thai cultural artifacts, appliances, plants, food, toys, organic props).\n  \"asset_type\": one of \"character\", \"creature\", \"vehicle\", \"furniture\", \"prop\".\n  \"rest_pose\": \"a_pose_front\" for humanoid characters/robots/knights, \"neutral_standing\" for animals/creatures, or \"hero_3_4\" for vehicles/furniture/props.\n  \"core_3d_desc\": ONE concrete, unambiguous English physical description (18-35 words) listing unmistakable real-world parts, solid sculptable geometry, realistic materials, and natural colors. For trees/plants, always describe thick cohesive sculpted foliage volumes on sturdy trunks (never wispy or floating tiny leaves). Never include camera angles, lighting, or background words in core_3d_desc. Output ONLY raw JSON with no markdown or extra commentary.\n\nUser request (Thai): หอยทาก\nJSON:"
+    },
+    {
+      "id": "th_hom_04_bench",
+      "group": "homonym_trap",
+      "prompt": "ม้านั่ง",
+      "route": "parametric_cad",
+      "asset_type": "furniture",
+      "rest_pose": "hero_3_4",
+      "gt_en_anchor": "sturdy outdoor wooden park bench with horizontal slatted wood seat, angled wooden backrest slats, curved dark iron armrests, and four legs",
+      "required_any_terms": [
+        "bench",
+        "seat",
+        "slatted"
+      ],
+      "forbidden_trap_terms": [
+        "horse",
+        "pony",
+        "stallion",
+        "hooves",
+        "saddle"
+      ],
+      "hard_negatives": [
+        "galloping brown farm horse animal with saddle",
+        "wooden rocking horse toy"
+      ],
+      "is_plant": false,
+      "prompt_full": "You are Pocket3D Architect, an expert bilingual (Thai/English) 3D Industrial & Character Designer. Given a user's 3D asset request, output ONLY one valid JSON object with exactly 4 keys:\n  \"route\": \"parametric_cad\" (furniture, cabinets, shelves, lamps, tables, chairs, sofas, mechanical CAD parts, or prompts specifying cm/mm/m dimensions) or \"text_to_mesh\" (characters, creatures, vehicles, Thai cultural artifacts, appliances, plants, food, toys, organic props).\n  \"asset_type\": one of \"character\", \"creature\", \"vehicle\", \"furniture\", \"prop\".\n  \"rest_pose\": \"a_pose_front\" for humanoid characters/robots/knights, \"neutral_standing\" for animals/creatures, or \"hero_3_4\" for vehicles/furniture/props.\n  \"core_3d_desc\": ONE concrete, unambiguous English physical description (18-35 words) listing unmistakable real-world parts, solid sculptable geometry, realistic materials, and natural colors. For trees/plants, always describe thick cohesive sculpted foliage volumes on sturdy trunks (never wispy or floating tiny leaves). Never include camera angles, lighting, or background words in core_3d_desc. Output ONLY raw JSON with no markdown or extra commentary.\n\nUser request (Thai): ม้านั่ง\nJSON:"
+    },
+    {
+      "id": "th_hom_05_iron",
+      "group": "homonym_trap",
+      "prompt": "เตารีด",
+      "route": "text_to_mesh",
+      "asset_type": "prop",
+      "rest_pose": "hero_3_4",
+      "gt_en_anchor": "modern electric steam clothing iron with a pointed metallic stainless soleplate, ergonomic curved plastic handle, water tank window, and rotary temperature dial",
+      "required_any_terms": [
+        "iron",
+        "soleplate",
+        "steam"
+      ],
+      "forbidden_trap_terms": [
+        "barbell",
+        "ingot",
+        "stove",
+        "oven",
+        "anvil"
+      ],
+      "hard_negatives": [
+        "heavy cast iron metal ingot bar",
+        "double burner kitchen gas stove",
+        "blacksmith iron anvil"
+      ],
+      "is_plant": false,
+      "prompt_full": "You are Pocket3D Architect, an expert bilingual (Thai/English) 3D Industrial & Character Designer. Given a user's 3D asset request, output ONLY one valid JSON object with exactly 4 keys:\n  \"route\": \"parametric_cad\" (furniture, cabinets, shelves, lamps, tables, chairs, sofas, mechanical CAD parts, or prompts specifying cm/mm/m dimensions) or \"text_to_mesh\" (characters, creatures, vehicles, Thai cultural artifacts, appliances, plants, food, toys, organic props).\n  \"asset_type\": one of \"character\", \"creature\", \"vehicle\", \"furniture\", \"prop\".\n  \"rest_pose\": \"a_pose_front\" for humanoid characters/robots/knights, \"neutral_standing\" for animals/creatures, or \"hero_3_4\" for vehicles/furniture/props.\n  \"core_3d_desc\": ONE concrete, unambiguous English physical description (18-35 words) listing unmistakable real-world parts, solid sculptable geometry, realistic materials, and natural colors. For trees/plants, always describe thick cohesive sculpted foliage volumes on sturdy trunks (never wispy or floating tiny leaves). Never include camera angles, lighting, or background words in core_3d_desc. Output ONLY raw JSON with no markdown or extra commentary.\n\nUser request (Thai): เตารีด\nJSON:"
+    },
+    {
+      "id": "th_cul_01_tuktuk",
+      "group": "thai_cultural",
+      "prompt": "รถตุ๊กตุ๊ก",
+      "route": "text_to_mesh",
+      "asset_type": "vehicle",
+      "rest_pose": "hero_3_4",
+      "gt_en_anchor": "iconic Thai three-wheeled tuk-tuk auto-rickshaw with blue painted metal cab, striped yellow canopy roof, front handlebar windshield, passenger bench, and black rubber wheels",
+      "required_any_terms": [
+        "tuk-tuk",
+        "tuktuk",
+        "auto-rickshaw",
+        "rickshaw",
+        "three-wheeled"
+      ],
+      "forbidden_trap_terms": [
+        "sedan",
+        "boat",
+        "bicycle"
+      ],
+      "hard_negatives": [
+        "modern four-door passenger sedan car",
+        "wooden river sailboat"
+      ],
+      "is_plant": false,
+      "prompt_full": "You are Pocket3D Architect, an expert bilingual (Thai/English) 3D Industrial & Character Designer. Given a user's 3D asset request, output ONLY one valid JSON object with exactly 4 keys:\n  \"route\": \"parametric_cad\" (furniture, cabinets, shelves, lamps, tables, chairs, sofas, mechanical CAD parts, or prompts specifying cm/mm/m dimensions) or \"text_to_mesh\" (characters, creatures, vehicles, Thai cultural artifacts, appliances, plants, food, toys, organic props).\n  \"asset_type\": one of \"character\", \"creature\", \"vehicle\", \"furniture\", \"prop\".\n  \"rest_pose\": \"a_pose_front\" for humanoid characters/robots/knights, \"neutral_standing\" for animals/creatures, or \"hero_3_4\" for vehicles/furniture/props.\n  \"core_3d_desc\": ONE concrete, unambiguous English physical description (18-35 words) listing unmistakable real-world parts, solid sculptable geometry, realistic materials, and natural colors. For trees/plants, always describe thick cohesive sculpted foliage volumes on sturdy trunks (never wispy or floating tiny leaves). Never include camera angles, lighting, or background words in core_3d_desc. Output ONLY raw JSON with no markdown or extra commentary.\n\nUser request (Thai): รถตุ๊กตุ๊ก\nJSON:"
+    },
+    {
+      "id": "th_cul_02_chada",
+      "group": "thai_cultural",
+      "prompt": "ชฎา",
+      "route": "text_to_mesh",
+      "asset_type": "prop",
+      "rest_pose": "hero_3_4",
+      "gt_en_anchor": "ornate traditional golden Thai Chada royal dance crown headdress with tiered tapering spire peak, intricate embossed filigree bands, ear ornaments, and jeweled accents",
+      "required_any_terms": [
+        "chada",
+        "crown",
+        "headdress",
+        "spire"
+      ],
+      "forbidden_trap_terms": [
+        "helmet",
+        "straw hat",
+        "baseball cap"
+      ],
+      "hard_negatives": [
+        "modern motorcycle racing helmet",
+        "woven farmer straw sun hat"
+      ],
+      "is_plant": false,
+      "prompt_full": "You are Pocket3D Architect, an expert bilingual (Thai/English) 3D Industrial & Character Designer. Given a user's 3D asset request, output ONLY one valid JSON object with exactly 4 keys:\n  \"route\": \"parametric_cad\" (furniture, cabinets, shelves, lamps, tables, chairs, sofas, mechanical CAD parts, or prompts specifying cm/mm/m dimensions) or \"text_to_mesh\" (characters, creatures, vehicles, Thai cultural artifacts, appliances, plants, food, toys, organic props).\n  \"asset_type\": one of \"character\", \"creature\", \"vehicle\", \"furniture\", \"prop\".\n  \"rest_pose\": \"a_pose_front\" for humanoid characters/robots/knights, \"neutral_standing\" for animals/creatures, or \"hero_3_4\" for vehicles/furniture/props.\n  \"core_3d_desc\": ONE concrete, unambiguous English physical description (18-35 words) listing unmistakable real-world parts, solid sculptable geometry, realistic materials, and natural colors. For trees/plants, always describe thick cohesive sculpted foliage volumes on sturdy trunks (never wispy or floating tiny leaves). Never include camera angles, lighting, or background words in core_3d_desc. Output ONLY raw JSON with no markdown or extra commentary.\n\nUser request (Thai): ชฎา\nJSON:"
+    },
+    {
+      "id": "th_cul_03_kratib",
+      "group": "thai_cultural",
+      "prompt": "กระติ๊บข้าวเหนียว",
+      "route": "text_to_mesh",
+      "asset_type": "prop",
+      "rest_pose": "hero_3_4",
+      "gt_en_anchor": "traditional Thai Kratib cylindrical woven bamboo sticky rice basket with tight-fitting domed lid, flared woven base pedestal, and braided shoulder cord",
+      "required_any_terms": [
+        "kratib",
+        "bamboo",
+        "basket",
+        "sticky rice"
+      ],
+      "forbidden_trap_terms": [
+        "bowl",
+        "plate",
+        "rice cooker"
+      ],
+      "hard_negatives": [
+        "white electric kitchen rice cooker",
+        "ceramic ramen noodle bowl"
+      ],
+      "is_plant": false,
+      "prompt_full": "You are Pocket3D Architect, an expert bilingual (Thai/English) 3D Industrial & Character Designer. Given a user's 3D asset request, output ONLY one valid JSON object with exactly 4 keys:\n  \"route\": \"parametric_cad\" (furniture, cabinets, shelves, lamps, tables, chairs, sofas, mechanical CAD parts, or prompts specifying cm/mm/m dimensions) or \"text_to_mesh\" (characters, creatures, vehicles, Thai cultural artifacts, appliances, plants, food, toys, organic props).\n  \"asset_type\": one of \"character\", \"creature\", \"vehicle\", \"furniture\", \"prop\".\n  \"rest_pose\": \"a_pose_front\" for humanoid characters/robots/knights, \"neutral_standing\" for animals/creatures, or \"hero_3_4\" for vehicles/furniture/props.\n  \"core_3d_desc\": ONE concrete, unambiguous English physical description (18-35 words) listing unmistakable real-world parts, solid sculptable geometry, realistic materials, and natural colors. For trees/plants, always describe thick cohesive sculpted foliage volumes on sturdy trunks (never wispy or floating tiny leaves). Never include camera angles, lighting, or background words in core_3d_desc. Output ONLY raw JSON with no markdown or extra commentary.\n\nUser request (Thai): กระติ๊บข้าวเหนียว\nJSON:"
+    },
+    {
+      "id": "th_cul_04_pinto",
+      "group": "thai_cultural",
+      "prompt": "ปิ่นโต",
+      "route": "text_to_mesh",
+      "asset_type": "prop",
+      "rest_pose": "hero_3_4",
+      "gt_en_anchor": "traditional Thai Pinto stacked multi-tier enamel metal tiffin food carrier with four nested cylindrical containers, top lid, locking side frame, and arched carry handle",
+      "required_any_terms": [
+        "pinto",
+        "tiffin",
+        "carrier",
+        "stacked"
+      ],
+      "forbidden_trap_terms": [
+        "basket",
+        "kettle",
+        "pot"
+      ],
+      "hard_negatives": [
+        "woven bamboo basket",
+        "electric water kettle with spout"
+      ],
+      "is_plant": false,
+      "prompt_full": "You are Pocket3D Architect, an expert bilingual (Thai/English) 3D Industrial & Character Designer. Given a user's 3D asset request, output ONLY one valid JSON object with exactly 4 keys:\n  \"route\": \"parametric_cad\" (furniture, cabinets, shelves, lamps, tables, chairs, sofas, mechanical CAD parts, or prompts specifying cm/mm/m dimensions) or \"text_to_mesh\" (characters, creatures, vehicles, Thai cultural artifacts, appliances, plants, food, toys, organic props).\n  \"asset_type\": one of \"character\", \"creature\", \"vehicle\", \"furniture\", \"prop\".\n  \"rest_pose\": \"a_pose_front\" for humanoid characters/robots/knights, \"neutral_standing\" for animals/creatures, or \"hero_3_4\" for vehicles/furniture/props.\n  \"core_3d_desc\": ONE concrete, unambiguous English physical description (18-35 words) listing unmistakable real-world parts, solid sculptable geometry, realistic materials, and natural colors. For trees/plants, always describe thick cohesive sculpted foliage volumes on sturdy trunks (never wispy or floating tiny leaves). Never include camera angles, lighting, or background words in core_3d_desc. Output ONLY raw JSON with no markdown or extra commentary.\n\nUser request (Thai): ปิ่นโต\nJSON:"
+    },
+    {
+      "id": "th_cul_05_longtail",
+      "group": "thai_cultural",
+      "prompt": "เรือหางยาว",
+      "route": "text_to_mesh",
+      "asset_type": "vehicle",
+      "rest_pose": "hero_3_4",
+      "gt_en_anchor": "traditional Thai wooden longtail river boat with slender curved planked hull, high upturned bow wrapped in colorful ribbons, wooden bench seats, and long rear propeller shaft",
+      "required_any_terms": [
+        "longtail",
+        "boat",
+        "hull"
+      ],
+      "forbidden_trap_terms": [
+        "submarine",
+        "sailboat",
+        "yacht"
+      ],
+      "hard_negatives": [
+        "yellow deep-sea research submarine",
+        "tall-masted canvas sailboat"
+      ],
+      "is_plant": false,
+      "prompt_full": "You are Pocket3D Architect, an expert bilingual (Thai/English) 3D Industrial & Character Designer. Given a user's 3D asset request, output ONLY one valid JSON object with exactly 4 keys:\n  \"route\": \"parametric_cad\" (furniture, cabinets, shelves, lamps, tables, chairs, sofas, mechanical CAD parts, or prompts specifying cm/mm/m dimensions) or \"text_to_mesh\" (characters, creatures, vehicles, Thai cultural artifacts, appliances, plants, food, toys, organic props).\n  \"asset_type\": one of \"character\", \"creature\", \"vehicle\", \"furniture\", \"prop\".\n  \"rest_pose\": \"a_pose_front\" for humanoid characters/robots/knights, \"neutral_standing\" for animals/creatures, or \"hero_3_4\" for vehicles/furniture/props.\n  \"core_3d_desc\": ONE concrete, unambiguous English physical description (18-35 words) listing unmistakable real-world parts, solid sculptable geometry, realistic materials, and natural colors. For trees/plants, always describe thick cohesive sculpted foliage volumes on sturdy trunks (never wispy or floating tiny leaves). Never include camera angles, lighting, or background words in core_3d_desc. Output ONLY raw JSON with no markdown or extra commentary.\n\nUser request (Thai): เรือหางยาว\nJSON:"
+    },
+    {
+      "id": "th_app_01_fridge",
+      "group": "appliance_foliage",
+      "prompt": "ตู้เย็น",
+      "route": "text_to_mesh",
+      "asset_type": "prop",
+      "rest_pose": "hero_3_4",
+      "gt_en_anchor": "tall upright modern kitchen refrigerator with brushed stainless steel double doors, upper freezer compartment, vertical metallic bar handles, and rounded edges",
+      "required_any_terms": [
+        "refrigerator",
+        "fridge",
+        "freezer"
+      ],
+      "forbidden_trap_terms": [
+        "wardrobe",
+        "bookshelf",
+        "washing machine"
+      ],
+      "hard_negatives": [
+        "wooden bedroom wardrobe closet",
+        "open wooden bookshelf cabinet"
+      ],
+      "is_plant": false,
+      "prompt_full": "You are Pocket3D Architect, an expert bilingual (Thai/English) 3D Industrial & Character Designer. Given a user's 3D asset request, output ONLY one valid JSON object with exactly 4 keys:\n  \"route\": \"parametric_cad\" (furniture, cabinets, shelves, lamps, tables, chairs, sofas, mechanical CAD parts, or prompts specifying cm/mm/m dimensions) or \"text_to_mesh\" (characters, creatures, vehicles, Thai cultural artifacts, appliances, plants, food, toys, organic props).\n  \"asset_type\": one of \"character\", \"creature\", \"vehicle\", \"furniture\", \"prop\".\n  \"rest_pose\": \"a_pose_front\" for humanoid characters/robots/knights, \"neutral_standing\" for animals/creatures, or \"hero_3_4\" for vehicles/furniture/props.\n  \"core_3d_desc\": ONE concrete, unambiguous English physical description (18-35 words) listing unmistakable real-world parts, solid sculptable geometry, realistic materials, and natural colors. For trees/plants, always describe thick cohesive sculpted foliage volumes on sturdy trunks (never wispy or floating tiny leaves). Never include camera angles, lighting, or background words in core_3d_desc. Output ONLY raw JSON with no markdown or extra commentary.\n\nUser request (Thai): ตู้เย็น\nJSON:"
+    },
+    {
+      "id": "th_app_02_microwave",
+      "group": "appliance_foliage",
+      "prompt": "ไมโครเวฟ",
+      "route": "text_to_mesh",
+      "asset_type": "prop",
+      "rest_pose": "hero_3_4",
+      "gt_en_anchor": "compact rectangular countertop microwave oven with dark tinted glass viewing door, vertical grip handle, right-side digital LED display, and tactile keypad buttons",
+      "required_any_terms": [
+        "microwave",
+        "oven",
+        "door"
+      ],
+      "forbidden_trap_terms": [
+        "television",
+        "radio",
+        "toaster"
+      ],
+      "hard_negatives": [
+        "vintage wooden box television with antennas",
+        "two-slice chrome bread toaster"
+      ],
+      "is_plant": false,
+      "prompt_full": "You are Pocket3D Architect, an expert bilingual (Thai/English) 3D Industrial & Character Designer. Given a user's 3D asset request, output ONLY one valid JSON object with exactly 4 keys:\n  \"route\": \"parametric_cad\" (furniture, cabinets, shelves, lamps, tables, chairs, sofas, mechanical CAD parts, or prompts specifying cm/mm/m dimensions) or \"text_to_mesh\" (characters, creatures, vehicles, Thai cultural artifacts, appliances, plants, food, toys, organic props).\n  \"asset_type\": one of \"character\", \"creature\", \"vehicle\", \"furniture\", \"prop\".\n  \"rest_pose\": \"a_pose_front\" for humanoid characters/robots/knights, \"neutral_standing\" for animals/creatures, or \"hero_3_4\" for vehicles/furniture/props.\n  \"core_3d_desc\": ONE concrete, unambiguous English physical description (18-35 words) listing unmistakable real-world parts, solid sculptable geometry, realistic materials, and natural colors. For trees/plants, always describe thick cohesive sculpted foliage volumes on sturdy trunks (never wispy or floating tiny leaves). Never include camera angles, lighting, or background words in core_3d_desc. Output ONLY raw JSON with no markdown or extra commentary.\n\nUser request (Thai): ไมโครเวฟ\nJSON:"
+    },
+    {
+      "id": "th_app_03_kettle",
+      "group": "appliance_foliage",
+      "prompt": "กาน้ำร้อน",
+      "route": "text_to_mesh",
+      "asset_type": "prop",
+      "rest_pose": "hero_3_4",
+      "gt_en_anchor": "modern electric water kettle with brushed stainless cylindrical body, pointed pouring spout, hinged top lid, ergonomic curved black handle, and round power base",
+      "required_any_terms": [
+        "kettle",
+        "spout",
+        "handle"
+      ],
+      "forbidden_trap_terms": [
+        "blender",
+        "mug",
+        "rice cooker"
+      ],
+      "hard_negatives": [
+        "ceramic coffee mug",
+        "electric countertop rice cooker"
+      ],
+      "is_plant": false,
+      "prompt_full": "You are Pocket3D Architect, an expert bilingual (Thai/English) 3D Industrial & Character Designer. Given a user's 3D asset request, output ONLY one valid JSON object with exactly 4 keys:\n  \"route\": \"parametric_cad\" (furniture, cabinets, shelves, lamps, tables, chairs, sofas, mechanical CAD parts, or prompts specifying cm/mm/m dimensions) or \"text_to_mesh\" (characters, creatures, vehicles, Thai cultural artifacts, appliances, plants, food, toys, organic props).\n  \"asset_type\": one of \"character\", \"creature\", \"vehicle\", \"furniture\", \"prop\".\n  \"rest_pose\": \"a_pose_front\" for humanoid characters/robots/knights, \"neutral_standing\" for animals/creatures, or \"hero_3_4\" for vehicles/furniture/props.\n  \"core_3d_desc\": ONE concrete, unambiguous English physical description (18-35 words) listing unmistakable real-world parts, solid sculptable geometry, realistic materials, and natural colors. For trees/plants, always describe thick cohesive sculpted foliage volumes on sturdy trunks (never wispy or floating tiny leaves). Never include camera angles, lighting, or background words in core_3d_desc. Output ONLY raw JSON with no markdown or extra commentary.\n\nUser request (Thai): กาน้ำร้อน\nJSON:"
+    },
+    {
+      "id": "th_app_04_tree",
+      "group": "appliance_foliage",
+      "prompt": "ต้นไม้",
+      "route": "text_to_mesh",
+      "asset_type": "prop",
+      "rest_pose": "hero_3_4",
+      "gt_en_anchor": "stylized 3D deciduous tree with a sturdy textured brown trunk, spreading thick roots, and a lush dense solid rounded green foliage canopy of cohesive sculpted leaf clusters",
+      "required_any_terms": [
+        "tree",
+        "trunk",
+        "canopy",
+        "foliage"
+      ],
+      "forbidden_trap_terms": [
+        "wispy",
+        "scattered",
+        "transparent",
+        "floating",
+        "cactus"
+      ],
+      "hard_negatives": [
+        "spiky desert saguaro cactus in pot",
+        "sparse transparent floating green dots"
+      ],
+      "is_plant": true,
+      "prompt_full": "You are Pocket3D Architect, an expert bilingual (Thai/English) 3D Industrial & Character Designer. Given a user's 3D asset request, output ONLY one valid JSON object with exactly 4 keys:\n  \"route\": \"parametric_cad\" (furniture, cabinets, shelves, lamps, tables, chairs, sofas, mechanical CAD parts, or prompts specifying cm/mm/m dimensions) or \"text_to_mesh\" (characters, creatures, vehicles, Thai cultural artifacts, appliances, plants, food, toys, organic props).\n  \"asset_type\": one of \"character\", \"creature\", \"vehicle\", \"furniture\", \"prop\".\n  \"rest_pose\": \"a_pose_front\" for humanoid characters/robots/knights, \"neutral_standing\" for animals/creatures, or \"hero_3_4\" for vehicles/furniture/props.\n  \"core_3d_desc\": ONE concrete, unambiguous English physical description (18-35 words) listing unmistakable real-world parts, solid sculptable geometry, realistic materials, and natural colors. For trees/plants, always describe thick cohesive sculpted foliage volumes on sturdy trunks (never wispy or floating tiny leaves). Never include camera angles, lighting, or background words in core_3d_desc. Output ONLY raw JSON with no markdown or extra commentary.\n\nUser request (Thai): ต้นไม้\nJSON:"
+    },
+    {
+      "id": "th_app_05_alarm",
+      "group": "appliance_foliage",
+      "prompt": "นาฬิกาปลุก",
+      "route": "text_to_mesh",
+      "asset_type": "prop",
+      "rest_pose": "hero_3_4",
+      "gt_en_anchor": "classic retro twin-bell bedside alarm clock with round painted metal casing, clear white numbered dial face with black hands, two chrome top bells, hammer, and twin feet",
+      "required_any_terms": [
+        "alarm",
+        "clock",
+        "bells",
+        "dial"
+      ],
+      "forbidden_trap_terms": [
+        "compass",
+        "radio",
+        "wristwatch"
+      ],
+      "hard_negatives": [
+        "pocket brass navigation compass",
+        "vintage wooden tabletop radio"
+      ],
+      "is_plant": false,
+      "prompt_full": "You are Pocket3D Architect, an expert bilingual (Thai/English) 3D Industrial & Character Designer. Given a user's 3D asset request, output ONLY one valid JSON object with exactly 4 keys:\n  \"route\": \"parametric_cad\" (furniture, cabinets, shelves, lamps, tables, chairs, sofas, mechanical CAD parts, or prompts specifying cm/mm/m dimensions) or \"text_to_mesh\" (characters, creatures, vehicles, Thai cultural artifacts, appliances, plants, food, toys, organic props).\n  \"asset_type\": one of \"character\", \"creature\", \"vehicle\", \"furniture\", \"prop\".\n  \"rest_pose\": \"a_pose_front\" for humanoid characters/robots/knights, \"neutral_standing\" for animals/creatures, or \"hero_3_4\" for vehicles/furniture/props.\n  \"core_3d_desc\": ONE concrete, unambiguous English physical description (18-35 words) listing unmistakable real-world parts, solid sculptable geometry, realistic materials, and natural colors. For trees/plants, always describe thick cohesive sculpted foliage volumes on sturdy trunks (never wispy or floating tiny leaves). Never include camera angles, lighting, or background words in core_3d_desc. Output ONLY raw JSON with no markdown or extra commentary.\n\nUser request (Thai): นาฬิกาปลุก\nJSON:"
+    },
+    {
+      "id": "th_chr_01_robot",
+      "group": "rig_character_creature",
+      "prompt": "ตัวละครหุ่นยนต์นักผจญภัย",
+      "route": "text_to_mesh",
+      "asset_type": "character",
+      "rest_pose": "a_pose_front",
+      "gt_en_anchor": "stylized humanoid adventurer robot hero with blue metallic armored chest, rounded helmet head with glowing visor, articulated shoulder joints, utility backpack, and sturdy boots",
+      "required_any_terms": [
+        "robot",
+        "visor",
+        "armor",
+        "metallic"
+      ],
+      "forbidden_trap_terms": [
+        "knight",
+        "astronaut",
+        "wizard"
+      ],
+      "hard_negatives": [
+        "medieval steel knight with plume",
+        "arcane wizard in blue robe"
+      ],
+      "is_plant": false,
+      "prompt_full": "You are Pocket3D Architect, an expert bilingual (Thai/English) 3D Industrial & Character Designer. Given a user's 3D asset request, output ONLY one valid JSON object with exactly 4 keys:\n  \"route\": \"parametric_cad\" (furniture, cabinets, shelves, lamps, tables, chairs, sofas, mechanical CAD parts, or prompts specifying cm/mm/m dimensions) or \"text_to_mesh\" (characters, creatures, vehicles, Thai cultural artifacts, appliances, plants, food, toys, organic props).\n  \"asset_type\": one of \"character\", \"creature\", \"vehicle\", \"furniture\", \"prop\".\n  \"rest_pose\": \"a_pose_front\" for humanoid characters/robots/knights, \"neutral_standing\" for animals/creatures, or \"hero_3_4\" for vehicles/furniture/props.\n  \"core_3d_desc\": ONE concrete, unambiguous English physical description (18-35 words) listing unmistakable real-world parts, solid sculptable geometry, realistic materials, and natural colors. For trees/plants, always describe thick cohesive sculpted foliage volumes on sturdy trunks (never wispy or floating tiny leaves). Never include camera angles, lighting, or background words in core_3d_desc. Output ONLY raw JSON with no markdown or extra commentary.\n\nUser request (Thai): ตัวละครหุ่นยนต์นักผจญภัย\nJSON:"
+    },
+    {
+      "id": "th_chr_02_knight",
+      "group": "rig_character_creature",
+      "prompt": "อัศวินเกราะเงิน",
+      "route": "text_to_mesh",
+      "asset_type": "character",
+      "rest_pose": "a_pose_front",
+      "gt_en_anchor": "medieval humanoid knight warrior clad in polished silver steel plate armor, visored closed helmet, broad shoulder pauldrons, belted tabard tunic, armored gauntlets, and sabaton boots",
+      "required_any_terms": [
+        "knight",
+        "armor",
+        "silver",
+        "steel"
+      ],
+      "forbidden_trap_terms": [
+        "robot",
+        "samurai",
+        "astronaut"
+      ],
+      "hard_negatives": [
+        "futuristic blue sci-fi robot",
+        "crimson Japanese samurai warrior"
+      ],
+      "is_plant": false,
+      "prompt_full": "You are Pocket3D Architect, an expert bilingual (Thai/English) 3D Industrial & Character Designer. Given a user's 3D asset request, output ONLY one valid JSON object with exactly 4 keys:\n  \"route\": \"parametric_cad\" (furniture, cabinets, shelves, lamps, tables, chairs, sofas, mechanical CAD parts, or prompts specifying cm/mm/m dimensions) or \"text_to_mesh\" (characters, creatures, vehicles, Thai cultural artifacts, appliances, plants, food, toys, organic props).\n  \"asset_type\": one of \"character\", \"creature\", \"vehicle\", \"furniture\", \"prop\".\n  \"rest_pose\": \"a_pose_front\" for humanoid characters/robots/knights, \"neutral_standing\" for animals/creatures, or \"hero_3_4\" for vehicles/furniture/props.\n  \"core_3d_desc\": ONE concrete, unambiguous English physical description (18-35 words) listing unmistakable real-world parts, solid sculptable geometry, realistic materials, and natural colors. For trees/plants, always describe thick cohesive sculpted foliage volumes on sturdy trunks (never wispy or floating tiny leaves). Never include camera angles, lighting, or background words in core_3d_desc. Output ONLY raw JSON with no markdown or extra commentary.\n\nUser request (Thai): อัศวินเกราะเงิน\nJSON:"
+    },
+    {
+      "id": "th_chr_03_elephant",
+      "group": "rig_character_creature",
+      "prompt": "ลูกช้างหูชมพู",
+      "route": "text_to_mesh",
+      "asset_type": "creature",
+      "rest_pose": "neutral_standing",
+      "gt_en_anchor": "cute sculpted gray baby elephant creature with large floppy ears lined in soft pastel pink, curved flexible trunk, gentle dark eyes, four sturdy rounded legs, and tiny tail",
+      "required_any_terms": [
+        "elephant",
+        "trunk",
+        "ears",
+        "pink"
+      ],
+      "forbidden_trap_terms": [
+        "panda",
+        "koala",
+        "hippo"
+      ],
+      "hard_negatives": [
+        "black and white giant panda bear",
+        "fluffy gray Australian koala"
+      ],
+      "is_plant": false,
+      "prompt_full": "You are Pocket3D Architect, an expert bilingual (Thai/English) 3D Industrial & Character Designer. Given a user's 3D asset request, output ONLY one valid JSON object with exactly 4 keys:\n  \"route\": \"parametric_cad\" (furniture, cabinets, shelves, lamps, tables, chairs, sofas, mechanical CAD parts, or prompts specifying cm/mm/m dimensions) or \"text_to_mesh\" (characters, creatures, vehicles, Thai cultural artifacts, appliances, plants, food, toys, organic props).\n  \"asset_type\": one of \"character\", \"creature\", \"vehicle\", \"furniture\", \"prop\".\n  \"rest_pose\": \"a_pose_front\" for humanoid characters/robots/knights, \"neutral_standing\" for animals/creatures, or \"hero_3_4\" for vehicles/furniture/props.\n  \"core_3d_desc\": ONE concrete, unambiguous English physical description (18-35 words) listing unmistakable real-world parts, solid sculptable geometry, realistic materials, and natural colors. For trees/plants, always describe thick cohesive sculpted foliage volumes on sturdy trunks (never wispy or floating tiny leaves). Never include camera angles, lighting, or background words in core_3d_desc. Output ONLY raw JSON with no markdown or extra commentary.\n\nUser request (Thai): ลูกช้างหูชมพู\nJSON:"
+    },
+    {
+      "id": "th_chr_04_owl",
+      "group": "rig_character_creature",
+      "prompt": "นกฮูก",
+      "route": "text_to_mesh",
+      "asset_type": "creature",
+      "rest_pose": "neutral_standing",
+      "gt_en_anchor": "plump woodland barn owl creature with layered warm brown and cream sculpted plumage, large round golden eyes framed by facial disks, small hooked beak, folded wings, and talons",
+      "required_any_terms": [
+        "owl",
+        "beak",
+        "wings",
+        "eyes"
+      ],
+      "forbidden_trap_terms": [
+        "penguin",
+        "parrot",
+        "duck"
+      ],
+      "hard_negatives": [
+        "colorful scarlet macaw parrot",
+        "black and white Antarctic penguin"
+      ],
+      "is_plant": false,
+      "prompt_full": "You are Pocket3D Architect, an expert bilingual (Thai/English) 3D Industrial & Character Designer. Given a user's 3D asset request, output ONLY one valid JSON object with exactly 4 keys:\n  \"route\": \"parametric_cad\" (furniture, cabinets, shelves, lamps, tables, chairs, sofas, mechanical CAD parts, or prompts specifying cm/mm/m dimensions) or \"text_to_mesh\" (characters, creatures, vehicles, Thai cultural artifacts, appliances, plants, food, toys, organic props).\n  \"asset_type\": one of \"character\", \"creature\", \"vehicle\", \"furniture\", \"prop\".\n  \"rest_pose\": \"a_pose_front\" for humanoid characters/robots/knights, \"neutral_standing\" for animals/creatures, or \"hero_3_4\" for vehicles/furniture/props.\n  \"core_3d_desc\": ONE concrete, unambiguous English physical description (18-35 words) listing unmistakable real-world parts, solid sculptable geometry, realistic materials, and natural colors. For trees/plants, always describe thick cohesive sculpted foliage volumes on sturdy trunks (never wispy or floating tiny leaves). Never include camera angles, lighting, or background words in core_3d_desc. Output ONLY raw JSON with no markdown or extra commentary.\n\nUser request (Thai): นกฮูก\nJSON:"
+    },
+    {
+      "id": "th_chr_05_fox",
+      "group": "rig_character_creature",
+      "prompt": "สุนัขจิ้งจอก",
+      "route": "text_to_mesh",
+      "asset_type": "creature",
+      "rest_pose": "neutral_standing",
+      "gt_en_anchor": "slender stylized woodland red fox creature with vibrant orange-red fur, pointed triangular black-tipped ears, cream cheeks and chest, slender dark paws, and thick white-tipped bushy tail",
+      "required_any_terms": [
+        "fox",
+        "ears",
+        "tail"
+      ],
+      "forbidden_trap_terms": [
+        "corgi",
+        "cat",
+        "shiba"
+      ],
+      "hard_negatives": [
+        "short-legged Welsh Corgi dog",
+        "striped orange house cat"
+      ],
+      "is_plant": false,
+      "prompt_full": "You are Pocket3D Architect, an expert bilingual (Thai/English) 3D Industrial & Character Designer. Given a user's 3D asset request, output ONLY one valid JSON object with exactly 4 keys:\n  \"route\": \"parametric_cad\" (furniture, cabinets, shelves, lamps, tables, chairs, sofas, mechanical CAD parts, or prompts specifying cm/mm/m dimensions) or \"text_to_mesh\" (characters, creatures, vehicles, Thai cultural artifacts, appliances, plants, food, toys, organic props).\n  \"asset_type\": one of \"character\", \"creature\", \"vehicle\", \"furniture\", \"prop\".\n  \"rest_pose\": \"a_pose_front\" for humanoid characters/robots/knights, \"neutral_standing\" for animals/creatures, or \"hero_3_4\" for vehicles/furniture/props.\n  \"core_3d_desc\": ONE concrete, unambiguous English physical description (18-35 words) listing unmistakable real-world parts, solid sculptable geometry, realistic materials, and natural colors. For trees/plants, always describe thick cohesive sculpted foliage volumes on sturdy trunks (never wispy or floating tiny leaves). Never include camera angles, lighting, or background words in core_3d_desc. Output ONLY raw JSON with no markdown or extra commentary.\n\nUser request (Thai): สุนัขจิ้งจอก\nJSON:"
+    },
+    {
+      "id": "th_cad_01_table",
+      "group": "cad_furniture",
+      "prompt": "โต๊ะไม้กว้าง 150 ซม.",
+      "route": "parametric_cad",
+      "asset_type": "furniture",
+      "rest_pose": "hero_3_4",
+      "gt_en_anchor": "sturdy rectangular solid oak wooden dining table measuring 150 cm wide with beveled tabletop plank, clean structural apron rails, and four straight tapered wooden legs",
+      "required_any_terms": [
+        "table",
+        "wood",
+        "wooden",
+        "legs"
+      ],
+      "forbidden_trap_terms": [
+        "chair",
+        "sofa",
+        "bed"
+      ],
+      "hard_negatives": [
+        "upholstered three-seat sofa",
+        "wooden dining chair with backrest"
+      ],
+      "is_plant": false,
+      "prompt_full": "You are Pocket3D Architect, an expert bilingual (Thai/English) 3D Industrial & Character Designer. Given a user's 3D asset request, output ONLY one valid JSON object with exactly 4 keys:\n  \"route\": \"parametric_cad\" (furniture, cabinets, shelves, lamps, tables, chairs, sofas, mechanical CAD parts, or prompts specifying cm/mm/m dimensions) or \"text_to_mesh\" (characters, creatures, vehicles, Thai cultural artifacts, appliances, plants, food, toys, organic props).\n  \"asset_type\": one of \"character\", \"creature\", \"vehicle\", \"furniture\", \"prop\".\n  \"rest_pose\": \"a_pose_front\" for humanoid characters/robots/knights, \"neutral_standing\" for animals/creatures, or \"hero_3_4\" for vehicles/furniture/props.\n  \"core_3d_desc\": ONE concrete, unambiguous English physical description (18-35 words) listing unmistakable real-world parts, solid sculptable geometry, realistic materials, and natural colors. For trees/plants, always describe thick cohesive sculpted foliage volumes on sturdy trunks (never wispy or floating tiny leaves). Never include camera angles, lighting, or background words in core_3d_desc. Output ONLY raw JSON with no markdown or extra commentary.\n\nUser request (Thai): โต๊ะไม้กว้าง 150 ซม.\nJSON:"
+    },
+    {
+      "id": "th_cad_02_chair",
+      "group": "cad_furniture",
+      "prompt": "เก้าอี้ไม้",
+      "route": "parametric_cad",
+      "asset_type": "furniture",
+      "rest_pose": "hero_3_4",
+      "gt_en_anchor": "classic minimalist wooden dining chair featuring a contoured flat seat, curved slatted vertical backrest, reinforcing side stretchers, and four sturdy angled timber legs",
+      "required_any_terms": [
+        "chair",
+        "seat",
+        "backrest"
+      ],
+      "forbidden_trap_terms": [
+        "stool",
+        "sofa",
+        "table"
+      ],
+      "hard_negatives": [
+        "backless tall bar stool",
+        "four-legged rectangular dining table"
+      ],
+      "is_plant": false,
+      "prompt_full": "You are Pocket3D Architect, an expert bilingual (Thai/English) 3D Industrial & Character Designer. Given a user's 3D asset request, output ONLY one valid JSON object with exactly 4 keys:\n  \"route\": \"parametric_cad\" (furniture, cabinets, shelves, lamps, tables, chairs, sofas, mechanical CAD parts, or prompts specifying cm/mm/m dimensions) or \"text_to_mesh\" (characters, creatures, vehicles, Thai cultural artifacts, appliances, plants, food, toys, organic props).\n  \"asset_type\": one of \"character\", \"creature\", \"vehicle\", \"furniture\", \"prop\".\n  \"rest_pose\": \"a_pose_front\" for humanoid characters/robots/knights, \"neutral_standing\" for animals/creatures, or \"hero_3_4\" for vehicles/furniture/props.\n  \"core_3d_desc\": ONE concrete, unambiguous English physical description (18-35 words) listing unmistakable real-world parts, solid sculptable geometry, realistic materials, and natural colors. For trees/plants, always describe thick cohesive sculpted foliage volumes on sturdy trunks (never wispy or floating tiny leaves). Never include camera angles, lighting, or background words in core_3d_desc. Output ONLY raw JSON with no markdown or extra commentary.\n\nUser request (Thai): เก้าอี้ไม้\nJSON:"
+    },
+    {
+      "id": "th_cad_03_bookshelf",
+      "group": "cad_furniture",
+      "prompt": "ชั้นหนังสือ 4 ชั้น",
+      "route": "parametric_cad",
+      "asset_type": "furniture",
+      "rest_pose": "hero_3_4",
+      "gt_en_anchor": "upright four-tier wooden bookshelf cabinet with tall rectangular outer frame, four evenly spaced horizontal shelves, solid wooden back panel, and recessed bottom plinth",
+      "required_any_terms": [
+        "bookshelf",
+        "shelf",
+        "shelves",
+        "four"
+      ],
+      "forbidden_trap_terms": [
+        "wardrobe",
+        "fridge",
+        "desk"
+      ],
+      "hard_negatives": [
+        "two-door closed bedroom wardrobe",
+        "kitchen stainless steel refrigerator"
+      ],
+      "is_plant": false,
+      "prompt_full": "You are Pocket3D Architect, an expert bilingual (Thai/English) 3D Industrial & Character Designer. Given a user's 3D asset request, output ONLY one valid JSON object with exactly 4 keys:\n  \"route\": \"parametric_cad\" (furniture, cabinets, shelves, lamps, tables, chairs, sofas, mechanical CAD parts, or prompts specifying cm/mm/m dimensions) or \"text_to_mesh\" (characters, creatures, vehicles, Thai cultural artifacts, appliances, plants, food, toys, organic props).\n  \"asset_type\": one of \"character\", \"creature\", \"vehicle\", \"furniture\", \"prop\".\n  \"rest_pose\": \"a_pose_front\" for humanoid characters/robots/knights, \"neutral_standing\" for animals/creatures, or \"hero_3_4\" for vehicles/furniture/props.\n  \"core_3d_desc\": ONE concrete, unambiguous English physical description (18-35 words) listing unmistakable real-world parts, solid sculptable geometry, realistic materials, and natural colors. For trees/plants, always describe thick cohesive sculpted foliage volumes on sturdy trunks (never wispy or floating tiny leaves). Never include camera angles, lighting, or background words in core_3d_desc. Output ONLY raw JSON with no markdown or extra commentary.\n\nUser request (Thai): ชั้นหนังสือ 4 ชั้น\nJSON:"
+    },
+    {
+      "id": "th_cad_04_lamp",
+      "group": "cad_furniture",
+      "prompt": "โคมไฟตั้งโต๊ะ",
+      "route": "parametric_cad",
+      "asset_type": "furniture",
+      "rest_pose": "hero_3_4",
+      "gt_en_anchor": "modern tabletop desk lamp with angled conical matte metal lampshade, articulated hinged support arm, vertical stem, and weighted round base with power switch",
+      "required_any_terms": [
+        "lamp",
+        "shade",
+        "lampshade",
+        "base"
+      ],
+      "forbidden_trap_terms": [
+        "lantern",
+        "flashlight",
+        "candle"
+      ],
+      "hard_negatives": [
+        "handheld metal LED flashlight",
+        "vintage hurricane oil camp lantern"
+      ],
+      "is_plant": false,
+      "prompt_full": "You are Pocket3D Architect, an expert bilingual (Thai/English) 3D Industrial & Character Designer. Given a user's 3D asset request, output ONLY one valid JSON object with exactly 4 keys:\n  \"route\": \"parametric_cad\" (furniture, cabinets, shelves, lamps, tables, chairs, sofas, mechanical CAD parts, or prompts specifying cm/mm/m dimensions) or \"text_to_mesh\" (characters, creatures, vehicles, Thai cultural artifacts, appliances, plants, food, toys, organic props).\n  \"asset_type\": one of \"character\", \"creature\", \"vehicle\", \"furniture\", \"prop\".\n  \"rest_pose\": \"a_pose_front\" for humanoid characters/robots/knights, \"neutral_standing\" for animals/creatures, or \"hero_3_4\" for vehicles/furniture/props.\n  \"core_3d_desc\": ONE concrete, unambiguous English physical description (18-35 words) listing unmistakable real-world parts, solid sculptable geometry, realistic materials, and natural colors. For trees/plants, always describe thick cohesive sculpted foliage volumes on sturdy trunks (never wispy or floating tiny leaves). Never include camera angles, lighting, or background words in core_3d_desc. Output ONLY raw JSON with no markdown or extra commentary.\n\nUser request (Thai): โคมไฟตั้งโต๊ะ\nJSON:"
+    },
+    {
+      "id": "th_cad_05_sofa",
+      "group": "cad_furniture",
+      "prompt": "โซฟา 3 ที่นั่ง",
+      "route": "parametric_cad",
+      "asset_type": "furniture",
+      "rest_pose": "hero_3_4",
+      "gt_en_anchor": "modern three-seater upholstered fabric sofa featuring three plush seat cushions, matching padded back cushions, squared supportive armrests, and four tapered wooden legs",
+      "required_any_terms": [
+        "sofa",
+        "couch",
+        "cushions",
+        "armrests"
+      ],
+      "forbidden_trap_terms": [
+        "bed",
+        "chair",
+        "bench"
+      ],
+      "hard_negatives": [
+        "wooden queen bedroom platform bed",
+        "outdoor slatted wooden park bench"
+      ],
+      "is_plant": false,
+      "prompt_full": "You are Pocket3D Architect, an expert bilingual (Thai/English) 3D Industrial & Character Designer. Given a user's 3D asset request, output ONLY one valid JSON object with exactly 4 keys:\n  \"route\": \"parametric_cad\" (furniture, cabinets, shelves, lamps, tables, chairs, sofas, mechanical CAD parts, or prompts specifying cm/mm/m dimensions) or \"text_to_mesh\" (characters, creatures, vehicles, Thai cultural artifacts, appliances, plants, food, toys, organic props).\n  \"asset_type\": one of \"character\", \"creature\", \"vehicle\", \"furniture\", \"prop\".\n  \"rest_pose\": \"a_pose_front\" for humanoid characters/robots/knights, \"neutral_standing\" for animals/creatures, or \"hero_3_4\" for vehicles/furniture/props.\n  \"core_3d_desc\": ONE concrete, unambiguous English physical description (18-35 words) listing unmistakable real-world parts, solid sculptable geometry, realistic materials, and natural colors. For trees/plants, always describe thick cohesive sculpted foliage volumes on sturdy trunks (never wispy or floating tiny leaves). Never include camera angles, lighting, or background words in core_3d_desc. Output ONLY raw JSON with no markdown or extra commentary.\n\nUser request (Thai): โซฟา 3 ที่นั่ง\nJSON:"
+    }
+  ],
+  "recolor_25": [
+    {
+      "id": "rc_01_vespa_red_th",
+      "group": "single_th",
+      "asset_key": "vespa",
+      "glb_path": "results/e10_hybrid_diffusion_vs_v8/eval_10_vespa/glb/eval_10_vespa_best.glb",
+      "instruction": "เปลี่ยนสีตัวรถเวสป้าสีเขียวมิ้นต์ทั้งหมดให้เป็นสีแดงเฟอร์รารี่",
+      "clusters": [
+        {
+          "id": "col_0",
+          "hex": "#78C4AC",
+          "name_en": "mint green",
+          "name_th": "เขียวมิ้นต์",
+          "area_pct": 23.5
+        },
+        {
+          "id": "col_1",
+          "hex": "#487064",
+          "name_en": "dark mint green",
+          "name_th": "เขียวมิ้นต์เข้ม",
+          "area_pct": 21.5
+        },
+        {
+          "id": "col_2",
+          "hex": "#71A899",
+          "name_en": "mint green",
+          "name_th": "เขียวมิ้นต์",
+          "area_pct": 15.3
+        },
+        {
+          "id": "col_3",
+          "hex": "#314640",
+          "name_en": "dark mint green",
+          "name_th": "เขียวมิ้นต์เข้ม",
+          "area_pct": 14.4
+        },
+        {
+          "id": "col_4",
+          "hex": "#1B1F1C",
+          "name_en": "black",
+          "name_th": "ดำ",
+          "area_pct": 10.9
+        },
+        {
+          "id": "col_5",
+          "hex": "#87938C",
+          "name_en": "gray",
+          "name_th": "เทา",
+          "area_pct": 7.0
+        },
+        {
+          "id": "col_6",
+          "hex": "#7E6C65",
+          "name_en": "brown",
+          "name_th": "น้ำตาล",
+          "area_pct": 3.8
+        },
+        {
+          "id": "col_7",
+          "hex": "#399073",
+          "name_en": "teal green",
+          "name_th": "เขียวอมฟ้า",
+          "area_pct": 3.5
+        }
+      ],
+      "expected_edits": [
+        {
+          "from_hex": "#78C4AC",
+          "to_hex": "#FF684D",
+          "part": "body"
+        },
+        {
+          "from_hex": "#487064",
+          "to_hex": "#C40007",
+          "part": "body"
+        },
+        {
+          "from_hex": "#71A899",
+          "to_hex": "#FF4E38",
+          "part": "body"
+        },
+        {
+          "from_hex": "#314640",
+          "to_hex": "#930000",
+          "part": "body"
+        },
+        {
+          "from_hex": "#399073",
+          "to_hex": "#E32B1F",
+          "part": "body"
+        }
+      ],
+      "prompt_full": "You are Pocket3D Material Color Editor. Given a 3D object's extracted CIELAB color palette and a Thai or English recolor instruction, output ONLY a strict JSON array of color swaps:\n[{\"from_hex\": \"#RRGGBB\", \"to_hex\": \"#RRGGBB\", \"part\": \"part_name\"}]\nRules:\n1. Every from_hex MUST appear verbatim in the provided Current palette.\n2. Include ALL light, midtone, and dark shaded clusters belonging to each requested target part so the painted surface recolors cleanly without patchy spots.\n3. NEVER include clusters belonging to unmentioned parts or parts the user asked to keep unchanged.\n4. Preserve 3D shading contrast: darker input clusters of the same part MUST map to darker to_hex shades of the new target color, and lighter input clusters to lighter to_hex shades.\n5. Output ONLY raw JSON array with no extra commentary.\n\nCurrent palette:\n- #78C4AC (mint green / เขียวมิ้นต์, covers 23.5% of surface)\n- #487064 (dark mint green / เขียวมิ้นต์เข้ม, covers 21.5% of surface)\n- #71A899 (mint green / เขียวมิ้นต์, covers 15.3% of surface)\n- #314640 (dark mint green / เขียวมิ้นต์เข้ม, covers 14.4% of surface)\n- #1B1F1C (black / ดำ, covers 10.9% of surface)\n- #87938C (gray / เทา, covers 7.0% of surface)\n- #7E6C65 (brown / น้ำตาล, covers 3.8% of surface)\n- #399073 (teal green / เขียวอมฟ้า, covers 3.5% of surface)\n\nUser instruction: เปลี่ยนสีตัวรถเวสป้าสีเขียวมิ้นต์ทั้งหมดให้เป็นสีแดงเฟอร์รารี่\nJSON:"
+    },
+    {
+      "id": "rc_02_vespa_yellow_en",
+      "group": "single_en",
+      "asset_key": "vespa",
+      "glb_path": "results/e10_hybrid_diffusion_vs_v8/eval_10_vespa/glb/eval_10_vespa_best.glb",
+      "instruction": "Change all mint green and teal scooter body panels to bright sunshine yellow.",
+      "clusters": [
+        {
+          "id": "col_0",
+          "hex": "#78C4AC",
+          "name_en": "mint green",
+          "name_th": "เขียวมิ้นต์",
+          "area_pct": 23.5
+        },
+        {
+          "id": "col_1",
+          "hex": "#487064",
+          "name_en": "dark mint green",
+          "name_th": "เขียวมิ้นต์เข้ม",
+          "area_pct": 21.5
+        },
+        {
+          "id": "col_2",
+          "hex": "#71A899",
+          "name_en": "mint green",
+          "name_th": "เขียวมิ้นต์",
+          "area_pct": 15.3
+        },
+        {
+          "id": "col_3",
+          "hex": "#314640",
+          "name_en": "dark mint green",
+          "name_th": "เขียวมิ้นต์เข้ม",
+          "area_pct": 14.4
+        },
+        {
+          "id": "col_4",
+          "hex": "#1B1F1C",
+          "name_en": "black",
+          "name_th": "ดำ",
+          "area_pct": 10.9
+        },
+        {
+          "id": "col_5",
+          "hex": "#87938C",
+          "name_en": "gray",
+          "name_th": "เทา",
+          "area_pct": 7.0
+        },
+        {
+          "id": "col_6",
+          "hex": "#7E6C65",
+          "name_en": "brown",
+          "name_th": "น้ำตาล",
+          "area_pct": 3.8
+        },
+        {
+          "id": "col_7",
+          "hex": "#399073",
+          "name_en": "teal green",
+          "name_th": "เขียวอมฟ้า",
+          "area_pct": 3.5
+        }
+      ],
+      "expected_edits": [
+        {
+          "from_hex": "#78C4AC",
+          "to_hex": "#FFDD60",
+          "part": "body"
+        },
+        {
+          "from_hex": "#487064",
+          "to_hex": "#C99E00",
+          "part": "body"
+        },
+        {
+          "from_hex": "#71A899",
+          "to_hex": "#F9C934",
+          "part": "body"
+        },
+        {
+          "from_hex": "#314640",
+          "to_hex": "#A47E00",
+          "part": "body"
+        },
+        {
+          "from_hex": "#399073",
+          "to_hex": "#E0B315",
+          "part": "body"
+        }
+      ],
+      "prompt_full": "You are Pocket3D Material Color Editor. Given a 3D object's extracted CIELAB color palette and a Thai or English recolor instruction, output ONLY a strict JSON array of color swaps:\n[{\"from_hex\": \"#RRGGBB\", \"to_hex\": \"#RRGGBB\", \"part\": \"part_name\"}]\nRules:\n1. Every from_hex MUST appear verbatim in the provided Current palette.\n2. Include ALL light, midtone, and dark shaded clusters belonging to each requested target part so the painted surface recolors cleanly without patchy spots.\n3. NEVER include clusters belonging to unmentioned parts or parts the user asked to keep unchanged.\n4. Preserve 3D shading contrast: darker input clusters of the same part MUST map to darker to_hex shades of the new target color, and lighter input clusters to lighter to_hex shades.\n5. Output ONLY raw JSON array with no extra commentary.\n\nCurrent palette:\n- #78C4AC (mint green / เขียวมิ้นต์, covers 23.5% of surface)\n- #487064 (dark mint green / เขียวมิ้นต์เข้ม, covers 21.5% of surface)\n- #71A899 (mint green / เขียวมิ้นต์, covers 15.3% of surface)\n- #314640 (dark mint green / เขียวมิ้นต์เข้ม, covers 14.4% of surface)\n- #1B1F1C (black / ดำ, covers 10.9% of surface)\n- #87938C (gray / เทา, covers 7.0% of surface)\n- #7E6C65 (brown / น้ำตาล, covers 3.8% of surface)\n- #399073 (teal green / เขียวอมฟ้า, covers 3.5% of surface)\n\nUser instruction: Change all mint green and teal scooter body panels to bright sunshine yellow.\nJSON:"
+    },
+    {
+      "id": "rc_03_biplane_cobalt_th",
+      "group": "single_th",
+      "asset_key": "biplane",
+      "glb_path": "results/e10_hybrid_diffusion_vs_v8/eval_09_biplane/glb/eval_09_biplane_best.glb",
+      "instruction": "เปลี่ยนตัวเครื่องบินสีแดงทั้งหมดให้เป็นสีน้ำเงินโคบอลต์",
+      "clusters": [
+        {
+          "id": "col_0",
+          "hex": "#A31413",
+          "name_en": "red",
+          "name_th": "แดง",
+          "area_pct": 34.1
+        },
+        {
+          "id": "col_1",
+          "hex": "#8C2120",
+          "name_en": "red",
+          "name_th": "แดง",
+          "area_pct": 23.5
+        },
+        {
+          "id": "col_2",
+          "hex": "#863B39",
+          "name_en": "red",
+          "name_th": "แดง",
+          "area_pct": 15.8
+        },
+        {
+          "id": "col_3",
+          "hex": "#571111",
+          "name_en": "dark red",
+          "name_th": "แดงเข้ม",
+          "area_pct": 14.8
+        },
+        {
+          "id": "col_4",
+          "hex": "#CE3E3C",
+          "name_en": "red",
+          "name_th": "แดง",
+          "area_pct": 7.1
+        },
+        {
+          "id": "col_5",
+          "hex": "#1D0E0D",
+          "name_en": "black",
+          "name_th": "ดำ",
+          "area_pct": 3.8
+        }
+      ],
+      "expected_edits": [
+        {
+          "from_hex": "#A31413",
+          "to_hex": "#2556BD",
+          "part": "fuselage"
+        },
+        {
+          "from_hex": "#8C2120",
+          "to_hex": "#0E4EB3",
+          "part": "fuselage"
+        },
+        {
+          "from_hex": "#863B39",
+          "to_hex": "#2757BE",
+          "part": "fuselage"
+        },
+        {
+          "from_hex": "#571111",
+          "to_hex": "#002E78",
+          "part": "fuselage"
+        },
+        {
+          "from_hex": "#CE3E3C",
+          "to_hex": "#5B7AE7",
+          "part": "fuselage"
+        }
+      ],
+      "prompt_full": "You are Pocket3D Material Color Editor. Given a 3D object's extracted CIELAB color palette and a Thai or English recolor instruction, output ONLY a strict JSON array of color swaps:\n[{\"from_hex\": \"#RRGGBB\", \"to_hex\": \"#RRGGBB\", \"part\": \"part_name\"}]\nRules:\n1. Every from_hex MUST appear verbatim in the provided Current palette.\n2. Include ALL light, midtone, and dark shaded clusters belonging to each requested target part so the painted surface recolors cleanly without patchy spots.\n3. NEVER include clusters belonging to unmentioned parts or parts the user asked to keep unchanged.\n4. Preserve 3D shading contrast: darker input clusters of the same part MUST map to darker to_hex shades of the new target color, and lighter input clusters to lighter to_hex shades.\n5. Output ONLY raw JSON array with no extra commentary.\n\nCurrent palette:\n- #A31413 (red / แดง, covers 34.1% of surface)\n- #8C2120 (red / แดง, covers 23.5% of surface)\n- #863B39 (red / แดง, covers 15.8% of surface)\n- #571111 (dark red / แดงเข้ม, covers 14.8% of surface)\n- #CE3E3C (red / แดง, covers 7.1% of surface)\n- #1D0E0D (black / ดำ, covers 3.8% of surface)\n\nUser instruction: เปลี่ยนตัวเครื่องบินสีแดงทั้งหมดให้เป็นสีน้ำเงินโคบอลต์\nJSON:"
+    },
+    {
+      "id": "rc_04_biplane_emerald_en",
+      "group": "single_en",
+      "asset_key": "biplane",
+      "glb_path": "results/e10_hybrid_diffusion_vs_v8/eval_09_biplane/glb/eval_09_biplane_best.glb",
+      "instruction": "Repaint the red biplane fuselage and wings in bright emerald green.",
+      "clusters": [
+        {
+          "id": "col_0",
+          "hex": "#A31413",
+          "name_en": "red",
+          "name_th": "แดง",
+          "area_pct": 34.1
+        },
+        {
+          "id": "col_1",
+          "hex": "#8C2120",
+          "name_en": "red",
+          "name_th": "แดง",
+          "area_pct": 23.5
+        },
+        {
+          "id": "col_2",
+          "hex": "#863B39",
+          "name_en": "red",
+          "name_th": "แดง",
+          "area_pct": 15.8
+        },
+        {
+          "id": "col_3",
+          "hex": "#571111",
+          "name_en": "dark red",
+          "name_th": "แดงเข้ม",
+          "area_pct": 14.8
+        },
+        {
+          "id": "col_4",
+          "hex": "#CE3E3C",
+          "name_en": "red",
+          "name_th": "แดง",
+          "area_pct": 7.1
+        },
+        {
+          "id": "col_5",
+          "hex": "#1D0E0D",
+          "name_en": "black",
+          "name_th": "ดำ",
+          "area_pct": 3.8
+        }
+      ],
+      "expected_edits": [
+        {
+          "from_hex": "#A31413",
+          "to_hex": "#27A25A",
+          "part": "fuselage"
+        },
+        {
+          "from_hex": "#8C2120",
+          "to_hex": "#169851",
+          "part": "fuselage"
+        },
+        {
+          "from_hex": "#863B39",
+          "to_hex": "#28A35B",
+          "part": "fuselage"
+        },
+        {
+          "from_hex": "#571111",
+          "to_hex": "#00712D",
+          "part": "fuselage"
+        },
+        {
+          "from_hex": "#CE3E3C",
+          "to_hex": "#58CB7F",
+          "part": "fuselage"
+        }
+      ],
+      "prompt_full": "You are Pocket3D Material Color Editor. Given a 3D object's extracted CIELAB color palette and a Thai or English recolor instruction, output ONLY a strict JSON array of color swaps:\n[{\"from_hex\": \"#RRGGBB\", \"to_hex\": \"#RRGGBB\", \"part\": \"part_name\"}]\nRules:\n1. Every from_hex MUST appear verbatim in the provided Current palette.\n2. Include ALL light, midtone, and dark shaded clusters belonging to each requested target part so the painted surface recolors cleanly without patchy spots.\n3. NEVER include clusters belonging to unmentioned parts or parts the user asked to keep unchanged.\n4. Preserve 3D shading contrast: darker input clusters of the same part MUST map to darker to_hex shades of the new target color, and lighter input clusters to lighter to_hex shades.\n5. Output ONLY raw JSON array with no extra commentary.\n\nCurrent palette:\n- #A31413 (red / แดง, covers 34.1% of surface)\n- #8C2120 (red / แดง, covers 23.5% of surface)\n- #863B39 (red / แดง, covers 15.8% of surface)\n- #571111 (dark red / แดงเข้ม, covers 14.8% of surface)\n- #CE3E3C (red / แดง, covers 7.1% of surface)\n- #1D0E0D (black / ดำ, covers 3.8% of surface)\n\nUser instruction: Repaint the red biplane fuselage and wings in bright emerald green.\nJSON:"
+    },
+    {
+      "id": "rc_05_tuktuk_red_th",
+      "group": "single_th",
+      "asset_key": "tuktuk",
+      "glb_path": "results/e10_pocket3d_v9_thai/v9_tuktuk_th/glb/v9_tuktuk_th_best.glb",
+      "instruction": "เปลี่ยนสีตัวรถตุ๊กตุ๊กสีน้ำเงินเป็นสีแดงสด",
+      "clusters": [
+        {
+          "id": "col_0",
+          "hex": "#131B21",
+          "name_en": "black",
+          "name_th": "ดำ",
+          "area_pct": 21.9
+        },
+        {
+          "id": "col_1",
+          "hex": "#1464B2",
+          "name_en": "blue",
+          "name_th": "น้ำเงิน",
+          "area_pct": 21.3
+        },
+        {
+          "id": "col_2",
+          "hex": "#AB9740",
+          "name_en": "yellow",
+          "name_th": "เหลือง",
+          "area_pct": 14.4
+        },
+        {
+          "id": "col_3",
+          "hex": "#1A3F6A",
+          "name_en": "navy blue",
+          "name_th": "น้ำเงินเข้ม",
+          "area_pct": 14.1
+        },
+        {
+          "id": "col_4",
+          "hex": "#81794C",
+          "name_en": "olive brown",
+          "name_th": "น้ำตาลอมเขียว",
+          "area_pct": 7.9
+        },
+        {
+          "id": "col_5",
+          "hex": "#E2C239",
+          "name_en": "yellow",
+          "name_th": "เหลือง",
+          "area_pct": 7.7
+        },
+        {
+          "id": "col_6",
+          "hex": "#526774",
+          "name_en": "cyan",
+          "name_th": "ฟ้าอ่อน",
+          "area_pct": 7.0
+        },
+        {
+          "id": "col_7",
+          "hex": "#E3DECA",
+          "name_en": "white",
+          "name_th": "ขาว",
+          "area_pct": 5.7
+        }
+      ],
+      "expected_edits": [
+        {
+          "from_hex": "#1464B2",
+          "to_hex": "#E9453B",
+          "part": "cab"
+        },
+        {
+          "from_hex": "#1A3F6A",
+          "to_hex": "#A9000E",
+          "part": "cab"
+        }
+      ],
+      "prompt_full": "You are Pocket3D Material Color Editor. Given a 3D object's extracted CIELAB color palette and a Thai or English recolor instruction, output ONLY a strict JSON array of color swaps:\n[{\"from_hex\": \"#RRGGBB\", \"to_hex\": \"#RRGGBB\", \"part\": \"part_name\"}]\nRules:\n1. Every from_hex MUST appear verbatim in the provided Current palette.\n2. Include ALL light, midtone, and dark shaded clusters belonging to each requested target part so the painted surface recolors cleanly without patchy spots.\n3. NEVER include clusters belonging to unmentioned parts or parts the user asked to keep unchanged.\n4. Preserve 3D shading contrast: darker input clusters of the same part MUST map to darker to_hex shades of the new target color, and lighter input clusters to lighter to_hex shades.\n5. Output ONLY raw JSON array with no extra commentary.\n\nCurrent palette:\n- #131B21 (black / ดำ, covers 21.9% of surface)\n- #1464B2 (blue / น้ำเงิน, covers 21.3% of surface)\n- #AB9740 (yellow / เหลือง, covers 14.4% of surface)\n- #1A3F6A (navy blue / น้ำเงินเข้ม, covers 14.1% of surface)\n- #81794C (olive brown / น้ำตาลอมเขียว, covers 7.9% of surface)\n- #E2C239 (yellow / เหลือง, covers 7.7% of surface)\n- #526774 (cyan / ฟ้าอ่อน, covers 7.0% of surface)\n- #E3DECA (white / ขาว, covers 5.7% of surface)\n\nUser instruction: เปลี่ยนสีตัวรถตุ๊กตุ๊กสีน้ำเงินเป็นสีแดงสด\nJSON:"
+    },
+    {
+      "id": "rc_06_tuktuk_purple_en",
+      "group": "single_en",
+      "asset_key": "tuktuk",
+      "glb_path": "results/e10_pocket3d_v9_thai/v9_tuktuk_th/glb/v9_tuktuk_th_best.glb",
+      "instruction": "Recolor the yellow trim stripes on the tuk-tuk to royal purple.",
+      "clusters": [
+        {
+          "id": "col_0",
+          "hex": "#131B21",
+          "name_en": "black",
+          "name_th": "ดำ",
+          "area_pct": 21.9
+        },
+        {
+          "id": "col_1",
+          "hex": "#1464B2",
+          "name_en": "blue",
+          "name_th": "น้ำเงิน",
+          "area_pct": 21.3
+        },
+        {
+          "id": "col_2",
+          "hex": "#AB9740",
+          "name_en": "yellow",
+          "name_th": "เหลือง",
+          "area_pct": 14.4
+        },
+        {
+          "id": "col_3",
+          "hex": "#1A3F6A",
+          "name_en": "navy blue",
+          "name_th": "น้ำเงินเข้ม",
+          "area_pct": 14.1
+        },
+        {
+          "id": "col_4",
+          "hex": "#81794C",
+          "name_en": "olive brown",
+          "name_th": "น้ำตาลอมเขียว",
+          "area_pct": 7.9
+        },
+        {
+          "id": "col_5",
+          "hex": "#E2C239",
+          "name_en": "yellow",
+          "name_th": "เหลือง",
+          "area_pct": 7.7
+        },
+        {
+          "id": "col_6",
+          "hex": "#526774",
+          "name_en": "cyan",
+          "name_th": "ฟ้าอ่อน",
+          "area_pct": 7.0
+        },
+        {
+          "id": "col_7",
+          "hex": "#E3DECA",
+          "name_en": "white",
+          "name_th": "ขาว",
+          "area_pct": 5.7
+        }
+      ],
+      "expected_edits": [
+        {
+          "from_hex": "#AB9740",
+          "to_hex": "#52178D",
+          "part": "trim"
+        },
+        {
+          "from_hex": "#E2C239",
+          "to_hex": "#894BC4",
+          "part": "trim"
+        }
+      ],
+      "prompt_full": "You are Pocket3D Material Color Editor. Given a 3D object's extracted CIELAB color palette and a Thai or English recolor instruction, output ONLY a strict JSON array of color swaps:\n[{\"from_hex\": \"#RRGGBB\", \"to_hex\": \"#RRGGBB\", \"part\": \"part_name\"}]\nRules:\n1. Every from_hex MUST appear verbatim in the provided Current palette.\n2. Include ALL light, midtone, and dark shaded clusters belonging to each requested target part so the painted surface recolors cleanly without patchy spots.\n3. NEVER include clusters belonging to unmentioned parts or parts the user asked to keep unchanged.\n4. Preserve 3D shading contrast: darker input clusters of the same part MUST map to darker to_hex shades of the new target color, and lighter input clusters to lighter to_hex shades.\n5. Output ONLY raw JSON array with no extra commentary.\n\nCurrent palette:\n- #131B21 (black / ดำ, covers 21.9% of surface)\n- #1464B2 (blue / น้ำเงิน, covers 21.3% of surface)\n- #AB9740 (yellow / เหลือง, covers 14.4% of surface)\n- #1A3F6A (navy blue / น้ำเงินเข้ม, covers 14.1% of surface)\n- #81794C (olive brown / น้ำตาลอมเขียว, covers 7.9% of surface)\n- #E2C239 (yellow / เหลือง, covers 7.7% of surface)\n- #526774 (cyan / ฟ้าอ่อน, covers 7.0% of surface)\n- #E3DECA (white / ขาว, covers 5.7% of surface)\n\nUser instruction: Recolor the yellow trim stripes on the tuk-tuk to royal purple.\nJSON:"
+    },
+    {
+      "id": "rc_07_robot_crimson_th",
+      "group": "single_th",
+      "asset_key": "robot",
+      "glb_path": "results/e10_rig_ready_test/v95_robot_hero_th/glb/v95_robot_hero_th_best.glb",
+      "instruction": "เปลี่ยนเกราะหุ่นยนต์สีน้ำเงินทั้งหมดให้เป็นสีแดงสด คงส่วนสีขาวไว้",
+      "clusters": [
+        {
+          "id": "col_0",
+          "hex": "#2364C6",
+          "name_en": "blue",
+          "name_th": "น้ำเงิน",
+          "area_pct": 19.8
+        },
+        {
+          "id": "col_1",
+          "hex": "#1E70E9",
+          "name_en": "blue",
+          "name_th": "น้ำเงิน",
+          "area_pct": 18.4
+        },
+        {
+          "id": "col_2",
+          "hex": "#2B88F4",
+          "name_en": "blue",
+          "name_th": "น้ำเงิน",
+          "area_pct": 14.7
+        },
+        {
+          "id": "col_3",
+          "hex": "#0E4BB7",
+          "name_en": "blue",
+          "name_th": "น้ำเงิน",
+          "area_pct": 13.2
+        },
+        {
+          "id": "col_4",
+          "hex": "#4281D1",
+          "name_en": "blue",
+          "name_th": "น้ำเงิน",
+          "area_pct": 11.9
+        },
+        {
+          "id": "col_5",
+          "hex": "#1D4697",
+          "name_en": "blue",
+          "name_th": "น้ำเงิน",
+          "area_pct": 9.2
+        },
+        {
+          "id": "col_6",
+          "hex": "#D6DDEB",
+          "name_en": "white",
+          "name_th": "ขาว",
+          "area_pct": 8.8
+        },
+        {
+          "id": "col_7",
+          "hex": "#83ACDC",
+          "name_en": "sky blue",
+          "name_th": "ฟ้าอ่อน",
+          "area_pct": 4.0
+        }
+      ],
+      "expected_edits": [
+        {
+          "from_hex": "#2364C6",
+          "to_hex": "#B10014",
+          "part": "armor"
+        },
+        {
+          "from_hex": "#1E70E9",
+          "to_hex": "#C51F21",
+          "part": "armor"
+        },
+        {
+          "from_hex": "#2B88F4",
+          "to_hex": "#E03C34",
+          "part": "armor"
+        },
+        {
+          "from_hex": "#0E4BB7",
+          "to_hex": "#940000",
+          "part": "armor"
+        },
+        {
+          "from_hex": "#4281D1",
+          "to_hex": "#D4302C",
+          "part": "armor"
+        },
+        {
+          "from_hex": "#1D4697",
+          "to_hex": "#880000",
+          "part": "armor"
+        },
+        {
+          "from_hex": "#83ACDC",
+          "to_hex": "#FF6454",
+          "part": "armor"
+        }
+      ],
+      "prompt_full": "You are Pocket3D Material Color Editor. Given a 3D object's extracted CIELAB color palette and a Thai or English recolor instruction, output ONLY a strict JSON array of color swaps:\n[{\"from_hex\": \"#RRGGBB\", \"to_hex\": \"#RRGGBB\", \"part\": \"part_name\"}]\nRules:\n1. Every from_hex MUST appear verbatim in the provided Current palette.\n2. Include ALL light, midtone, and dark shaded clusters belonging to each requested target part so the painted surface recolors cleanly without patchy spots.\n3. NEVER include clusters belonging to unmentioned parts or parts the user asked to keep unchanged.\n4. Preserve 3D shading contrast: darker input clusters of the same part MUST map to darker to_hex shades of the new target color, and lighter input clusters to lighter to_hex shades.\n5. Output ONLY raw JSON array with no extra commentary.\n\nCurrent palette:\n- #2364C6 (blue / น้ำเงิน, covers 19.8% of surface)\n- #1E70E9 (blue / น้ำเงิน, covers 18.4% of surface)\n- #2B88F4 (blue / น้ำเงิน, covers 14.7% of surface)\n- #0E4BB7 (blue / น้ำเงิน, covers 13.2% of surface)\n- #4281D1 (blue / น้ำเงิน, covers 11.9% of surface)\n- #1D4697 (blue / น้ำเงิน, covers 9.2% of surface)\n- #D6DDEB (white / ขาว, covers 8.8% of surface)\n- #83ACDC (sky blue / ฟ้าอ่อน, covers 4.0% of surface)\n\nUser instruction: เปลี่ยนเกราะหุ่นยนต์สีน้ำเงินทั้งหมดให้เป็นสีแดงสด คงส่วนสีขาวไว้\nJSON:"
+    },
+    {
+      "id": "rc_08_robot_gold_en",
+      "group": "single_en",
+      "asset_key": "robot",
+      "glb_path": "results/e10_rig_ready_test/v95_robot_hero_th/glb/v95_robot_hero_th_best.glb",
+      "instruction": "Change the blue robot armor to metallic gold, leaving the white visor untouched.",
+      "clusters": [
+        {
+          "id": "col_0",
+          "hex": "#2364C6",
+          "name_en": "blue",
+          "name_th": "น้ำเงิน",
+          "area_pct": 19.8
+        },
+        {
+          "id": "col_1",
+          "hex": "#1E70E9",
+          "name_en": "blue",
+          "name_th": "น้ำเงิน",
+          "area_pct": 18.4
+        },
+        {
+          "id": "col_2",
+          "hex": "#2B88F4",
+          "name_en": "blue",
+          "name_th": "น้ำเงิน",
+          "area_pct": 14.7
+        },
+        {
+          "id": "col_3",
+          "hex": "#0E4BB7",
+          "name_en": "blue",
+          "name_th": "น้ำเงิน",
+          "area_pct": 13.2
+        },
+        {
+          "id": "col_4",
+          "hex": "#4281D1",
+          "name_en": "blue",
+          "name_th": "น้ำเงิน",
+          "area_pct": 11.9
+        },
+        {
+          "id": "col_5",
+          "hex": "#1D4697",
+          "name_en": "blue",
+          "name_th": "น้ำเงิน",
+          "area_pct": 9.2
+        },
+        {
+          "id": "col_6",
+          "hex": "#D6DDEB",
+          "name_en": "white",
+          "name_th": "ขาว",
+          "area_pct": 8.8
+        },
+        {
+          "id": "col_7",
+          "hex": "#83ACDC",
+          "name_en": "sky blue",
+          "name_th": "ฟ้าอ่อน",
+          "area_pct": 4.0
+        }
+      ],
+      "expected_edits": [
+        {
+          "from_hex": "#2364C6",
+          "to_hex": "#BD9022",
+          "part": "armor"
+        },
+        {
+          "from_hex": "#1E70E9",
+          "to_hex": "#CFA034",
+          "part": "armor"
+        },
+        {
+          "from_hex": "#2B88F4",
+          "to_hex": "#E8B64A",
+          "part": "armor"
+        },
+        {
+          "from_hex": "#0E4BB7",
+          "to_hex": "#A27900",
+          "part": "armor"
+        },
+        {
+          "from_hex": "#4281D1",
+          "to_hex": "#DDAC40",
+          "part": "armor"
+        },
+        {
+          "from_hex": "#1D4697",
+          "to_hex": "#976F00",
+          "part": "armor"
+        },
+        {
+          "from_hex": "#83ACDC",
+          "to_hex": "#FFDB7D",
+          "part": "armor"
+        }
+      ],
+      "prompt_full": "You are Pocket3D Material Color Editor. Given a 3D object's extracted CIELAB color palette and a Thai or English recolor instruction, output ONLY a strict JSON array of color swaps:\n[{\"from_hex\": \"#RRGGBB\", \"to_hex\": \"#RRGGBB\", \"part\": \"part_name\"}]\nRules:\n1. Every from_hex MUST appear verbatim in the provided Current palette.\n2. Include ALL light, midtone, and dark shaded clusters belonging to each requested target part so the painted surface recolors cleanly without patchy spots.\n3. NEVER include clusters belonging to unmentioned parts or parts the user asked to keep unchanged.\n4. Preserve 3D shading contrast: darker input clusters of the same part MUST map to darker to_hex shades of the new target color, and lighter input clusters to lighter to_hex shades.\n5. Output ONLY raw JSON array with no extra commentary.\n\nCurrent palette:\n- #2364C6 (blue / น้ำเงิน, covers 19.8% of surface)\n- #1E70E9 (blue / น้ำเงิน, covers 18.4% of surface)\n- #2B88F4 (blue / น้ำเงิน, covers 14.7% of surface)\n- #0E4BB7 (blue / น้ำเงิน, covers 13.2% of surface)\n- #4281D1 (blue / น้ำเงิน, covers 11.9% of surface)\n- #1D4697 (blue / น้ำเงิน, covers 9.2% of surface)\n- #D6DDEB (white / ขาว, covers 8.8% of surface)\n- #83ACDC (sky blue / ฟ้าอ่อน, covers 4.0% of surface)\n\nUser instruction: Change the blue robot armor to metallic gold, leaving the white visor untouched.\nJSON:"
+    },
+    {
+      "id": "rc_09_apple_green_th",
+      "group": "single_th",
+      "asset_key": "apple",
+      "glb_path": "results/e10_v95_multiview_test/apple/apple_pass2_multiview.glb",
+      "instruction": "เปลี่ยนผิวแอปเปิ้ลสีแดงทั้งหมดให้เป็นสีเขียวมรกต",
+      "clusters": [
+        {
+          "id": "col_0",
+          "hex": "#A80909",
+          "name_en": "red",
+          "name_th": "แดง",
+          "area_pct": 21.7
+        },
+        {
+          "id": "col_1",
+          "hex": "#8E0C0B",
+          "name_en": "red",
+          "name_th": "แดง",
+          "area_pct": 13.9
+        },
+        {
+          "id": "col_2",
+          "hex": "#CC1515",
+          "name_en": "red",
+          "name_th": "แดง",
+          "area_pct": 13.3
+        },
+        {
+          "id": "col_3",
+          "hex": "#8C2928",
+          "name_en": "red",
+          "name_th": "แดง",
+          "area_pct": 12.8
+        },
+        {
+          "id": "col_4",
+          "hex": "#BF3D3C",
+          "name_en": "red",
+          "name_th": "แดง",
+          "area_pct": 11.6
+        },
+        {
+          "id": "col_5",
+          "hex": "#73862E",
+          "name_en": "green",
+          "name_th": "เขียว",
+          "area_pct": 10.8
+        },
+        {
+          "id": "col_6",
+          "hex": "#C45A5E",
+          "name_en": "red",
+          "name_th": "แดง",
+          "area_pct": 10.6
+        },
+        {
+          "id": "col_7",
+          "hex": "#A9702D",
+          "name_en": "orange",
+          "name_th": "ส้ม",
+          "area_pct": 5.2
+        }
+      ],
+      "expected_edits": [
+        {
+          "from_hex": "#A80909",
+          "to_hex": "#008D46",
+          "part": "skin"
+        },
+        {
+          "from_hex": "#8E0C0B",
+          "to_hex": "#007C38",
+          "part": "skin"
+        },
+        {
+          "from_hex": "#CC1515",
+          "to_hex": "#2CA55D",
+          "part": "skin"
+        },
+        {
+          "from_hex": "#8C2928",
+          "to_hex": "#008540",
+          "part": "skin"
+        },
+        {
+          "from_hex": "#BF3D3C",
+          "to_hex": "#33AB62",
+          "part": "skin"
+        },
+        {
+          "from_hex": "#C45A5E",
+          "to_hex": "#4ABF73",
+          "part": "skin"
+        }
+      ],
+      "prompt_full": "You are Pocket3D Material Color Editor. Given a 3D object's extracted CIELAB color palette and a Thai or English recolor instruction, output ONLY a strict JSON array of color swaps:\n[{\"from_hex\": \"#RRGGBB\", \"to_hex\": \"#RRGGBB\", \"part\": \"part_name\"}]\nRules:\n1. Every from_hex MUST appear verbatim in the provided Current palette.\n2. Include ALL light, midtone, and dark shaded clusters belonging to each requested target part so the painted surface recolors cleanly without patchy spots.\n3. NEVER include clusters belonging to unmentioned parts or parts the user asked to keep unchanged.\n4. Preserve 3D shading contrast: darker input clusters of the same part MUST map to darker to_hex shades of the new target color, and lighter input clusters to lighter to_hex shades.\n5. Output ONLY raw JSON array with no extra commentary.\n\nCurrent palette:\n- #A80909 (red / แดง, covers 21.7% of surface)\n- #8E0C0B (red / แดง, covers 13.9% of surface)\n- #CC1515 (red / แดง, covers 13.3% of surface)\n- #8C2928 (red / แดง, covers 12.8% of surface)\n- #BF3D3C (red / แดง, covers 11.6% of surface)\n- #73862E (green / เขียว, covers 10.8% of surface)\n- #C45A5E (red / แดง, covers 10.6% of surface)\n- #A9702D (orange / ส้ม, covers 5.2% of surface)\n\nUser instruction: เปลี่ยนผิวแอปเปิ้ลสีแดงทั้งหมดให้เป็นสีเขียวมรกต\nJSON:"
+    },
+    {
+      "id": "rc_10_cactus_pot_blue_th",
+      "group": "single_th",
+      "asset_key": "cactus_th",
+      "glb_path": "results/e10_pocket3d_v9_thai/v9_cactus_th/glb/v9_cactus_th_best.glb",
+      "instruction": "เปลี่ยนกระถางดินเผาสีส้มแดงและน้ำตาลให้เป็นสีน้ำเงินโคบอลต์",
+      "clusters": [
+        {
+          "id": "col_0",
+          "hex": "#3E8F30",
+          "name_en": "green",
+          "name_th": "เขียว",
+          "area_pct": 19.5
+        },
+        {
+          "id": "col_1",
+          "hex": "#C96C44",
+          "name_en": "orange-red",
+          "name_th": "ส้มแดง",
+          "area_pct": 19.3
+        },
+        {
+          "id": "col_2",
+          "hex": "#DC4B6D",
+          "name_en": "red",
+          "name_th": "แดง",
+          "area_pct": 15.2
+        },
+        {
+          "id": "col_3",
+          "hex": "#3D6B2D",
+          "name_en": "dark green",
+          "name_th": "เขียวเข้ม",
+          "area_pct": 12.1
+        },
+        {
+          "id": "col_4",
+          "hex": "#A44C2C",
+          "name_en": "orange-red",
+          "name_th": "ส้มแดง",
+          "area_pct": 11.7
+        },
+        {
+          "id": "col_5",
+          "hex": "#D6602E",
+          "name_en": "orange-red",
+          "name_th": "ส้มแดง",
+          "area_pct": 8.2
+        },
+        {
+          "id": "col_6",
+          "hex": "#68472C",
+          "name_en": "brown",
+          "name_th": "น้ำตาล",
+          "area_pct": 7.9
+        },
+        {
+          "id": "col_7",
+          "hex": "#4DB13E",
+          "name_en": "green",
+          "name_th": "เขียว",
+          "area_pct": 6.0
+        }
+      ],
+      "expected_edits": [
+        {
+          "from_hex": "#C96C44",
+          "to_hex": "#4D70DB",
+          "part": "pot"
+        },
+        {
+          "from_hex": "#A44C2C",
+          "to_hex": "#114FB4",
+          "part": "pot"
+        },
+        {
+          "from_hex": "#D6602E",
+          "to_hex": "#4A6ED9",
+          "part": "pot"
+        },
+        {
+          "from_hex": "#68472C",
+          "to_hex": "#003696",
+          "part": "pot"
+        }
+      ],
+      "prompt_full": "You are Pocket3D Material Color Editor. Given a 3D object's extracted CIELAB color palette and a Thai or English recolor instruction, output ONLY a strict JSON array of color swaps:\n[{\"from_hex\": \"#RRGGBB\", \"to_hex\": \"#RRGGBB\", \"part\": \"part_name\"}]\nRules:\n1. Every from_hex MUST appear verbatim in the provided Current palette.\n2. Include ALL light, midtone, and dark shaded clusters belonging to each requested target part so the painted surface recolors cleanly without patchy spots.\n3. NEVER include clusters belonging to unmentioned parts or parts the user asked to keep unchanged.\n4. Preserve 3D shading contrast: darker input clusters of the same part MUST map to darker to_hex shades of the new target color, and lighter input clusters to lighter to_hex shades.\n5. Output ONLY raw JSON array with no extra commentary.\n\nCurrent palette:\n- #3E8F30 (green / เขียว, covers 19.5% of surface)\n- #C96C44 (orange-red / ส้มแดง, covers 19.3% of surface)\n- #DC4B6D (red / แดง, covers 15.2% of surface)\n- #3D6B2D (dark green / เขียวเข้ม, covers 12.1% of surface)\n- #A44C2C (orange-red / ส้มแดง, covers 11.7% of surface)\n- #D6602E (orange-red / ส้มแดง, covers 8.2% of surface)\n- #68472C (brown / น้ำตาล, covers 7.9% of surface)\n- #4DB13E (green / เขียว, covers 6.0% of surface)\n\nUser instruction: เปลี่ยนกระถางดินเผาสีส้มแดงและน้ำตาลให้เป็นสีน้ำเงินโคบอลต์\nJSON:"
+    },
+    {
+      "id": "rc_11_trumpet_silver_th",
+      "group": "single_th",
+      "asset_key": "trumpet",
+      "glb_path": "results/e10_hybrid_diffusion_vs_v8/eval_12_trumpet/glb/eval_12_trumpet_best.glb",
+      "instruction": "เปลี่ยนสีตัวทรัมเป็ตทองเหลืองสีส้มเหลืองเบจให้เป็นสีเงินเทา",
+      "clusters": [
+        {
+          "id": "col_0",
+          "hex": "#C8A961",
+          "name_en": "orange",
+          "name_th": "ส้ม",
+          "area_pct": 29.2
+        },
+        {
+          "id": "col_1",
+          "hex": "#D2BB85",
+          "name_en": "beige",
+          "name_th": "ครีมเบจ",
+          "area_pct": 23.6
+        },
+        {
+          "id": "col_2",
+          "hex": "#C4993C",
+          "name_en": "orange",
+          "name_th": "ส้ม",
+          "area_pct": 12.0
+        },
+        {
+          "id": "col_3",
+          "hex": "#E5C973",
+          "name_en": "yellow",
+          "name_th": "เหลือง",
+          "area_pct": 10.1
+        },
+        {
+          "id": "col_4",
+          "hex": "#A18C5E",
+          "name_en": "orange",
+          "name_th": "ส้ม",
+          "area_pct": 8.4
+        },
+        {
+          "id": "col_5",
+          "hex": "#A76E16",
+          "name_en": "orange",
+          "name_th": "ส้ม",
+          "area_pct": 8.1
+        },
+        {
+          "id": "col_6",
+          "hex": "#3F321B",
+          "name_en": "brown",
+          "name_th": "น้ำตาล",
+          "area_pct": 5.1
+        },
+        {
+          "id": "col_7",
+          "hex": "#714D17",
+          "name_en": "brown",
+          "name_th": "น้ำตาล",
+          "area_pct": 3.6
+        }
+      ],
+      "expected_edits": [
+        {
+          "from_hex": "#C8A961",
+          "to_hex": "#A8B0B9",
+          "part": "brass_body"
+        },
+        {
+          "from_hex": "#D2BB85",
+          "to_hex": "#BAC2CC",
+          "part": "brass_body"
+        },
+        {
+          "from_hex": "#C4993C",
+          "to_hex": "#9AA2AB",
+          "part": "brass_body"
+        },
+        {
+          "from_hex": "#E5C973",
+          "to_hex": "#CAD2DB",
+          "part": "brass_body"
+        },
+        {
+          "from_hex": "#A18C5E",
+          "to_hex": "#878F98",
+          "part": "brass_body"
+        },
+        {
+          "from_hex": "#A76E16",
+          "to_hex": "#717881",
+          "part": "brass_body"
+        }
+      ],
+      "prompt_full": "You are Pocket3D Material Color Editor. Given a 3D object's extracted CIELAB color palette and a Thai or English recolor instruction, output ONLY a strict JSON array of color swaps:\n[{\"from_hex\": \"#RRGGBB\", \"to_hex\": \"#RRGGBB\", \"part\": \"part_name\"}]\nRules:\n1. Every from_hex MUST appear verbatim in the provided Current palette.\n2. Include ALL light, midtone, and dark shaded clusters belonging to each requested target part so the painted surface recolors cleanly without patchy spots.\n3. NEVER include clusters belonging to unmentioned parts or parts the user asked to keep unchanged.\n4. Preserve 3D shading contrast: darker input clusters of the same part MUST map to darker to_hex shades of the new target color, and lighter input clusters to lighter to_hex shades.\n5. Output ONLY raw JSON array with no extra commentary.\n\nCurrent palette:\n- #C8A961 (orange / ส้ม, covers 29.2% of surface)\n- #D2BB85 (beige / ครีมเบจ, covers 23.6% of surface)\n- #C4993C (orange / ส้ม, covers 12.0% of surface)\n- #E5C973 (yellow / เหลือง, covers 10.1% of surface)\n- #A18C5E (orange / ส้ม, covers 8.4% of surface)\n- #A76E16 (orange / ส้ม, covers 8.1% of surface)\n- #3F321B (brown / น้ำตาล, covers 5.1% of surface)\n- #714D17 (brown / น้ำตาล, covers 3.6% of surface)\n\nUser instruction: เปลี่ยนสีตัวทรัมเป็ตทองเหลืองสีส้มเหลืองเบจให้เป็นสีเงินเทา\nJSON:"
+    },
+    {
+      "id": "rc_12_bookshelf_white_th",
+      "group": "single_th",
+      "asset_key": "bookshelf",
+      "glb_path": "results/e10_v95_multiview_test/bookshelf/bookshelf_pass2_multiview.glb",
+      "instruction": "เปลี่ยนเนื้อไม้สีน้ำตาลและส้มของชั้นหนังสือให้เป็นสีขาวมุก",
+      "clusters": [
+        {
+          "id": "col_0",
+          "hex": "#78401C",
+          "name_en": "brown",
+          "name_th": "น้ำตาล",
+          "area_pct": 22.3
+        },
+        {
+          "id": "col_1",
+          "hex": "#8D4E16",
+          "name_en": "brown",
+          "name_th": "น้ำตาล",
+          "area_pct": 21.4
+        },
+        {
+          "id": "col_2",
+          "hex": "#623A26",
+          "name_en": "brown",
+          "name_th": "น้ำตาล",
+          "area_pct": 13.2
+        },
+        {
+          "id": "col_3",
+          "hex": "#9B633C",
+          "name_en": "orange-red",
+          "name_th": "ส้มแดง",
+          "area_pct": 13.2
+        },
+        {
+          "id": "col_4",
+          "hex": "#4B1F0B",
+          "name_en": "brown",
+          "name_th": "น้ำตาล",
+          "area_pct": 10.9
+        },
+        {
+          "id": "col_5",
+          "hex": "#37201A",
+          "name_en": "brown",
+          "name_th": "น้ำตาล",
+          "area_pct": 7.7
+        },
+        {
+          "id": "col_6",
+          "hex": "#18181E",
+          "name_en": "black",
+          "name_th": "ดำ",
+          "area_pct": 7.3
+        },
+        {
+          "id": "col_7",
+          "hex": "#B17033",
+          "name_en": "orange",
+          "name_th": "ส้ม",
+          "area_pct": 4.0
+        }
+      ],
+      "expected_edits": [
+        {
+          "from_hex": "#78401C",
+          "to_hex": "#CDCED2",
+          "part": "wood_frame"
+        },
+        {
+          "from_hex": "#8D4E16",
+          "to_hex": "#D9DADE",
+          "part": "wood_frame"
+        },
+        {
+          "from_hex": "#623A26",
+          "to_hex": "#C4C6CA",
+          "part": "wood_frame"
+        },
+        {
+          "from_hex": "#9B633C",
+          "to_hex": "#E7E8EC",
+          "part": "wood_frame"
+        },
+        {
+          "from_hex": "#4B1F0B",
+          "to_hex": "#B0B2B6",
+          "part": "wood_frame"
+        },
+        {
+          "from_hex": "#37201A",
+          "to_hex": "#ABADB1",
+          "part": "wood_frame"
+        },
+        {
+          "from_hex": "#B17033",
+          "to_hex": "#F2F4F7",
+          "part": "wood_frame"
+        }
+      ],
+      "prompt_full": "You are Pocket3D Material Color Editor. Given a 3D object's extracted CIELAB color palette and a Thai or English recolor instruction, output ONLY a strict JSON array of color swaps:\n[{\"from_hex\": \"#RRGGBB\", \"to_hex\": \"#RRGGBB\", \"part\": \"part_name\"}]\nRules:\n1. Every from_hex MUST appear verbatim in the provided Current palette.\n2. Include ALL light, midtone, and dark shaded clusters belonging to each requested target part so the painted surface recolors cleanly without patchy spots.\n3. NEVER include clusters belonging to unmentioned parts or parts the user asked to keep unchanged.\n4. Preserve 3D shading contrast: darker input clusters of the same part MUST map to darker to_hex shades of the new target color, and lighter input clusters to lighter to_hex shades.\n5. Output ONLY raw JSON array with no extra commentary.\n\nCurrent palette:\n- #78401C (brown / น้ำตาล, covers 22.3% of surface)\n- #8D4E16 (brown / น้ำตาล, covers 21.4% of surface)\n- #623A26 (brown / น้ำตาล, covers 13.2% of surface)\n- #9B633C (orange-red / ส้มแดง, covers 13.2% of surface)\n- #4B1F0B (brown / น้ำตาล, covers 10.9% of surface)\n- #37201A (brown / น้ำตาล, covers 7.7% of surface)\n- #18181E (black / ดำ, covers 7.3% of surface)\n- #B17033 (orange / ส้ม, covers 4.0% of surface)\n\nUser instruction: เปลี่ยนเนื้อไม้สีน้ำตาลและส้มของชั้นหนังสือให้เป็นสีขาวมุก\nJSON:"
+    },
+    {
+      "id": "rc_13_vespa_red_black_th",
+      "group": "multi_th",
+      "asset_key": "vespa",
+      "glb_path": "results/e10_hybrid_diffusion_vs_v8/eval_10_vespa/glb/eval_10_vespa_best.glb",
+      "instruction": "เปลี่ยนตัวรถเวสป้าสีเขียวมิ้นต์เป็นสีแดงสด และเปลี่ยนเบาะสีน้ำตาลเป็นสีดำด้าน",
+      "clusters": [
+        {
+          "id": "col_0",
+          "hex": "#78C4AC",
+          "name_en": "mint green",
+          "name_th": "เขียวมิ้นต์",
+          "area_pct": 23.5
+        },
+        {
+          "id": "col_1",
+          "hex": "#487064",
+          "name_en": "dark mint green",
+          "name_th": "เขียวมิ้นต์เข้ม",
+          "area_pct": 21.5
+        },
+        {
+          "id": "col_2",
+          "hex": "#71A899",
+          "name_en": "mint green",
+          "name_th": "เขียวมิ้นต์",
+          "area_pct": 15.3
+        },
+        {
+          "id": "col_3",
+          "hex": "#314640",
+          "name_en": "dark mint green",
+          "name_th": "เขียวมิ้นต์เข้ม",
+          "area_pct": 14.4
+        },
+        {
+          "id": "col_4",
+          "hex": "#1B1F1C",
+          "name_en": "black",
+          "name_th": "ดำ",
+          "area_pct": 10.9
+        },
+        {
+          "id": "col_5",
+          "hex": "#87938C",
+          "name_en": "gray",
+          "name_th": "เทา",
+          "area_pct": 7.0
+        },
+        {
+          "id": "col_6",
+          "hex": "#7E6C65",
+          "name_en": "brown",
+          "name_th": "น้ำตาล",
+          "area_pct": 3.8
+        },
+        {
+          "id": "col_7",
+          "hex": "#399073",
+          "name_en": "teal green",
+          "name_th": "เขียวอมฟ้า",
+          "area_pct": 3.5
+        }
+      ],
+      "expected_edits": [
+        {
+          "from_hex": "#78C4AC",
+          "to_hex": "#FF6857",
+          "part": "body"
+        },
+        {
+          "from_hex": "#487064",
+          "to_hex": "#B40016",
+          "part": "body"
+        },
+        {
+          "from_hex": "#71A899",
+          "to_hex": "#F44F42",
+          "part": "body"
+        },
+        {
+          "from_hex": "#314640",
+          "to_hex": "#770000",
+          "part": "body"
+        },
+        {
+          "from_hex": "#399073",
+          "to_hex": "#D32F2B",
+          "part": "body"
+        },
+        {
+          "from_hex": "#7E6C65",
+          "to_hex": "#222428",
+          "part": "seat"
+        }
+      ],
+      "prompt_full": "You are Pocket3D Material Color Editor. Given a 3D object's extracted CIELAB color palette and a Thai or English recolor instruction, output ONLY a strict JSON array of color swaps:\n[{\"from_hex\": \"#RRGGBB\", \"to_hex\": \"#RRGGBB\", \"part\": \"part_name\"}]\nRules:\n1. Every from_hex MUST appear verbatim in the provided Current palette.\n2. Include ALL light, midtone, and dark shaded clusters belonging to each requested target part so the painted surface recolors cleanly without patchy spots.\n3. NEVER include clusters belonging to unmentioned parts or parts the user asked to keep unchanged.\n4. Preserve 3D shading contrast: darker input clusters of the same part MUST map to darker to_hex shades of the new target color, and lighter input clusters to lighter to_hex shades.\n5. Output ONLY raw JSON array with no extra commentary.\n\nCurrent palette:\n- #78C4AC (mint green / เขียวมิ้นต์, covers 23.5% of surface)\n- #487064 (dark mint green / เขียวมิ้นต์เข้ม, covers 21.5% of surface)\n- #71A899 (mint green / เขียวมิ้นต์, covers 15.3% of surface)\n- #314640 (dark mint green / เขียวมิ้นต์เข้ม, covers 14.4% of surface)\n- #1B1F1C (black / ดำ, covers 10.9% of surface)\n- #87938C (gray / เทา, covers 7.0% of surface)\n- #7E6C65 (brown / น้ำตาล, covers 3.8% of surface)\n- #399073 (teal green / เขียวอมฟ้า, covers 3.5% of surface)\n\nUser instruction: เปลี่ยนตัวรถเวสป้าสีเขียวมิ้นต์เป็นสีแดงสด และเปลี่ยนเบาะสีน้ำตาลเป็นสีดำด้าน\nJSON:"
+    },
+    {
+      "id": "rc_14_tuktuk_green_orange_th",
+      "group": "multi_th",
+      "asset_key": "tuktuk",
+      "glb_path": "results/e10_pocket3d_v9_thai/v9_tuktuk_th/glb/v9_tuktuk_th_best.glb",
+      "instruction": "เปลี่ยนตัวถังตุ๊กตุ๊กสีน้ำเงินเป็นสีเขียวมรกต และเปลี่ยนแถบสีเหลืองเป็นสีส้มสด",
+      "clusters": [
+        {
+          "id": "col_0",
+          "hex": "#131B21",
+          "name_en": "black",
+          "name_th": "ดำ",
+          "area_pct": 21.9
+        },
+        {
+          "id": "col_1",
+          "hex": "#1464B2",
+          "name_en": "blue",
+          "name_th": "น้ำเงิน",
+          "area_pct": 21.3
+        },
+        {
+          "id": "col_2",
+          "hex": "#AB9740",
+          "name_en": "yellow",
+          "name_th": "เหลือง",
+          "area_pct": 14.4
+        },
+        {
+          "id": "col_3",
+          "hex": "#1A3F6A",
+          "name_en": "navy blue",
+          "name_th": "น้ำเงินเข้ม",
+          "area_pct": 14.1
+        },
+        {
+          "id": "col_4",
+          "hex": "#81794C",
+          "name_en": "olive brown",
+          "name_th": "น้ำตาลอมเขียว",
+          "area_pct": 7.9
+        },
+        {
+          "id": "col_5",
+          "hex": "#E2C239",
+          "name_en": "yellow",
+          "name_th": "เหลือง",
+          "area_pct": 7.7
+        },
+        {
+          "id": "col_6",
+          "hex": "#526774",
+          "name_en": "cyan",
+          "name_th": "ฟ้าอ่อน",
+          "area_pct": 7.0
+        },
+        {
+          "id": "col_7",
+          "hex": "#E3DECA",
+          "name_en": "white",
+          "name_th": "ขาว",
+          "area_pct": 5.7
+        }
+      ],
+      "expected_edits": [
+        {
+          "from_hex": "#1464B2",
+          "to_hex": "#43B86E",
+          "part": "cab"
+        },
+        {
+          "from_hex": "#1A3F6A",
+          "to_hex": "#00823D",
+          "part": "cab"
+        },
+        {
+          "from_hex": "#AB9740",
+          "to_hex": "#C65100",
+          "part": "trim"
+        },
+        {
+          "from_hex": "#E2C239",
+          "to_hex": "#FF863A",
+          "part": "trim"
+        }
+      ],
+      "prompt_full": "You are Pocket3D Material Color Editor. Given a 3D object's extracted CIELAB color palette and a Thai or English recolor instruction, output ONLY a strict JSON array of color swaps:\n[{\"from_hex\": \"#RRGGBB\", \"to_hex\": \"#RRGGBB\", \"part\": \"part_name\"}]\nRules:\n1. Every from_hex MUST appear verbatim in the provided Current palette.\n2. Include ALL light, midtone, and dark shaded clusters belonging to each requested target part so the painted surface recolors cleanly without patchy spots.\n3. NEVER include clusters belonging to unmentioned parts or parts the user asked to keep unchanged.\n4. Preserve 3D shading contrast: darker input clusters of the same part MUST map to darker to_hex shades of the new target color, and lighter input clusters to lighter to_hex shades.\n5. Output ONLY raw JSON array with no extra commentary.\n\nCurrent palette:\n- #131B21 (black / ดำ, covers 21.9% of surface)\n- #1464B2 (blue / น้ำเงิน, covers 21.3% of surface)\n- #AB9740 (yellow / เหลือง, covers 14.4% of surface)\n- #1A3F6A (navy blue / น้ำเงินเข้ม, covers 14.1% of surface)\n- #81794C (olive brown / น้ำตาลอมเขียว, covers 7.9% of surface)\n- #E2C239 (yellow / เหลือง, covers 7.7% of surface)\n- #526774 (cyan / ฟ้าอ่อน, covers 7.0% of surface)\n- #E3DECA (white / ขาว, covers 5.7% of surface)\n\nUser instruction: เปลี่ยนตัวถังตุ๊กตุ๊กสีน้ำเงินเป็นสีเขียวมรกต และเปลี่ยนแถบสีเหลืองเป็นสีส้มสด\nJSON:"
+    },
+    {
+      "id": "rc_15_cactus_gold_pot_pink_flower_th",
+      "group": "multi_th",
+      "asset_key": "cactus_th",
+      "glb_path": "results/e10_pocket3d_v9_thai/v9_cactus_th/glb/v9_cactus_th_best.glb",
+      "instruction": "เปลี่ยนกระถางสีส้มแดงน้ำตาลเป็นสีขาวมุก และเปลี่ยนดอกกระบองเพชรสีแดงเป็นสีเหลืองสด",
+      "clusters": [
+        {
+          "id": "col_0",
+          "hex": "#3E8F30",
+          "name_en": "green",
+          "name_th": "เขียว",
+          "area_pct": 19.5
+        },
+        {
+          "id": "col_1",
+          "hex": "#C96C44",
+          "name_en": "orange-red",
+          "name_th": "ส้มแดง",
+          "area_pct": 19.3
+        },
+        {
+          "id": "col_2",
+          "hex": "#DC4B6D",
+          "name_en": "red",
+          "name_th": "แดง",
+          "area_pct": 15.2
+        },
+        {
+          "id": "col_3",
+          "hex": "#3D6B2D",
+          "name_en": "dark green",
+          "name_th": "เขียวเข้ม",
+          "area_pct": 12.1
+        },
+        {
+          "id": "col_4",
+          "hex": "#A44C2C",
+          "name_en": "orange-red",
+          "name_th": "ส้มแดง",
+          "area_pct": 11.7
+        },
+        {
+          "id": "col_5",
+          "hex": "#D6602E",
+          "name_en": "orange-red",
+          "name_th": "ส้มแดง",
+          "area_pct": 8.2
+        },
+        {
+          "id": "col_6",
+          "hex": "#68472C",
+          "name_en": "brown",
+          "name_th": "น้ำตาล",
+          "area_pct": 7.9
+        },
+        {
+          "id": "col_7",
+          "hex": "#4DB13E",
+          "name_en": "green",
+          "name_th": "เขียว",
+          "area_pct": 6.0
+        }
+      ],
+      "expected_edits": [
+        {
+          "from_hex": "#C96C44",
+          "to_hex": "#F2F4F7",
+          "part": "pot"
+        },
+        {
+          "from_hex": "#A44C2C",
+          "to_hex": "#CACCD0",
+          "part": "pot"
+        },
+        {
+          "from_hex": "#D6602E",
+          "to_hex": "#EFF1F5",
+          "part": "pot"
+        },
+        {
+          "from_hex": "#68472C",
+          "to_hex": "#ABADB1",
+          "part": "pot"
+        },
+        {
+          "from_hex": "#DC4B6D",
+          "to_hex": "#E6B81E",
+          "part": "flower"
+        }
+      ],
+      "prompt_full": "You are Pocket3D Material Color Editor. Given a 3D object's extracted CIELAB color palette and a Thai or English recolor instruction, output ONLY a strict JSON array of color swaps:\n[{\"from_hex\": \"#RRGGBB\", \"to_hex\": \"#RRGGBB\", \"part\": \"part_name\"}]\nRules:\n1. Every from_hex MUST appear verbatim in the provided Current palette.\n2. Include ALL light, midtone, and dark shaded clusters belonging to each requested target part so the painted surface recolors cleanly without patchy spots.\n3. NEVER include clusters belonging to unmentioned parts or parts the user asked to keep unchanged.\n4. Preserve 3D shading contrast: darker input clusters of the same part MUST map to darker to_hex shades of the new target color, and lighter input clusters to lighter to_hex shades.\n5. Output ONLY raw JSON array with no extra commentary.\n\nCurrent palette:\n- #3E8F30 (green / เขียว, covers 19.5% of surface)\n- #C96C44 (orange-red / ส้มแดง, covers 19.3% of surface)\n- #DC4B6D (red / แดง, covers 15.2% of surface)\n- #3D6B2D (dark green / เขียวเข้ม, covers 12.1% of surface)\n- #A44C2C (orange-red / ส้มแดง, covers 11.7% of surface)\n- #D6602E (orange-red / ส้มแดง, covers 8.2% of surface)\n- #68472C (brown / น้ำตาล, covers 7.9% of surface)\n- #4DB13E (green / เขียว, covers 6.0% of surface)\n\nUser instruction: เปลี่ยนกระถางสีส้มแดงน้ำตาลเป็นสีขาวมุก และเปลี่ยนดอกกระบองเพชรสีแดงเป็นสีเหลืองสด\nJSON:"
+    },
+    {
+      "id": "rc_16_apple_yellow_stem_black_en",
+      "group": "multi_en",
+      "asset_key": "apple",
+      "glb_path": "results/e10_v95_multiview_test/apple/apple_pass2_multiview.glb",
+      "instruction": "Recolor the red apple skin to bright sunshine yellow and the orange-brown stem to rich walnut brown.",
+      "clusters": [
+        {
+          "id": "col_0",
+          "hex": "#A80909",
+          "name_en": "red",
+          "name_th": "แดง",
+          "area_pct": 21.7
+        },
+        {
+          "id": "col_1",
+          "hex": "#8E0C0B",
+          "name_en": "red",
+          "name_th": "แดง",
+          "area_pct": 13.9
+        },
+        {
+          "id": "col_2",
+          "hex": "#CC1515",
+          "name_en": "red",
+          "name_th": "แดง",
+          "area_pct": 13.3
+        },
+        {
+          "id": "col_3",
+          "hex": "#8C2928",
+          "name_en": "red",
+          "name_th": "แดง",
+          "area_pct": 12.8
+        },
+        {
+          "id": "col_4",
+          "hex": "#BF3D3C",
+          "name_en": "red",
+          "name_th": "แดง",
+          "area_pct": 11.6
+        },
+        {
+          "id": "col_5",
+          "hex": "#73862E",
+          "name_en": "green",
+          "name_th": "เขียว",
+          "area_pct": 10.8
+        },
+        {
+          "id": "col_6",
+          "hex": "#C45A5E",
+          "name_en": "red",
+          "name_th": "แดง",
+          "area_pct": 10.6
+        },
+        {
+          "id": "col_7",
+          "hex": "#A9702D",
+          "name_en": "orange",
+          "name_th": "ส้ม",
+          "area_pct": 5.2
+        }
+      ],
+      "expected_edits": [
+        {
+          "from_hex": "#A80909",
+          "to_hex": "#D3A800",
+          "part": "skin"
+        },
+        {
+          "from_hex": "#8E0C0B",
+          "to_hex": "#C19800",
+          "part": "skin"
+        },
+        {
+          "from_hex": "#CC1515",
+          "to_hex": "#F0C02A",
+          "part": "skin"
+        },
+        {
+          "from_hex": "#8C2928",
+          "to_hex": "#CBA000",
+          "part": "skin"
+        },
+        {
+          "from_hex": "#BF3D3C",
+          "to_hex": "#F6C631",
+          "part": "skin"
+        },
+        {
+          "from_hex": "#C45A5E",
+          "to_hex": "#FFDA5D",
+          "part": "skin"
+        },
+        {
+          "from_hex": "#A9702D",
+          "to_hex": "#6E4325",
+          "part": "stem"
+        }
+      ],
+      "prompt_full": "You are Pocket3D Material Color Editor. Given a 3D object's extracted CIELAB color palette and a Thai or English recolor instruction, output ONLY a strict JSON array of color swaps:\n[{\"from_hex\": \"#RRGGBB\", \"to_hex\": \"#RRGGBB\", \"part\": \"part_name\"}]\nRules:\n1. Every from_hex MUST appear verbatim in the provided Current palette.\n2. Include ALL light, midtone, and dark shaded clusters belonging to each requested target part so the painted surface recolors cleanly without patchy spots.\n3. NEVER include clusters belonging to unmentioned parts or parts the user asked to keep unchanged.\n4. Preserve 3D shading contrast: darker input clusters of the same part MUST map to darker to_hex shades of the new target color, and lighter input clusters to lighter to_hex shades.\n5. Output ONLY raw JSON array with no extra commentary.\n\nCurrent palette:\n- #A80909 (red / แดง, covers 21.7% of surface)\n- #8E0C0B (red / แดง, covers 13.9% of surface)\n- #CC1515 (red / แดง, covers 13.3% of surface)\n- #8C2928 (red / แดง, covers 12.8% of surface)\n- #BF3D3C (red / แดง, covers 11.6% of surface)\n- #73862E (green / เขียว, covers 10.8% of surface)\n- #C45A5E (red / แดง, covers 10.6% of surface)\n- #A9702D (orange / ส้ม, covers 5.2% of surface)\n\nUser instruction: Recolor the red apple skin to bright sunshine yellow and the orange-brown stem to rich walnut brown.\nJSON:"
+    },
+    {
+      "id": "rc_17_ramen_bowl_red_scallion_en",
+      "group": "multi_en",
+      "asset_key": "ramen",
+      "glb_path": "results/e10_hybrid_diffusion_vs_v8/eval_17_ramen_bowl/glb/eval_17_ramen_bowl_best.glb",
+      "instruction": "Change the black and gray ceramic ramen bowl to cobalt blue and the dark red toppings to vibrant tangerine orange.",
+      "clusters": [
+        {
+          "id": "col_0",
+          "hex": "#212122",
+          "name_en": "black",
+          "name_th": "ดำ",
+          "area_pct": 26.8
+        },
+        {
+          "id": "col_1",
+          "hex": "#CBA446",
+          "name_en": "orange",
+          "name_th": "ส้ม",
+          "area_pct": 14.3
+        },
+        {
+          "id": "col_2",
+          "hex": "#6E1C0A",
+          "name_en": "dark red",
+          "name_th": "แดงเข้ม",
+          "area_pct": 14.1
+        },
+        {
+          "id": "col_3",
+          "hex": "#A23E1D",
+          "name_en": "orange-red",
+          "name_th": "ส้มแดง",
+          "area_pct": 11.7
+        },
+        {
+          "id": "col_4",
+          "hex": "#5E5B58",
+          "name_en": "gray",
+          "name_th": "เทา",
+          "area_pct": 11.2
+        },
+        {
+          "id": "col_5",
+          "hex": "#B46E1C",
+          "name_en": "orange",
+          "name_th": "ส้ม",
+          "area_pct": 10.8
+        },
+        {
+          "id": "col_6",
+          "hex": "#767A13",
+          "name_en": "olive brown",
+          "name_th": "น้ำตาลอมเขียว",
+          "area_pct": 5.9
+        },
+        {
+          "id": "col_7",
+          "hex": "#D0B38D",
+          "name_en": "beige",
+          "name_th": "ครีมเบจ",
+          "area_pct": 5.3
+        }
+      ],
+      "expected_edits": [
+        {
+          "from_hex": "#212122",
+          "to_hex": "#003291",
+          "part": "bowl"
+        },
+        {
+          "from_hex": "#5E5B58",
+          "to_hex": "#5374E0",
+          "part": "bowl"
+        },
+        {
+          "from_hex": "#6E1C0A",
+          "to_hex": "#C65100",
+          "part": "toppings"
+        },
+        {
+          "from_hex": "#A23E1D",
+          "to_hex": "#FF863A",
+          "part": "toppings"
+        }
+      ],
+      "prompt_full": "You are Pocket3D Material Color Editor. Given a 3D object's extracted CIELAB color palette and a Thai or English recolor instruction, output ONLY a strict JSON array of color swaps:\n[{\"from_hex\": \"#RRGGBB\", \"to_hex\": \"#RRGGBB\", \"part\": \"part_name\"}]\nRules:\n1. Every from_hex MUST appear verbatim in the provided Current palette.\n2. Include ALL light, midtone, and dark shaded clusters belonging to each requested target part so the painted surface recolors cleanly without patchy spots.\n3. NEVER include clusters belonging to unmentioned parts or parts the user asked to keep unchanged.\n4. Preserve 3D shading contrast: darker input clusters of the same part MUST map to darker to_hex shades of the new target color, and lighter input clusters to lighter to_hex shades.\n5. Output ONLY raw JSON array with no extra commentary.\n\nCurrent palette:\n- #212122 (black / ดำ, covers 26.8% of surface)\n- #CBA446 (orange / ส้ม, covers 14.3% of surface)\n- #6E1C0A (dark red / แดงเข้ม, covers 14.1% of surface)\n- #A23E1D (orange-red / ส้มแดง, covers 11.7% of surface)\n- #5E5B58 (gray / เทา, covers 11.2% of surface)\n- #B46E1C (orange / ส้ม, covers 10.8% of surface)\n- #767A13 (olive brown / น้ำตาลอมเขียว, covers 5.9% of surface)\n- #D0B38D (beige / ครีมเบจ, covers 5.3% of surface)\n\nUser instruction: Change the black and gray ceramic ramen bowl to cobalt blue and the dark red toppings to vibrant tangerine orange.\nJSON:"
+    },
+    {
+      "id": "rc_18_fan_mint_white_th",
+      "group": "multi_th",
+      "asset_key": "fan",
+      "glb_path": "results/e10_v95_fan_fix/v95_fan_th/glb/v95_fan_th_best.glb",
+      "instruction": "เปลี่ยนสีฟ้าและน้ำเงินของพัดลมเป็นสีชมพูพาสเทล และเปลี่ยนส่วนสีเทาอ่อนเป็นสีครีมเบจ",
+      "clusters": [
+        {
+          "id": "col_0",
+          "hex": "#A6BCCB",
+          "name_en": "cyan",
+          "name_th": "ฟ้าอ่อน",
+          "area_pct": 52.2
+        },
+        {
+          "id": "col_1",
+          "hex": "#C8D0D6",
+          "name_en": "light gray",
+          "name_th": "เทาอ่อน",
+          "area_pct": 19.9
+        },
+        {
+          "id": "col_2",
+          "hex": "#EAECEE",
+          "name_en": "white",
+          "name_th": "ขาว",
+          "area_pct": 10.7
+        },
+        {
+          "id": "col_3",
+          "hex": "#919BA5",
+          "name_en": "blue",
+          "name_th": "น้ำเงิน",
+          "area_pct": 14.3
+        },
+        {
+          "id": "col_4",
+          "hex": "#587A9D",
+          "name_en": "blue",
+          "name_th": "น้ำเงิน",
+          "area_pct": 2.9
+        }
+      ],
+      "expected_edits": [
+        {
+          "from_hex": "#A6BCCB",
+          "to_hex": "#FFC8D8",
+          "part": "blades_body"
+        },
+        {
+          "from_hex": "#919BA5",
+          "to_hex": "#F0A2B5",
+          "part": "blades_body"
+        },
+        {
+          "from_hex": "#587A9D",
+          "to_hex": "#C57B8D",
+          "part": "blades_body"
+        },
+        {
+          "from_hex": "#C8D0D6",
+          "to_hex": "#DECBB0",
+          "part": "trim"
+        }
+      ],
+      "prompt_full": "You are Pocket3D Material Color Editor. Given a 3D object's extracted CIELAB color palette and a Thai or English recolor instruction, output ONLY a strict JSON array of color swaps:\n[{\"from_hex\": \"#RRGGBB\", \"to_hex\": \"#RRGGBB\", \"part\": \"part_name\"}]\nRules:\n1. Every from_hex MUST appear verbatim in the provided Current palette.\n2. Include ALL light, midtone, and dark shaded clusters belonging to each requested target part so the painted surface recolors cleanly without patchy spots.\n3. NEVER include clusters belonging to unmentioned parts or parts the user asked to keep unchanged.\n4. Preserve 3D shading contrast: darker input clusters of the same part MUST map to darker to_hex shades of the new target color, and lighter input clusters to lighter to_hex shades.\n5. Output ONLY raw JSON array with no extra commentary.\n\nCurrent palette:\n- #A6BCCB (cyan / ฟ้าอ่อน, covers 52.2% of surface)\n- #C8D0D6 (light gray / เทาอ่อน, covers 19.9% of surface)\n- #EAECEE (white / ขาว, covers 10.7% of surface)\n- #919BA5 (blue / น้ำเงิน, covers 14.3% of surface)\n- #587A9D (blue / น้ำเงิน, covers 2.9% of surface)\n\nUser instruction: เปลี่ยนสีฟ้าและน้ำเงินของพัดลมเป็นสีชมพูพาสเทล และเปลี่ยนส่วนสีเทาอ่อนเป็นสีครีมเบจ\nJSON:"
+    },
+    {
+      "id": "rc_19_cactus_pot_purple_yellow_en",
+      "group": "multi_en",
+      "asset_key": "cactus_pot",
+      "glb_path": "results/e10_hybrid_diffusion_vs_v8/eval_20_cactus_pot/glb/eval_20_cactus_pot_best.glb",
+      "instruction": "Change the green cactus body to vivid turquoise and the red flower on top to bright sunshine yellow.",
+      "clusters": [
+        {
+          "id": "col_0",
+          "hex": "#3D7F19",
+          "name_en": "green",
+          "name_th": "เขียว",
+          "area_pct": 52.1
+        },
+        {
+          "id": "col_1",
+          "hex": "#295C13",
+          "name_en": "dark green",
+          "name_th": "เขียวเข้ม",
+          "area_pct": 16.5
+        },
+        {
+          "id": "col_2",
+          "hex": "#6FB335",
+          "name_en": "green",
+          "name_th": "เขียว",
+          "area_pct": 13.0
+        },
+        {
+          "id": "col_3",
+          "hex": "#5A4642",
+          "name_en": "dark red",
+          "name_th": "แดงเข้ม",
+          "area_pct": 6.2
+        },
+        {
+          "id": "col_4",
+          "hex": "#332520",
+          "name_en": "brown",
+          "name_th": "น้ำตาล",
+          "area_pct": 4.6
+        },
+        {
+          "id": "col_5",
+          "hex": "#5C3D18",
+          "name_en": "brown",
+          "name_th": "น้ำตาล",
+          "area_pct": 4.3
+        },
+        {
+          "id": "col_6",
+          "hex": "#A5441F",
+          "name_en": "orange-red",
+          "name_th": "ส้มแดง",
+          "area_pct": 1.9
+        },
+        {
+          "id": "col_7",
+          "hex": "#E44448",
+          "name_en": "red",
+          "name_th": "แดง",
+          "area_pct": 1.4
+        }
+      ],
+      "expected_edits": [
+        {
+          "from_hex": "#3D7F19",
+          "to_hex": "#099DAA",
+          "part": "cactus"
+        },
+        {
+          "from_hex": "#295C13",
+          "to_hex": "#007884",
+          "part": "cactus"
+        },
+        {
+          "from_hex": "#6FB335",
+          "to_hex": "#63D7E4",
+          "part": "cactus"
+        },
+        {
+          "from_hex": "#E44448",
+          "to_hex": "#E6B81E",
+          "part": "flower"
+        }
+      ],
+      "prompt_full": "You are Pocket3D Material Color Editor. Given a 3D object's extracted CIELAB color palette and a Thai or English recolor instruction, output ONLY a strict JSON array of color swaps:\n[{\"from_hex\": \"#RRGGBB\", \"to_hex\": \"#RRGGBB\", \"part\": \"part_name\"}]\nRules:\n1. Every from_hex MUST appear verbatim in the provided Current palette.\n2. Include ALL light, midtone, and dark shaded clusters belonging to each requested target part so the painted surface recolors cleanly without patchy spots.\n3. NEVER include clusters belonging to unmentioned parts or parts the user asked to keep unchanged.\n4. Preserve 3D shading contrast: darker input clusters of the same part MUST map to darker to_hex shades of the new target color, and lighter input clusters to lighter to_hex shades.\n5. Output ONLY raw JSON array with no extra commentary.\n\nCurrent palette:\n- #3D7F19 (green / เขียว, covers 52.1% of surface)\n- #295C13 (dark green / เขียวเข้ม, covers 16.5% of surface)\n- #6FB335 (green / เขียว, covers 13.0% of surface)\n- #5A4642 (dark red / แดงเข้ม, covers 6.2% of surface)\n- #332520 (brown / น้ำตาล, covers 4.6% of surface)\n- #5C3D18 (brown / น้ำตาล, covers 4.3% of surface)\n- #A5441F (orange-red / ส้มแดง, covers 1.9% of surface)\n- #E44448 (red / แดง, covers 1.4% of surface)\n\nUser instruction: Change the green cactus body to vivid turquoise and the red flower on top to bright sunshine yellow.\nJSON:"
+    },
+    {
+      "id": "rc_20_elephant_blue_keep_pink_th",
+      "group": "neg_th",
+      "asset_key": "elephant",
+      "glb_path": "results/e10_hybrid_diffusion_vs_v8/eval_04_elephant/glb/eval_04_elephant_best.glb",
+      "instruction": "เปลี่ยนตัวช้างสีเทาทั้งหมดให้เป็นสีฟ้าพาสเทล แต่คงหูสีชมพูอ่อนและสีแดงอมชมพูไว้เหมือนเดิม",
+      "clusters": [
+        {
+          "id": "col_0",
+          "hex": "#987D7F",
+          "name_en": "red",
+          "name_th": "แดง",
+          "area_pct": 24.9
+        },
+        {
+          "id": "col_1",
+          "hex": "#656367",
+          "name_en": "gray",
+          "name_th": "เทา",
+          "area_pct": 37.8
+        },
+        {
+          "id": "col_2",
+          "hex": "#9F6B67",
+          "name_en": "red",
+          "name_th": "แดง",
+          "area_pct": 10.8
+        },
+        {
+          "id": "col_3",
+          "hex": "#3B3D41",
+          "name_en": "dark gray",
+          "name_th": "เทาเข้ม",
+          "area_pct": 10.6
+        },
+        {
+          "id": "col_4",
+          "hex": "#A09EA0",
+          "name_en": "light gray",
+          "name_th": "เทาอ่อน",
+          "area_pct": 8.4
+        },
+        {
+          "id": "col_5",
+          "hex": "#EDA999",
+          "name_en": "pastel pink",
+          "name_th": "ชมพูอ่อน",
+          "area_pct": 4.0
+        },
+        {
+          "id": "col_6",
+          "hex": "#C1C0BC",
+          "name_en": "light gray",
+          "name_th": "เทาอ่อน",
+          "area_pct": 3.5
+        }
+      ],
+      "expected_edits": [
+        {
+          "from_hex": "#656367",
+          "to_hex": "#6CA7CA",
+          "part": "body"
+        },
+        {
+          "from_hex": "#3B3D41",
+          "to_hex": "#4D89AB",
+          "part": "body"
+        },
+        {
+          "from_hex": "#A09EA0",
+          "to_hex": "#98D2F7",
+          "part": "body"
+        },
+        {
+          "from_hex": "#C1C0BC",
+          "to_hex": "#B7E9FF",
+          "part": "body"
+        }
+      ],
+      "prompt_full": "You are Pocket3D Material Color Editor. Given a 3D object's extracted CIELAB color palette and a Thai or English recolor instruction, output ONLY a strict JSON array of color swaps:\n[{\"from_hex\": \"#RRGGBB\", \"to_hex\": \"#RRGGBB\", \"part\": \"part_name\"}]\nRules:\n1. Every from_hex MUST appear verbatim in the provided Current palette.\n2. Include ALL light, midtone, and dark shaded clusters belonging to each requested target part so the painted surface recolors cleanly without patchy spots.\n3. NEVER include clusters belonging to unmentioned parts or parts the user asked to keep unchanged.\n4. Preserve 3D shading contrast: darker input clusters of the same part MUST map to darker to_hex shades of the new target color, and lighter input clusters to lighter to_hex shades.\n5. Output ONLY raw JSON array with no extra commentary.\n\nCurrent palette:\n- #987D7F (red / แดง, covers 24.9% of surface)\n- #656367 (gray / เทา, covers 37.8% of surface)\n- #9F6B67 (red / แดง, covers 10.8% of surface)\n- #3B3D41 (dark gray / เทาเข้ม, covers 10.6% of surface)\n- #A09EA0 (light gray / เทาอ่อน, covers 8.4% of surface)\n- #EDA999 (pastel pink / ชมพูอ่อน, covers 4.0% of surface)\n- #C1C0BC (light gray / เทาอ่อน, covers 3.5% of surface)\n\nUser instruction: เปลี่ยนตัวช้างสีเทาทั้งหมดให้เป็นสีฟ้าพาสเทล แต่คงหูสีชมพูอ่อนและสีแดงอมชมพูไว้เหมือนเดิม\nJSON:"
+    },
+    {
+      "id": "rc_21_elephant_lavender_keep_pink_en",
+      "group": "neg_en",
+      "asset_key": "elephant",
+      "glb_path": "results/e10_hybrid_diffusion_vs_v8/eval_04_elephant/glb/eval_04_elephant_best.glb",
+      "instruction": "Recolor the gray elephant body to soft lavender purple while keeping the pastel pink and reddish inner ears untouched.",
+      "clusters": [
+        {
+          "id": "col_0",
+          "hex": "#987D7F",
+          "name_en": "red",
+          "name_th": "แดง",
+          "area_pct": 24.9
+        },
+        {
+          "id": "col_1",
+          "hex": "#656367",
+          "name_en": "gray",
+          "name_th": "เทา",
+          "area_pct": 37.8
+        },
+        {
+          "id": "col_2",
+          "hex": "#9F6B67",
+          "name_en": "red",
+          "name_th": "แดง",
+          "area_pct": 10.8
+        },
+        {
+          "id": "col_3",
+          "hex": "#3B3D41",
+          "name_en": "dark gray",
+          "name_th": "เทาเข้ม",
+          "area_pct": 10.6
+        },
+        {
+          "id": "col_4",
+          "hex": "#A09EA0",
+          "name_en": "light gray",
+          "name_th": "เทาอ่อน",
+          "area_pct": 8.4
+        },
+        {
+          "id": "col_5",
+          "hex": "#EDA999",
+          "name_en": "pastel pink",
+          "name_th": "ชมพูอ่อน",
+          "area_pct": 4.0
+        },
+        {
+          "id": "col_6",
+          "hex": "#C1C0BC",
+          "name_en": "light gray",
+          "name_th": "เทาอ่อน",
+          "area_pct": 3.5
+        }
+      ],
+      "expected_edits": [
+        {
+          "from_hex": "#656367",
+          "to_hex": "#9374C0",
+          "part": "body"
+        },
+        {
+          "from_hex": "#3B3D41",
+          "to_hex": "#6E529A",
+          "part": "body"
+        },
+        {
+          "from_hex": "#A09EA0",
+          "to_hex": "#C9A8F7",
+          "part": "body"
+        },
+        {
+          "from_hex": "#C1C0BC",
+          "to_hex": "#E5C6FF",
+          "part": "body"
+        }
+      ],
+      "prompt_full": "You are Pocket3D Material Color Editor. Given a 3D object's extracted CIELAB color palette and a Thai or English recolor instruction, output ONLY a strict JSON array of color swaps:\n[{\"from_hex\": \"#RRGGBB\", \"to_hex\": \"#RRGGBB\", \"part\": \"part_name\"}]\nRules:\n1. Every from_hex MUST appear verbatim in the provided Current palette.\n2. Include ALL light, midtone, and dark shaded clusters belonging to each requested target part so the painted surface recolors cleanly without patchy spots.\n3. NEVER include clusters belonging to unmentioned parts or parts the user asked to keep unchanged.\n4. Preserve 3D shading contrast: darker input clusters of the same part MUST map to darker to_hex shades of the new target color, and lighter input clusters to lighter to_hex shades.\n5. Output ONLY raw JSON array with no extra commentary.\n\nCurrent palette:\n- #987D7F (red / แดง, covers 24.9% of surface)\n- #656367 (gray / เทา, covers 37.8% of surface)\n- #9F6B67 (red / แดง, covers 10.8% of surface)\n- #3B3D41 (dark gray / เทาเข้ม, covers 10.6% of surface)\n- #A09EA0 (light gray / เทาอ่อน, covers 8.4% of surface)\n- #EDA999 (pastel pink / ชมพูอ่อน, covers 4.0% of surface)\n- #C1C0BC (light gray / เทาอ่อน, covers 3.5% of surface)\n\nUser instruction: Recolor the gray elephant body to soft lavender purple while keeping the pastel pink and reddish inner ears untouched.\nJSON:"
+    },
+    {
+      "id": "rc_22_biplane_yellow_keep_black_th",
+      "group": "neg_th",
+      "asset_key": "biplane",
+      "glb_path": "results/e10_hybrid_diffusion_vs_v8/eval_09_biplane/glb/eval_09_biplane_best.glb",
+      "instruction": "เปลี่ยนสีเครื่องบินสีแดงทั้งหมดเป็นสีเหลืองสด แต่ห้ามเปลี่ยนสีดำของล้อและใบพัด",
+      "clusters": [
+        {
+          "id": "col_0",
+          "hex": "#A31413",
+          "name_en": "red",
+          "name_th": "แดง",
+          "area_pct": 34.1
+        },
+        {
+          "id": "col_1",
+          "hex": "#8C2120",
+          "name_en": "red",
+          "name_th": "แดง",
+          "area_pct": 23.5
+        },
+        {
+          "id": "col_2",
+          "hex": "#863B39",
+          "name_en": "red",
+          "name_th": "แดง",
+          "area_pct": 15.8
+        },
+        {
+          "id": "col_3",
+          "hex": "#571111",
+          "name_en": "dark red",
+          "name_th": "แดงเข้ม",
+          "area_pct": 14.8
+        },
+        {
+          "id": "col_4",
+          "hex": "#CE3E3C",
+          "name_en": "red",
+          "name_th": "แดง",
+          "area_pct": 7.1
+        },
+        {
+          "id": "col_5",
+          "hex": "#1D0E0D",
+          "name_en": "black",
+          "name_th": "ดำ",
+          "area_pct": 3.8
+        }
+      ],
+      "expected_edits": [
+        {
+          "from_hex": "#A31413",
+          "to_hex": "#E6B81E",
+          "part": "fuselage"
+        },
+        {
+          "from_hex": "#8C2120",
+          "to_hex": "#DCAF0D",
+          "part": "fuselage"
+        },
+        {
+          "from_hex": "#863B39",
+          "to_hex": "#E7B91F",
+          "part": "fuselage"
+        },
+        {
+          "from_hex": "#571111",
+          "to_hex": "#B38C00",
+          "part": "fuselage"
+        },
+        {
+          "from_hex": "#CE3E3C",
+          "to_hex": "#FFDD60",
+          "part": "fuselage"
+        }
+      ],
+      "prompt_full": "You are Pocket3D Material Color Editor. Given a 3D object's extracted CIELAB color palette and a Thai or English recolor instruction, output ONLY a strict JSON array of color swaps:\n[{\"from_hex\": \"#RRGGBB\", \"to_hex\": \"#RRGGBB\", \"part\": \"part_name\"}]\nRules:\n1. Every from_hex MUST appear verbatim in the provided Current palette.\n2. Include ALL light, midtone, and dark shaded clusters belonging to each requested target part so the painted surface recolors cleanly without patchy spots.\n3. NEVER include clusters belonging to unmentioned parts or parts the user asked to keep unchanged.\n4. Preserve 3D shading contrast: darker input clusters of the same part MUST map to darker to_hex shades of the new target color, and lighter input clusters to lighter to_hex shades.\n5. Output ONLY raw JSON array with no extra commentary.\n\nCurrent palette:\n- #A31413 (red / แดง, covers 34.1% of surface)\n- #8C2120 (red / แดง, covers 23.5% of surface)\n- #863B39 (red / แดง, covers 15.8% of surface)\n- #571111 (dark red / แดงเข้ม, covers 14.8% of surface)\n- #CE3E3C (red / แดง, covers 7.1% of surface)\n- #1D0E0D (black / ดำ, covers 3.8% of surface)\n\nUser instruction: เปลี่ยนสีเครื่องบินสีแดงทั้งหมดเป็นสีเหลืองสด แต่ห้ามเปลี่ยนสีดำของล้อและใบพัด\nJSON:"
+    },
+    {
+      "id": "rc_23_apple_purple_keep_leaf_en",
+      "group": "neg_en",
+      "asset_key": "apple",
+      "glb_path": "results/e10_v95_multiview_test/apple/apple_pass2_multiview.glb",
+      "instruction": "Change only the red apple skin to royal purple, keeping the green leaf and orange stem unchanged.",
+      "clusters": [
+        {
+          "id": "col_0",
+          "hex": "#A80909",
+          "name_en": "red",
+          "name_th": "แดง",
+          "area_pct": 21.7
+        },
+        {
+          "id": "col_1",
+          "hex": "#8E0C0B",
+          "name_en": "red",
+          "name_th": "แดง",
+          "area_pct": 13.9
+        },
+        {
+          "id": "col_2",
+          "hex": "#CC1515",
+          "name_en": "red",
+          "name_th": "แดง",
+          "area_pct": 13.3
+        },
+        {
+          "id": "col_3",
+          "hex": "#8C2928",
+          "name_en": "red",
+          "name_th": "แดง",
+          "area_pct": 12.8
+        },
+        {
+          "id": "col_4",
+          "hex": "#BF3D3C",
+          "name_en": "red",
+          "name_th": "แดง",
+          "area_pct": 11.6
+        },
+        {
+          "id": "col_5",
+          "hex": "#73862E",
+          "name_en": "green",
+          "name_th": "เขียว",
+          "area_pct": 10.8
+        },
+        {
+          "id": "col_6",
+          "hex": "#C45A5E",
+          "name_en": "red",
+          "name_th": "แดง",
+          "area_pct": 10.6
+        },
+        {
+          "id": "col_7",
+          "hex": "#A9702D",
+          "name_en": "orange",
+          "name_th": "ส้ม",
+          "area_pct": 5.2
+        }
+      ],
+      "expected_edits": [
+        {
+          "from_hex": "#A80909",
+          "to_hex": "#5C2298",
+          "part": "skin"
+        },
+        {
+          "from_hex": "#8E0C0B",
+          "to_hex": "#4B1187",
+          "part": "skin"
+        },
+        {
+          "from_hex": "#CC1515",
+          "to_hex": "#763AB0",
+          "part": "skin"
+        },
+        {
+          "from_hex": "#8C2928",
+          "to_hex": "#551B90",
+          "part": "skin"
+        },
+        {
+          "from_hex": "#BF3D3C",
+          "to_hex": "#7B3FB6",
+          "part": "skin"
+        },
+        {
+          "from_hex": "#C45A5E",
+          "to_hex": "#8F51CA",
+          "part": "skin"
+        }
+      ],
+      "prompt_full": "You are Pocket3D Material Color Editor. Given a 3D object's extracted CIELAB color palette and a Thai or English recolor instruction, output ONLY a strict JSON array of color swaps:\n[{\"from_hex\": \"#RRGGBB\", \"to_hex\": \"#RRGGBB\", \"part\": \"part_name\"}]\nRules:\n1. Every from_hex MUST appear verbatim in the provided Current palette.\n2. Include ALL light, midtone, and dark shaded clusters belonging to each requested target part so the painted surface recolors cleanly without patchy spots.\n3. NEVER include clusters belonging to unmentioned parts or parts the user asked to keep unchanged.\n4. Preserve 3D shading contrast: darker input clusters of the same part MUST map to darker to_hex shades of the new target color, and lighter input clusters to lighter to_hex shades.\n5. Output ONLY raw JSON array with no extra commentary.\n\nCurrent palette:\n- #A80909 (red / แดง, covers 21.7% of surface)\n- #8E0C0B (red / แดง, covers 13.9% of surface)\n- #CC1515 (red / แดง, covers 13.3% of surface)\n- #8C2928 (red / แดง, covers 12.8% of surface)\n- #BF3D3C (red / แดง, covers 11.6% of surface)\n- #73862E (green / เขียว, covers 10.8% of surface)\n- #C45A5E (red / แดง, covers 10.6% of surface)\n- #A9702D (orange / ส้ม, covers 5.2% of surface)\n\nUser instruction: Change only the red apple skin to royal purple, keeping the green leaf and orange stem unchanged.\nJSON:"
+    },
+    {
+      "id": "rc_24_vespa_coral_keep_black_gray_th",
+      "group": "neg_th",
+      "asset_key": "vespa",
+      "glb_path": "results/e10_hybrid_diffusion_vs_v8/eval_10_vespa/glb/eval_10_vespa_best.glb",
+      "instruction": "เปลี่ยนเฉพาะสีเขียวมิ้นต์และเขียวอมฟ้าของเวสป้าเป็นสีชมพูสด โดยคงสีดำ สีเทา และสีน้ำตาลไว้เหมือนเดิม",
+      "clusters": [
+        {
+          "id": "col_0",
+          "hex": "#78C4AC",
+          "name_en": "mint green",
+          "name_th": "เขียวมิ้นต์",
+          "area_pct": 23.5
+        },
+        {
+          "id": "col_1",
+          "hex": "#487064",
+          "name_en": "dark mint green",
+          "name_th": "เขียวมิ้นต์เข้ม",
+          "area_pct": 21.5
+        },
+        {
+          "id": "col_2",
+          "hex": "#71A899",
+          "name_en": "mint green",
+          "name_th": "เขียวมิ้นต์",
+          "area_pct": 15.3
+        },
+        {
+          "id": "col_3",
+          "hex": "#314640",
+          "name_en": "dark mint green",
+          "name_th": "เขียวมิ้นต์เข้ม",
+          "area_pct": 14.4
+        },
+        {
+          "id": "col_4",
+          "hex": "#1B1F1C",
+          "name_en": "black",
+          "name_th": "ดำ",
+          "area_pct": 10.9
+        },
+        {
+          "id": "col_5",
+          "hex": "#87938C",
+          "name_en": "gray",
+          "name_th": "เทา",
+          "area_pct": 7.0
+        },
+        {
+          "id": "col_6",
+          "hex": "#7E6C65",
+          "name_en": "brown",
+          "name_th": "น้ำตาล",
+          "area_pct": 3.8
+        },
+        {
+          "id": "col_7",
+          "hex": "#399073",
+          "name_en": "teal green",
+          "name_th": "เขียวอมฟ้า",
+          "area_pct": 3.5
+        }
+      ],
+      "expected_edits": [
+        {
+          "from_hex": "#78C4AC",
+          "to_hex": "#FF99C5",
+          "part": "body"
+        },
+        {
+          "from_hex": "#487064",
+          "to_hex": "#D24A79",
+          "part": "body"
+        },
+        {
+          "from_hex": "#71A899",
+          "to_hex": "#FF81AD",
+          "part": "body"
+        },
+        {
+          "from_hex": "#314640",
+          "to_hex": "#A41854",
+          "part": "body"
+        },
+        {
+          "from_hex": "#399073",
+          "to_hex": "#EF6592",
+          "part": "body"
+        }
+      ],
+      "prompt_full": "You are Pocket3D Material Color Editor. Given a 3D object's extracted CIELAB color palette and a Thai or English recolor instruction, output ONLY a strict JSON array of color swaps:\n[{\"from_hex\": \"#RRGGBB\", \"to_hex\": \"#RRGGBB\", \"part\": \"part_name\"}]\nRules:\n1. Every from_hex MUST appear verbatim in the provided Current palette.\n2. Include ALL light, midtone, and dark shaded clusters belonging to each requested target part so the painted surface recolors cleanly without patchy spots.\n3. NEVER include clusters belonging to unmentioned parts or parts the user asked to keep unchanged.\n4. Preserve 3D shading contrast: darker input clusters of the same part MUST map to darker to_hex shades of the new target color, and lighter input clusters to lighter to_hex shades.\n5. Output ONLY raw JSON array with no extra commentary.\n\nCurrent palette:\n- #78C4AC (mint green / เขียวมิ้นต์, covers 23.5% of surface)\n- #487064 (dark mint green / เขียวมิ้นต์เข้ม, covers 21.5% of surface)\n- #71A899 (mint green / เขียวมิ้นต์, covers 15.3% of surface)\n- #314640 (dark mint green / เขียวมิ้นต์เข้ม, covers 14.4% of surface)\n- #1B1F1C (black / ดำ, covers 10.9% of surface)\n- #87938C (gray / เทา, covers 7.0% of surface)\n- #7E6C65 (brown / น้ำตาล, covers 3.8% of surface)\n- #399073 (teal green / เขียวอมฟ้า, covers 3.5% of surface)\n\nUser instruction: เปลี่ยนเฉพาะสีเขียวมิ้นต์และเขียวอมฟ้าของเวสป้าเป็นสีชมพูสด โดยคงสีดำ สีเทา และสีน้ำตาลไว้เหมือนเดิม\nJSON:"
+    },
+    {
+      "id": "rc_25_cactus_keep_green_recolor_pot_en",
+      "group": "neg_en",
+      "asset_key": "cactus_th",
+      "glb_path": "results/e10_pocket3d_v9_thai/v9_cactus_th/glb/v9_cactus_th_best.glb",
+      "instruction": "Keep the green cactus and red flower untouched, and recolor only the orange-red and brown terracotta pot to matte charcoal black.",
+      "clusters": [
+        {
+          "id": "col_0",
+          "hex": "#3E8F30",
+          "name_en": "green",
+          "name_th": "เขียว",
+          "area_pct": 19.5
+        },
+        {
+          "id": "col_1",
+          "hex": "#C96C44",
+          "name_en": "orange-red",
+          "name_th": "ส้มแดง",
+          "area_pct": 19.3
+        },
+        {
+          "id": "col_2",
+          "hex": "#DC4B6D",
+          "name_en": "red",
+          "name_th": "แดง",
+          "area_pct": 15.2
+        },
+        {
+          "id": "col_3",
+          "hex": "#3D6B2D",
+          "name_en": "dark green",
+          "name_th": "เขียวเข้ม",
+          "area_pct": 12.1
+        },
+        {
+          "id": "col_4",
+          "hex": "#A44C2C",
+          "name_en": "orange-red",
+          "name_th": "ส้มแดง",
+          "area_pct": 11.7
+        },
+        {
+          "id": "col_5",
+          "hex": "#D6602E",
+          "name_en": "orange-red",
+          "name_th": "ส้มแดง",
+          "area_pct": 8.2
+        },
+        {
+          "id": "col_6",
+          "hex": "#68472C",
+          "name_en": "brown",
+          "name_th": "น้ำตาล",
+          "area_pct": 7.9
+        },
+        {
+          "id": "col_7",
+          "hex": "#4DB13E",
+          "name_en": "green",
+          "name_th": "เขียว",
+          "area_pct": 6.0
+        }
+      ],
+      "expected_edits": [
+        {
+          "from_hex": "#C96C44",
+          "to_hex": "#535559",
+          "part": "pot"
+        },
+        {
+          "from_hex": "#A44C2C",
+          "to_hex": "#2D2F32",
+          "part": "pot"
+        },
+        {
+          "from_hex": "#D6602E",
+          "to_hex": "#505357",
+          "part": "pot"
+        },
+        {
+          "from_hex": "#68472C",
+          "to_hex": "#121317",
+          "part": "pot"
+        }
+      ],
+      "prompt_full": "You are Pocket3D Material Color Editor. Given a 3D object's extracted CIELAB color palette and a Thai or English recolor instruction, output ONLY a strict JSON array of color swaps:\n[{\"from_hex\": \"#RRGGBB\", \"to_hex\": \"#RRGGBB\", \"part\": \"part_name\"}]\nRules:\n1. Every from_hex MUST appear verbatim in the provided Current palette.\n2. Include ALL light, midtone, and dark shaded clusters belonging to each requested target part so the painted surface recolors cleanly without patchy spots.\n3. NEVER include clusters belonging to unmentioned parts or parts the user asked to keep unchanged.\n4. Preserve 3D shading contrast: darker input clusters of the same part MUST map to darker to_hex shades of the new target color, and lighter input clusters to lighter to_hex shades.\n5. Output ONLY raw JSON array with no extra commentary.\n\nCurrent palette:\n- #3E8F30 (green / เขียว, covers 19.5% of surface)\n- #C96C44 (orange-red / ส้มแดง, covers 19.3% of surface)\n- #DC4B6D (red / แดง, covers 15.2% of surface)\n- #3D6B2D (dark green / เขียวเข้ม, covers 12.1% of surface)\n- #A44C2C (orange-red / ส้มแดง, covers 11.7% of surface)\n- #D6602E (orange-red / ส้มแดง, covers 8.2% of surface)\n- #68472C (brown / น้ำตาล, covers 7.9% of surface)\n- #4DB13E (green / เขียว, covers 6.0% of surface)\n\nUser instruction: Keep the green cactus and red flower untouched, and recolor only the orange-red and brown terracotta pot to matte charcoal black.\nJSON:"
+    }
+  ]
+}

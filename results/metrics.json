@@ -1,7 +1,7 @@
 {
   "project": "Pocket3D",
   "course": "CP412704 Artificial Intelligence Workshop II (KKU 2026s2)",
-  "updated": "2026-12-11",
+  "updated": "2026-12-19",
   "hardware": {
     "local": "MacBook Air M4 16GB RAM (External SSD /Volumes/A)",
     "cloud": "Google Colab Pro (T4 / L4 / A100 + High-RAM via google-colab-cli)"
@@ -2338,30 +2338,91 @@
     "colab_units_remaining": 436.93,
     "pipeline": "WePM-4B-MLX Thai Architect -> Z-Image-Turbo 4-bit (+ Pre-3D SigLIP Gate) -> Hunyuan3D-2mini-turbo -> UV v6.4 + 0.27s Torch-Free Direct Voxel + CIELAB Live Recolor",
     "thai_architect_shootout_15": {
-      "qwen25_coder_7b_4bit": {"correct": 5, "total": 15, "accuracy": 0.3333},
-      "qwen3_8b_4bit": {"correct": 11, "total": 15, "accuracy": 0.7333},
-      "wepm_4b_mlx": {"correct": 14, "total": 15, "accuracy": 0.9333}
+      "qwen25_coder_7b_4bit": {
+        "correct": 5,
+        "total": 15,
+        "accuracy": 0.3333
+      },
+      "qwen3_8b_4bit": {
+        "correct": 11,
+        "total": 15,
+        "accuracy": 0.7333
+      },
+      "wepm_4b_mlx": {
+        "correct": 14,
+        "total": 15,
+        "accuracy": 0.9333
+      }
     },
     "hard_e09_hybrid_vs_blind7b": {
       "blind_7b_v8_grpo_qa_mean": 1.4,
       "v9_smooth_uv_qa_mean": 8.94,
       "v9_direct_voxel96_qa_mean": 8.66,
       "per_object": {
-        "biplane": {"blind_7b": 1.0, "smooth_uv": 9.5, "voxel_96": 9.0},
-        "vespa": {"blind_7b": 1.5, "smooth_uv": 9.2, "voxel_96": 8.8},
-        "trumpet": {"blind_7b": 1.0, "smooth_uv": 9.0, "voxel_96": 8.5},
-        "elephant": {"blind_7b": 1.5, "smooth_uv": 8.5, "voxel_96": 8.5},
-        "ramen_bowl": {"blind_7b": 2.0, "smooth_uv": 8.5, "voxel_96": 8.5}
+        "biplane": {
+          "blind_7b": 1.0,
+          "smooth_uv": 9.5,
+          "voxel_96": 9.0
+        },
+        "vespa": {
+          "blind_7b": 1.5,
+          "smooth_uv": 9.2,
+          "voxel_96": 8.8
+        },
+        "trumpet": {
+          "blind_7b": 1.0,
+          "smooth_uv": 9.0,
+          "voxel_96": 8.5
+        },
+        "elephant": {
+          "blind_7b": 1.5,
+          "smooth_uv": 8.5,
+          "voxel_96": 8.5
+        },
+        "ramen_bowl": {
+          "blind_7b": 2.0,
+          "smooth_uv": 8.5,
+          "voxel_96": 8.5
+        }
       }
     },
     "pure_thai_v9_e2e": {
-      "v9_cactus_th": {"gate_passed_try": 1, "total_s": 194.72, "peak_ram_gib": 7.121, "smooth_qa": 8.5, "voxel96_qa": 8.8, "voxelize_s": 0.43},
-      "v9_tuktuk_th": {"gate_passed_try": 1, "total_s": 198.0, "peak_ram_gib": 7.156, "smooth_qa": 9.0, "voxel96_qa": 8.5, "voxelize_s": 0.43}
+      "v9_cactus_th": {
+        "gate_passed_try": 1,
+        "total_s": 194.72,
+        "peak_ram_gib": 7.121,
+        "smooth_qa": 8.5,
+        "voxel96_qa": 8.8,
+        "voxelize_s": 0.43
+      },
+      "v9_tuktuk_th": {
+        "gate_passed_try": 1,
+        "total_s": 198.0,
+        "peak_ram_gib": 7.156,
+        "smooth_qa": 9.0,
+        "voxel96_qa": 8.5,
+        "voxelize_s": 0.43
+      }
     },
     "live_recolor_tests": {
-      "vespa_red_th": {"edits": 5, "apply_s": 0.552, "vlm_peak_gib": 4.19, "visual_qa": 8.8},
-      "biplane_blue_th": {"edits": 5, "apply_s": 0.517, "vlm_peak_gib": 4.19, "visual_qa": 9.2},
-      "elephant_pastel_en": {"edits": 3, "apply_s": 0.554, "vlm_peak_gib": 4.21, "visual_qa": 9.3}
+      "vespa_red_th": {
+        "edits": 5,
+        "apply_s": 0.552,
+        "vlm_peak_gib": 4.19,
+        "visual_qa": 8.8
+      },
+      "biplane_blue_th": {
+        "edits": 5,
+        "apply_s": 0.517,
+        "vlm_peak_gib": 4.19,
+        "visual_qa": 9.2
+      },
+      "elephant_pastel_en": {
+        "edits": 3,
+        "apply_s": 0.554,
+        "vlm_peak_gib": 4.21,
+        "visual_qa": 9.3
+      }
     },
     "live_studio_v9_api_ms": {
       "status_ms": 22.0,
@@ -2375,8 +2436,202 @@
       "bookshelf_after_v95_qa": 9.0,
       "apple_back_top_before_qa": 4.5,
       "apple_back_top_after_v95_qa": 9.2,
-      "features": ["interior_studio_white_hole_stripper", "depth_jump_overhang_guard", "multiview_front_back_top_zimage_img2img_uv_fusion", "translucent_highpoly_wireframe", "1click_best_mode_ui"]
+      "features": [
+        "interior_studio_white_hole_stripper",
+        "depth_jump_overhang_guard",
+        "multiview_front_back_top_zimage_img2img_uv_fusion",
+        "translucent_highpoly_wireframe",
+        "1click_best_mode_ui"
+      ]
     },
     "verdict": "BREAKTHROUGH_LOCAL_V95: Hybrid Neural-Symbolic + Leak-Proof Multi-View UV leaps from 1.4-2.6/10 (blind 7B code) to 8.5-9.5/10 360-degree Smooth UV Mesh + 8.5-9.0/10 Direct Voxel 96^3 + <0.57s Live Recolor on MacBook Air M4 16GB with 0 Colab Units."
+  },
+  "E11_wepm4b_thai3d_rlvr": {
+    "date": "2026-12-19",
+    "colab_gpu": "NVIDIA L4 (22 GB)",
+    "colab_units_used": 5.58,
+    "colab_units_remaining": 431.35,
+    "train_minutes": 120.11,
+    "peak_vram_gib": 11.21,
+    "dataset_audit": {
+      "status": "PASS_ZERO_LEAKAGE",
+      "bench_thai3d_hard_25": 25,
+      "bench_recolor_25": 25,
+      "sft_train_total": 1850,
+      "sft_train_task_a": 1110,
+      "sft_train_task_b": 740,
+      "sft_val_total": 150,
+      "sft_val_task_a": 90,
+      "sft_val_task_b": 60,
+      "grpo_total": 350,
+      "grpo_task_a": 200,
+      "grpo_task_b": 150,
+      "task_a_catalog_categories": 128,
+      "task_a_held_out_thai_stems_checked": 25,
+      "task_a_leakage_hits": 0,
+      "task_b_leakage_hits": 0,
+      "recolor_25_real_glb_sources": 12
+    },
+    "ablation_7way_m4_zero_glossary": {
+      "qwen25_coder_7b_untuned": {
+        "label": "Qwen2.5-Coder-7B-4bit (Untuned, Zero Glossary)",
+        "peak_memory_gib": 4.45,
+        "task_a_r_arch": 0.5623,
+        "task_a_route_acc": 0.76,
+        "task_a_route_pose_exact": 0.44,
+        "task_a_homonym_noun_acc": 0.56,
+        "task_a_trap_hits": 1,
+        "task_a_r_semantic": 0.3449,
+        "task_a_r_sculptability": 0.8836,
+        "task_b_r_recolor": 0.648,
+        "task_b_cluster_f1": 0.8074,
+        "task_b_exact_match": 0.32,
+        "task_b_untouched_leakage": 0.2167,
+        "task_b_shading_mono": 0.2406,
+        "task_b_delta_e": 32.47,
+        "combined_mean": 0.6052
+      },
+      "wepm4b_untuned_lam000": {
+        "label": "WePM-4B (Untuned, Zero Glossary)",
+        "peak_memory_gib": 4.056,
+        "task_a_r_arch": 0.8304,
+        "task_a_route_acc": 0.88,
+        "task_a_route_pose_exact": 0.76,
+        "task_a_homonym_noun_acc": 0.88,
+        "task_a_trap_hits": 0,
+        "task_a_r_semantic": 0.7212,
+        "task_a_r_sculptability": 0.9907,
+        "task_b_r_recolor": 0.7697,
+        "task_b_cluster_f1": 0.8869,
+        "task_b_exact_match": 0.52,
+        "task_b_untouched_leakage": 0.2333,
+        "task_b_shading_mono": 0.3752,
+        "task_b_delta_e": 21.42,
+        "combined_mean": 0.8001
+      },
+      "wepm4b_sft_lam100": {
+        "label": "WePM-4B-v9-SFT (rsLoRA r=32, M4 MLX)",
+        "peak_memory_gib": 4.056,
+        "task_a_r_arch": 0.6341,
+        "task_a_route_acc": 0.84,
+        "task_a_route_pose_exact": 0.76,
+        "task_a_homonym_noun_acc": 0.6,
+        "task_a_trap_hits": 7,
+        "task_a_r_semantic": 0.4611,
+        "task_a_r_sculptability": 0.996,
+        "task_b_r_recolor": 0.9241,
+        "task_b_cluster_f1": 0.9311,
+        "task_b_exact_match": 0.4,
+        "task_b_untouched_leakage": 0.0933,
+        "task_b_shading_mono": 0.8986,
+        "task_b_delta_e": 8.98,
+        "combined_mean": 0.7791
+      },
+      "wepm4b_grpo_lam100": {
+        "label": "WePM-4B-v9-GRPO (SFT+100-step GRPO, M4 MLX)",
+        "peak_memory_gib": 4.056,
+        "task_a_r_arch": 0.645,
+        "task_a_route_acc": 0.88,
+        "task_a_route_pose_exact": 0.8,
+        "task_a_homonym_noun_acc": 0.6,
+        "task_a_trap_hits": 7,
+        "task_a_r_semantic": 0.4742,
+        "task_a_r_sculptability": 0.996,
+        "task_b_r_recolor": 0.9046,
+        "task_b_cluster_f1": 0.9027,
+        "task_b_exact_match": 0.36,
+        "task_b_untouched_leakage": 0.1267,
+        "task_b_shading_mono": 0.8615,
+        "task_b_delta_e": 8.34,
+        "combined_mean": 0.7748
+      },
+      "wepm4b_wise60_lam060": {
+        "label": "WePM-4B-v9-WiSE-FT (lambda=0.60, M4 MLX)",
+        "peak_memory_gib": 4.056,
+        "task_a_r_arch": 0.7338,
+        "task_a_route_acc": 0.88,
+        "task_a_route_pose_exact": 0.8,
+        "task_a_homonym_noun_acc": 0.68,
+        "task_a_trap_hits": 5,
+        "task_a_r_semantic": 0.6099,
+        "task_a_r_sculptability": 1.0,
+        "task_b_r_recolor": 0.9558,
+        "task_b_cluster_f1": 0.9713,
+        "task_b_exact_match": 0.76,
+        "task_b_untouched_leakage": 0.02,
+        "task_b_shading_mono": 0.9303,
+        "task_b_delta_e": 10.14,
+        "combined_mean": 0.8448
+      },
+      "wepm4b_wise45_lam045": {
+        "label": "WePM-4B-v9-WiSE-FT (lambda=0.45, M4 MLX)",
+        "peak_memory_gib": 4.056,
+        "task_a_r_arch": 0.7517,
+        "task_a_route_acc": 0.84,
+        "task_a_route_pose_exact": 0.76,
+        "task_a_homonym_noun_acc": 0.72,
+        "task_a_trap_hits": 4,
+        "task_a_r_semantic": 0.6417,
+        "task_a_r_sculptability": 0.996,
+        "task_b_r_recolor": 0.9542,
+        "task_b_cluster_f1": 0.9805,
+        "task_b_exact_match": 0.8,
+        "task_b_untouched_leakage": 0.02,
+        "task_b_shading_mono": 0.8789,
+        "task_b_delta_e": 11.0,
+        "combined_mean": 0.853
+      },
+      "wepm4b_wise25_lam025": {
+        "label": "WePM-4B-v9-WiSE-FT (lambda=0.25, M4 MLX)",
+        "peak_memory_gib": 4.056,
+        "task_a_r_arch": 0.8259,
+        "task_a_route_acc": 0.92,
+        "task_a_route_pose_exact": 0.84,
+        "task_a_homonym_noun_acc": 0.84,
+        "task_a_trap_hits": 2,
+        "task_a_r_semantic": 0.7341,
+        "task_a_r_sculptability": 1.0,
+        "task_b_r_recolor": 0.9254,
+        "task_b_cluster_f1": 0.9739,
+        "task_b_exact_match": 0.76,
+        "task_b_untouched_leakage": 0.0167,
+        "task_b_shading_mono": 0.8118,
+        "task_b_delta_e": 13.65,
+        "combined_mean": 0.8757
+      }
+    },
+    "real_3d_visual_qa": {
+      "e11_iron_th_zerogloss": {
+        "score_10": 8.7,
+        "verdict": "STRONG_PASS",
+        "gate_pass_at_1": true
+      },
+      "e11_recolor_elephant_neg_th": {
+        "score_10": 8.4,
+        "verdict": "STRONG_PASS",
+        "recolor_seconds": 0.566
+      },
+      "e11_knight_th_zerogloss": {
+        "score_10": 6.3,
+        "verdict": "PARTIAL_PASS",
+        "gate_pass_at_1": true
+      },
+      "e11_recolor_vespa_multi_th_before_f16": {
+        "score_10": 4.8,
+        "verdict": "FAIL_SPILLOVER"
+      },
+      "e11_recolor_vespa_multi_th_after_f16": {
+        "score_10": 5.8,
+        "verdict": "PARTIAL_F16_TRADEOFF",
+        "recolor_seconds": 0.561
+      }
+    },
+    "figure": "results/figures/e11_wise_ft_pareto.png",
+    "report": "docs/experiments/E11_wepm4b_thai3d_rlvr.md",
+    "findings": [
+      "F15_closed_set_vocabulary_overfitting",
+      "WiSE_FT_zero_cost_pareto_frontier",
+      "F16_single_uv_cielab_spillover_dropout_tradeoff"
+    ]
   }
 }

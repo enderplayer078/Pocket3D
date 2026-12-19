@@ -1,0 +1,19 @@
+{
+  "status": "PASS_ZERO_LEAKAGE",
+  "bench_thai3d_hard_25": 25,
+  "bench_recolor_25": 25,
+  "sft_train_total": 1850,
+  "sft_train_task_a": 1110,
+  "sft_train_task_b": 740,
+  "sft_val_total": 150,
+  "sft_val_task_a": 90,
+  "sft_val_task_b": 60,
+  "grpo_total": 350,
+  "grpo_task_a": 200,
+  "grpo_task_b": 150,
+  "task_a_catalog_categories": 128,
+  "task_a_held_out_thai_stems_checked": 25,
+  "task_a_leakage_hits": 0,
+  "task_b_leakage_hits": 0,
+  "recolor_25_real_glb_sources": 12
+}

@@ -347,6 +347,9 @@ function renderFiguresGrid(data) {
   const grid = document.getElementById("figures-grid");
   if (!grid) return;
   const EXTRA_FIGS = {
+    e11_wise_ft_pareto: ["./assets/figures/e11_wise_ft_pareto.png", "E11 WePM-4B WiSE-FT · [5.58 Colab Units + 0-Unit Sweep] 7-Model Zero-Glossary Ablation & Pareto Curve (0.876 Mean · 1.67% Leak)"],
+    e11_iron_th_zerogloss: ["./assets/figures/e11_iron_th_zerogloss_4view.png", "E11 WePM-4B WiSE25 · [100% Local AI · Zero Glossary] Pure Thai 'เตารีด' Steam Iron (8.7/10 vs Ironing Board / Ladder)"],
+    e11_recolor_elephant: ["./assets/figures/e11_recolor_elephant_neg_th_4view.png", "E11 WePM-4B WiSE45 · [100% Local AI · 0.566s] Negative-Constraint Thai Recolor: Sky Blue Body Keeping Pink Ears (8.4/10)"],
     e10_hybrid_vs_blind7b: ["./assets/figures/e10_hybrid_vs_blind7b.png", "E10 Pocket3D v9 · [100% Local AI] Blind 7B (1.4/10) vs Smooth UV (8.94) & Direct Voxel (8.66)"],
     e10_v9_thai_cactus_tuktuk: ["./assets/figures/e10_v9_thai_cactus_tuktuk.png", "E10 Pocket3D v9 · [100% Local AI] Pure Thai Cactus (8.5/10) & Thai Tuk-Tuk (9.0/10)"],
     e10_v95_multiview_bookshelf_apple: ["./assets/figures/e10_v95_multiview_bookshelf_apple.png", "E10 v9.5 · [100% Local AI] Leak-Proof Multi-View UV: Bookshelf (3.5→9.0) & Apple (4.5→9.2)"],
@@ -410,6 +413,32 @@ function renderFailures(data) {
   const lblFix = lang === "th" ? "วิธีแก้ & ผลลัพธ์" : "Resolution";
 
   const EXTRA_FAILS = [
+    {
+      id: "F15",
+      phase: "E11 · Solved via WiSE-FT",
+      tone: "teal",
+      title_en: "Closed-Set Vocabulary Overfitting Under Full-Strength LoRA (λ=1.0)",
+      title_th: "ภาวะ Closed-Set Overfitting เมื่อใช้ LoRA เต็มกำลัง (λ=1.0) บนคำไทยนอกคลัง",
+      symptom_en: "While rsLoRA r=32 SFT (val_loss=0.074) boosted Task B CIELAB Recolor (0.770 → 0.924), OOD Thai nouns in Thai3D-Hard-25 dropped 88% → 60% (7 trap hits: 'พัดลม' snapped to training 'พัดสาน', 'กระบองเพชร' → 'กระบองไม้', 'ม้านั่ง' → 'ม้าน้ำ').",
+      symptom_th: "แม้ rsLoRA r=32 SFT (val_loss=0.074) จะดัน Recolor พุ่ง (0.770 → 0.924) แต่คำไทย OOD ในชุดทดสอบปิดตายตกจาก 88% → 60% (เกิด 7 traps เช่น 'พัดลม' ไปทับ 'พัดสาน', 'กระบองเพชร' ไปทับ 'กระบองไม้')",
+      root_cause_en: "2 full epochs of r=32 rsLoRA pushed weights too far from WePM-4B's open-world bilingual prior, collapsing unseen Thai prefixes onto the 128 memorized training templates (and saturating in-distribution GRPO reward to 1.000).",
+      root_cause_th: "การเทรน 2 epoch เต็มดึงเวตออกห่างจากคลังคำศัพท์เปิดกว้างเดิมของ WePM-4B ทำให้คำไทยที่ไม่เคยเห็นถูกดูดเข้าหา 128 แม่แบบที่จำได้ (และทำให้รางวัล GRPO บนชุดเทรนเต็ม 1.000)",
+      fix_en: "Applied 0-Unit WiSE-FT weight-space interpolation (W_base + λ·ΔW, CVPR 2022) across λ∈{0.0,0.25,0.45,0.60,1.0}: WiSE25 (λ=0.25) achieved best overall 0.876 (92% Route, 1.67% Leak — 14× lower!) & WiSE45 (λ=0.45) hit 98.1% Recolor F1!",
+      fix_th: "แก้ด้วย WiSE-FT Weight Interpolation (W_base + λ·ΔW, CVPR 2022 · ใช้ 0 Colab Units): WiSE25 (λ=0.25) คว้าแชมป์รวม 0.876 (Route 92%, Leakage 1.67% ลด 14 เท่า!) และ WiSE45 (λ=0.45) ทำ Recolor F1 สูงสุด 98.1%!",
+    },
+    {
+      id: "F16",
+      phase: "E11 · Documented Boundary",
+      tone: "warn",
+      title_en: "Single-UV CIELAB Color Spillover-vs-Dropout Tradeoff on Overlapping Shades",
+      title_th: "ข้อจำกัดการทับซ้อนช่วงสี CIELAB บน Single-UV เมื่อเงาเข้มชนสีโลหะ/เบาะ (F16)",
+      symptom_en: "Even when WiSE45 planned 6/6 exact clusters (F1=1.000, 0% VLM leakage) on Vespa multi-part recolor, wide σ_ab=22 spilled red onto chrome/headlight/seat (4.8/10); tightening σ_ab cleaned chrome/headlight (5.8/10) but dropped shadowed mint patches out of the mask.",
+      symptom_th: "แม้ WiSE45 จะเลือก 6/6 คลัสเตอร์ถูก 100% บนเวสป้า แต่รัศมี Gaussian กว้าง (σ_ab=22) ทำให้สีแดงล้นเปื้อนไฟหน้า/โครเมียม (4.8/10) และพอบีบรัศมีแคบลง ไฟหน้าสะอาดขึ้น (5.8/10) แต่เงามิ้นต์บางส่วนหลุดจากมาสก์",
+      root_cause_en: "On a single baked UV atlas, dark shadowed mint paint (#314640) shares the same low-chroma CIELAB neighborhood as chrome highlights and dark brown seat pixels, so pixel-color masking alone cannot separate distinct physical parts.",
+      root_cause_th: "บน UV แผ่นเดียว สีเขียวมิ้นต์ในเงามืด (#314640) อยู่ใกล้ช่วงสี CIELAB เดียวกับโครเมียมและเบาะน้ำตาลเข้ม ทำให้การแบ่งด้วยสีพิกเซลล้วนแยกชิ้นส่วนที่สีใกล้กันได้ไม่ขาด",
+      fix_en: "Added chroma-adaptive bandwidth + untouched-cluster repulsion in mesh_color_editor.py (Elephant well-separated palette hits 8.4/10 in 0.566s; Vespa improved 4.8→5.8/10) and logged spatial 3D/SAM2 UV part segmentation as next-gen upgrade.",
+      fix_th: "เพิ่ม chroma-adaptive bandwidth + แรงผลัก untouched-cluster ใน mesh_color_editor.py (ช้างสีแยกชัดได้ 8.4/10 ใน 0.566 วิ, เวสป้าดีขึ้น 4.8→5.8/10) และบันทึกแนวทางอัปเกรดเป็น Spatial UV Part Mask (SAM2/PartField) ในขั้นต่อไป",
+    },
     {
       id: "F13",
       phase: "E09 · Negative Result",

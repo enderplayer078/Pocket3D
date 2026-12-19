@@ -1689,6 +1689,32 @@ export function initLiveStudio(getLang, openLightbox, onModeChange = null) {
   // ------------------------------------------------------------------ Initial Boot (Live M4 Server OR Static GitHub Pages Mode)
   const STATIC_V95_PRESETS = [
     {
+      id: "pub_e11_iron_th",
+      name_en: "E11 · Thai Steam Iron (Zero-Glossary WiSE25 · 8.7/10)",
+      name_th: "E11 · เตารีดไอน้ำ (ไทยไร้ Glossary · WiSE25 · 8.7/10)",
+      family: "E11 · WePM-4B WiSE-FT (Zero Glossary)",
+      category: "pocket3d_v9",
+      desc_en: "100% Local M4 AI generated from single Thai word 'เตารีด' with ZERO hardcoded glossary using our fine-tuned WePM-4B-v9-WiSE25-MLX (λ=0.25) — defeated Untuned's ironing-board & Coder-7B's wooden-ladder hallucinations (8.7/10 Cycles 4-view QA)!",
+      desc_th: "สร้างสด 100% บน M4 จากคำไทยคำเดียว 'เตารีด' โดยไม่ใช้ Glossary ฮาร์ดโค้ด ด้วยโมเดลที่เทรนใหม่ WePM-4B-v9-WiSE25 (λ=0.25) — ลบล้างบั๊กโต๊ะรีดผ้า/บันไดไม้ได้ขาด 8.7/10!",
+      code: "",
+      params: [],
+      glb_url: "./assets/v95_public/e11_iron_th_smooth.glb",
+      voxel_glb_url: "./assets/v95_public/e11_iron_th_voxel96.glb",
+    },
+    {
+      id: "pub_e11_elephant_recolor",
+      name_en: "E11 · Sky-Blue Elephant (WiSE45 Thai Recolor · 8.4/10)",
+      name_th: "E11 · ลูกช้างฟ้าคงหูชมพู (WiSE45 เปลี่ยนสีไทย · 8.4/10)",
+      family: "E11 · WePM-4B WiSE45 CIELAB Recolor (0.566s)",
+      category: "pocket3d_v9",
+      desc_en: "Live 0.566s Thai negative-constraint recolor planned by WePM-4B-v9-WiSE45 (98.1% Cluster F1, 2.0% Leakage): recolored all 4 gray body shades monotonically to sky blue while preserving pink inner ears & ivory tusks (8.4/10)!",
+      desc_th: "เปลี่ยนสีสดใน 0.566 วิด้วยคำสั่งไทย 'เปลี่ยนตัวช้างสีเทาเป็นฟ้าพาสเทลแต่คงหูชมพูไว้' วางแผนโดย WePM-4B-v9-WiSE45 (F1 98.1%) ไล่แสงเงาสมจริงและคงหูชมพูสะอาด (8.4/10)!",
+      code: "",
+      params: [],
+      glb_url: "./assets/v95_public/e11_elephant_recolor_smooth.glb",
+      voxel_glb_url: "./assets/v95_public/e11_elephant_recolor_voxel96.glb",
+    },
+    {
       id: "pub_robot_apose",
       name_en: "100% AI · Robot Hero A-Pose (Rig-Ready 16K)",
       name_th: "100% AI · หุ่นยนต์นักผจญภัย A-Pose (พร้อม Rig 16K)",
@@ -1776,9 +1802,9 @@ export function initLiveStudio(getLang, openLightbox, onModeChange = null) {
     offlineBanner.style.borderColor = "rgba(15,118,110,0.28)";
     offlineBanner.innerHTML = th
       ? `<span class="tag tag-teal">STATIC SHOWCASE</span>
-        <span>หน้าเว็บสาธารณะ (GitHub Pages) — หมุนชม 6 โมเดล <strong>100% Local AI</strong> จาก Pocket3D v9.5 (สลับ Smooth ↔ Voxel 96³) และผลวิจัยครบ <strong>E01–E10</strong> ด้านล่าง (รัน <code>python3 web/serve.py</code> บน MacBook Air M4 เพื่อเปิดโหมดปั้นสดและเปลี่ยนสี AI)</span>`
+        <span>หน้าเว็บสาธารณะ (GitHub Pages) — หมุนชม 8 โมเดล <strong>100% Local AI</strong> จาก Pocket3D v9.5+ (รวม E11 WiSE-FT ไร้ Glossary &amp; Recolor · สลับ Smooth ↔ Voxel 96³) และผลวิจัยครบ <strong>E01–E11</strong> ด้านล่าง (รัน <code>python3 web/serve.py</code> บน M4 เพื่อเปิดโหมดปั้นสด)</span>`
       : `<span class="tag tag-teal">STATIC SHOWCASE</span>
-        <span>Interactive 3D Project Page (GitHub Pages) — Orbit 6 real <strong>100% Local AI</strong> Pocket3D v9.5 models (Smooth ↔ Voxel 96³) &amp; browse full <strong>E01–E10</strong> timeline below. Run <code>python3 web/serve.py</code> on MacBook Air M4 for live AI generation.</span>`;
+        <span>Interactive 3D Project Page (GitHub Pages) — Orbit 8 real <strong>100% Local AI</strong> Pocket3D v9.5+ models (incl. E11 WiSE-FT Zero-Glossary &amp; Recolor · Smooth ↔ Voxel 96³) &amp; browse full <strong>E01–E11</strong> timeline below. Run <code>python3 web/serve.py</code> on M4 for live AI generation.</span>`;
   }
 
   async function bootStaticShowcase() {

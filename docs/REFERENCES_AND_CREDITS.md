@@ -169,4 +169,12 @@
   pages     = {11975--11986},
   year      = {2023}
 }
+
+@inproceedings{wortsman2022wiseft,
+  title     = {Robust Fine-Tuning of Zero-Shot Models},
+  author    = {Wortsman, Mitchell and Ilharco, Gabriel and Kim, Jong Wook and Li, Mike and Kornblith, Simon and Roelofs, Rebecca and Lopes, Raphael Gontijo and Hajishirzi, Hannaneh and Farhadi, Ali and Namkoong, Hongseok and Schmidt, Ludwig},
+  booktitle = {Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)},
+  pages     = {7959--7971},
+  year      = {2022}
+}
 ```
