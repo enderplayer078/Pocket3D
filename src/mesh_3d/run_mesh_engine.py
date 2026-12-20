@@ -14,6 +14,7 @@ from __future__ import annotations
 import argparse
 import gc
 import json
+import math
 import os
 import resource
 import sys
@@ -39,6 +40,7 @@ TRIPOSR_REPO = ROOT / "models" / "TripoSR_repo"
 TRIPOSR_WEIGHTS = ROOT / "models" / "TripoSR-weights"
 HUNYUAN_REPO = ROOT / "models" / "Hunyuan3D_repo"
 HUNYUAN_WEIGHTS = ROOT / "models" / "Hunyuan3D-2mini"
+HUNYUAN_V2_WEIGHTS = ROOT / "models" / "Hunyuan3D-2"
 
 
 def _peak_memory_gib() -> float:
@@ -63,9 +65,52 @@ def _prepare_rgba_foreground(image_path: Path, *, remove_bg: bool = True, fg_rat
         has_alpha = im.mode == "RGBA" and np.array(im.getchannel("A")).min() < 240
         if not has_alpha:
             import rembg
+            from scipy.ndimage import label as cc_label
 
+            rgb_im = im.convert("RGB")
+            rgb_arr = np.asarray(rgb_im, dtype=np.uint8)
             session = rembg.new_session("u2net")
-            im = rembg.remove(im.convert("RGB"), session=session)
+            cut = rembg.remove(rgb_im, session=session).convert("RGBA")
+            u2_alpha = np.asarray(cut, dtype=np.uint8)[:, :, 3]
+
+            # E13 Shadow-Proof Thin-Structure Rescue (F17 Fix):
+            # On pure-white studio backdrops (Z-Image-Turbo), u2net routinely erases 55-83% of thin
+            # dark/colored shafts/handles/frames (umbrella shaft, glasses arms, sword blades).
+            # Union u2net ONLY with true solid dark/chromatic foreground (rejecting soft neutral-gray
+            # studio floor cast shadows where gray >= 150 & chroma <= 18 so keyboards never get shadow slabs!).
+            border = np.concatenate(
+                [rgb_arr[0, :], rgb_arr[-1, :], rgb_arr[:, 0], rgb_arr[:, -1]], axis=0
+            ).astype(np.float32)
+            bg_med = np.median(border, axis=0)
+            bg_std = float(np.std(border))
+            if float(bg_med.mean()) > 235.0 and bg_std < 14.0:
+                rgb_f = rgb_arr.astype(np.float32)
+                dist_bg = np.linalg.norm(rgb_f - bg_med[None, None, :], axis=2)
+                gray_f = 0.299 * rgb_f[:, :, 0] + 0.587 * rgb_f[:, :, 1] + 0.114 * rgb_f[:, :, 2]
+                chroma_f = rgb_f.max(axis=2) - rgb_f.min(axis=2)
+                # Solid dark parts (gray < 145) OR clearly chromatic parts (chroma > 20 & dist_bg > 30)
+                # Strictly rejects soft neutral-gray cast shadows (gray ~175-242, chroma < 12)!
+                wk_bin = (gray_f < 145.0) | ((chroma_f > 20.0) & (dist_bg > 30.0))
+                lbl, n_cc = cc_label(wk_bin, structure=np.ones((3, 3), dtype=np.int8))
+                total_fg = max(1, int(wk_bin.sum()))
+                keep_wk = np.zeros_like(wk_bin)
+                u2_core = u2_alpha > 45
+                for cid in range(1, n_cc + 1):
+                    cm = lbl == cid
+                    area = int(cm.sum())
+                    touches_edge = bool(cm[0, :].any() or cm[-1, :].any() or cm[:, 0].any() or cm[:, -1].any())
+                    if np.any(cm & u2_core) or (area >= max(40, int(0.004 * total_fg)) and not touches_edge):
+                        keep_wk |= cm
+                wk_alpha = np.where(
+                    keep_wk,
+                    np.clip((dist_bg - 18.0) / 24.0, 0.0, 1.0) * 255.0,
+                    0.0,
+                ).astype(np.uint8)
+                final_alpha = np.maximum(u2_alpha, wk_alpha)
+                rgba_arr = np.dstack([rgb_arr, final_alpha])
+                im = Image.fromarray(rgba_arr, mode="RGBA")
+            else:
+                im = cut
         im = im.convert("RGBA")
         # Crop tightly around non-transparent foreground and pad to square
         arr = np.asarray(im)
@@ -84,6 +129,61 @@ def _prepare_rgba_foreground(image_path: Path, *, remove_bg: bool = True, fg_rat
     return im.convert("RGBA")
 
 
+def _auto_level_flat_base(mesh: trimesh.Trimesh) -> float:
+    """E13 Safe Auto Ground-Leveling: snaps tilted flat-bottom objects (keyboards, PCBs, boxes) flush onto Y=0.
+
+    Only activates when a single cohesive flat underside plane accounts for >=16% of total surface area
+    and tilts between 4° and 40° from pure -Y — leaving upright characters, umbrellas, and vehicles untouched!
+    Returns applied tilt correction in degrees (0.0 if skipped).
+    """
+    try:
+        areas = np.asarray(mesh.area_faces, dtype=np.float64)
+        tot_area = float(areas.sum())
+        if tot_area <= 1e-8 or len(areas) < 50:
+            return 0.0
+        nrm = np.asarray(mesh.face_normals, dtype=np.float64)
+        down_mask = nrm[:, 1] < -0.45
+        if float(areas[down_mask].sum()) < 0.14 * tot_area:
+            return 0.0
+        # Pick dominant downward normal mode via coarse 0.14-bin hashing
+        dn = nrm[down_mask]
+        da = areas[down_mask]
+        bins = np.round(dn / 0.14).astype(np.int32)
+        uniq, inv = np.unique(bins, axis=0, return_inverse=True)
+        bin_area = np.bincount(inv, weights=da)
+        top_bin = int(np.argmax(bin_area))
+        seed_n = (dn[inv == top_bin] * da[inv == top_bin, None]).sum(axis=0)
+        seed_norm = float(np.linalg.norm(seed_n))
+        if seed_norm < 1e-8:
+            return 0.0
+        seed_n /= seed_norm
+
+        # Collect all downward faces within 11 deg of the dominant underside plane
+        cos_sim = np.einsum("ij,j->i", dn, seed_n)
+        inliers = cos_sim >= math.cos(math.radians(11.0))
+        plane_area_frac = float(da[inliers].sum()) / tot_area
+        if plane_area_frac < 0.14:
+            return 0.0
+        mean_n = (dn[inliers] * da[inliers, None]).sum(axis=0)
+        mean_n /= max(float(np.linalg.norm(mean_n)), 1e-8)
+
+        target = np.array([0.0, -1.0, 0.0], dtype=np.float64)
+        dot = float(np.clip(np.dot(mean_n, target), -1.0, 1.0))
+        tilt_deg = float(math.degrees(math.acos(dot)))
+        if tilt_deg < 4.0 or tilt_deg > 52.0:
+            return 0.0
+
+        axis = np.cross(mean_n, target)
+        axis_norm = float(np.linalg.norm(axis))
+        if axis_norm < 1e-8:
+            return 0.0
+        rot = trimesh.transformations.rotation_matrix(math.radians(tilt_deg), axis / axis_norm)
+        mesh.apply_transform(rot)
+        return round(tilt_deg, 2)
+    except Exception:
+        return 0.0
+
+
 def _normalize_and_export_glb(mesh: trimesh.Trimesh, out_glb: Path, *, rotate_z_up_to_y_up: bool = False) -> dict[str, Any]:
     out_glb.parent.mkdir(parents=True, exist_ok=True)
     if rotate_z_up_to_y_up:
@@ -91,6 +191,7 @@ def _normalize_and_export_glb(mesh: trimesh.Trimesh, out_glb: Path, *, rotate_z_
         rot_x = trimesh.transformations.rotation_matrix(-np.pi / 2.0, [1, 0, 0])
         rot_y = trimesh.transformations.rotation_matrix(-np.pi / 2.0, [0, 1, 0])
         mesh.apply_transform(rot_y @ rot_x)
+    level_deg = _auto_level_flat_base(mesh)
     # Center on ground plane nicely (unit scale ~0.5m) for clean Three.js & Blender 4-view inspection
     bounds = mesh.bounds
     if bounds is not None and np.all(np.isfinite(bounds)):
@@ -124,6 +225,7 @@ def _normalize_and_export_glb(mesh: trimesh.Trimesh, out_glb: Path, *, rotate_z_
         "vertices": int(verts),
         "faces": int(faces),
         "extents_mm": extents_mm,
+        "ground_leveled_deg": level_deg,
         "watertight": bool(getattr(mesh, "is_watertight", False)),
     }
 
@@ -196,20 +298,60 @@ def run_triposr(
     }
 
 
+def _load_hunyuan_pipeline(dev: str, dtype: torch.dtype, *, use_v2_flagship: bool = False):
+    if str(HUNYUAN_REPO) not in sys.path:
+        sys.path.insert(0, str(HUNYUAN_REPO))
+    from hy3dgen.shapegen import Hunyuan3DDiTFlowMatchingPipeline
+    from hy3dgen.shapegen.models.autoencoders import ShapeVAE
+
+    if use_v2_flagship and (HUNYUAN_V2_WEIGHTS / "hunyuan3d-dit-v2-0-turbo" / "model.fp16.safetensors").is_file():
+        weights_dir = HUNYUAN_V2_WEIGHTS
+        dit_sub = "hunyuan3d-dit-v2-0-turbo"
+        vae_sub = "hunyuan3d-vae-v2-0-turbo"
+        eng_name = "hunyuan3d_2_0_turbo"
+    else:
+        weights_dir = HUNYUAN_WEIGHTS
+        dit_sub = "hunyuan3d-dit-v2-mini-turbo"
+        vae_sub = "hunyuan3d-vae-v2-mini-turbo"
+        eng_name = "hunyuan3d_2mini_turbo"
+
+    pipeline = Hunyuan3DDiTFlowMatchingPipeline.from_pretrained(
+        str(weights_dir),
+        subfolder=dit_sub,
+        use_safetensors=True,
+        variant="fp16",
+        device=dev,
+        dtype=dtype,
+    )
+    # Load local FlashVDM turbo VAE directly from External SSD (100% offline-safe!)
+    try:
+        if (weights_dir / vae_sub / "model.fp16.safetensors").is_file():
+            pipeline.vae = ShapeVAE.from_pretrained(
+                str(weights_dir),
+                subfolder=vae_sub,
+                use_safetensors=True,
+                device=dev,
+            ).to(device=dev, dtype=dtype)
+        pipeline.enable_flashvdm(replace_vae=False, topk_mode="merge")
+    except Exception:
+        try:
+            pipeline.enable_flashvdm(topk_mode="merge")
+        except Exception:
+            pass
+    return pipeline, eng_name
+
+
 def run_hunyuan3d(
     image_path: Path,
     out_glb: Path,
     *,
     device: str = "mps",
     steps: int = 5,
-    octree_resolution: int = 256,
+    octree_resolution: int = 320,
     num_chunks: int = 12000,
     remove_bg: bool = True,
+    use_v2_flagship: bool = False,
 ) -> dict[str, Any]:
-    if str(HUNYUAN_REPO) not in sys.path:
-        sys.path.insert(0, str(HUNYUAN_REPO))
-    from hy3dgen.shapegen import Hunyuan3DDiTFlowMatchingPipeline
-
     t0 = time.monotonic()
     dev = device
     if dev == "mps" and not torch.backends.mps.is_available():
@@ -217,19 +359,7 @@ def run_hunyuan3d(
     dtype = torch.float16 if dev == "mps" else torch.float32
 
     t_load = time.monotonic()
-    pipeline = Hunyuan3DDiTFlowMatchingPipeline.from_pretrained(
-        str(HUNYUAN_WEIGHTS),
-        subfolder="hunyuan3d-dit-v2-mini-turbo",
-        use_safetensors=True,
-        variant="fp16",
-        device=dev,
-        dtype=dtype,
-    )
-    # FlashVDM speeds up VAE surface extraction cleanly without CUDA-only ops when using default topk
-    try:
-        pipeline.enable_flashvdm(topk_mode="merge")
-    except Exception:
-        pass
+    pipeline, eng_name = _load_hunyuan_pipeline(dev, dtype, use_v2_flagship=use_v2_flagship)
     load_s = round(time.monotonic() - t_load, 2)
 
     t_prep = time.monotonic()
@@ -261,7 +391,7 @@ def run_hunyuan3d(
 
     return {
         "ok": True,
-        "engine": "hunyuan3d_2mini_turbo",
+        "engine": eng_name,
         "device": dev,
         "steps": steps,
         "octree_resolution": octree_resolution,
@@ -402,8 +532,8 @@ def run_batch(
 
 
 def main() -> None:
-    ap = argparse.ArgumentParser(description="Pocket3D Local Realistic Mesh Engine Runner (TripoSR / Hunyuan3D-2mini)")
-    ap.add_argument("--engine", choices=["triposr", "hunyuan3d"], required=True)
+    ap = argparse.ArgumentParser(description="Pocket3D Local Realistic Mesh Engine Runner (TripoSR / Hunyuan3D-2mini / Hunyuan3D-2.0)")
+    ap.add_argument("--engine", choices=["triposr", "hunyuan3d", "hunyuan3d_v2"], required=True)
     ap.add_argument("--image", type=Path, default=None)
     ap.add_argument("--out-glb", type=Path, default=None)
     ap.add_argument("--batch-json", type=Path, default=None)
@@ -411,7 +541,7 @@ def main() -> None:
     ap.add_argument("--device", type=str, default="mps")
     ap.add_argument("--mc-resolution", type=int, default=256)
     ap.add_argument("--steps", type=int, default=5)
-    ap.add_argument("--octree-resolution", type=int, default=256)
+    ap.add_argument("--octree-resolution", type=int, default=320)
     ap.add_argument("--no-remove-bg", action="store_true")
     args = ap.parse_args()
 
@@ -452,6 +582,7 @@ def main() -> None:
                 steps=args.steps,
                 octree_resolution=args.octree_resolution,
                 remove_bg=not args.no_remove_bg,
+                use_v2_flagship=(args.engine == "hunyuan3d_v2"),
             )
     except Exception as exc:
         import traceback

@@ -388,13 +388,23 @@ class LiveStudioBackend:
             return engines
         has_tsr = (MODELS_DIR / "TripoSR-weights" / "model.ckpt").is_file()
         has_hy = (MODELS_DIR / "Hunyuan3D-2mini" / "hunyuan3d-dit-v2-mini-turbo" / "model.fp16.safetensors").is_file()
+        has_hy_v2 = (MODELS_DIR / "Hunyuan3D-2" / "hunyuan3d-dit-v2-0-turbo" / "model.fp16.safetensors").is_file()
         if has_hy:
             engines.append(
                 {
                     "id": "aligned_uv",
-                    "label_en": "Hunyuan3D-2mini + Silhouette-Aligned 1024px UV v6 (Recommended · Sharp PBR)",
-                    "label_th": "Hunyuan3D-2mini + อบพื้นผิว UV 1024px ตรงมุม v6 (แนะนำ — คมชัด & ไม่แหว่ง!)",
+                    "label_en": "Pocket3D v9.7 · Hunyuan3D-2mini + E13 Thin-Part Rescue & 2048px UV (Recommended · 8.53/10 Mean)",
+                    "label_th": "Pocket3D v9.7 · Hunyuan3D-2mini + E13 กันก้านบางหาย & UV 2048px (แนะนำ — เฉลี่ย 8.53/10!)",
                     "is_default": True,
+                }
+            )
+        if has_hy_v2:
+            engines.append(
+                {
+                    "id": "aligned_uv_v2",
+                    "label_en": "E14 Flagship · Hunyuan3D-2.0-turbo (1.1B) + 2048px UV (Best for Rigid PCB/Electronics · 9.1/10)",
+                    "label_th": "E14 รุ่นใหญ่ · Hunyuan3D-2.0-turbo (1.1B) + UV 2048px (คมพิเศษสำหรับแผงวงจร/ชิ้นส่วนแข็ง 9.1/10)",
+                    "is_default": False,
                 }
             )
         if has_tsr and has_hy:
@@ -1139,7 +1149,7 @@ class LiveStudioBackend:
             if route_mode in ("auto", "text_to_mesh", "pocketvoxel_v7", "multipart_v5", "parametric_cad", "realistic_mesh")
             else "auto"
         )
-        clean_mesh = mesh_engine if mesh_engine in ("aligned_uv", "hybrid_color", "triposr", "hunyuan3d") else "aligned_uv"
+        clean_mesh = mesh_engine if mesh_engine in ("aligned_uv", "aligned_uv_v2", "hybrid_color", "triposr", "hunyuan3d") else "aligned_uv"
         clean_vres = int(voxel_res) if int(voxel_res) in (32, 64, 128, 256) else 128
 
         chosen = next((m["id"] for m in models if m["id"] == model_id), None)

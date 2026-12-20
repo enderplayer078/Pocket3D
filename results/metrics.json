@@ -2699,5 +2699,74 @@
     "resolves": [
       "F16_single_uv_cielab_spillover_dropout_tradeoff"
     ]
+  },
+  "E13_thin_part_rescue_hires_uv": {
+    "date": "2026-12-20",
+    "hardware": "MacBook Air M4 16GB (100% Local MPS + CPU)",
+    "colab_units_used": 0.0,
+    "colab_units_remaining": 431.35,
+    "method": "Shadow-Proof Thin-Structure Rescue (u2net union dark/chromatic foreground) + Micro-Dust-Only Component Filter (>=0.4%) + Auto Flat-Base Ground-Leveling (4-52 deg) + Octree 320 + UV 2048px + Margin-Calibrated SigLIP Gate",
+    "visual_qa_before_after": {
+      "umbrella": {
+        "v96_old_score_10": 4.5,
+        "e13_new_score_10": 8.9,
+        "delta": 4.4,
+        "height_mm_before": 128.7,
+        "height_mm_after": 299.1,
+        "peak_memory_gib": 5.697,
+        "uv2048_bake_seconds": 1.41
+      },
+      "keyboard": {
+        "v96_old_score_10": 6.4,
+        "e13_naive_shadow_slab_score_10": 5.8,
+        "e13_shadow_proof_leveled_score_10": 8.5,
+        "delta": 2.1,
+        "auto_leveled_deg": 38.28,
+        "height_mm_before": 117.7,
+        "height_mm_after": 44.8,
+        "peak_memory_gib": 5.689,
+        "uv2048_bake_seconds": 1.97
+      }
+    },
+    "findings": [
+      "F17_thin_structure_amputation_and_shadow_slab_trap"
+    ],
+    "resolves": [
+      "F17_thin_structure_amputation_and_shadow_slab_trap"
+    ],
+    "figure": "results/figures/e13_e14_quality_benchmark.png",
+    "report": "docs/experiments/E13_E14_thin_part_rescue_and_backbone_scaling.md"
+  },
+  "E14_hunyuan3d_2_0_vs_2mini_m4": {
+    "date": "2026-12-20",
+    "hardware": "MacBook Air M4 16GB (100% Local MPS FP16 · 5.34 GB External SSD Weights)",
+    "colab_units_used": 0.0,
+    "colab_units_remaining": 431.35,
+    "head_to_head_3obj": {
+      "umbrella": {
+        "hy3d_2mini_e13_10": 8.9,
+        "hy3d_2_0_turbo_10": 8.3,
+        "v2_infer_seconds": 83.52,
+        "v2_peak_memory_gib": 6.763
+      },
+      "keyboard": {
+        "hy3d_2mini_e13_10": 8.5,
+        "hy3d_2_0_turbo_10": 7.4,
+        "v2_infer_seconds": 59.73,
+        "v2_peak_memory_gib": 6.166
+      },
+      "pcb": {
+        "hy3d_2mini_e12_10": 8.2,
+        "hy3d_2_0_turbo_10": 9.1,
+        "v2_infer_seconds": 63.93,
+        "v2_peak_memory_gib": 6.166
+      },
+      "mean_v96_baseline": 6.37,
+      "mean_e13_2mini_0_6b": 8.53,
+      "mean_e14_2_0_turbo_1_1b": 8.27
+    },
+    "conclusion": "Data-centric E13 pipeline fixes on compact 2mini (8.53/10 mean, 5.7 GiB, 2.5x faster load) outperform blindly scaling to 2.0-turbo 1.1B (8.27/10 mean), while 2.0-turbo shines on rigid multi-component electronics (PCB 8.2->9.1/10) — wired as optional flagship engine aligned_uv_v2 in Pocket3D v9.7.",
+    "figure": "results/figures/e13_e14_quality_benchmark.png",
+    "report": "docs/experiments/E13_E14_thin_part_rescue_and_backbone_scaling.md"
   }
 }

@@ -347,6 +347,10 @@ function renderFiguresGrid(data) {
   const grid = document.getElementById("figures-grid");
   if (!grid) return;
   const EXTRA_FIGS = {
+    e13_e14_quality_benchmark: ["./assets/figures/e13_e14_quality_benchmark.png", "E13–E14 · [0 Colab Units · M4 16 GB] Thin-Part Rescue (Umbrella 4.5→8.9, Keyboard 6.4→8.5) & 0.6B vs 1.1B Scaling (PCB 9.1/10)"],
+    e13_umbrella_4view: ["./assets/figures/e13_umbrella_4view.png", "E13 Shadow-Proof Thin-Part Rescue · [2mini 0.6B · 5.7 GiB] Umbrella Full 299mm Shaft & J-Handle Restored (4.5→8.9/10)"],
+    e13_keyboard_4view: ["./assets/figures/e13_keyboard_4view.png", "E13 Auto-Leveling + 2048px UV · [2mini 0.6B · 5.7 GiB] Keyboard Auto-Leveled 38.3°→0° Dead-Flat + Crisp Keycaps (6.4→8.5/10)"],
+    e14_pcb_v2_4view: ["./assets/figures/e14_pcb_v2_4view.png", "E14 Flagship 1.1B · [Hunyuan3D-2.0-turbo · 6.2 GiB M4] Green PCB Ruler-Flat FR-4 & Separated Capacitors (8.2→9.1/10)"],
     e12_multimesh_f16_fix: ["./assets/figures/e12_multimesh_f16_fix.png", "E12 Auto Multi-Mesh · [0 Colab Units · 0.30–0.48s M4 CPU] Solves F16 (Vespa 4.8→8.4/10) + Text-Only Thai Box (9.0/10) & PCB (8.2/10)"],
     e12_vespa_recolor: ["./assets/figures/e12_vespa_recolor_4view.png", "E12 Multi-Mesh Recolor · [5 Sub-Meshes · 0.95s] Vespa Red Body + Matte-Black Seat + Clean Chrome/Tires (8.4/10 · Solves F16)"],
     e12_box_th: ["./assets/figures/e12_box_th_4view.png", "E12 Router v9.6 + Multi-Mesh · [100% Local AI · Zero Ref Image] Pure Thai 'กล่อง' Wooden Chest (9.0/10 · 2 Sub-Meshes)"],
@@ -417,6 +421,19 @@ function renderFailures(data) {
   const lblFix = lang === "th" ? "วิธีแก้ & ผลลัพธ์" : "Resolution";
 
   const EXTRA_FAILS = [
+    {
+      id: "F17",
+      phase: "E13 · Solved via Shadow-Proof Rescue",
+      tone: "teal",
+      title_en: "Double Thin-Structure Amputation & Naive White-Key Cast-Shadow Slab Trap (F17)",
+      title_th: "บั๊ก 2 ชั้นตัดก้านร่มหายเกลี้ยง & กับดักแผ่นเงาพื้นสีเทาเมื่อทำ White-Key แบบหยาบ (F17)",
+      symptom_en: "On live unseen 'umbrella', the 2D reference had a crisp shaft & J-handle, yet the 3D mesh came out amputated (height 312mm → 128.7mm, 4.5/10). Adding naive white-key rescue restored the umbrella (8.9/10) but sculpted the keyboard's soft gray floor shadow as a physical 3D floor plate (5.8/10).",
+      symptom_th: "ตอนทดสอบสดคำว่า 'umbrella' ภาพ 2D มีก้านและด้ามจับครบ แต่โมเดล 3D โดนตัดเหลือแค่หัวร่ม (ความสูง 312→128.7mm, 4.5/10) พอแก้ด้วย White-Key แบบหยาบ ร่มกลับมาครบ (8.9/10) แต่คีย์บอร์ดดันปั้นเงาพื้นสีเทาอ่อนกลายเป็นแผ่นพลาสติกใต้เครื่อง (5.8/10)",
+      root_cause_en: "1) rembg (u2net) erased 83% of the thin black shaft (2,054 → 352 px); 2) silhouette_texture.py's legacy ≥70% largest-component filter deleted the detached lower handle; 3) naive white-key dist>22 grabbed soft neutral-gray floor shadows (gray 180–242, chroma <12).",
+      root_cause_th: "1) u2net ลบพิกเซลด้ามร่มบาง ๆ ทิ้ง 83% (2,054→352 px); 2) ตัวกรอง largest ≥ 70% ใน silhouette_texture.py ลบชิ้นส่วนด้ามร่มทิ้ง; 3) White-Key dist>22 ไปดึงเงาพื้นสีเทาอ่อน (gray 180–242, chroma <12) เข้ามาด้วย",
+      fix_en: "SOLVED in E13 (0 Colab Units): Built Shadow-Proof Thin-Structure Rescue (u2net union ONLY solid dark gray<145 or chromatic chroma>20 foreground), Micro-Dust-Only filtering (keep ≥0.4% parts), Auto Flat-Base Ground-Leveling (38.3°→0°), Octree 320 & 2048px UV → Umbrella 4.5→8.9/10 & Keyboard 6.4→8.5/10!",
+      fix_th: "แก้ขาดแล้วใน E13 (0 Colab Units): สร้าง Shadow-Proof Thin-Structure Rescue (ดึงเฉพาะส่วนมืด gray<145 หรือมีสี chroma>20 กันเงาพื้นเทาอ่อน 100%) + เลิกตัดชิ้นส่วนเกิน 0.4% + Auto Ground-Leveling (หมุนคีย์บอร์ดเอียง 38.3° วางราบ 0°) + Octree 320 + UV 2048px → ร่มพุ่ง 4.5→8.9/10 และคีย์บอร์ดพุ่ง 6.4→8.5/10!",
+    },
     {
       id: "F15",
       phase: "E11 · Solved via WiSE-FT",

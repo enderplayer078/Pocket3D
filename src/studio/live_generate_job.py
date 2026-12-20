@@ -377,7 +377,7 @@ def cmd_generate(args: argparse.Namespace) -> None:
             item_id=args.job_id,
             engine=mesh_engine,
             input_image_path=img_path,
-            img_size=512,
+            img_size=640,
             steps=8,
             progress_cb=_p1_cb,
         )
@@ -1270,7 +1270,7 @@ def main() -> None:
         choices=["pocketvoxel_v7", "auto", "multipart_v5", "parametric_cad", "realistic_mesh", "text_to_mesh"],
         default="pocketvoxel_v7",
     )
-    p_gen.add_argument("--mesh-engine", choices=["aligned_uv", "hybrid_color", "triposr", "hunyuan3d"], default="aligned_uv")
+    p_gen.add_argument("--mesh-engine", choices=["aligned_uv", "aligned_uv_v2", "hybrid_color", "triposr", "hunyuan3d"], default="aligned_uv")
     p_gen.add_argument("--voxel-res", type=int, default=128)
 
     p_room = sub.add_parser("room")

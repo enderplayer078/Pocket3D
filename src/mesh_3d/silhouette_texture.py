@@ -67,9 +67,14 @@ def _load_single_trimesh(path: Path) -> trimesh.Trimesh:
         try:
             comps = mesh.split(only_watertight=False)
             if len(comps) > 1:
-                largest = max(comps, key=lambda c: len(c.faces))
-                if len(largest.faces) >= 0.70 * len(mesh.faces):
-                    mesh = largest
+                # E13 Thin-Structure Rescue (F17 Fix):
+                # Never drop structural sub-components like umbrella handles/shafts (which can be 1-10% of
+                # faces when detached by a tiny marching-cubes pinch); strip ONLY micro floating dust (<0.4%)!
+                total_f = len(mesh.faces)
+                min_keep = max(120, int(0.004 * total_f))
+                kept = [c for c in comps if len(c.faces) >= min_keep]
+                if kept and len(kept) < len(comps):
+                    mesh = kept[0] if len(kept) == 1 else trimesh.util.concatenate(kept)
         except Exception:
             pass
     mesh.remove_unreferenced_vertices()
@@ -145,6 +150,24 @@ def _prepare_clean_image_and_mask(image_path: Path, *, max_dim: int = 1024) -> d
             cut = rembg.remove(rgb_pil, session=session).convert("RGBA")
             alpha = np.asarray(cut, dtype=np.uint8)[:, :, 3]
             fg_raw = alpha > 170
+            # E13 Shadow-Proof Thin-Structure Rescue (F17 Fix): union studio dark/chromatic foreground
+            # with u2net on pure-white backdrops (rescues thin umbrella shafts while rejecting soft gray floor shadows!)
+            border_s = np.concatenate([rgb[0, :], rgb[-1, :], rgb[:, 0], rgb[:, -1]], axis=0).astype(np.float32)
+            bg_m = np.median(border_s, axis=0)
+            if float(bg_m.mean()) > 235.0 and float(np.std(border_s)) < 14.0:
+                rgb_sf = rgb.astype(np.float32)
+                dist_s = np.linalg.norm(rgb_sf - bg_m[None, None, :], axis=2)
+                gray_sf = 0.299 * rgb_sf[:, :, 0] + 0.587 * rgb_sf[:, :, 1] + 0.114 * rgb_sf[:, :, 2]
+                chroma_sf = rgb_sf.max(axis=2) - rgb_sf.min(axis=2)
+                wk = (gray_sf < 145.0) | ((chroma_sf > 20.0) & (dist_s > 30.0))
+                n_wk, wk_lbl, wk_st, _ = cv2.connectedComponentsWithStats(wk.astype(np.uint8), connectivity=8)
+                wk_tot = max(1, int(wk.sum()))
+                for wi in range(1, n_wk):
+                    cm = wk_lbl == wi
+                    area_w = int(wk_st[wi, cv2.CC_STAT_AREA])
+                    touches_edge = bool(cm[0, :].any() or cm[-1, :].any() or cm[:, 0].any() or cm[:, -1].any())
+                    if np.any(cm & (alpha > 45)) or (area_w >= max(40, int(0.004 * wk_tot)) and not touches_edge):
+                        fg_raw |= cm
         except Exception:
             border = np.concatenate([rgb[0, :], rgb[-1, :], rgb[:, 0], rgb[:, -1]], axis=0).astype(np.float32)
             bg_med = np.median(border, axis=0)
@@ -161,7 +184,8 @@ def _prepare_clean_image_and_mask(image_path: Path, *, max_dim: int = 1024) -> d
         max_a = float(areas.max())
         fg_clean = np.zeros_like(fg_raw)
         for lbl_i in range(1, num_lbl):
-            if lbl_i == keep_lbl or stats[lbl_i, cv2.CC_STAT_AREA] >= 0.12 * max_a:
+            # Keep structural thin parts down to 0.4% of main component area (e.g. umbrella handle = 3.7%)
+            if lbl_i == keep_lbl or stats[lbl_i, cv2.CC_STAT_AREA] >= max(40, int(0.004 * max_a)):
                 fg_clean |= (labels == lbl_i)
         fg_raw = fg_clean
 
@@ -231,11 +255,11 @@ def _prepare_clean_image_and_mask(image_path: Path, *, max_dim: int = 1024) -> d
                     fg_w = max(1, x1 - x0 + 1)
                     fg_h = max(1, y1 - y0 + 1)
 
-    # Aggressive halo & outer-cartoon-outline stripping for clean edge extrapolation
+    # Aggressive halo & outer-cartoon-outline stripping for clean edge extrapolation (preserving >=2.5px thin shafts!)
     dist_inside = distance_transform_edt(fg_raw)
     erode_px = max(3.5, min(8.0, min(fg_w, fg_h) * 0.020))
     fg_core = dist_inside >= erode_px
-    thin_core = (dist_inside >= 2.0) & (~fg_core)
+    thin_core = (dist_inside >= 1.2) & (~fg_core)
     if bg_is_white:
         dist_to_bg = np.linalg.norm(rgb.astype(np.float32) - bg_med[None, None, :], axis=2)
         near_border = dist_inside < max(11.0, erode_px * 2.2)

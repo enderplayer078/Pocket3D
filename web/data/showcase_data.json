@@ -1,13 +1,13 @@
 {
   "meta": {
     "project": "Pocket3D",
-    "version": "v9.6 (Phases 1–12 · E01–E12)",
-    "subtitle_en": "End-to-End Local Multimodal 3D Research Studio on Apple Silicon (E01–E12): E12 Auto Multi-Mesh Part Segmentation (0.30–0.48s, solves F16 4.8→8.4/10), E11 WePM-4B WiSE-FT Zero-Glossary Thai3D (0.876 Mean · 98.1% F1), Leak-Proof 360° Multi-View UV, 0.27s Direct Voxel & Rig-Ready .fbx/.glb",
-    "subtitle_th": "สตูดิโอวิจัยสร้างโมเดล 3D ออฟไลน์บน Apple Silicon (E01–E12): E12 แยก Multi-Mesh อัตโนมัติ (0.30–0.48 วิ แก้ F16 4.8→8.4/10), E11 WePM-4B WiSE-FT ไทยไร้ Glossary (0.876 รวม · F1 98.1%), Multi-View UV 360°, Voxel 0.27 วิ และส่งออก Rig-Ready .fbx/.glb",
+    "version": "v9.7 (Phases 1–14 · E01–E14)",
+    "subtitle_en": "End-to-End Local Multimodal 3D Research Studio on Apple Silicon (E01–E14): E13–E14 Thin-Part Rescue & 0.6B/1.1B Scaling (Umbrella 8.9, Keyboard 8.5, PCB 9.1), E12 Auto Multi-Mesh (F16 8.4), E11 WePM-4B WiSE-FT (0.876 Mean), 2048px UV, 0.27s Voxel & Rig-Ready .fbx/.glb",
+    "subtitle_th": "สตูดิโอวิจัยสร้างโมเดล 3D ออฟไลน์บน Apple Silicon (E01–E14): E13–E14 กู้ก้านบาง & เทียบ 0.6B/1.1B (ร่ม 8.9, คีย์บอร์ด 8.5, PCB 9.1), E12 แยก Multi-Mesh (แก้ F16 8.4), E11 WePM-4B WiSE-FT (0.876 รวม), UV 2048px, Voxel 0.27 วิ และ Rig-Ready .fbx/.glb",
     "course": "CP412704 — Artificial Intelligence Workshop II",
     "institution": "College of Computing, Khon Kaen University · Semester 2 / 2026",
     "instructor": "Dr. Teerapong Panboonyuen (P'Kao)",
-    "updated": "2026-12-19",
+    "updated": "2026-12-20",
     "local_hardware": "MacBook Air M4 · 16 GB Unified RAM · External SSD",
     "cloud_hardware": "Google Colab Pro · NVIDIA L4 & A100-SXM4-80GB (431.35 Units Remaining · 0 Active VMs)"
   },
@@ -5199,6 +5199,132 @@
     }
   ],
   "gallery": [
+    {
+      "id": "e13-umbrella",
+      "name": "Full-Handle Umbrella (E13 Solves F17 · 8.9/10)",
+      "name_th": "ร่มกู้ก้านและด้ามจับครบ (E13 แก้ F17 · 8.9/10)",
+      "category": "pocket3d_v95",
+      "family": "E13 · Shadow-Proof Rescue + Octree 320 + 2048px UV",
+      "target_image": "./assets/figures/e13_umbrella_4view.png",
+      "default_pair": [
+        "e13_smooth",
+        "e13_voxel96"
+      ],
+      "variants": [
+        {
+          "key": "e13_smooth",
+          "phase": "E13 · 2048px UV",
+          "label": "E13 Thin-Part Rescue Umbrella (4.5→8.9/10 · 299mm)",
+          "label_th": "E13 กู้ก้านร่มเต็ม 299mm + ด้ามตัว J (4.5→8.9/10)",
+          "badge": "8.9/10 · F17 Fix",
+          "badge_tone": "emerald",
+          "glb": "./assets/v95_public/e13_umbrella_smooth.glb",
+          "render_4view": "./assets/figures/e13_umbrella_4view.png",
+          "composite": 0.89,
+          "note_en": "Solved F17 thin-handle amputation via Shadow-Proof Thin-Structure Rescue + Micro-Dust-Only filter + Octree 320 + 2048px UV on Hunyuan3D-2mini (5.70 GiB M4) — leaped 4.5→8.9/10 (+4.4 pts) and beat 1.1B turbo (8.3/10).",
+          "note_th": "แก้บั๊ก F17 ที่เดิมตัดด้ามร่มหายเกลี้ยงด้วย Shadow-Proof Rescue + เลิกตัดชิ้นส่วนเกิน 0.4% + Octree 320 + UV 2048px พุ่งจาก 4.5→8.9/10 (ชนะ 1.1B ที่ได้ 8.3/10)",
+          "editable": false
+        },
+        {
+          "key": "e13_voxel96",
+          "phase": "E13 · Direct Voxel",
+          "label": "Pocket3D v9.7 · Direct Voxel 96³",
+          "label_th": "Pocket3D v9.7 · Voxel 96³",
+          "badge": "Voxel 96³",
+          "badge_tone": "teal",
+          "glb": "./assets/v95_public/e13_umbrella_voxel96.glb",
+          "render_4view": "./assets/figures/e13_umbrella_4view.png",
+          "composite": 0.86,
+          "note_en": "0.33s torch-free Direct Voxel 96³ conversion preserving the full umbrella handle.",
+          "note_th": "แปลงเป็น Voxel 96³ ใน 0.33 วิ คงก้านและด้ามจับครบ",
+          "editable": false
+        }
+      ]
+    },
+    {
+      "id": "e13-keyboard",
+      "name": "Auto-Leveled Mechanical Keyboard (E13 2048px UV · 8.5/10)",
+      "name_th": "คีย์บอร์ดกลไกวางราบ 0° (E13 UV 2048px · 8.5/10)",
+      "category": "pocket3d_v95",
+      "family": "E13 · Auto Ground-Leveling + 2048px UV",
+      "target_image": "./assets/figures/e13_keyboard_4view.png",
+      "default_pair": [
+        "e13_smooth",
+        "e13_voxel96"
+      ],
+      "variants": [
+        {
+          "key": "e13_smooth",
+          "phase": "E13 · 2048px UV",
+          "label": "E13 Auto-Leveled Keyboard (6.4→8.5/10 · 0° Flat)",
+          "label_th": "E13 คีย์บอร์ดวางราบ 0° ปุ่มคม (6.4→8.5/10)",
+          "badge": "8.5/10 · 0° Flat",
+          "badge_tone": "emerald",
+          "glb": "./assets/v95_public/e13_keyboard_smooth.glb",
+          "render_4view": "./assets/figures/e13_keyboard_4view.png",
+          "composite": 0.85,
+          "note_en": "Shadow-Proof Mask rejected soft floor shadows while Auto Ground-Leveling corrected 38.28° pitch to dead-flat 44.8mm desk height; Octree 320 + 2048px UV delivered crisp individual keycaps (8.5 vs 1.1B's 7.4/10).",
+          "note_th": "Shadow-Proof Mask กันแผ่นเงาพื้น 100% + Auto Ground-Leveling แก้มุมเอียง 38.28° วางราบ 0° (สูง 44.8mm) ปุ่มแยกเม็ดคมชัด 8.5/10 (ชนะ 1.1B ที่ได้ 7.4/10)",
+          "editable": false
+        },
+        {
+          "key": "e13_voxel96",
+          "phase": "E13 · Direct Voxel",
+          "label": "Pocket3D v9.7 · Direct Voxel 96³",
+          "label_th": "Pocket3D v9.7 · Voxel 96³",
+          "badge": "Voxel 96³",
+          "badge_tone": "teal",
+          "glb": "./assets/v95_public/e13_keyboard_voxel96.glb",
+          "render_4view": "./assets/figures/e13_keyboard_4view.png",
+          "composite": 0.82,
+          "note_en": "0.31s torch-free Direct Voxel 96³ of the leveled mechanical keyboard.",
+          "note_th": "แปลงเป็น Voxel 96³ ใน 0.31 วิ จากคีย์บอร์ดวางราบ E13",
+          "editable": false
+        }
+      ]
+    },
+    {
+      "id": "e14-pcb-v2",
+      "name": "Flagship 1.1B Green PCB (E14 Ruler-Flat · 9.1/10)",
+      "name_th": "แผงวงจรเขียวรุ่นใหญ่ 1.1B (E14 เรียบกริบ · 9.1/10)",
+      "category": "pocket3d_v95",
+      "family": "E14 · Hunyuan3D-2.0-turbo (1.1B · 6.17 GiB)",
+      "target_image": "./assets/figures/e14_pcb_v2_4view.png",
+      "default_pair": [
+        "e14_smooth",
+        "e14_voxel96"
+      ],
+      "variants": [
+        {
+          "key": "e14_smooth",
+          "phase": "E14 · 1.1B Flagship",
+          "label": "Hunyuan3D-2.0-turbo (1.1B) PCB (8.2→9.1/10 · 6.2 GiB)",
+          "label_th": "Hunyuan3D-2.0-turbo (1.1B) แผงวงจรเรียบกริบ (9.1/10)",
+          "badge": "9.1/10 · 1.1B",
+          "badge_tone": "emerald",
+          "glb": "./assets/v95_public/e14_pcb_v2_smooth.glb",
+          "render_4view": "./assets/figures/e14_pcb_v2_4view.png",
+          "composite": 0.91,
+          "note_en": "Hunyuan3D-2.0-turbo (1.1B FP16 on M4 16 GB, 6.17 GiB RAM) + E13 2048px UV achieved ruler-flat rigid FR-4 planarity and crisply separated 3D electrolytic capacitors with visible air gaps (8.2→9.1/10).",
+          "note_th": "Hunyuan3D-2.0-turbo (1.1B FP16 ใช้ RAM แค่ 6.17 GiB บน M4) + UV 2048px ปั้นแผ่น FR-4 เรียบตรงและแยกเม็ดคาปาซิเตอร์มีช่องว่างชัดเจน พุ่งจาก 8.2→9.1/10",
+          "editable": false
+        },
+        {
+          "key": "e14_voxel96",
+          "phase": "E14 · Direct Voxel",
+          "label": "Pocket3D v9.7 · Direct Voxel 96³",
+          "label_th": "Pocket3D v9.7 · Voxel 96³",
+          "badge": "Voxel 96³",
+          "badge_tone": "teal",
+          "glb": "./assets/v95_public/e14_pcb_v2_voxel96.glb",
+          "render_4view": "./assets/figures/e14_pcb_v2_4view.png",
+          "composite": 0.87,
+          "note_en": "0.31s torch-free Direct Voxel 96³ of the 1.1B flagship PCB.",
+          "note_th": "แปลงเป็น Voxel 96³ ใน 0.31 วิ จากแผงวงจร 1.1B E14",
+          "editable": false
+        }
+      ]
+    },
     {
       "id": "e12-vespa-recolor",
       "name": "5-Mesh Red Vespa (E12 Solves F16 · 8.4/10)",
