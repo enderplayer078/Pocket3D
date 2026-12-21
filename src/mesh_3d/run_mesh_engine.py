@@ -41,6 +41,7 @@ TRIPOSR_WEIGHTS = ROOT / "models" / "TripoSR-weights"
 HUNYUAN_REPO = ROOT / "models" / "Hunyuan3D_repo"
 HUNYUAN_WEIGHTS = ROOT / "models" / "Hunyuan3D-2mini"
 HUNYUAN_V2_WEIGHTS = ROOT / "models" / "Hunyuan3D-2"
+HUNYUAN_MV_WEIGHTS = ROOT / "models" / "Hunyuan3D-2mv"
 
 
 def _peak_memory_gib() -> float:
@@ -298,19 +299,33 @@ def run_triposr(
     }
 
 
-def _load_hunyuan_pipeline(dev: str, dtype: torch.dtype, *, use_v2_flagship: bool = False):
+def _load_hunyuan_pipeline(
+    dev: str,
+    dtype: torch.dtype,
+    *,
+    use_v2_flagship: bool = False,
+    use_multiview: bool = False,
+):
     if str(HUNYUAN_REPO) not in sys.path:
         sys.path.insert(0, str(HUNYUAN_REPO))
     from hy3dgen.shapegen import Hunyuan3DDiTFlowMatchingPipeline
     from hy3dgen.shapegen.models.autoencoders import ShapeVAE
 
-    if use_v2_flagship and (HUNYUAN_V2_WEIGHTS / "hunyuan3d-dit-v2-0-turbo" / "model.fp16.safetensors").is_file():
+    if use_multiview and (HUNYUAN_MV_WEIGHTS / "hunyuan3d-dit-v2-mv-turbo" / "model.fp16.safetensors").is_file():
+        weights_dir = HUNYUAN_MV_WEIGHTS
+        vae_dir = HUNYUAN_V2_WEIGHTS
+        dit_sub = "hunyuan3d-dit-v2-mv-turbo"
+        vae_sub = "hunyuan3d-vae-v2-0-turbo"
+        eng_name = "hunyuan3d_2mv_turbo"
+    elif use_v2_flagship and (HUNYUAN_V2_WEIGHTS / "hunyuan3d-dit-v2-0-turbo" / "model.fp16.safetensors").is_file():
         weights_dir = HUNYUAN_V2_WEIGHTS
+        vae_dir = HUNYUAN_V2_WEIGHTS
         dit_sub = "hunyuan3d-dit-v2-0-turbo"
         vae_sub = "hunyuan3d-vae-v2-0-turbo"
         eng_name = "hunyuan3d_2_0_turbo"
     else:
         weights_dir = HUNYUAN_WEIGHTS
+        vae_dir = HUNYUAN_WEIGHTS
         dit_sub = "hunyuan3d-dit-v2-mini-turbo"
         vae_sub = "hunyuan3d-vae-v2-mini-turbo"
         eng_name = "hunyuan3d_2mini_turbo"
@@ -325,9 +340,9 @@ def _load_hunyuan_pipeline(dev: str, dtype: torch.dtype, *, use_v2_flagship: boo
     )
     # Load local FlashVDM turbo VAE directly from External SSD (100% offline-safe!)
     try:
-        if (weights_dir / vae_sub / "model.fp16.safetensors").is_file():
+        if (vae_dir / vae_sub / "model.fp16.safetensors").is_file():
             pipeline.vae = ShapeVAE.from_pretrained(
-                str(weights_dir),
+                str(vae_dir),
                 subfolder=vae_sub,
                 use_safetensors=True,
                 device=dev,
@@ -351,6 +366,8 @@ def run_hunyuan3d(
     num_chunks: int = 12000,
     remove_bg: bool = True,
     use_v2_flagship: bool = False,
+    use_multiview: bool = False,
+    extra_view_paths: dict[str, Path] | None = None,
 ) -> dict[str, Any]:
     t0 = time.monotonic()
     dev = device
@@ -359,18 +376,32 @@ def run_hunyuan3d(
     dtype = torch.float16 if dev == "mps" else torch.float32
 
     t_load = time.monotonic()
-    pipeline, eng_name = _load_hunyuan_pipeline(dev, dtype, use_v2_flagship=use_v2_flagship)
+    pipeline, eng_name = _load_hunyuan_pipeline(
+        dev, dtype, use_v2_flagship=use_v2_flagship, use_multiview=use_multiview
+    )
     load_s = round(time.monotonic() - t_load, 2)
 
     t_prep = time.monotonic()
-    rgba = _prepare_rgba_foreground(image_path, remove_bg=remove_bg, fg_ratio=0.85)
+    if use_multiview:
+        view_imgs: dict[str, Image.Image] = {
+            "front": _prepare_rgba_foreground(image_path, remove_bg=remove_bg, fg_ratio=0.85)
+        }
+        for k in ("left", "back", "right"):
+            vp = (extra_view_paths or {}).get(k)
+            if vp is not None and Path(vp).is_file():
+                view_imgs[k] = _prepare_rgba_foreground(Path(vp), remove_bg=remove_bg, fg_ratio=0.85)
+        model_input: Any = view_imgs
+        views_used = list(view_imgs.keys())
+    else:
+        model_input = _prepare_rgba_foreground(image_path, remove_bg=remove_bg, fg_ratio=0.85)
+        views_used = ["front"]
     prep_s = round(time.monotonic() - t_prep, 2)
 
     t_inf = time.monotonic()
     gen = torch.Generator(device="cpu").manual_seed(42)
     with torch.no_grad():
         mesh = pipeline(
-            image=rgba,
+            image=model_input,
             num_inference_steps=steps,
             octree_resolution=octree_resolution,
             num_chunks=num_chunks,
@@ -395,6 +426,7 @@ def run_hunyuan3d(
         "device": dev,
         "steps": steps,
         "octree_resolution": octree_resolution,
+        "views_used": views_used,
         "has_vertex_color": False,
         "load_seconds": load_s,
         "prep_seconds": prep_s,
@@ -532,9 +564,12 @@ def run_batch(
 
 
 def main() -> None:
-    ap = argparse.ArgumentParser(description="Pocket3D Local Realistic Mesh Engine Runner (TripoSR / Hunyuan3D-2mini / Hunyuan3D-2.0)")
-    ap.add_argument("--engine", choices=["triposr", "hunyuan3d", "hunyuan3d_v2"], required=True)
+    ap = argparse.ArgumentParser(description="Pocket3D Local Realistic Mesh Engine Runner (TripoSR / Hunyuan3D-2mini / 2.0 / 2mv)")
+    ap.add_argument("--engine", choices=["triposr", "hunyuan3d", "hunyuan3d_v2", "hunyuan3d_mv"], required=True)
     ap.add_argument("--image", type=Path, default=None)
+    ap.add_argument("--back-image", type=Path, default=None)
+    ap.add_argument("--left-image", type=Path, default=None)
+    ap.add_argument("--right-image", type=Path, default=None)
     ap.add_argument("--out-glb", type=Path, default=None)
     ap.add_argument("--batch-json", type=Path, default=None)
     ap.add_argument("--out-batch-json", type=Path, default=None)
@@ -575,6 +610,14 @@ def main() -> None:
                 remove_bg=not args.no_remove_bg,
             )
         else:
+            extra_views = {
+                k: v for k, v in (
+                    ("back", args.back_image),
+                    ("left", args.left_image),
+                    ("right", args.right_image),
+                )
+                if v is not None
+            }
             res = run_hunyuan3d(
                 args.image,
                 args.out_glb,
@@ -583,6 +626,8 @@ def main() -> None:
                 octree_resolution=args.octree_resolution,
                 remove_bg=not args.no_remove_bg,
                 use_v2_flagship=(args.engine == "hunyuan3d_v2"),
+                use_multiview=(args.engine == "hunyuan3d_mv"),
+                extra_view_paths=extra_views,
             )
     except Exception as exc:
         import traceback

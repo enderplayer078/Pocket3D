@@ -31,6 +31,8 @@ sys.path.insert(0, str(ROOT / "src"))
 sys.path.insert(0, str(ROOT / "src" / "local_vlm"))
 
 MFLUX_BIN = ROOT / ".venvs" / "mflux" / "bin" / "mflux-generate-z-image-turbo"
+MFLUX_PYTHON = ROOT / ".venvs" / "mflux" / "bin" / "python"
+MFLUX_BATCH_SCRIPT = ROOT / "src" / "mesh_3d" / "mflux_batch_views.py"
 MESH_PYTHON = ROOT / ".venvs" / "mesh3d" / "bin" / "python"
 MESH_RUNNER = ROOT / "src" / "mesh_3d" / "run_mesh_engine.py"
 COLOR_TRANSFER_SCRIPT = ROOT / "src" / "mesh_3d" / "color_transfer.py"
@@ -84,6 +86,26 @@ _FURNITURE_KEYWORDS = (
     "ชั้นหนังสือ", "โต๊ะ", "เก้าอี้", "โซฟา", "ตู้", "เตียง", "โคมไฟ", "พัดลม", "ประตู", "หน้าต่าง",
     "bookshelf", "shelf", "table", "desk", "chair", "sofa", "cabinet", "bed", "lamp", "fan", "door", "window",
 )
+
+
+_RIGID_ELECTRONICS_KEYWORDS = (
+    "แผงวงจร", "เมนบอร์ด", "ไมโครชิป", "การ์ดจอ", "แผงโซลาร์", "เร้าเตอร์", "บอร์ดอิเล็กทรอนิกส์",
+    "pcb", "circuit board", "motherboard", "mainboard", "microchip", "raspberry pi", "arduino",
+    "graphics card", "gpu", "solar panel", "breadboard", "oscilloscope", "multimeter", "ssd", "hard drive",
+)
+
+
+def select_optimal_mesh_backbone(prompt: str, core_desc: str = "", asset_type: str = "prop") -> tuple[str, str]:
+    """E18 Smart Backbone Auto-Selector (calibrated from E14 controlled scaling benchmark!).
+
+    - Rigid flat multi-component electronics (PCB/boards/hardware): Hunyuan3D-2.0-turbo 1.1B (9.1/10 vs 8.2/10!)
+    - General / organic / fabric / keycaps / characters / vehicles: Hunyuan3D-2mini + E13 (8.53/10, 5.7 GiB, 2.5x faster load!)
+    """
+    text = f"{prompt} {core_desc}".lower()
+    has_v2 = (ROOT / "models" / "Hunyuan3D-2" / "hunyuan3d-dit-v2-0-turbo" / "model.fp16.safetensors").is_file()
+    if has_v2 and any(k in text for k in _RIGID_ELECTRONICS_KEYWORDS):
+        return "hunyuan3d_v2", "E18 Auto-Backbone: rigid electronics/PCB detected -> Hunyuan3D-2.0-turbo (1.1B, 9.1/10)"
+    return "hunyuan3d", "E18 Auto-Backbone: curved/general 3D asset -> Hunyuan3D-2mini + E13 Rescue (8.53/10, 5.7 GiB)"
 
 
 def detect_asset_type_and_pose(prompt: str) -> tuple[str, str]:
@@ -277,6 +299,7 @@ def _run_mesh_subproc(
     *,
     octree_resolution: int = 320,
     steps: int = 5,
+    extra_view_paths: dict[str, Path] | None = None,
 ) -> dict[str, Any]:
     cmd_mesh = [
         str(MESH_PYTHON),
@@ -297,7 +320,11 @@ def _run_mesh_subproc(
         "--steps",
         str(steps),
     ]
-    p_mesh = subprocess.run(cmd_mesh, capture_output=True, text=True, timeout=300, env=env)
+    for flag, k in (("--back-image", "back"), ("--left-image", "left"), ("--right-image", "right")):
+        vp = (extra_view_paths or {}).get(k)
+        if vp is not None and Path(vp).is_file():
+            cmd_mesh.extend([flag, str(vp)])
+    p_mesh = subprocess.run(cmd_mesh, capture_output=True, text=True, timeout=360, env=env)
     for line in p_mesh.stdout.splitlines():
         if line.startswith("__MESH_JSON__"):
             return json.loads(line[len("__MESH_JSON__") :])
@@ -341,7 +368,7 @@ def run_text_to_3d(
     prompt: str,
     out_dir: Path,
     item_id: str,
-    engine: str = "aligned_uv",
+    engine: str = "aligned_uv_auto",
     input_image_path: Path | None = None,
     img_size: int = 640,
     steps: int = 8,
@@ -469,23 +496,40 @@ def run_text_to_3d(
     out_glb = glb_dir / f"{item_id}_best.glb"
     out_4v = ren_dir / f"{item_id}_best_4view.png"
 
-    if engine in ("aligned_uv", "aligned_uv_v2"):
-        use_v2 = engine == "aligned_uv_v2"
-        hy_eng_arg = "hunyuan3d_v2" if use_v2 else "hunyuan3d"
-        hy_name_lbl = "Hunyuan3D-2.0-turbo (1.1B E14)" if use_v2 else "Hunyuan3D-2mini + E13 Rescue"
+    if engine in ("aligned_uv_auto", "aligned_uv", "aligned_uv_v2", "aligned_uv_mv"):
+        backbone_reason = ""
+        if engine == "aligned_uv_auto":
+            hy_eng_arg, backbone_reason = select_optimal_mesh_backbone(prompt, core_desc, asset_type)
+            print(f"  [{backbone_reason}]", flush=True)
+        elif engine == "aligned_uv_v2":
+            hy_eng_arg = "hunyuan3d_v2"
+            backbone_reason = "Manual selection: Hunyuan3D-2.0-turbo (1.1B E14)"
+        elif engine == "aligned_uv_mv":
+            hy_eng_arg = "hunyuan3d_mv"
+            backbone_reason = "Manual selection: Hunyuan3D-2mv-turbo (E15 Multi-View)"
+        else:
+            hy_eng_arg = "hunyuan3d"
+            backbone_reason = "Manual selection: Hunyuan3D-2mini + E13 Rescue"
+
+        hy_name_lbl = (
+            "Hunyuan3D-2.0-turbo (1.1B E14)"
+            if hy_eng_arg == "hunyuan3d_v2"
+            else ("Hunyuan3D-2mv-turbo (E15 MV)" if hy_eng_arg == "hunyuan3d_mv" else "Hunyuan3D-2mini + E13 Rescue")
+        )
         eng_lbl = (
-            f"{hy_name_lbl} + Multi-View 2048px UV + Auto Multi-Mesh (v9.7 M4 MPS)"
+            f"{hy_name_lbl} + 2048px Multi-View UV + SAM2 Multi-Mesh + True PBR (v9.8 M4 MPS)"
             if multiview_paint
-            else f"{hy_name_lbl} + 2048px UV + Auto Multi-Mesh (v9.7)"
+            else f"{hy_name_lbl} + 2048px UV + SAM2 Multi-Mesh + True PBR (v9.8)"
         )
         hy_glb = glb_dir / f"{item_id}_hunyuan_raw.glb"
         tex_png = out_dir / f"{item_id}_uv2048.png"
         views_dir = out_dir / "multiview"
+        uv_cache_p = views_dir / "uv_pass1_cache.npz"
         _prog(
             3,
             f"Step 3A: {hy_name_lbl} sculpting sharp watertight 3D geometry (Octree 320 + Shadow-Proof Thin-Part Rescue)...",
             f"ขั้น 3A: กำลังปั้นโครงเรขาคณิต 3D คมกริบด้วย {hy_name_lbl} (Octree 320 + กันก้านบางหาย + วางฐานตรง)...",
-            extra={"expanded_prompt": studio_prompt},
+            extra={"expanded_prompt": studio_prompt, "backbone_reason": backbone_reason},
         )
         hy_res = _run_mesh_subproc(hy_eng_arg, ref_png, hy_glb, env, octree_resolution=320, steps=5)
         if not hy_res.get("ok") or not hy_glb.is_file():
@@ -493,8 +537,8 @@ def run_text_to_3d(
 
         _prog(
             3,
-            "Step 3B: Baking Leak-Proof 2048px Front UV & rendering exact Back/Top 3D seed views...",
-            "ขั้น 3B: กำลังอบพื้นผิว UV 2048px กันสีขาวรั่ว และเรนเดอร์มุม Back/Top จากเมช 3D จริง...",
+            "Step 3B: Baking Leak-Proof 2048px Front UV (+ Pass-1 Cache) & rendering exact Back/Top 3D seed views...",
+            "ขั้น 3B: กำลังอบพื้นผิว UV 2048px (+ แคชลดเวลา Pass 2) และเรนเดอร์มุม Back/Top จากเมช 3D จริง...",
             extra={"expanded_prompt": studio_prompt},
         )
         uv_cmd_p1 = [
@@ -515,7 +559,7 @@ def run_text_to_3d(
             str(tex_png),
         ]
         if multiview_paint:
-            uv_cmd_p1.extend(["--render-views-dir", str(views_dir)])
+            uv_cmd_p1.extend(["--render-views-dir", str(views_dir), "--uv-cache", str(uv_cache_p)])
 
         p_uv = subprocess.run(uv_cmd_p1, capture_output=True, text=True, timeout=150, env=env)
         uv_res = None
@@ -530,6 +574,8 @@ def run_text_to_3d(
             core_subj = _extract_core_subject_for_multiview(studio_prompt)
             views_meta = json.loads((views_dir / "views_meta.json").read_text(encoding="utf-8"))
             extra_views = []
+            # E18 Zero-Loss Speedup: paint ALL Back/Top views in ONE warm Z-Image-Turbo process!
+            batch_jobs = []
             for vi, vm in enumerate(views_meta):
                 vname = vm["name"]
                 init_p = Path(vm["init_image"])
@@ -539,48 +585,55 @@ def run_text_to_3d(
                     f"{core_subj}, {angle_txt}, matching consistent surface texture and natural colors, "
                     "solid pure white studio background, soft even diffuse studio lighting, matte satin PBR finish, no glare, no text"
                 )
-                _prog(
-                    3,
-                    f"Step 3C ({vi+1}/{len(views_meta)}): Painting true 3D {vname.upper()} texture with Z-Image-Turbo 4-bit...",
-                    f"ขั้น 3C ({vi+1}/{len(views_meta)}): กำลังวาดพื้นผิวมุม {vname.upper()} จริงรอบทิศด้วย Z-Image-Turbo 4-bit...",
-                    extra={"expanded_prompt": studio_prompt},
+                batch_jobs.append(
+                    {
+                        "name": vname,
+                        "prompt": v_prompt,
+                        "image_path": str(init_p),
+                        "image_strength": 0.46,
+                        "width": 512,
+                        "height": 512,
+                        "steps": 5,
+                        "seed": seed + 17 * (vi + 1),
+                        "output": str(painted_p),
+                    }
                 )
-                p_v = subprocess.run(
-                    [
-                        str(MFLUX_BIN),
-                        "--model",
-                        "filipstrand/Z-Image-Turbo-mflux-4bit",
-                        "--prompt",
-                        v_prompt,
-                        "--low-ram",
-                        "--mlx-cache-limit-gb",
-                        "4",
-                        "--image-path",
-                        str(init_p),
-                        "--image-strength",
-                        "0.46",
-                        "--width",
-                        "512",
-                        "--height",
-                        "512",
-                        "--steps",
-                        "5",
-                        "--seed",
-                        str(seed + 17 * (vi + 1)),
-                        "--output",
-                        str(painted_p),
-                    ],
-                    capture_output=True,
-                    text=True,
-                    timeout=300,
-                    env=env,
+            _prog(
+                3,
+                f"Step 3C (E18 Warm Batch): Painting {len(batch_jobs)} 3D views (Back/Top) in a single warm Z-Image-Turbo pass...",
+                f"ขั้น 3C (E18 Warm Batch): กำลังวาดพื้นผิว {len(batch_jobs)} มุมรอบทิศในการโหลด Z-Image-Turbo ครั้งเดียว...",
+                extra={"expanded_prompt": studio_prompt},
+            )
+            batch_ok = False
+            if MFLUX_PYTHON.is_file() and MFLUX_BATCH_SCRIPT.is_file():
+                bj_path = views_dir / "mflux_batch_jobs.json"
+                bj_path.write_text(json.dumps(batch_jobs, indent=2), encoding="utf-8")
+                p_b = subprocess.run(
+                    [str(MFLUX_PYTHON), "-u", str(MFLUX_BATCH_SCRIPT), "--jobs-json", str(bj_path)],
+                    capture_output=True, text=True, timeout=420, env=env,
                 )
-                ok_v = p_v.returncode == 0 and painted_p.is_file() and _audit_painted_view_for_leak(painted_p, init_p)
-                mv_audit.append({"view": vname, "passed_audit": bool(ok_v)})
+                batch_ok = p_b.returncode == 0
+            # Fallback for any view missing after warm batch
+            for bj, vm in zip(batch_jobs, views_meta):
+                painted_p = Path(bj["output"])
+                init_p = Path(bj["image_path"])
+                if not batch_ok or not painted_p.is_file():
+                    subprocess.run(
+                        [
+                            str(MFLUX_BIN), "--model", "filipstrand/Z-Image-Turbo-mflux-4bit",
+                            "--prompt", bj["prompt"], "--low-ram", "--mlx-cache-limit-gb", "4",
+                            "--image-path", str(init_p), "--image-strength", str(bj["image_strength"]),
+                            "--width", "512", "--height", "512", "--steps", "5", "--seed", str(bj["seed"]),
+                            "--output", str(painted_p),
+                        ],
+                        capture_output=True, text=True, timeout=300, env=env,
+                    )
+                ok_v = painted_p.is_file() and _audit_painted_view_for_leak(painted_p, init_p)
+                mv_audit.append({"view": vm["name"], "passed_audit": bool(ok_v)})
                 if ok_v:
                     extra_views.append(
                         {
-                            "name": vname,
+                            "name": vm["name"],
                             "image": str(painted_p),
                             "yaw_deg": vm["yaw_deg"],
                             "pitch_deg": vm["pitch_deg"],
@@ -595,8 +648,8 @@ def run_text_to_3d(
                 ev_json.write_text(json.dumps(extra_views, indent=2), encoding="utf-8")
                 _prog(
                     4,
-                    f"Step 3D: Fusing Front + {len(extra_views)} audited Multi-View textures onto 2048px UV atlas...",
-                    f"ขั้น 3D: กำลังรวมพื้นผิว Front + {len(extra_views)} มุมรอบทิศลง UV 2048px คมกริบ...",
+                    f"Step 3D (E17+E18): Overlap-harmonized fusion of Front + {len(extra_views)} views onto cached 2048px UV...",
+                    f"ขั้น 3D (E17+E18): กำลังรวมพื้นผิว Front + {len(extra_views)} มุมแบบปรับแสงเนียนลง UV 2048px แคช...",
                     extra={"expanded_prompt": studio_prompt},
                 )
                 p_uv2 = subprocess.run(
@@ -618,6 +671,8 @@ def run_text_to_3d(
                         str(tex_png),
                         "--extra-views-json",
                         str(ev_json),
+                        "--uv-cache",
+                        str(uv_cache_p),
                     ],
                     capture_output=True,
                     text=True,
@@ -630,35 +685,46 @@ def run_text_to_3d(
             mv_seconds = round(time.monotonic() - t_mv, 2)
 
         if uv_res and uv_res.get("ok") and out_glb.is_file():
-            # E12: Auto 1-Mesh -> Multi-Mesh 3D Part Segmentation (~0.4s pure NumPy+SciPy, solves F16!)
+            # E16 + E17: SAM 2.1 Semantic Multi-Mesh Split + True glTF 2.0 PBR Maps (MetallicRoughness + Normal)!
             if PART_SEGMENT_SCRIPT.is_file():
                 _prog(
                     4,
-                    "Step 3E (E12): Splitting watertight UV mesh into semantic Multi-Mesh 3D parts (~0.4s)...",
-                    "ขั้น 3E (E12): กำลังแยกชิ้นส่วนเมช 3D ออกเป็น Multi-Mesh อัตโนมัติตามวัสดุและรอยต่อ (~0.4 วิ)...",
+                    "Step 3E (E16+E17): SAM 2.1 Semantic Multi-Mesh Split + True glTF 2.0 PBR Maps (Metallic/Roughness/Normal)...",
+                    "ขั้น 3E (E16+E17): กำลังแยกชิ้นส่วน Multi-Mesh ด้วย SAM 2.1 และสังเคราะห์ True PBR Maps (เงาโลหะ/ด้าน/นูน)...",
                     extra={"expanded_prompt": studio_prompt},
                 )
                 p_seg = subprocess.run(
-                    [str(MESH_PYTHON), "-u", str(PART_SEGMENT_SCRIPT), "--in-glb", str(out_glb), "--out-glb", str(out_glb)],
-                    capture_output=True, text=True, timeout=60, env=env,
+                    [
+                        str(MESH_PYTHON), "-u", str(PART_SEGMENT_SCRIPT),
+                        "--in-glb", str(out_glb),
+                        "--out-glb", str(out_glb),
+                        "--sam2", "auto",
+                        "--pbr-map-size", "512",
+                        "--prompt", f"{prompt} {core_desc}",
+                    ],
+                    capture_output=True, text=True, timeout=90, env=env,
                 )
                 for ln in p_seg.stdout.splitlines():
                     if ln.startswith("__PART_SEGMENT__"):
                         try:
                             seg_res = json.loads(ln[len("__PART_SEGMENT__") :])
-                            if seg_res.get("ok") and int(seg_res.get("mesh_count") or 0) >= 2:
+                            if seg_res.get("ok") and int(seg_res.get("mesh_count") or 0) >= 1:
                                 uv_res["mesh_count"] = int(seg_res["mesh_count"])
                                 uv_res["segment_seconds"] = float(seg_res.get("segment_seconds") or 0.0)
                                 uv_res["parts"] = seg_res.get("parts") or []
+                                uv_res["sam2"] = seg_res.get("sam2") or {}
+                                uv_res["pbr_maps_enabled"] = bool(seg_res.get("pbr_maps_enabled", True))
                                 (out_dir / f"{item_id}_parts.json").write_text(
                                     json.dumps(seg_res, indent=2, ensure_ascii=False), encoding="utf-8"
                                 )
                                 print(
-                                    f"  [E12 Multi-Mesh] Split into {seg_res['mesh_count']} semantic sub-meshes in {seg_res['segment_seconds']}s!",
+                                    f"  [E16+E17 Multi-Mesh PBR] {seg_res['mesh_count']} parts in {seg_res['segment_seconds']}s | sam2={seg_res.get('sam2')}",
                                     flush=True,
                                 )
                         except Exception:
                             pass
+            uv_res["backbone_used"] = hy_eng_arg
+            uv_res["backbone_reason"] = backbone_reason
             uv_res["multiview_seconds"] = mv_seconds
             uv_res["multiview_audit"] = mv_audit
             uv_res["total_seconds"] = round(

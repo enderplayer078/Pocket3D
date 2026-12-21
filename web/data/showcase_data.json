@@ -1,13 +1,13 @@
 {
   "meta": {
     "project": "Pocket3D",
-    "version": "v9.7 (Phases 1–14 · E01–E14)",
-    "subtitle_en": "End-to-End Local Multimodal 3D Research Studio on Apple Silicon (E01–E14): E13–E14 Thin-Part Rescue & 0.6B/1.1B Scaling (Umbrella 8.9, Keyboard 8.5, PCB 9.1), E12 Auto Multi-Mesh (F16 8.4), E11 WePM-4B WiSE-FT (0.876 Mean), 2048px UV, 0.27s Voxel & Rig-Ready .fbx/.glb",
-    "subtitle_th": "สตูดิโอวิจัยสร้างโมเดล 3D ออฟไลน์บน Apple Silicon (E01–E14): E13–E14 กู้ก้านบาง & เทียบ 0.6B/1.1B (ร่ม 8.9, คีย์บอร์ด 8.5, PCB 9.1), E12 แยก Multi-Mesh (แก้ F16 8.4), E11 WePM-4B WiSE-FT (0.876 รวม), UV 2048px, Voxel 0.27 วิ และ Rig-Ready .fbx/.glb",
+    "version": "v9.8 (Phases 1–18 · E01–E18)",
+    "subtitle_en": "End-to-End Local Multimodal 3D Research Studio on Apple Silicon (E01–E18): E16–E18 SAM 2.1 Calibrated Multi-Mesh (9.7 Umbrella / 9.2 Keyboard / 8.9 PCB), True glTF 2.0 PBR (+1.38 Cycles AgX → 8.93/10), Smart 0.6B/1.1B Auto-Router (8/8) & 2.11× UV Cache, plus honest E15 2mv Ablation (F18)",
+    "subtitle_th": "สตูดิโอวิจัยสร้างโมเดล 3D ออฟไลน์บน Apple Silicon (E01–E18): E16–E18 SAM 2.1 แยกเมชสีเดียว (ร่ม 9.7 / คีย์บอร์ด 9.2 / PCB 8.9), แผนที่ PBR แท้ (+1.38 Cycles AgX → 8.93/10), Smart Auto-Router 0.6B/1.1B (8/8) & แคช UV เร็วขึ้น 2.11× พร้อมผลวิจัย E15 2mv (F18)",
     "course": "CP412704 — Artificial Intelligence Workshop II",
     "institution": "College of Computing, Khon Kaen University · Semester 2 / 2026",
     "instructor": "Dr. Teerapong Panboonyuen (P'Kao)",
-    "updated": "2026-12-20",
+    "updated": "2026-12-21",
     "local_hardware": "MacBook Air M4 · 16 GB Unified RAM · External SSD",
     "cloud_hardware": "Google Colab Pro · NVIDIA L4 & A100-SXM4-80GB (431.35 Units Remaining · 0 Active VMs)"
   },
@@ -5199,6 +5199,174 @@
     }
   ],
   "gallery": [
+    {
+      "id": "e17-vespa-pbr",
+      "name": "Mint Vespa · True glTF 2.0 PBR (E17 · 9.2/10 Cycles AgX)",
+      "name_th": "เวสป้ามินต์ · แผนที่ PBR แท้ (E17 · 9.2/10 Cycles AgX)",
+      "category": "pocket3d_v95",
+      "family": "E17 · True glTF 2.0 PBR + E16 SAM 2.1 Multi-Mesh (v9.8)",
+      "target_image": "./assets/figures/e17_vespa_pbr_ab.png",
+      "default_pair": [
+        "e17_pbr",
+        "e10_flat"
+      ],
+      "variants": [
+        {
+          "key": "e17_pbr",
+          "phase": "E17 · True PBR (v9.8)",
+          "label": "Pocket3D v9.8 · True glTF 2.0 PBR 5-Mesh (7.4→9.2/10 · +1.8)",
+          "label_th": "Pocket3D v9.8 · แผนที่ PBR แท้ 5 ชิ้น (7.4→9.2/10 · +1.8)",
+          "badge": "9.2/10 · PBR 5m",
+          "badge_tone": "emerald",
+          "glb": "./assets/v95_public/e17_vespa_pbr.glb",
+          "render_4view": "./assets/figures/e17_vespa_pbr_ab.png",
+          "composite": 0.92,
+          "note_en": "Per-part glTF 2.0 metallicRoughnessTexture + tangent-space normalTexture synthesized locally on M4 CPU (~0.3s): glossy mint lacquer body, metallic chrome fork/headlight, matte rubber tires, and supple satin leather seat (r=0.60). Verified +1.8 pts under real Blender Cycles AgX raytracing.",
+          "note_th": "สร้างแผนที่ metallicRoughnessTexture + normalTexture แยกรายวัสดุบน M4 CPU (~0.3 วิ): ตัวถังสีมินต์เคลือบเงา, ตะเกียบ/ไฟหน้าโครเมียมสะท้อนแสง, ยางด้าน และเบาะหนังกึ่งด้าน (r=0.60) ตรวจจริงด้วย Cycles AgX พุ่ง +1.8 คะแนน (7.4→9.2/10)",
+          "editable": false
+        },
+        {
+          "key": "e10_flat",
+          "phase": "E10 · Flat UV Baseline",
+          "label": "Flat Uncalibrated UV Baseline (7.4/10 under Cycles AgX)",
+          "label_th": "ฐานเดิม UV ผิวด้านไม่มีแผนที่ PBR (7.4/10 ใน Cycles AgX)",
+          "badge": "7.4/10 · Flat UV",
+          "badge_tone": "slate",
+          "glb": "./assets/v95_public/vespa_smooth.glb",
+          "render_4view": "./assets/figures/e17_vespa_pbr_ab.png",
+          "composite": 0.74,
+          "note_en": "Earlier Flat UV mesh without metallicRoughnessTexture or normalTexture — metal, rubber, and painted bodywork all share uniform clay-like roughness.",
+          "note_th": "โมเดล UV เดิมที่ยังไม่มีแผนที่ PBR ทำให้เหล็ก โครเมียม ยาง และเบาะมีผิวด้านเหมือนกันหมด",
+          "editable": false
+        }
+      ]
+    },
+    {
+      "id": "e17-pcb-pbr",
+      "name": "Green PCB · 1.1B + SAM 2.1 + True PBR vs E15 2mv (9.1/10)",
+      "name_th": "แผงวงจรเขียว · 1.1B + SAM 2.1 + PBR แท้ เทียบ E15 2mv (9.1/10)",
+      "category": "pocket3d_v95",
+      "family": "E15/E16/E17 · 1.1B PBR (9.1) vs 2mv Ablation (8.9)",
+      "target_image": "./assets/figures/e17_pcb_pbr_ab.png",
+      "default_pair": [
+        "e17_pbr",
+        "e15_2mv"
+      ],
+      "variants": [
+        {
+          "key": "e17_pbr",
+          "phase": "E16+E17 · 1.1B PBR",
+          "label": "Pocket3D v9.8 · 1.1B + SAM 2.1 Split + True PBR (7.6→9.1/10)",
+          "label_th": "Pocket3D v9.8 · 1.1B + SAM 2.1 แยกเมช + PBR แท้ (7.6→9.1/10)",
+          "badge": "9.1/10 · PBR",
+          "badge_tone": "emerald",
+          "glb": "./assets/v95_public/e17_pcb_pbr.glb",
+          "render_4view": "./assets/figures/e17_pcb_pbr_ab.png",
+          "composite": 0.91,
+          "note_en": "E18 Auto-Router selects 1.1B flagship for rigid electronics → E16 SAM 2.1 splits unified FR-4 board from raised 3D components (8.9/10) → E17 synthesizes crisp 3D copper-trace normal relief & metallic capacitor/solder glints (9.1/10 under Cycles AgX, +1.5 vs flat).",
+          "note_th": "Smart Auto-Router เลือก 1.1B ให้บอร์ดอิเล็กทรอนิกส์ → SAM 2.1 แยกแผ่นบอร์ดออกจากตัวเก็บประจุ/ชิป (8.9/10) → E17 เติมแผนที่ Normal ลายทองแดงนูนและเงาโลหะตะกั่วบัดกรี (9.1/10 ใน Cycles AgX)",
+          "editable": false
+        },
+        {
+          "key": "e15_2mv",
+          "phase": "E15 · 2mv-turbo (F18)",
+          "label": "E15 Hunyuan3D-2mv-turbo 4-View Ablation (8.9/10 · 189s / 3.2× slower)",
+          "label_th": "E15 Hunyuan3D-2mv-turbo 4 มุม (8.9/10 · ช้ากว่า 3.2×)",
+          "badge": "8.9/10 · E15 2mv",
+          "badge_tone": "amber",
+          "glb": "./assets/v95_public/e15_pcb_2mv.glb",
+          "render_4view": "./assets/figures/e15_pcb_2mv_4view.png",
+          "composite": 0.89,
+          "note_en": "Controlled E15 4-view Hunyuan3D-2mv-turbo ablation (6.2 GiB M4 MPS, 189s). Best of the 3 2mv cases (beats 2mini 8.2), yet still loses to Single-View 1.1B (9.1) with subtle stepped underside; overall 3-object 2mv mean fell 8.63→7.33 (F18).",
+          "note_th": "ผลทดลองควบคุม E15 โมเดล 2mv-turbo 4 มุม (6.2 GiB, 189 วิ) ดีสุดใน 3 เคสของ 2mv แต่ยังแพ้ 1.1B มุมเดียว (9.1) และด้านใต้มีขั้นบันไดเล็กน้อย โดยค่าเฉลี่ย 3 วัตถุของ 2mv ลดลง 8.63→7.33 (ค้นพบ F18)",
+          "editable": false
+        }
+      ]
+    },
+    {
+      "id": "e16-umbrella-pbr",
+      "name": "Black Umbrella · SAM 2.1 3-Mesh + True PBR (9.7 Split · 8.6 PBR)",
+      "name_th": "ร่มสีดำ · SAM 2.1 แยก 3 เมชสีเดียว + PBR แท้ (แยกเมช 9.7 · PBR 8.6)",
+      "category": "pocket3d_v95",
+      "family": "E16+E17 · SAM 2.1 Monochrome Split + True PBR (v9.8)",
+      "target_image": "./assets/figures/e16_umbrella_sam2_debug.png",
+      "default_pair": [
+        "e16_pbr",
+        "e13_flat"
+      ],
+      "variants": [
+        {
+          "key": "e16_pbr",
+          "phase": "E16+E17 · 3-Mesh PBR",
+          "label": "Pocket3D v9.8 · SAM 2.1 3-Mesh (9.7 Split) + True PBR (7.5→8.6/10)",
+          "label_th": "Pocket3D v9.8 · SAM 2.1 แยก 3 เมช (9.7/10) + PBR แท้ (7.5→8.6/10)",
+          "badge": "9.7 Split · PBR",
+          "badge_tone": "emerald",
+          "glb": "./assets/v95_public/e16_umbrella_pbr.glb",
+          "render_4view": "./assets/figures/e16_umbrella_sam2_debug.png",
+          "composite": 0.92,
+          "note_en": "E16 SAM 2.1 + 3D radius-neck detection splits monochrome black umbrella into 3 clean meshes (100% unified canopy + razor-sharp metal shaft + curved J-handle, 9.7/10), then E17 gives matte nylon fabric canopy vs dark anodized gunmetal shaft & satin handle (+1.1 under Cycles AgX).",
+          "note_th": "E16 SAM 2.1 ผสานตัวจับคอคอด 3 มิติ แยกร่มสีดำล้วนออกเป็น 3 เมชคมกริบ (ผ้าใบ 100% + แกนโลหะ + ด้ามตัว J ได้ 9.7/10) แล้ว E17 แยกผิวผ้าไนลอนด้านกับแกนโลหะรมดำ (+1.1 ใน Cycles AgX)",
+          "editable": false
+        },
+        {
+          "key": "e13_flat",
+          "phase": "E13 · 1-Mesh Flat",
+          "label": "E13 Single-Mesh Flat UV Baseline (7.5/10 under Cycles AgX)",
+          "label_th": "ฐานเดิม E13 เมชเดียวผิวด้าน (7.5/10 ใน Cycles AgX)",
+          "badge": "7.5/10 · 1m Flat",
+          "badge_tone": "slate",
+          "glb": "./assets/v95_public/e13_umbrella_smooth.glb",
+          "render_4view": "./assets/figures/e13_umbrella_4view.png",
+          "composite": 0.75,
+          "note_en": "E13 single fused black mesh before SAM 2.1 part separation and True glTF 2.0 PBR material synthesis.",
+          "note_th": "โมเดล E13 เดิมที่เป็นเมชสีดำก้อนเดียวก่อนแยกด้วย SAM 2.1 และแผนที่ PBR",
+          "editable": false
+        }
+      ]
+    },
+    {
+      "id": "e16-keyboard-pbr",
+      "name": "Mechanical Keyboard · SAM 2.1 Keycaps + PBT PBR (9.2 Split · 8.8 PBR)",
+      "name_th": "คีย์บอร์ดกลไก · SAM 2.1 แยกปุ่ม 97% + PBR พลาสติก PBT (แยกเมช 9.2 · PBR 8.8)",
+      "category": "pocket3d_v95",
+      "family": "E16+E17 · SAM 2.1 Elevation-Calibrated Split + Dielectric PBT PBR",
+      "target_image": "./assets/figures/e16_keyboard_sam2_debug.png",
+      "default_pair": [
+        "e16_pbr",
+        "e13_flat"
+      ],
+      "variants": [
+        {
+          "key": "e16_pbr",
+          "phase": "E16+E17 · SAM2 PBT PBR",
+          "label": "Pocket3D v9.8 · SAM 2.1 ~97% Keycaps (9.2 Split) + PBT PBR (7.7→8.8/10)",
+          "label_th": "Pocket3D v9.8 · SAM 2.1 แยกปุ่ม ~97% (9.2/10) + PBR PBT (7.7→8.8/10)",
+          "badge": "9.2 Split · PBR",
+          "badge_tone": "emerald",
+          "glb": "./assets/v95_public/e16_keyboard_pbr.glb",
+          "render_4view": "./assets/figures/e16_keyboard_sam2_debug.png",
+          "composite": 0.9,
+          "note_en": "E16 SAM 2.1 calibrates the exact 3D elevation lip to separate ~97% of all monochrome black keycaps from the chassis (9.2/10 vs E12's 96% fused), and E17 enforces strict dielectric charcoal PBT keycaps (metallic=0.0, roughness=0.49) vs matte case (r=0.67) (+1.1 under Cycles AgX).",
+          "note_th": "E16 ใช้ SAM 2.1 คาลิเบรตระดับความสูง 3 มิติ แยกปุ่มคีย์บอร์ดสีดำได้ ~97% จากตัวเคส (9.2/10 จากเดิมเชื่อมติด 96%) และ E17 คุมวัสดุพลาสติก PBT แท้ (m=0.0, r=0.49) ตัดเงาฟอยล์ (+1.1 ใน Cycles AgX)",
+          "editable": false
+        },
+        {
+          "key": "e13_flat",
+          "phase": "E13 · 96% Fused Flat",
+          "label": "E13 Flat UV Baseline (96% Fused · 7.7/10 under Cycles AgX)",
+          "label_th": "ฐานเดิม E13 UV ผิวด้าน (ปุ่มติดกัน 96% · 7.7/10 ใน Cycles AgX)",
+          "badge": "7.7/10 · Flat",
+          "badge_tone": "slate",
+          "glb": "./assets/v95_public/e13_keyboard_smooth.glb",
+          "render_4view": "./assets/figures/e13_keyboard_4view.png",
+          "composite": 0.77,
+          "note_en": "E13 keyboard before SAM 2.1 elevation-calibrated keycap separation and dielectric PBT PBR maps.",
+          "note_th": "คีย์บอร์ด E13 เดิมก่อนแยกปุ่มด้วย SAM 2.1 และเติมแผนที่ PBR พลาสติก PBT",
+          "editable": false
+        }
+      ]
+    },
     {
       "id": "e13-umbrella",
       "name": "Full-Handle Umbrella (E13 Solves F17 · 8.9/10)",

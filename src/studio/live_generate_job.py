@@ -128,7 +128,7 @@ def cmd_generate(args: argparse.Namespace) -> None:
     out_dir.mkdir(parents=True, exist_ok=True)
     img_path = Path(args.image) if args.image else None
     route_mode = args.route_mode or "pocketvoxel_v7"
-    mesh_engine = args.mesh_engine or "aligned_uv"
+    mesh_engine = args.mesh_engine or "aligned_uv_auto"
     voxel_res = int(getattr(args, "voxel_res", 128) or 128)
     t0 = time.monotonic()
 
@@ -464,8 +464,8 @@ def cmd_generate(args: argparse.Namespace) -> None:
                     "critic": critic_dict,
                 }
             ],
-            "stage_en": f"Pocket3D v9 Ready! Smooth 1024px UV ({ms.get('faces', 0):,} faces) + Instant Voxel 96³ + Live Recolor!",
-            "stage_th": f"Pocket3D v9 สำเร็จ! ได้ทั้ง Smooth 3D Mesh ({ms.get('faces', 0):,} faces) + Voxel 96³ และเปลี่ยนสีสดได้ทันที!",
+            "stage_en": f"Pocket3D v9.8 Ready! 2048px True PBR + SAM2 Multi-Mesh ({ms.get('mesh_count', 1)} parts, {ms.get('faces', 0):,} faces) + Voxel 96³!",
+            "stage_th": f"Pocket3D v9.8 สำเร็จ! UV 2048px True PBR + แยกชิ้น SAM2 ({ms.get('mesh_count', 1)} ชิ้น, {ms.get('faces', 0):,} faces) + Voxel 96³ พร้อมเปลี่ยนสีสด!",
         }
         _write_progress(prog_path, final_payload)
         print("__LIVE_JSON__" + json.dumps(final_payload, ensure_ascii=False), flush=True)
@@ -501,13 +501,26 @@ def cmd_generate(args: argparse.Namespace) -> None:
         out_png = ren_dir / f"{args.job_id}_best_4view.png"
         out_hero = ren_dir / f"{args.job_id}_best_hero.png"
 
-        if mesh_engine == "aligned_uv":
-            from mesh_3d.text_to_3d_pipeline import ALIGNED_UV_SCRIPT, _run_mesh_subproc
+        if mesh_engine in ("aligned_uv_auto", "aligned_uv", "aligned_uv_v2", "aligned_uv_mv"):
+            from mesh_3d.text_to_3d_pipeline import (
+                ALIGNED_UV_SCRIPT,
+                PART_SEGMENT_SCRIPT,
+                _run_mesh_subproc,
+                select_optimal_mesh_backbone,
+            )
 
             env_m = dict(os.environ)
             hy_glb = glb_dir / f"{args.job_id}_hy_raw.glb"
-            tex_png = out_dir / f"{args.job_id}_uv1024.png"
-            hy_res = _run_mesh_subproc("hunyuan3d", img_path, hy_glb, env_m)
+            tex_png = out_dir / f"{args.job_id}_uv2048.png"
+            if mesh_engine == "aligned_uv_auto":
+                hy_eng_arg, _ = select_optimal_mesh_backbone(args.prompt or "")
+            elif mesh_engine == "aligned_uv_v2":
+                hy_eng_arg = "hunyuan3d_v2"
+            elif mesh_engine == "aligned_uv_mv":
+                hy_eng_arg = "hunyuan3d_mv"
+            else:
+                hy_eng_arg = "hunyuan3d"
+            hy_res = _run_mesh_subproc(hy_eng_arg, img_path, hy_glb, env_m, octree_resolution=320, steps=5)
             mesh_res = None
             if hy_res.get("ok") and hy_glb.is_file():
                 _write_progress(
@@ -517,8 +530,8 @@ def cmd_generate(args: argparse.Namespace) -> None:
                         "step": 2,
                         "total_steps": 4,
                         "router_decision": decision_dict,
-                        "stage_en": "Baking Silhouette-Aligned 1024px UV PBR Texture directly from uploaded 2D image...",
-                        "stage_th": "กำลังจัดมุมเงา 3D-2D อัตโนมัติและอบพื้นผิว UV 1024px PBR ลงบนโครง Hunyuan3D...",
+                        "stage_en": "Baking 2048px Aligned UV + SAM 2.1 Multi-Mesh & True glTF 2.0 PBR Maps...",
+                        "stage_th": "กำลังอบพื้นผิว UV 2048px + แยก Multi-Mesh ด้วย SAM 2.1 และสร้าง True PBR Maps...",
                     },
                 )
                 p_uv = subprocess.run(
@@ -533,7 +546,7 @@ def cmd_generate(args: argparse.Namespace) -> None:
                         "--out-glb",
                         str(out_glb),
                         "--tex-size",
-                        "1024",
+                        "2048",
                         "--target-faces",
                         "55000",
                         "--save-tex",
@@ -548,6 +561,22 @@ def cmd_generate(args: argparse.Namespace) -> None:
                     if line.startswith("__ALIGNED_UV__"):
                         mesh_res = json.loads(line[len("__ALIGNED_UV__") :])
                 if mesh_res and mesh_res.get("ok") and out_glb.is_file():
+                    if PART_SEGMENT_SCRIPT.is_file():
+                        p_seg = subprocess.run(
+                            [
+                                str(MESH_PYTHON), "-u", str(PART_SEGMENT_SCRIPT),
+                                "--in-glb", str(out_glb), "--out-glb", str(out_glb),
+                                "--sam2", "auto", "--pbr-map-size", "512", "--prompt", args.prompt or "",
+                            ],
+                            capture_output=True, text=True, timeout=90, env=env_m,
+                        )
+                        for ln in p_seg.stdout.splitlines():
+                            if ln.startswith("__PART_SEGMENT__"):
+                                seg_res = json.loads(ln[len("__PART_SEGMENT__") :])
+                                if seg_res.get("ok"):
+                                    mesh_res["mesh_count"] = int(seg_res.get("mesh_count") or 1)
+                                    mesh_res["parts"] = seg_res.get("parts") or []
+                                    mesh_res["pbr_maps_enabled"] = bool(seg_res.get("pbr_maps_enabled", True))
                     mesh_res["peak_memory_gib"] = float(hy_res.get("peak_memory_gib") or 0.0)
                     mesh_res["total_seconds"] = round(
                         float(hy_res.get("total_seconds") or 0.0) + float(mesh_res.get("total_texture_seconds") or 0.0),

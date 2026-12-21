@@ -1,7 +1,7 @@
 {
   "project": "Pocket3D",
   "course": "CP412704 Artificial Intelligence Workshop II (KKU 2026s2)",
-  "updated": "2026-12-19",
+  "updated": "2026-12-21",
   "hardware": {
     "local": "MacBook Air M4 16GB RAM (External SSD /Volumes/A)",
     "cloud": "Google Colab Pro (T4 / L4 / A100 + High-RAM via google-colab-cli)"
@@ -2768,5 +2768,116 @@
     "conclusion": "Data-centric E13 pipeline fixes on compact 2mini (8.53/10 mean, 5.7 GiB, 2.5x faster load) outperform blindly scaling to 2.0-turbo 1.1B (8.27/10 mean), while 2.0-turbo shines on rigid multi-component electronics (PCB 8.2->9.1/10) — wired as optional flagship engine aligned_uv_v2 in Pocket3D v9.7.",
     "figure": "results/figures/e13_e14_quality_benchmark.png",
     "report": "docs/experiments/E13_E14_thin_part_rescue_and_backbone_scaling.md"
+  },
+  "E15_multiview_3d_ablation": {
+    "date": "2026-12-21",
+    "hardware": "MacBook Air M4 16GB (100% Local MPS FP16 · 4.6 GB External SSD Weights)",
+    "colab_units_used": 0.0,
+    "colab_units_remaining": 431.35,
+    "engine": "hunyuan3d_2mv_turbo",
+    "load_seconds": 133.56,
+    "head_to_head_3obj": {
+      "vespa": {
+        "single_view_10": 8.6,
+        "multiview_2mv_10": 7.1,
+        "delta": -1.5,
+        "infer_seconds": 190.57,
+        "peak_memory_gib": 7.763
+      },
+      "pcb": {
+        "single_view_10": 9.1,
+        "multiview_2mv_10": 8.9,
+        "delta": -0.2,
+        "infer_seconds": 188.39,
+        "peak_memory_gib": 6.166
+      },
+      "tuktuk": {
+        "single_view_10": 8.2,
+        "multiview_2mv_10": 6.0,
+        "delta": -2.2,
+        "infer_seconds": 195.37,
+        "peak_memory_gib": 7.17
+      },
+      "mean_single_view": 8.63,
+      "mean_multiview_2mv": 7.33,
+      "mean_delta": -1.3
+    },
+    "findings": [
+      "F18_synthetic_multiview_cross_view_conflict"
+    ],
+    "conclusion": "Honest negative/diagnostic result (F18): feeding noisy synthetic 2D img2img views into Hunyuan3D-2mv-turbo degrades open-frame/curved geometry (7.33 vs 8.63, 3.2x slower) via floating ghost debris & pillar fracture; kept as Advanced real-turntable option while Single-View E18 Auto-Router remains default.",
+    "figure": "results/figures/e15_e18_v98_quality_suite.png",
+    "report": "docs/experiments/E15_E18_multiview_sam2_pbr_v98.md"
+  },
+  "E16_sam2_calibrated_multimesh": {
+    "date": "2026-12-21",
+    "hardware": "MacBook Air M4 16GB (facebook/sam2.1-hiera-tiny 149 MB MPS + 3D Potts MRF)",
+    "colab_units_used": 0.0,
+    "colab_units_remaining": 431.35,
+    "visual_qa_4obj": {
+      "umbrella": {
+        "e12_meshes": 1,
+        "e16_v1_10": 4.2,
+        "e16_v2_10": 9.7,
+        "meshes": 3,
+        "parts": ["canopy", "handle", "shaft"]
+      },
+      "keyboard": {
+        "e12_meshes": 2,
+        "e16_v1_10": 2.5,
+        "e16_v2_10": 9.2,
+        "meshes": 3,
+        "parts": ["chassis", "keycaps", "rear_bezel"]
+      },
+      "pcb": {
+        "e12_meshes": 2,
+        "e16_v1_10": 8.8,
+        "e16_v2_10": 8.9,
+        "meshes": 3,
+        "parts": ["board", "raised_components", "black_ics"]
+      },
+      "vespa": {
+        "e12_meshes": 5,
+        "e16_v1_10": 7.8,
+        "e16_v2_10": 7.8,
+        "meshes": 5,
+        "zero_regression": true
+      },
+      "mean_4obj": 8.9,
+      "mean_monochrome_3obj": 9.27
+    },
+    "figure": "results/figures/e15_e18_v98_quality_suite.png",
+    "report": "docs/experiments/E15_E18_multiview_sam2_pbr_v98.md"
+  },
+  "E17_true_gltf_pbr_maps": {
+    "date": "2026-12-21",
+    "hardware": "MacBook Air M4 16GB (Pure NumPy/OpenCV glTF 2.0 MetallicRoughness + Normal + Cycles AgX Audit)",
+    "colab_units_used": 0.0,
+    "colab_units_remaining": 431.35,
+    "cycles_agx_ab_4obj": {
+      "vespa": { "before_10": 7.4, "after_pbr_10": 9.2, "delta": 1.8, "glb_mb": 5.02 },
+      "pcb": { "before_10": 7.6, "after_pbr_10": 9.1, "delta": 1.5, "glb_mb": 8.82 },
+      "keyboard": { "before_10": 7.7, "after_pbr_10": 8.8, "delta": 1.1, "glb_mb": 5.76 },
+      "umbrella": { "before_10": 7.5, "after_pbr_10": 8.6, "delta": 1.1, "glb_mb": 2.85 },
+      "mean_before": 7.55,
+      "mean_after_pbr": 8.93,
+      "mean_delta": 1.38
+    },
+    "figure": "results/figures/e15_e18_v98_quality_suite.png",
+    "report": "docs/experiments/E15_E18_multiview_sam2_pbr_v98.md"
+  },
+  "E18_smart_backbone_router_speedups": {
+    "date": "2026-12-21",
+    "hardware": "MacBook Air M4 16GB (Pocket3D v9.8)",
+    "colab_units_used": 0.0,
+    "colab_units_remaining": 431.35,
+    "backbone_auto_router_pass": "8/8",
+    "uv_pass2_uncached_seconds": 21.98,
+    "uv_pass2_cached_seconds": 10.4,
+    "uv_cache_speedup_x": 2.11,
+    "uv_cache_saved_seconds": 11.58,
+    "warm_mflux_batch_load_seconds": 1.52,
+    "figure": "results/figures/e15_e18_v98_quality_suite.png",
+    "report": "docs/experiments/E15_E18_multiview_sam2_pbr_v98.md"
   }
 }

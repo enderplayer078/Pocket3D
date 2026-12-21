@@ -342,8 +342,9 @@ def _score_pose_fast(
     grid_size: int,
 ) -> tuple[float, float, float]:
     R = _rot_matrix_ypr(yaw, pitch, roll)
-    p = pts @ R.T
-    n = nrms @ R.T
+    with np.errstate(divide="ignore", over="ignore", invalid="ignore"):
+        p = np.ascontiguousarray(pts) @ R.T
+        n = np.ascontiguousarray(nrms) @ R.T
 
     xmin, xmax = float(p[:, 0].min()), float(p[:, 0].max())
     ymin, ymax = float(p[:, 1].min()), float(p[:, 1].max())
@@ -567,8 +568,9 @@ def _render_mesh_ortho_view(
 ) -> tuple[Image.Image, dict[str, Any]]:
     """Fast exact-orthographic studio render of a UV-textured mesh onto pure white #FFFFFF (~0.15s pure NumPy)."""
     R_v = _rot_matrix_ypr(yaw_deg, pitch_deg, roll_deg)
-    vc = (verts_world - v_center) @ R_v.T
-    nc = normals_world @ R_v.T
+    with np.errstate(divide="ignore", over="ignore", invalid="ignore"):
+        vc = np.ascontiguousarray(verts_world - v_center) @ R_v.T
+        nc = np.ascontiguousarray(normals_world) @ R_v.T
     nc = nc / np.maximum(np.linalg.norm(nc, axis=1, keepdims=True), 1e-8)
 
     xmin, xmax = float(vc[:, 0].min()), float(vc[:, 0].max())
@@ -1065,75 +1067,130 @@ def bake_aligned_uv_texture(
     save_texture_png: Path | None = None,
     render_views_dir: Path | None = None,
     extra_views: list[dict[str, Any]] | None = None,
+    uv_cache_path: Path | None = None,
 ) -> dict[str, Any]:
-    """Bake a crisp silhouette-aligned 1024x1024 UV texture with Leak-Proof Mask + optional Multi-View Fusion."""
+    """Bake a crisp silhouette-aligned UV texture with Leak-Proof Mask, Overlap-Harmonized Multi-View Fusion & Pass-1 Cache."""
     t0 = time.monotonic()
-    mesh_raw = _load_single_trimesh(mesh_glb)
-    raw_faces = len(mesh_raw.faces)
-
-    # 1. Clean halo/outline-free foreground mask & PBR-calibrated RGB
     img_info = _prepare_clean_image_and_mask(image_path, max_dim=max(1024, tex_size))
 
-    # 2. Quadric decimation (~55K sharp faces)
-    t_dec = time.monotonic()
-    mesh = _decimate_mesh(mesh_raw, target_faces=target_faces)
-    dec_s = round(time.monotonic() - t_dec, 2)
-
-    # 3. Exact orthographic camera pose alignment
-    pose = align_mesh_camera_pose(mesh, img_info)
-    yaw_deg = float(pose["yaw_deg"])
-    pitch_deg = float(pose["pitch_deg"])
-    roll_deg = float(pose["roll_deg"])
-
-    if rotate_front_to_plus_z and abs(yaw_deg) > 1.0:
-        rot_y_mat = np.eye(4, dtype=np.float64)
-        rot_y_mat[:3, :3] = _rot_matrix_ypr(yaw_deg, 0.0, 0.0)
-        mesh.apply_transform(rot_y_mat)
-        b = mesh.bounds
-        cxz = 0.5 * (b[0] + b[1])
-        mesh.apply_translation([-cxz[0], -b[0][1], -cxz[2]])
-        R_cam = _rot_matrix_ypr(0.0, pitch_deg, roll_deg)
+    used_uv_cache = False
+    if uv_cache_path is not None and uv_cache_path.is_file() and extra_views:
+        # E18 Zero-Loss Speedup: reuse exact Pass-1 decimated mesh, pose alignment, harmonic back & xatlas UVs (~15-20s saved!)
+        c_data = np.load(str(uv_cache_path), allow_pickle=False)
+        raw_faces = int(c_data["raw_faces"])
+        v_welded = c_data["v_welded"]
+        vn_welded = c_data["vn_welded"]
+        faces_welded = c_data["faces_welded"]
+        v_center = c_data["v_center"]
+        R_cam = c_data["R_cam"]
+        verts_cam_w = c_data["verts_cam_w"]
+        normals_cam_w = c_data["normals_cam_w"]
+        zbuf_max = c_data["zbuf_max"]
+        cam_bbox = c_data["cam_bbox"]
+        z_params = c_data["z_params"]
+        z_tol = float(c_data["z_tol"])
+        bbox_diag = float(c_data["bbox_diag"])
+        harmonic_welded_rgb = c_data["harmonic_welded_rgb"]
+        vmapping = c_data["vmapping"]
+        faces_uv = c_data["faces_uv"]
+        uvs_f = c_data["uvs_f"]
+        pose = json.loads(str(c_data["pose_json"]))
+        mesh = trimesh.Trimesh(vertices=v_welded, faces=faces_welded, process=False)
+        dec_s, harm_s, uv_s = 0.0, 0.0, 0.0
+        zres = int(zbuf_max.shape[0])
+        xmin, ymin, xmax, ymax = [float(x) for x in cam_bbox]
+        pw, ph = max(xmax - xmin, 1e-6), max(ymax - ymin, 1e-6)
+        used_uv_cache = True
     else:
-        R_cam = _rot_matrix_ypr(yaw_deg, pitch_deg, roll_deg)
+        mesh_raw = _load_single_trimesh(mesh_glb)
+        raw_faces = len(mesh_raw.faces)
 
-    # Compute camera-frame vertices & normals on welded mesh BEFORE UV split (so Laplacian graph is 100% connected!)
-    v_welded = np.asarray(mesh.vertices, dtype=np.float64)
-    v_center = 0.5 * (v_welded.min(axis=0) + v_welded.max(axis=0))
-    vn_welded = np.nan_to_num(np.asarray(mesh.vertex_normals, dtype=np.float64), nan=0.0)
-    vn_len = np.linalg.norm(vn_welded, axis=1, keepdims=True)
-    vn_welded = np.where(vn_len > 1e-8, vn_welded / np.maximum(vn_len, 1e-8), np.array([[0.0, 0.0, 1.0]]))
+        # 2. Quadric decimation (~55K sharp faces)
+        t_dec = time.monotonic()
+        mesh = _decimate_mesh(mesh_raw, target_faces=target_faces)
+        dec_s = round(time.monotonic() - t_dec, 2)
 
-    verts_cam_w = (v_welded - v_center) @ R_cam.T
-    normals_cam_w = vn_welded @ R_cam.T
-    normals_cam_w = normals_cam_w / np.maximum(np.linalg.norm(normals_cam_w, axis=1, keepdims=True), 1e-8)
+        # 3. Exact orthographic camera pose alignment
+        pose = align_mesh_camera_pose(mesh, img_info)
+        yaw_deg = float(pose["yaw_deg"])
+        pitch_deg = float(pose["pitch_deg"])
+        roll_deg = float(pose["roll_deg"])
 
-    # 4. Rasterize Camera-Space Z-Buffer (512x512) & Solve Harmonic Laplacian Diffusion on Welded Mesh!
-    t_harm = time.monotonic()
-    zres = 512
-    zbuf, cam_bbox, z_params = _rasterize_zbuffer(verts_cam_w, np.asarray(mesh.faces, dtype=np.int32), res=zres)
-    zbuf_max = cv2.dilate(zbuf, np.ones((3, 3), dtype=np.float32))
-    xmin, ymin, xmax, ymax = [float(x) for x in cam_bbox]
-    pw = max(xmax - xmin, 1e-6)
-    ph = max(ymax - ymin, 1e-6)
-    bbox_diag = float(np.sqrt(pw * pw + ph * ph + (float(verts_cam_w[:, 2].max() - verts_cam_w[:, 2].min())) ** 2))
-    z_tol = 0.022 * max(bbox_diag, 1e-4)
+        if rotate_front_to_plus_z and abs(yaw_deg) > 1.0:
+            rot_y_mat = np.eye(4, dtype=np.float64)
+            rot_y_mat[:3, :3] = _rot_matrix_ypr(yaw_deg, 0.0, 0.0)
+            mesh.apply_transform(rot_y_mat)
+            b = mesh.bounds
+            cxz = 0.5 * (b[0] + b[1])
+            mesh.apply_translation([-cxz[0], -b[0][1], -cxz[2]])
+            R_cam = _rot_matrix_ypr(0.0, pitch_deg, roll_deg)
+        else:
+            R_cam = _rot_matrix_ypr(yaw_deg, pitch_deg, roll_deg)
 
-    harmonic_welded_rgb = _solve_harmonic_back_colors(
-        mesh, verts_cam_w, normals_cam_w, zbuf_max, cam_bbox, z_params, z_tol, img_info
-    )
-    harm_s = round(time.monotonic() - t_harm, 2)
+        # Compute camera-frame vertices & normals on welded mesh BEFORE UV split (so Laplacian graph is 100% connected!)
+        v_welded = np.asarray(mesh.vertices, dtype=np.float64)
+        v_center = 0.5 * (v_welded.min(axis=0) + v_welded.max(axis=0))
+        vn_welded = np.nan_to_num(np.asarray(mesh.vertex_normals, dtype=np.float64), nan=0.0)
+        vn_len = np.linalg.norm(vn_welded, axis=1, keepdims=True)
+        vn_welded = np.where(vn_len > 1e-8, vn_welded / np.maximum(vn_len, 1e-8), np.array([[0.0, 0.0, 1.0]]))
 
-    # 5. Distortion-free xatlas UV parameterization (maps welded attributes onto UV-split vertices via vmapping!)
-    t_uv = time.monotonic()
-    vmapping, indices, uvs = xatlas.parametrize(
-        np.ascontiguousarray(mesh.vertices, dtype=np.float32),
-        np.ascontiguousarray(mesh.faces, dtype=np.int32),
-    )
-    uv_s = round(time.monotonic() - t_uv, 2)
+        with np.errstate(divide="ignore", over="ignore", invalid="ignore"):
+            verts_cam_w = np.ascontiguousarray(v_welded - v_center) @ R_cam.T
+            normals_cam_w = np.ascontiguousarray(vn_welded) @ R_cam.T
+        normals_cam_w = normals_cam_w / np.maximum(np.linalg.norm(normals_cam_w, axis=1, keepdims=True), 1e-8)
+
+        # 4. Rasterize Camera-Space Z-Buffer (512x512) & Solve Harmonic Laplacian Diffusion on Welded Mesh!
+        t_harm = time.monotonic()
+        zres = 512
+        faces_welded = np.asarray(mesh.faces, dtype=np.int32)
+        zbuf, cam_bbox, z_params = _rasterize_zbuffer(verts_cam_w, faces_welded, res=zres)
+        zbuf_max = cv2.dilate(zbuf, np.ones((3, 3), dtype=np.float32))
+        xmin, ymin, xmax, ymax = [float(x) for x in cam_bbox]
+        pw = max(xmax - xmin, 1e-6)
+        ph = max(ymax - ymin, 1e-6)
+        bbox_diag = float(np.sqrt(pw * pw + ph * ph + (float(verts_cam_w[:, 2].max() - verts_cam_w[:, 2].min())) ** 2))
+        z_tol = 0.022 * max(bbox_diag, 1e-4)
+
+        harmonic_welded_rgb = _solve_harmonic_back_colors(
+            mesh, verts_cam_w, normals_cam_w, zbuf_max, cam_bbox, z_params, z_tol, img_info
+        )
+        harm_s = round(time.monotonic() - t_harm, 2)
+
+        # 5. Distortion-free xatlas UV parameterization (maps welded attributes onto UV-split vertices via vmapping!)
+        t_uv = time.monotonic()
+        vmapping, indices, uvs = xatlas.parametrize(
+            np.ascontiguousarray(mesh.vertices, dtype=np.float32),
+            np.ascontiguousarray(mesh.faces, dtype=np.int32),
+        )
+        uv_s = round(time.monotonic() - t_uv, 2)
+        faces_uv = np.asarray(indices, dtype=np.int32)
+        uvs_f = np.asarray(uvs, dtype=np.float32)
+
+        if uv_cache_path is not None and not extra_views:
+            uv_cache_path.parent.mkdir(parents=True, exist_ok=True)
+            np.savez(
+                str(uv_cache_path),
+                raw_faces=np.int32(raw_faces),
+                v_welded=v_welded,
+                vn_welded=vn_welded,
+                faces_welded=faces_welded,
+                v_center=v_center,
+                R_cam=R_cam,
+                verts_cam_w=verts_cam_w,
+                normals_cam_w=normals_cam_w,
+                zbuf_max=zbuf_max,
+                cam_bbox=cam_bbox,
+                z_params=z_params,
+                z_tol=np.float64(z_tol),
+                bbox_diag=np.float64(bbox_diag),
+                harmonic_welded_rgb=harmonic_welded_rgb,
+                vmapping=np.asarray(vmapping, dtype=np.int32),
+                faces_uv=faces_uv,
+                uvs_f=uvs_f,
+                pose_json=np.array(json.dumps(pose)),
+            )
 
     verts_uv = v_welded[vmapping]
-    faces_uv = np.asarray(indices, dtype=np.int32)
-    uvs_f = np.asarray(uvs, dtype=np.float32)
     verts_cam = verts_cam_w[vmapping]
     normals_cam = normals_cam_w[vmapping]
     harmonic_uv_rgb = harmonic_welded_rgb[vmapping]
@@ -1192,8 +1249,9 @@ def bake_aligned_uv_texture(
     n_extra_used = 0
     if extra_views:
         # Recover world-space position & normal of each valid UV texel by inverting R_cam
-        p_world_tex = pc @ R_cam + v_center[None, :]
-        n_world_tex = nc @ R_cam
+        with np.errstate(divide="ignore", over="ignore", invalid="ignore"):
+            p_world_tex = np.ascontiguousarray(pc) @ R_cam + v_center[None, :]
+            n_world_tex = np.ascontiguousarray(nc) @ R_cam
         n_world_tex = n_world_tex / np.maximum(np.linalg.norm(n_world_tex, axis=1, keepdims=True), 1e-8)
 
         w_acc = (w_front * 1.15).copy()
@@ -1211,7 +1269,8 @@ def bake_aligned_uv_texture(
             ev_res = int(ev.get("res", 512))
 
             R_ev = _rot_matrix_ypr(ev_yaw, ev_pitch, ev_roll)
-            vc_ev = (v_welded - v_center) @ R_ev.T
+            with np.errstate(divide="ignore", over="ignore", invalid="ignore"):
+                vc_ev = np.ascontiguousarray(v_welded - v_center) @ R_ev.T
             xmin_e, xmax_e = float(vc_ev[:, 0].min()), float(vc_ev[:, 0].max())
             ymin_e, ymax_e = float(vc_ev[:, 1].min()), float(vc_ev[:, 1].max())
             side_e = max(max(xmax_e - xmin_e, 1e-6), max(ymax_e - ymin_e, 1e-6))
@@ -1243,8 +1302,9 @@ def bake_aligned_uv_texture(
             ev_extrap = ev_cal[ev_near[0], ev_near[1]]
 
             # Project UV texels into this exact camera view
-            pc_e = (p_world_tex - v_center[None, :]) @ R_ev.T
-            nc_e = n_world_tex @ R_ev.T
+            with np.errstate(divide="ignore", over="ignore", invalid="ignore"):
+                pc_e = np.ascontiguousarray(p_world_tex - v_center[None, :]) @ R_ev.T
+                nc_e = np.ascontiguousarray(n_world_tex) @ R_ev.T
             cos_e = nc_e[:, 2]
 
             u_e_rel = np.clip((pc_e[:, 0] - float(cam_bb_e[0])) / max(float(cam_bb_e[2] - cam_bb_e[0]), 1e-6), 0.0, 1.0)
@@ -1259,11 +1319,25 @@ def bake_aligned_uv_texture(
             in_fg_e = _bilinear_sample(ev_fg.astype(np.float32), px_e, py_e)
             ev_rgb_s = _bilinear_sample(ev_extrap, px_e, py_e)
 
-            te = np.clip((cos_e - 0.32) / (0.62 - 0.32), 0.0, 1.0)
+            te = np.clip((cos_e - 0.30) / (0.64 - 0.30), 0.0, 1.0)
             sm_e = te * te * (3.0 - 2.0 * te)
+            we_raw = (sm_e ** 1.5) * vis_e.astype(np.float32) * in_bounds.astype(np.float32) * np.clip((in_fg_e - 0.35) / 0.50, 0.0, 1.0)
+
+            # E17 Seam-Exact Overlap Harmonization: match RGB gain/exposure directly on shared visible 3D texels!
+            overlap = (w_front > 0.28) & (we_raw > 0.22)
+            if int(overlap.sum()) >= 200:
+                f_ov = front_rgb[overlap]
+                e_ov = ev_rgb_s[overlap]
+                gain = np.clip(
+                    (np.median(f_ov, axis=0) + 0.04) / np.maximum(np.median(e_ov, axis=0) + 0.04, 0.05),
+                    0.78,
+                    1.28,
+                ).astype(np.float32)
+                ev_rgb_s = np.clip(ev_rgb_s * (0.45 + 0.55 * gain[None, :]), 0.0, 1.0)
+
             # Only let extra views override where Front is NOT already strongly confident, with smooth cosine blend!
-            front_guard = np.clip(1.0 - w_front * 0.85, 0.12, 1.0)
-            we = (sm_e ** 1.2) * vis_e.astype(np.float32) * in_bounds.astype(np.float32) * np.clip((in_fg_e - 0.35) / 0.50, 0.0, 1.0) * ev_w_mul * front_guard
+            front_guard = np.clip(1.0 - w_front * 0.88, 0.08, 1.0)
+            we = we_raw * ev_w_mul * front_guard
 
             rgb_acc += we[:, None] * ev_rgb_s
             w_acc += we
@@ -1347,12 +1421,13 @@ def bake_aligned_uv_texture(
         "harmonic_solve_seconds": harm_s,
         "uv_unwrap_seconds": uv_s,
         "bake_seconds": bake_s,
+        "used_uv_cache": used_uv_cache,
         "total_texture_seconds": round(time.monotonic() - t0, 2),
     }
 
 
 def main() -> None:
-    ap = argparse.ArgumentParser(description="Pocket3D v6.2 Silhouette-Aligned UV + Harmonic Laplacian Baker")
+    ap = argparse.ArgumentParser(description="Pocket3D v9.8 Silhouette-Aligned UV + Harmonic Laplacian Baker")
     ap.add_argument("--mesh-glb", type=Path, required=True)
     ap.add_argument("--image", type=Path, required=True)
     ap.add_argument("--out-glb", type=Path, required=True)
@@ -1362,6 +1437,7 @@ def main() -> None:
     ap.add_argument("--save-tex", type=Path, default=None)
     ap.add_argument("--render-views-dir", type=Path, default=None)
     ap.add_argument("--extra-views-json", type=Path, default=None)
+    ap.add_argument("--uv-cache", type=Path, default=None)
     args = ap.parse_args()
 
     extra_v = None
@@ -1378,6 +1454,7 @@ def main() -> None:
         save_texture_png=args.save_tex,
         render_views_dir=args.render_views_dir,
         extra_views=extra_v,
+        uv_cache_path=args.uv_cache,
     )
     print("__ALIGNED_UV__" + json.dumps(res, ensure_ascii=False), flush=True)
 

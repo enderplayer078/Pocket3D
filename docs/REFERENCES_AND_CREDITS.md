@@ -1,4 +1,4 @@
-# Pocket3D (v9.5 · E01–E10) — Academic References, Open-Source Attribution & Credits
+# Pocket3D (v9.8 · E01–E18) — Academic References, Open-Source Attribution & Credits
 
 > **Project:** Pocket3D (`CP412704 — Artificial Intelligence Workshop II`, College of Computing, Khon Kaen University, Academic Year 2026s2)
 > **Purpose:** Complete scholarly citation ledger, license audit, and component-level credit attribution for every research paper, open-source repository, pretrained checkpoint, and dataset used across Pocket3D E01–E10 (including WePocketModel, sand3d, Hunyuan3D-2mini, Z-Image-Turbo/mflux, SigLIP, Qwen2.5-Coder, Blender/bpy, xatlas, rembg, and Three.js).
@@ -37,7 +37,8 @@
 | **PartObjaverse-Tiny** | Yunhan Yang et al. *(SAMPart3D)* | [arXiv:2411.07184](https://arxiv.org/abs/2411.07184) | Academic Research | 200-object curated part-annotated Objaverse subset used in SuperFit's textured primitive assembly benchmark. |
 | **Sand3D / SimReady** | Course Parametric CAD Reference | Local workspace (`data/sand3d_simready`) | Course / Research | Phases 1–10 smooth parametric CAD baseline & RAG recipe corpus (`3,877` recipes). |
 | **TripoSR** | Dmitry Tochilkin et al. *(Stability AI & Tripo)* | `VAST-AI-Research/TripoSR` · [arXiv:2403.02151](https://arxiv.org/abs/2403.02151) | MIT | Phase 7 Local Image-to-3D Mesh scientific baseline (`~5.7s` on M4). |
-| **Hunyuan3D-2mini-turbo** | Tencent Hunyuan3D Team | `tencent/Hunyuan3D-2mini` · [arXiv:2501.12202](https://arxiv.org/abs/2501.12202) | Tencent Hunyuan Community License | Phase 7 baseline & E10 Pocket3D v9.5 core local MPS 3D shape diffusion model (`~4.08 GiB` peak RAM on M4). |
+| **Hunyuan3D-2mini-turbo / 2.0-turbo / 2mv-turbo** | Tencent Hunyuan3D Team | `tencent/Hunyuan3D-2mini` · `tencent/Hunyuan3D-2` · `tencent/Hunyuan3D-2mv` · [arXiv:2501.12202](https://arxiv.org/abs/2501.12202) | Tencent Hunyuan Community License | Core local MPS 3D shape diffusion family (`E06`, `E10`, `E13–E15`, `E18` Smart Backbone Auto-Router: `0.6B` default + `1.1B` rigid electronics + `2mv` real multi-view option). |
+| **SAM 2.1 (`sam2.1-hiera-tiny`)** | Nikhila Ravi et al. *(Meta FAIR)* | `facebook/sam2.1-hiera-tiny` · [arXiv:2408.00714](https://arxiv.org/abs/2408.00714) | Apache-2.0 | **`E16` Vision-Guided Calibrated Multi-Mesh (`149 MB` MPS, `0.49s` load):** Lifts 2D semantic part masks onto 3D faces to calibrate monochrome flat-deck (`Keyboard 9.2/10`, `PCB 8.9/10`) and cross-section neck (`Umbrella 9.7/10`) multi-mesh splits. |
 | **Z-Image-Turbo & `mflux`** | Tongyi-MAI / Filip Strand | `Tongyi-MAI/Z-Image-Turbo` · `filipstrand/mflux` | Apache-2.0 / MIT | E10 Pocket3D v9.5 local 4-bit MLX concept image generator and orthographic Back+Top img2img texture painter (`~11–18s` on M4). |
 | **Apple MLX (`mlx` / `mlx-lm`)** | Apple Machine Learning Research | `ml-explore/mlx` · `ml-explore/mlx-lm` | MIT | Unified-memory Apple Silicon inference and Lossless Runtime BF16 LoRA deployment on MacBook Air M4 16 GB. |
 | **Blender / Cycles (`bpy`), `trimesh`, `xatlas`, `rembg` (U²-Net)** | Blender Foundation · `mikedh` · `jpcy` · `danielgatis` | `blender.org` · `mikedh/trimesh` · `jpcy/xatlas` · `danielgatis/rembg` | GPL / MIT | Headless Cycles PBR rendering, Warm Blender CAD compilation, automated manifold/16K Rig-Ready `.fbx/.glb/.obj` prep, UV atlas unwrapping, and foreground matting. |
@@ -176,5 +177,12 @@
   booktitle = {Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)},
   pages     = {7959--7971},
   year      = {2022}
+}
+
+@article{ravi2024sam2,
+  title   = {SAM 2: Segment Anything in Images and Videos},
+  author  = {Ravi, Nikhila and Gabeur, Valentin and Hu, Yuan-Ting and Hu, Ronghang and Ryali, Chaitanya and Ma, Tengyu and Khedr, Haitham and R{\"a}dle, Roman and Rolland, Chloe and Gustafson, Laura and Mintun, Eric and Pan, Junting and Alwala, Kalyan Vasudev and Carion, Nicolas and Wu, Chao-Yuan and Girshick, Ross and Doll{\'a}r, Piotr and Feichtenhofer, Christoph},
+  journal = {arXiv preprint arXiv:2408.00714},
+  year    = {2024}
 }
 ```

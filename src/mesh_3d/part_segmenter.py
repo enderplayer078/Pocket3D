@@ -80,24 +80,24 @@ def _kmeans_fast(feats: np.ndarray, k: int, iters: int = 12, seed: int = 42) -> 
         d2 = np.minimum(d2, np.sum((sub - centers[ci]) ** 2, axis=1))
 
     # Run Lloyd iterations on subsample, then assign all faces in chunks (low RAM!)
-    for _ in range(iters):
-        # Distance via ||x - c||^2 = ||x||^2 + ||c||^2 - 2 x.c
-        c_norm2 = np.sum(centers ** 2, axis=1)[None, :]
-        s_norm2 = np.sum(sub ** 2, axis=1)[:, None]
-        dists = s_norm2 + c_norm2 - 2.0 * (sub @ centers.T)
-        lbl = np.argmin(dists, axis=1)
-        for ci in range(k):
-            m = lbl == ci
-            if np.any(m):
-                centers[ci] = sub[m].mean(axis=0)
+    with np.errstate(divide="ignore", over="ignore", invalid="ignore"):
+        for _ in range(iters):
+            c_norm2 = np.sum(centers ** 2, axis=1)[None, :]
+            s_norm2 = np.sum(sub ** 2, axis=1)[:, None]
+            dists = s_norm2 + c_norm2 - 2.0 * (np.ascontiguousarray(sub) @ np.ascontiguousarray(centers.T))
+            lbl = np.argmin(dists, axis=1)
+            for ci in range(k):
+                m = lbl == ci
+                if np.any(m):
+                    centers[ci] = sub[m].mean(axis=0)
 
-    # Full assignment in chunks of 10,000 faces
-    labels = np.empty(n, dtype=np.int32)
-    c_norm2 = np.sum(centers ** 2, axis=1)[None, :]
-    for start in range(0, n, 10000):
-        chunk = feats[start : start + 10000]
-        x_norm2 = np.sum(chunk ** 2, axis=1)[:, None]
-        labels[start : start + 10000] = np.argmin(x_norm2 + c_norm2 - 2.0 * (chunk @ centers.T), axis=1)
+        # Full assignment in chunks of 10,000 faces
+        labels = np.empty(n, dtype=np.int32)
+        c_norm2 = np.sum(centers ** 2, axis=1)[None, :]
+        for start in range(0, n, 10000):
+            chunk = np.ascontiguousarray(feats[start : start + 10000])
+            x_norm2 = np.sum(chunk ** 2, axis=1)[:, None]
+            labels[start : start + 10000] = np.argmin(x_norm2 + c_norm2 - 2.0 * (chunk @ np.ascontiguousarray(centers.T)), axis=1)
     return labels
 
 
@@ -457,6 +457,78 @@ def _absorb_tiny_components_preserve_material(
     return inv.astype(np.int32)
 
 
+def _submesh_uv_mask(sub: trimesh.Trimesh, size: int) -> np.ndarray | None:
+    """Fast raster mask of a sub-mesh's active UV region (with 8px margin) so PNG deflate compresses unused islands ~5x smaller!"""
+    uv = getattr(sub.visual, "uv", None)
+    if uv is None or len(uv) == 0 or len(sub.faces) == 0:
+        return None
+    import cv2
+
+    mask = np.zeros((size, size), dtype=np.uint8)
+    pts = np.stack(
+        [
+            np.clip(np.mod(uv[:, 0], 1.0) * (size - 1), 0, size - 1),
+            np.clip((1.0 - np.mod(uv[:, 1], 1.0)) * (size - 1), 0, size - 1),
+        ],
+        axis=1,
+    ).astype(np.int32)
+    tris = pts[sub.faces]
+    # Fast vectorized bounding-box coverage per UV chart triangle (~3ms for 20K tris)
+    x0 = np.clip(tris[:, :, 0].min(axis=1) - 4, 0, size - 1)
+    x1 = np.clip(tris[:, :, 0].max(axis=1) + 5, 0, size)
+    y0 = np.clip(tris[:, :, 1].min(axis=1) - 4, 0, size - 1)
+    y1 = np.clip(tris[:, :, 1].max(axis=1) + 5, 0, size)
+    # Mark coarse 8x8 tile grid for instant O(F) masking (zero Python triangle loop!)
+    g = max(8, size // 64)
+    gx0, gx1 = x0 // g, np.minimum((x1 + g - 1) // g, size // g)
+    gy0, gy1 = y0 // g, np.minimum((y1 + g - 1) // g, size // g)
+    grid = np.zeros((size // g + 1, size // g + 1), dtype=np.uint8)
+    for a0, a1, b0, b1 in zip(gy0.tolist(), gy1.tolist(), gx0.tolist(), gx1.tolist()):
+        grid[a0 : a1 + 1, b0 : b1 + 1] = 1
+    grid = cv2.dilate(grid, np.ones((3, 3), dtype=np.uint8), iterations=1)
+    mask = cv2.resize(grid[: size // g, : size // g], (size, size), interpolation=cv2.INTER_NEAREST) > 0
+    return mask
+
+
+def _compact_part_texture(tex_pil: Image.Image, uv_mask: np.ndarray | None, fill_rgb: tuple[int, int, int]) -> Image.Image:
+    if uv_mask is None:
+        return tex_pil.copy()
+    arr = np.asarray(tex_pil.convert("RGB"), dtype=np.uint8).copy()
+    if uv_mask.shape[:2] != arr.shape[:2]:
+        import cv2
+        m = cv2.resize(uv_mask.astype(np.uint8), (arr.shape[1], arr.shape[0]), interpolation=cv2.INTER_NEAREST) > 0
+    else:
+        m = uv_mask
+    if float(m.mean()) > 0.90:
+        return tex_pil.copy()
+    arr[~m] = np.array(fill_rgb, dtype=np.uint8)
+    return Image.fromarray(arr, mode="RGB")
+
+
+def _infer_structural_tag(pts_norm_part: np.ndarray, total_extents: np.ndarray, loc_tag: str, prompt_hint: str) -> str:
+    """Attach clean structural role tag when 3D part proportions are unmistakable (helps E17 PBR & UI!)."""
+    p_ext = pts_norm_part.max(axis=0) - pts_norm_part.min(axis=0)
+    c = pts_norm_part.mean(axis=0)
+    p_low = (prompt_hint or "").lower()
+    is_flat_obj = bool(total_extents[1] < 0.36 * max(total_extents[0], total_extents[2], 1e-6))
+
+    # Umbrella / tall slim structures
+    if any(k in p_low for k in ("umbrella", "ร่ม")):
+        rad_w = float(max(p_ext[0], p_ext[2]))
+        if c[1] > 0.15 and rad_w > 0.85:
+            return "canopy"
+        if c[1] < -0.45:
+            return "handle"
+        if rad_w < 0.45 and p_ext[1] > 0.30:
+            return "shaft"
+    # Keyboard / flat electronics
+    if is_flat_obj and any(k in p_low for k in ("keyboard", "คีย์บอร์ด")):
+        return "keycaps" if c[1] > 0.05 else "chassis"
+    if is_flat_obj and any(k in p_low for k in ("pcb", "circuit", "แผงวงจร")):
+        return "components" if c[1] > 0.10 else "board"
+    return loc_tag
+
+
 def segment_glb_to_multimesh(
     in_glb: str | Path,
     out_glb: str | Path,
@@ -465,11 +537,16 @@ def segment_glb_to_multimesh(
     max_parts: int = 8,
     min_part_frac: float = 0.004,
     save_debug_glb: str | Path | None = None,
+    sam2_mode: str = "auto",
+    enable_pbr_maps: bool = True,
+    pbr_map_size: int = 512,
+    prompt_hint: str = "",
 ) -> dict[str, Any]:
-    """Segment a single watertight UV-textured `.glb` into K clean semantic 3D sub-meshes (E12 v2).
+    """Segment a single watertight UV-textured `.glb` into K clean semantic 3D sub-meshes (E12 + E16 SAM2 + E17 PBR).
 
-    Uses pure shadow-invariant CIELAB Material Prototyping + Crease-Aware 3D Potts MRF
-    on the vertex-welded manifold graph (ZERO XYZ Voronoi slicing, 100% left-right symmetry!).
+    Stage 1 (E12): Shadow-invariant CIELAB Material Prototyping + Crease-Aware 3D Potts MRF (0.3-0.5s).
+    Stage 2 (E16): Vision-Guided SAM 2.1 Hiera-Tiny 2D->3D Lifting for monochrome / same-color structural parts.
+    Stage 3 (E17): True glTF 2.0 per-part PBR Material Maps (`metallicRoughnessTexture` + `normalTexture`).
     """
     t0 = time.monotonic()
     mesh, tex_pil = _load_glb_mesh_and_texture(Path(in_glb))
@@ -482,7 +559,7 @@ def segment_glb_to_multimesh(
     adj = np.asarray(geom_welded.face_adjacency, dtype=np.int32)
     adj_angles = np.asarray(geom_welded.face_adjacency_angles, dtype=np.float32)  # radians [0..pi]
 
-    # 1. Per-face 4-pt UV CIELAB + shadow-invariant material appearance features (ZERO XYZ!)
+    # 1. Per-face UV CIELAB + shadow-invariant material appearance features (ZERO XYZ!)
     face_lab = _sample_face_lab(mesh, tex_pil)  # (F, 3)
     face_centers = mesh.triangles_center.astype(np.float32)
     bb_min, bb_max = face_centers.min(axis=0), face_centers.max(axis=0)
@@ -523,6 +600,37 @@ def segment_glb_to_multimesh(
             init_k = np.argmin(np.sum(diff_k * diff_k, axis=2), axis=1).astype(np.int32)
             part_lbl = _mrf_crease_smooth(init_k, feats, face_lab, adj, adj_angles, n_classes=len(keep_classes), iters=6, smooth_weight=2.60)
 
+    # 3C. E16: Vision-Guided SAM 2.1 2D->3D Semantic Part Refinement (triggers on monochrome / <=3-part meshes!)
+    sam2_meta: dict[str, Any] = {"sam2_used": False, "sam2_splits": 0}
+    if sam2_mode != "off":
+        uniq_pre, cnt_pre = np.unique(part_lbl, return_counts=True)
+        # Preserve already rich multi-color 4+ part meshes (e.g. Vespa 8.4/10) unless forced!
+        needs_sam2 = (sam2_mode == "force") or (len(uniq_pre) <= 3)
+        if needs_sam2:
+            try:
+                from src.mesh_3d.sam2_lifting import (
+                    SAM2_LOCAL_DIR,
+                    lift_sam2_masks_to_3d,
+                    refine_monochrome_parts_with_sam2,
+                )
+
+                if SAM2_LOCAL_DIR.is_dir():
+                    sam_info = lift_sam2_masks_to_3d(mesh, tex_pil, adj, model_dir=SAM2_LOCAL_DIR, render_res=512)
+                    if sam_info.get("ok"):
+                        part_lbl, s_res = refine_monochrome_parts_with_sam2(
+                            part_lbl,
+                            face_lab,
+                            face_centers,
+                            pts_norm,
+                            adj,
+                            adj_angles,
+                            sam_info,
+                            max_parts=max_parts,
+                        )
+                        sam2_meta = {"sam2_used": True, **s_res}
+            except Exception as exc:
+                sam2_meta = {"sam2_used": False, "sam2_error": str(exc)[:120]}
+
     # 4. Absorb tiny disconnected speckles (< 0.25% faces) while keeping symmetric parts (ears/wheels/tusks) intact!
     min_comp = max(30, int(n_faces * 0.0025))
     part_lbl = _absorb_tiny_components_preserve_material(part_lbl, adj, min_comp_faces=min_comp, face_centers=face_centers)
@@ -541,7 +649,9 @@ def segment_glb_to_multimesh(
     part_lbl = remap_order[part_lbl]
     n_parts = len(uniq_ids)
 
-    # 5. Build TRUE Multi-Mesh trimesh.Scene (each part gets its OWN Trimesh + isolated PBRMaterial!)
+    # 5. Build TRUE Multi-Mesh trimesh.Scene (each part gets its OWN Trimesh + isolated E17 True PBR Material!)
+    from src.mesh_3d.pbr_materials import build_pbr_material
+
     scene = trimesh.Scene()
     debug_scene = trimesh.Scene() if save_debug_glb else None
     debug_palette = [
@@ -549,7 +659,7 @@ def segment_glb_to_multimesh(
         (155, 93, 229), (244, 162, 97), (236, 72, 153), (100, 116, 139),
         (16, 185, 129), (245, 158, 11),
     ]
-
+    total_extents = np.asarray(mesh.extents, dtype=np.float64)
     parts_meta: list[dict[str, Any]] = []
     for pid in range(n_parts):
         f_idx = np.nonzero(part_lbl == pid)[0]
@@ -560,17 +670,21 @@ def segment_glb_to_multimesh(
         dom_hex = _rgb_to_hex(dom_rgb)
         en_name, th_name = _perceptual_color_name(dom_hex)
         loc_tag = _spatial_region_tag(pts_norm[f_idx])
+        role_tag = _infer_structural_tag(pts_norm[f_idx], total_extents, loc_tag, prompt_hint)
         slug = en_name.replace(" ", "_")
-        part_name = f"part_{pid}_{slug}_{loc_tag}"
+        part_name = f"part_{pid}_{slug}_{role_tag}"
 
-        # Each sub-mesh gets its OWN PBRMaterial copy so recoloring part_k NEVER affects other parts!
-        orig_mat = getattr(mesh.visual, "material", None)
-        part_tex = tex_pil.copy()
-        mat = trimesh.visual.material.PBRMaterial(
-            name=f"mat_{part_name}",
-            baseColorTexture=part_tex,
-            metallicFactor=float(getattr(orig_mat, "metallicFactor", 0.0) or 0.0),
-            roughnessFactor=float(getattr(orig_mat, "roughnessFactor", 0.72) or 0.72),
+        # Mask unused UV tiles outside this sub-mesh to flat color -> crisp 2048px UV + ~60% smaller Multi-Mesh GLB!
+        uv_mask = _submesh_uv_mask(sub, tex_pil.size[0])
+        part_tex = _compact_part_texture(tex_pil, uv_mask, (int(dom_rgb[0]), int(dom_rgb[1]), int(dom_rgb[2])))
+        mat, pbr_meta = build_pbr_material(
+            f"mat_{part_name}",
+            part_tex,
+            part_lab=p_lab_med,
+            prompt_hint=prompt_hint,
+            part_name=part_name,
+            map_size=pbr_map_size,
+            enable_pbr_maps=enable_pbr_maps,
         )
         sub.visual = trimesh.visual.TextureVisuals(uv=sub.visual.uv, material=mat)
         scene.add_geometry(sub, node_name=part_name, geom_name=part_name)
@@ -593,10 +707,12 @@ def segment_glb_to_multimesh(
             "name_en": en_name,
             "name_th": th_name,
             "location": loc_tag,
+            "role": role_tag,
             "faces": int(len(f_idx)),
             "area_pct": round(100.0 * len(f_idx) / max(n_faces, 1), 1),
             "lab_median": [round(float(x), 2) for x in p_lab_med],
             "lab_mean": [round(float(x), 2) for x in p_lab_mean],
+            "pbr": pbr_meta,
         })
 
     out_p = Path(out_glb)
@@ -612,10 +728,13 @@ def segment_glb_to_multimesh(
         "ok": True,
         "in_glb": str(in_glb),
         "out_glb": str(out_p),
+        "glb_bytes": out_p.stat().st_size,
         "mesh_count": n_parts,
         "total_faces": n_faces,
         "material_prototypes_initial": n_init,
         "segment_seconds": round(time.monotonic() - t0, 3),
+        "sam2": sam2_meta,
+        "pbr_maps_enabled": bool(enable_pbr_maps),
         "parts": parts_meta,
     }
 
@@ -728,7 +847,11 @@ def main() -> None:
     ap.add_argument("--out-glb", required=True)
     ap.add_argument("--debug-glb", default="")
     ap.add_argument("--target-parts", type=int, default=6)
-    ap.add_argument("--max-parts", type=int, default=10)
+    ap.add_argument("--max-parts", type=int, default=8)
+    ap.add_argument("--sam2", choices=["auto", "force", "off"], default="auto")
+    ap.add_argument("--no-pbr", action="store_true")
+    ap.add_argument("--pbr-map-size", type=int, default=1024)
+    ap.add_argument("--prompt", default="")
     args = ap.parse_args()
     res = segment_glb_to_multimesh(
         args.in_glb,
@@ -736,6 +859,10 @@ def main() -> None:
         target_parts=args.target_parts,
         max_parts=args.max_parts,
         save_debug_glb=args.debug_glb or None,
+        sam2_mode=args.sam2,
+        enable_pbr_maps=not args.no_pbr,
+        pbr_map_size=args.pbr_map_size,
+        prompt_hint=args.prompt,
     )
     print("__PART_SEGMENT__" + json.dumps(res, ensure_ascii=False))
 

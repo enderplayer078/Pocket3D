@@ -389,21 +389,39 @@ class LiveStudioBackend:
         has_tsr = (MODELS_DIR / "TripoSR-weights" / "model.ckpt").is_file()
         has_hy = (MODELS_DIR / "Hunyuan3D-2mini" / "hunyuan3d-dit-v2-mini-turbo" / "model.fp16.safetensors").is_file()
         has_hy_v2 = (MODELS_DIR / "Hunyuan3D-2" / "hunyuan3d-dit-v2-0-turbo" / "model.fp16.safetensors").is_file()
+        has_hy_mv = (MODELS_DIR / "Hunyuan3D-2mv" / "hunyuan3d-dit-v2-mv-turbo" / "model.fp16.safetensors").is_file()
         if has_hy:
             engines.append(
                 {
-                    "id": "aligned_uv",
-                    "label_en": "Pocket3D v9.7 · Hunyuan3D-2mini + E13 Thin-Part Rescue & 2048px UV (Recommended · 8.53/10 Mean)",
-                    "label_th": "Pocket3D v9.7 · Hunyuan3D-2mini + E13 กันก้านบางหาย & UV 2048px (แนะนำ — เฉลี่ย 8.53/10!)",
+                    "id": "aligned_uv_auto",
+                    "label_en": "Pocket3D v9.8 Auto · Smart 2mini↔1.1B + SAM2 Multi-Mesh + True PBR (Recommended)",
+                    "label_th": "Pocket3D v9.8 อัตโนมัติ · สลับ 2mini↔1.1B + แยกชิ้น SAM2 + True PBR (แนะนำ!)",
                     "is_default": True,
+                }
+            )
+            engines.append(
+                {
+                    "id": "aligned_uv",
+                    "label_en": "E13+E16+E17 · Hunyuan3D-2mini (0.6B) + Thin-Part Rescue + SAM2 & True PBR (8.53/10)",
+                    "label_th": "E13+E16+E17 · Hunyuan3D-2mini (0.6B) + กันก้านบางหาย + SAM2 & True PBR (8.53/10)",
+                    "is_default": False,
                 }
             )
         if has_hy_v2:
             engines.append(
                 {
                     "id": "aligned_uv_v2",
-                    "label_en": "E14 Flagship · Hunyuan3D-2.0-turbo (1.1B) + 2048px UV (Best for Rigid PCB/Electronics · 9.1/10)",
-                    "label_th": "E14 รุ่นใหญ่ · Hunyuan3D-2.0-turbo (1.1B) + UV 2048px (คมพิเศษสำหรับแผงวงจร/ชิ้นส่วนแข็ง 9.1/10)",
+                    "label_en": "E14 Flagship · Hunyuan3D-2.0-turbo (1.1B) + 2048px True PBR (Best for Rigid PCB · 9.1/10)",
+                    "label_th": "E14 รุ่นใหญ่ · Hunyuan3D-2.0-turbo (1.1B) + True PBR (คมพิเศษสำหรับแผงวงจร 9.1/10)",
+                    "is_default": False,
+                }
+            )
+        if has_hy_mv:
+            engines.append(
+                {
+                    "id": "aligned_uv_mv",
+                    "label_en": "E15 Multi-View · Hunyuan3D-2mv-turbo (True Multi-View 3D Geometry · 4.6 GB)",
+                    "label_th": "E15 Multi-View · Hunyuan3D-2mv-turbo (ปั้น 3D จากหลายมุมพร้อมกัน · 4.6 GB)",
                     "is_default": False,
                 }
             )

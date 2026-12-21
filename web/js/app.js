@@ -347,6 +347,13 @@ function renderFiguresGrid(data) {
   const grid = document.getElementById("figures-grid");
   if (!grid) return;
   const EXTRA_FIGS = {
+    e15_e18_v98_quality_suite: ["./assets/figures/e15_e18_v98_quality_suite.png", "E15–E18 Pocket3D v9.8 · [0 Colab Units · M4 16 GB] 2mv Ablation (F18), SAM 2.1 Multi-Mesh (9.7/9.2/8.9), True glTF 2.0 PBR Cycles AgX (7.55→8.93) & 2.11× UV Cache"],
+    e17_vespa_pbr_ab: ["./assets/figures/e17_vespa_pbr_ab.png", "E17 True glTF 2.0 PBR · [Real Cycles AgX A/B] Vespa Mint Lacquer + Chrome + Satin Leather (7.4→9.2/10 · +1.8)"],
+    e17_pcb_pbr_ab: ["./assets/figures/e17_pcb_pbr_ab.png", "E17 True glTF 2.0 PBR · [Real Cycles AgX A/B] PCB 3D Copper-Trace Normal Relief + Metallic Caps (7.6→9.1/10 · +1.5)"],
+    e16_umbrella_sam2_debug: ["./assets/figures/e16_umbrella_sam2_debug.png", "E16 SAM 2.1 Calibrated Multi-Mesh · [149 MB MPS] All-Black Umbrella Split into Canopy / Metal Shaft / J-Handle (9.7/10)"],
+    e16_keyboard_sam2_debug: ["./assets/figures/e16_keyboard_sam2_debug.png", "E16 SAM 2.1 Calibrated Multi-Mesh · [149 MB MPS] All-Black Keyboard Keycap Deck vs Matte Chassis (9.2/10)"],
+    e15_pcb_2mv_4view: ["./assets/figures/e15_pcb_2mv_4view.png", "E15 Hunyuan3D-2mv-turbo · [4.6 GB MPS · 6.17 GiB] Multi-View 3D Green PCB (8.9/10, beats 2mini 8.2)"],
+    e15_tuktuk_2mv_4view: ["./assets/figures/e15_tuktuk_2mv_4view.png", "E15 Honest Negative F18 · [Hunyuan3D-2mv-turbo · 7.17 GiB] Synthetic Multi-View Pillar Fracture on Tuk-Tuk (6.0 vs Single-View 8.2)"],
     e13_e14_quality_benchmark: ["./assets/figures/e13_e14_quality_benchmark.png", "E13–E14 · [0 Colab Units · M4 16 GB] Thin-Part Rescue (Umbrella 4.5→8.9, Keyboard 6.4→8.5) & 0.6B vs 1.1B Scaling (PCB 9.1/10)"],
     e13_umbrella_4view: ["./assets/figures/e13_umbrella_4view.png", "E13 Shadow-Proof Thin-Part Rescue · [2mini 0.6B · 5.7 GiB] Umbrella Full 299mm Shaft & J-Handle Restored (4.5→8.9/10)"],
     e13_keyboard_4view: ["./assets/figures/e13_keyboard_4view.png", "E13 Auto-Leveling + 2048px UV · [2mini 0.6B · 5.7 GiB] Keyboard Auto-Leveled 38.3°→0° Dead-Flat + Crisp Keycaps (6.4→8.5/10)"],
@@ -421,6 +428,19 @@ function renderFailures(data) {
   const lblFix = lang === "th" ? "วิธีแก้ & ผลลัพธ์" : "Resolution";
 
   const EXTRA_FAILS = [
+    {
+      id: "F18",
+      phase: "E15 · Honest Diagnostic Negative",
+      tone: "warn",
+      title_en: "Synthetic Multi-View Cross-View Conflict & Thin-Frame Fracture in Hunyuan3D-2mv-turbo (F18)",
+      title_th: "ภาพหลายมุมที่เจนสังเคราะห์เหลื่อมกันทำให้ Hunyuan3D-2mv เกิดเศษลอยและเสาโครงบางแตกหัก (F18)",
+      symptom_en: "Controlled 3-view (front+left+back) Hunyuan3D-2mv-turbo ablation on M4 (6.17–7.76 GiB, ~191s/mesh) scored 7.33/10 vs Single-View 8.63/10 (-1.30): Vespa grew a floating black debris lump (7.1 vs 8.6) and Tuk-Tuk roof pillars snapped into dangling strips (6.0 vs 8.2), though planar PCB stayed strong (8.9 vs 9.1).",
+      symptom_th: "การทดสอบ Hunyuan3D-2mv-turbo จากภาพ 3 มุม (front+left+back บน M4 6.17–7.76 GiB, ~191 วิ/ชิ้น) ได้เฉลี่ย 7.33/10 แพ้ Single-View 8.63/10 (-1.30): เวสป้าเกิดก้อนดำลอย (7.1 vs 8.6) และเสาหลังคาตุ๊กตุ๊กแตกห้อย (6.0 vs 8.2) แม้แผงวงจร PCB ยังดี (8.9 vs 9.1)",
+      root_cause_en: "Strict multi-view shape DiTs assume exact calibrated turntable correspondences; tiny silhouette/proportion drift across synthetic Z-Image-Turbo img2img views creates conflicting cross-view attention that ghosts chunks and tears thin open frames.",
+      root_cause_th: "โมเดล Multi-View 3D DiT ต้องการภาพหลายมุมที่ตรงสัดส่วนเป๊ะแบบกล้องหมุนจริง เมื่อป้อนภาพสังเคราะห์จาก 2D img2img ที่เหลื่อมกันเพียงเล็กน้อย ทำให้ความสนใจข้ามมุมขัดแย้งกันจนฉีกโครงบาง ๆ",
+      fix_en: "Documented honestly as F18: kept Single-View E18 Smart Auto-Router (2mini+E13 ↔ 1.1B) as Pocket3D v9.8 default (applying multi-view 2D painting only to Z-buffered UV texture fusion), and reserved Hunyuan3D-2mv-turbo (aligned_uv_mv) strictly as an Advanced option for real multi-camera photos.",
+      fix_th: "รายงานตรงไปตรงมาเป็นข้อค้นพบ F18: คง Single-View E18 Smart Auto-Router (สลับ 2mini+E13 ↔ 1.1B) เป็นค่าเริ่มต้นของ Pocket3D v9.8 และเก็บ Hunyuan3D-2mv-turbo ไว้ในเมนู Advanced สำหรับชุดภาพถ่ายหลายมุมจริงเท่านั้น",
+    },
     {
       id: "F17",
       phase: "E13 · Solved via Shadow-Proof Rescue",
