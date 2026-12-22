@@ -21,15 +21,15 @@ export const COPY = {
     how_kicker: "00 / Plain-Language Walkthrough & Full Project Evolution (E01–E18)",
     how_title: "How Pocket3D v9.8 Works — And How It Evolved Across E01–E18",
     how_lead:
-      "Pocket3D v9.5 combines two complementary local 3D paradigms on a 16 GB MacBook Air M4: a Smart Auto Router sends dimension-exact furniture to Multi-Mesh Parametric CAD (live sliders) and open-vocabulary Thai/English characters or objects to 360° Multi-View UV + 0.27s Direct Voxel + Rig-Ready .fbx/.glb.",
+      "Pocket3D v9.8 combines two complementary local 3D paradigms on a 16 GB MacBook Air M4: WePM-4B WiSE-FT routes dimension-exact furniture to Multi-Mesh Parametric CAD (live sliders) and open-vocabulary Thai/English objects to Smart 2mini↔1.1B Auto-Router + 2048px Multi-View UV + SAM 2.1 Multi-Mesh + True glTF 2.0 PBR + 0.27s Direct Voxel + Rig-Ready .fbx/.glb.",
     how_s1_badge: "Step 1 · Bilingual Brain",
-    how_s1_title: "WePM-4B Thai/EN Architect & Smart Router",
+    how_s1_title: "WePM-4B WiSE-FT Architect & Smart Router",
     how_s1_desc:
-      "Accepts Thai/English prompts or 2D images (93.3% accuracy on 15 Thai nouns vs Coder-7B 33.3%). Expands concrete 3D physical parts and auto-routes Furniture/cm-mm → Multi-Mesh CAD or Open-Vocab → v9.5 Hybrid.",
+      "WePM-4B-v9 WiSE-FT (E11 Zero-Glossary · 0.876 Mean, 92% Route, 1.67% Leak) expands concrete 3D physical parts from Thai/English text or 2D images and auto-routes Furniture/cm-mm → Multi-Mesh CAD or Open-Vocab → v9.8 Hybrid.",
     how_s2_badge: "Step 2 · Hybrid 3D Synthesis",
-    how_s2_title: "Multi-Mesh CAD or 360° Multi-View UV",
+    how_s2_title: "Multi-Mesh CAD or v9.8 Auto-Backbone + SAM2 + PBR",
     how_s2_desc:
-      "CAD route synthesizes editable Python (Qwen2.5-Coder-7B Lossless BF16 MLX LoRA + 3,877 RAG). Open-vocab route runs Z-Image-Turbo 4-bit → Hunyuan3D-2mini + Leak-Proof Multi-View (Front+Back+Top) 1024px UV.",
+      "CAD route synthesizes editable Python (Qwen2.5-Coder-7B Lossless BF16 LoRA + 3,877 RAG). Open-vocab route auto-picks Hunyuan3D-2mini+E13 or 1.1B (8/8) → 2048px Multi-View UV (2.11× cache) → SAM 2.1 Multi-Mesh → True glTF 2.0 PBR.",
     how_s3_badge: "Step 3 · Instant Style & Color",
     how_s3_title: "0.27s Direct Voxel & Live CIELAB Recolor",
     how_s3_desc:
@@ -41,9 +41,9 @@ export const COPY = {
     live_kicker: "01 / Interactive 3D Showcase & Local M4 Workstation (Pocket3D v9.8)",
     live_title: "Pocket3D v9.8 Live Studio & Verified 100% Local AI Gallery",
     live_lead:
-      "Orbit 14 verified 100% Local M4 AI outputs directly in your browser (including E16–E17 SAM 2.1 Multi-Mesh & True glTF 2.0 PBR Vespa 9.2/10, PCB 9.1/10, Keyboard 8.8/10 & Umbrella 8.6/10, plus E12 Box 9.0/10 & E11 Steam Iron 8.7/10; toggle Smooth 2048px True PBR ↔ Direct Voxel 96³, Clay Audit, or Wireframe). Run `python3 web/serve.py` locally on Apple Silicon to unlock Pocket3D v9.8 Smart Auto Backbone (2mini↔1.1B + optional 2mv), SAM 2.1 Multi-Mesh, True PBR, and 1-click Rig-Ready .fbx export.",
+      "Orbit 18 verified 100% Local M4 AI outputs directly in your browser (including E16–E17 SAM 2.1 Multi-Mesh & True glTF 2.0 PBR Vespa 9.2/10, PCB 9.1/10, Keyboard 8.8/10 & Umbrella 8.6/10, plus E12 Box 9.0/10 & E11 Steam Iron 8.7/10; toggle Smooth 2048px True PBR ↔ Direct Voxel 96³, Clay Audit, or Wireframe). Run `python3 web/serve.py` locally on Apple Silicon to unlock Pocket3D v9.8 Smart Auto Backbone (2mini↔1.1B + optional 2mv), SAM 2.1 Multi-Mesh, True PBR, and 1-click Rig-Ready .fbx export.",
     live_offline_msg:
-      "Static GitHub Pages Mode — Orbit 14 verified 100% Local AI Pocket3D v9.8 models below, or run `python3 web/serve.py` on MacBook Air M4 for live generation.",
+      "Static GitHub Pages Mode — Orbit 18 verified 100% Local AI Pocket3D v9.8 models below, or run `python3 web/serve.py` on MacBook Air M4 for live generation.",
     live_tab_tune: "1. Showcase / Edit",
     live_tab_rag: "2. RAG (3.8K)",
     live_tab_gen: "3. AI Gen",
@@ -62,7 +62,7 @@ export const COPY = {
     live_hist_desc:
       "Every 3D model generated on your MacBook Air M4 is saved here automatically — click any run to reload its .glb, code, and sliders.",
     live_hist_refresh: "Refresh",
-    live_lbl_presets: "Pick a Verified 100% Local AI Model (Pocket3D v9.5)",
+    live_lbl_presets: "Pick a Verified 100% Local AI Model (Pocket3D v9.8)",
     live_btn_reset_params: "Reset Defaults",
     live_btn_compile: "Compile Edited Code",
     live_btn_dl_glb: "Download .glb",
@@ -150,15 +150,15 @@ export const COPY = {
     how_kicker: "00 / อธิบายเข้าใจง่าย & วิวัฒนาการครบทุกเฟส (E01–E18)",
     how_title: "Pocket3D v9.8 ทำงานยังไง — และพัฒนาการตลอดการทดลอง E01–E18",
     how_lead:
-      "Pocket3D v9.5 ผสานสองแนวทาง 3D ออฟไลน์บน MacBook Air M4 (16 GB): ระบบ Smart Auto Router คัดแยกงานเฟอร์นิเจอร์/ระบุขนาด ซม.-มม. ไปยัง Multi-Mesh Parametric CAD (ปรับสไลเดอร์สด) และงานคำศัพท์เปิดกว้าง/ตัวละครไทย-อังกฤษไปยังสาย 360° Multi-View UV + Voxel 0.27 วิ + ส่งออก Rig-Ready .fbx/.glb",
+      "Pocket3D v9.8 ผสานสองแนวทาง 3D ออฟไลน์บน MacBook Air M4 (16 GB): WePM-4B WiSE-FT คัดแยกงานเฟอร์นิเจอร์/ระบุขนาด ซม.-มม. ไปยัง Multi-Mesh Parametric CAD (ปรับสไลเดอร์สด) และงานคำศัพท์เปิดกว้างไปยัง Smart 2mini↔1.1B Auto-Router + UV 2048px + SAM 2.1 แยกเมช + True glTF 2.0 PBR + Voxel 0.27 วิ + ส่งออก Rig-Ready .fbx/.glb",
     how_s1_badge: "ขั้นที่ 1 · สมองสองภาษา",
-    how_s1_title: "WePM-4B สถาปนิกไทย/อังกฤษ + Smart Router",
+    how_s1_title: "WePM-4B WiSE-FT สถาปนิกไทย/อังกฤษ + Smart Router",
     how_s1_desc:
-      "รับคำสั่งไทย/อังกฤษหรือภาพ 2D (แม่นยำ 93.3% บนโจทย์ไทย 15 หมวด ชนะ Coder-7B ที่ได้ 33.3%) แตกโครงสร้างชิ้นส่วน 3D จริง และคัดแยกอัตโนมัติระหว่างสาย CAD แยกเมช กับสาย v9.5 Hybrid",
+      "WePM-4B-v9 WiSE-FT (E11 ไร้ Glossary · 0.876 รวม, Route 92%, รั่ว 1.67%) แตกโครงสร้างชิ้นส่วน 3D จริงจากคำสั่งไทย/อังกฤษหรือภาพ 2D และคัดแยกอัตโนมัติระหว่างสาย CAD แยกเมช กับสาย v9.8 Hybrid",
     how_s2_badge: "ขั้นที่ 2 · ปั้น 3D แบบ Hybrid",
-    how_s2_title: "Multi-Mesh CAD หรือ 360° Multi-View UV",
+    how_s2_title: "Multi-Mesh CAD หรือ v9.8 Auto-Backbone + SAM2 + PBR",
     how_s2_desc:
-      "สาย CAD เขียนโค้ด Python แก้ได้ (Qwen2.5-Coder-7B Lossless BF16 LoRA + คลัง RAG 3,877) ส่วนสายเปิดคำศัพท์รัน Z-Image-Turbo 4-bit → Hunyuan3D-2mini + Multi-View UV (หน้า+หลัง+บน) กันสีขาวรั่ว",
+      "สาย CAD เขียนโค้ด Python แก้ได้ (Qwen2.5-Coder-7B Lossless BF16 LoRA + คลัง RAG 3,877) ส่วนสายเปิดคำศัพท์สลับ Hunyuan3D-2mini+E13 กับ 1.1B อัตโนมัติ (8/8) → UV 2048px (แคช 2.11×) → SAM 2.1 แยกเมช → แผนที่ PBR แท้",
     how_s3_badge: "ขั้นที่ 3 · สลับสไตล์ & เปลี่ยนสีสด",
     how_s3_title: "แปลง Voxel 0.27 วิ & เปลี่ยนสี CIELAB สด",
     how_s3_desc:
@@ -170,9 +170,9 @@ export const COPY = {
     live_kicker: "01 / แกลเลอรี 3D โต้ตอบได้ & สตูดิโอออฟไลน์บน M4 (Pocket3D v9.8)",
     live_title: "Pocket3D v9.8 Live Studio & ผลงาน 100% Local AI จริง",
     live_lead:
-      "หมุนชม 14 โมเดลที่สร้างจริง 100% บน MacBook Air M4 ได้เลยบนหน้าเว็บ (รวม E16–E17 SAM 2.1 Multi-Mesh & True glTF 2.0 PBR เวสป้า 9.2/10, PCB 9.1/10, คีย์บอร์ด 8.8/10, ร่ม 8.6/10; สลับ Smooth True PBR ↔ Voxel 96³, Clay Audit, Wireframe) หรือรัน `python3 web/serve.py` เพื่อเปิดโหมดปั้นสด Auto 2mini↔1.1B + SAM2 + True PBR",
+      "หมุนชม 18 โมเดลที่สร้างจริง 100% บน MacBook Air M4 ได้เลยบนหน้าเว็บ (รวม E16–E17 SAM 2.1 Multi-Mesh & True glTF 2.0 PBR เวสป้า 9.2/10, PCB 9.1/10, คีย์บอร์ด 8.8/10, ร่ม 8.6/10; สลับ Smooth True PBR ↔ Voxel 96³, Clay Audit, Wireframe) หรือรัน `python3 web/serve.py` เพื่อเปิดโหมดปั้นสด Auto 2mini↔1.1B + SAM2 + True PBR",
     live_offline_msg:
-      "โหมดโชว์เคสสาธารณะ (GitHub Pages) — หมุนชม 14 โมเดล 100% Local AI (Pocket3D v9.8) ด้านล่าง หรือรัน `python3 web/serve.py` บน MacBook Air M4 เพื่อเปิดโหมดปั้นสด",
+      "โหมดโชว์เคสสาธารณะ (GitHub Pages) — หมุนชม 18 โมเดล 100% Local AI (Pocket3D v9.8) ด้านล่าง หรือรัน `python3 web/serve.py` บน MacBook Air M4 เพื่อเปิดโหมดปั้นสด",
     live_tab_tune: "1. โชว์เคส / ปรับแต่ง",
     live_tab_rag: "2. คลัง 3.8K",
     live_tab_gen: "3. AI ปั้นสด",
@@ -191,7 +191,7 @@ export const COPY = {
     live_hist_desc:
       "ทุกชิ้นที่สั่งให้ AI ปั้นบน MacBook Air M4 จะถูกบันทึกเก็บไว้ตรงนี้เรื่อย ๆ — กดโหลดกลับมาหมุน ปรับสไลเดอร์ หรือดาวน์โหลด .glb ได้ตลอดเวลา",
     live_hist_refresh: "รีเฟรช",
-    live_lbl_presets: "เลือกผลงาน 100% Local AI จริง (Pocket3D v9.5)",
+    live_lbl_presets: "เลือกผลงาน 100% Local AI จริง (Pocket3D v9.8)",
     live_btn_reset_params: "คืนค่าเริ่มต้น",
     live_btn_compile: "คอมไพล์โค้ดที่แก้",
     live_btn_dl_glb: "ดาวน์โหลด .glb",

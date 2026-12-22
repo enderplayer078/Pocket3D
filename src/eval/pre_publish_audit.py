@@ -5,7 +5,7 @@ Run BEFORE every `git commit` / `git push` to guarantee:
   2. Zero private strings (`/Users/macbook`, `Obsidian Vault`, `90_Private`, API tokens) in tracked/staged text files
   3. Zero oversized binaries (> 25 MB)
   4. Zero broken (404) or gitignored `./assets/...` references in `web/`
-  5. Sync check: latest experiment ID in `results/metrics.json` appears in `web/index.html` & `web/js/i18n.js`
+  5. Sync check: latest experiment ID in `results/metrics.json` appears in `README.md`, `web/index.html`, `web/js/i18n.js`, `web/js/live_studio.js`, `web/data/showcase_data.json`, and `src/studio/live_backend.py` (blocks push on drift!)
 """
 from __future__ import annotations
 
@@ -118,17 +118,29 @@ def main() -> int:
         elif rel_path in ignored_set:
             errors.append(f"[WEB GITIGNORED] Referenced asset is gitignored (will 404 on GitHub Pages!): {rel_path}")
 
-    # 4. Metrics <-> Web milestone sync check
+    # 4. Metrics <-> README + Web + Live Backend milestone sync check (HARD GATE)
     metrics = json.loads((ROOT / "results" / "metrics.json").read_text(encoding="utf-8"))
     exp_ids = sorted(set(re.findall(r"E\d\d", " ".join(metrics.keys()))))
     latest_exp = exp_ids[-1] if exp_ids else None
     if latest_exp:
-        idx_txt = (web_dir / "index.html").read_text(encoding="utf-8")
-        i18n_txt = (web_dir / "js" / "i18n.js").read_text(encoding="utf-8")
-        if latest_exp not in idx_txt:
-            warnings.append(f"[SYNC DRIFT] Latest metrics.json milestone '{latest_exp}' not found in web/index.html")
-        if latest_exp not in i18n_txt:
-            warnings.append(f"[SYNC DRIFT] Latest metrics.json milestone '{latest_exp}' not found in web/js/i18n.js")
+        sync_targets = [
+            "README.md",
+            "web/index.html",
+            "web/js/i18n.js",
+            "web/js/live_studio.js",
+            "web/data/showcase_data.json",
+            "src/studio/live_backend.py",
+        ]
+        for rel_t in sync_targets:
+            fp_t = ROOT / rel_t
+            if not fp_t.is_file():
+                errors.append(f"[SYNC MISSING] Required public surface missing: {rel_t}")
+                continue
+            txt_t = fp_t.read_text(encoding="utf-8", errors="ignore")
+            if latest_exp not in txt_t:
+                errors.append(
+                    f"[SYNC DRIFT] Latest metrics.json milestone '{latest_exp}' not found in {rel_t} — update before pushing!"
+                )
 
     print(f"=== Pocket3D Pre-Publish Privacy & Sync Audit ===")
     print(f"Scanned git candidates : {len(candidates)}")

@@ -485,7 +485,101 @@ class LiveStudioBackend:
     def get_presets(self) -> dict[str, Any]:
         presets: list[dict[str, Any]] = []
 
-        # -2. Pocket3D v9 Real M4 AI-Generated Showcase (Smooth 1024px UV + 0.27s Direct Voxel + Live Recolor!)
+        # -2. Pocket3D v9.8 Verified Public Showcase (E16–E17 True glTF 2.0 PBR + E11–E14 Highlights!)
+        pub_dir = WEB_DIR / "assets" / "v95_public"
+        v98_pub_items = [
+            (
+                "pub_e17_vespa_pbr",
+                "e17_vespa_pbr.glb",
+                "vespa_voxel96.glb",
+                "v9.8 PBR · Mint Vespa 5-Mesh (Cycles AgX 9.2/10 · +1.8)",
+                "v9.8 PBR · เวสป้ามินต์ 5 เมช PBR แท้ (Cycles AgX 9.2/10 · +1.8)",
+                "Pocket3D v9.8 · E16 SAM 2.1 + E17 True glTF 2.0 PBR",
+                "Pocket3D v9.8 flagship (E16+E17, 0 Colab Units): glossy mint lacquer bodywork, metallic chrome fork/headlight, matte rubber tires & supple satin leather seat (r=0.60) — verified +1.8 pts under real Blender Cycles AgX (7.4→9.2/10)!",
+                "ผลงานเรือธง Pocket3D v9.8 (E16+E17 · 0 Colab Units): ตัวถังสีมินต์เคลือบเงา ตะเกียบ/ไฟหน้าโครเมียมสะท้อนแสง ยางด้าน และเบาะหนังกึ่งด้าน (r=0.60) — ตรวจจริงใน Cycles AgX พุ่ง 7.4→9.2/10 (+1.8)!",
+            ),
+            (
+                "pub_e17_pcb_pbr",
+                "e17_pcb_pbr.glb",
+                "e14_pcb_v2_voxel96.glb",
+                "v9.8 PBR · Flagship 1.1B Green PCB (9.1/10 · SAM2 + Normal Relief)",
+                "v9.8 PBR · แผงวงจรเขียว 1.1B PBR แท้ (9.1/10 · SAM2 + ลายทองแดงนูน)",
+                "Pocket3D v9.8 · E18 1.1B Auto-Router + E16 SAM 2.1 + E17 PBR",
+                "E18 Auto-Router selects 1.1B flagship for rigid electronics → E16 SAM 2.1 separates board vs raised 3D components (8.9/10) → E17 adds 3D copper-trace normal relief & metallic capacitor glints (9.1/10 under Cycles AgX, +1.5 vs flat)!",
+                "E18 Auto-Router เลือก 1.1B ให้บอร์ดอิเล็กทรอนิกส์ → SAM 2.1 แยกแผ่นบอร์ดออกจากตัวเก็บประจุ (8.9/10) → E17 เติมแผนที่ Normal ลายทองแดงนูนและเงาตะกั่วโลหะ (9.1/10 ใน Cycles AgX, +1.5)!",
+            ),
+            (
+                "pub_e16_umbrella_pbr",
+                "e16_umbrella_pbr.glb",
+                "e13_umbrella_voxel96.glb",
+                "v9.8 PBR · Black Umbrella 3-Mesh (SAM2 9.7/10 · PBR 8.6/10)",
+                "v9.8 PBR · ร่มสีดำแยก 3 เมช (SAM2 9.7/10 · PBR 8.6/10)",
+                "Pocket3D v9.8 · E13 Rescue + E16 SAM 2.1 Monochrome Split + E17 PBR",
+                "E13 rescued full 299mm handle → E16 SAM 2.1 + 3D neck detector split monochrome black into 3 razor-sharp meshes (canopy + metal shaft + J-handle, 9.7/10) → E17 gives matte nylon fabric vs dark anodized gunmetal shaft (8.6/10 Cycles AgX)!",
+                "E13 กู้ก้านและด้ามตัว J เต็ม 299mm → E16 SAM 2.1 แยกวัตถุสีดำล้วนออกเป็น 3 เมชคมกริบ (ผ้าใบ + แกนโลหะ + ด้ามจับ ได้ 9.7/10) → E17 แยกผิวผ้าไนลอนด้านกับแกนโลหะรมดำ (8.6/10 ใน Cycles AgX)!",
+            ),
+            (
+                "pub_e16_keyboard_pbr",
+                "e16_keyboard_pbr.glb",
+                "e13_keyboard_voxel96.glb",
+                "v9.8 PBR · Mechanical Keyboard (~97% Keycaps 9.2 · PBT PBR 8.8)",
+                "v9.8 PBR · คีย์บอร์ดกลไก (SAM2 แยกปุ่ม ~97% 9.2 · PBT PBR 8.8)",
+                "Pocket3D v9.8 · E13 Auto-Level + E16 SAM 2.1 + E17 Dielectric PBT",
+                "E16 SAM 2.1 calibrates exact 3D elevation lip to split ~97% of monochrome black keycaps from the chassis (9.2/10 vs 96% fused) → E17 enforces strict dielectric charcoal PBT keycaps (m=0.0, r=0.49) vs matte chassis (8.8/10 Cycles AgX)!",
+                "E16 SAM 2.1 คาลิเบรตระดับความสูง 3 มิติ แยกปุ่มคีย์บอร์ดสีดำได้ ~97% จากตัวเคส (9.2/10 จากเดิมเชื่อมติด 96%) → E17 คุมวัสดุพลาสติก PBT แท้ (m=0.0, r=0.49) ไร้เงาฟอยล์ (8.8/10 ใน Cycles AgX)!",
+            ),
+            (
+                "pub_e12_vespa_recolor",
+                "e12_vespa_recolor_smooth.glb",
+                "e12_vespa_recolor_voxel96.glb",
+                "E12 · 5-Mesh Red Vespa (Solves F16 · 8.4/10)",
+                "E12 · เวสป้าแดงเบาะดำ 5 เมช (แก้ F16 · 8.4/10)",
+                "E12 · Auto Multi-Mesh Part-Exact Recolor (0.48s)",
+                "Auto-segmented into 5 semantic 3D sub-meshes in 0.482s (0 Colab Units) and recolored per sub-mesh in 0.95s — solving F16 (4.8→5.8→8.4/10)!",
+                "แยกเป็น Multi-Mesh 5 ชิ้นใน 0.482 วิ (0 Colab Units) แล้วเปลี่ยนสีรายชิ้นใน 0.95 วิ แก้ปัญหา F16 ขาดลอย (4.8→5.8→8.4/10)!",
+            ),
+            (
+                "pub_e12_box_th",
+                "e12_box_th_smooth.glb",
+                "e12_box_th_voxel96.glb",
+                "E12 · Thai Wooden Box (Text-Only Zero Img · 9.0/10)",
+                "E12 · กล่องไม้ตัวล็อกโครเมียม (ไทยล้วนไร้รูป · 9.0/10)",
+                "E12 · Router v9.6 + Multi-Mesh (2 Sub-Meshes)",
+                "100% Local M4 AI from 1-word Thai prompt 'กล่อง' with ZERO reference image & ZERO glossary: oak wood grain, chrome toggle latch & symmetrical handles (9.0/10)!",
+                "สร้างสด 100% บน M4 จากคำไทยคำเดียว 'กล่อง' แบบไร้รูปอ้างอิงและไร้ Glossary: ลายไม้โอ๊คจริง ตัวล็อกโครเมียมและหูหิ้ว 2 ข้างสมมาตร 9.0/10!",
+            ),
+            (
+                "pub_e11_iron_th",
+                "e11_iron_th_smooth.glb",
+                "e11_iron_th_voxel96.glb",
+                "E11 · Thai Steam Iron (Zero-Glossary WiSE25 · 8.7/10)",
+                "E11 · เตารีดไอน้ำ (ไทยไร้ Glossary · WiSE25 · 8.7/10)",
+                "E11 · WePM-4B WiSE-FT (Zero Glossary)",
+                "100% Local M4 AI from single Thai word 'เตารีด' with ZERO hardcoded glossary via WePM-4B-v9-WiSE25-MLX (8.7/10 Cycles 4-view QA)!",
+                "สร้างสด 100% บน M4 จากคำไทยคำเดียว 'เตารีด' โดยไม่ใช้ Glossary ด้วย WePM-4B-v9-WiSE25 (8.7/10 Cycles 4-view QA)!",
+            ),
+        ]
+        for pid, sm_name, vx_name, name_en, name_th, fam, desc_en, desc_th in v98_pub_items:
+            sm_p = pub_dir / sm_name
+            vx_p = pub_dir / vx_name
+            if sm_p.is_file():
+                presets.append(
+                    {
+                        "id": pid,
+                        "name_en": name_en,
+                        "name_th": name_th,
+                        "family": fam,
+                        "category": "pocket3d_v9",
+                        "desc_en": desc_en,
+                        "desc_th": desc_th,
+                        "code": "",
+                        "params": [],
+                        "glb_url": f"./{sm_p.relative_to(WEB_DIR).as_posix()}",
+                        "voxel_glb_url": f"./{vx_p.relative_to(WEB_DIR).as_posix()}" if vx_p.is_file() else None,
+                    }
+                )
+
+        # -1.9 Pocket3D v9.5 E10 Real M4 AI-Generated Showcase (Smooth 1024px UV + 0.27s Direct Voxel + Live Recolor!)
         v9_dir = LIVE_DIR / "v9_showcase"
         v9_items = [
             (

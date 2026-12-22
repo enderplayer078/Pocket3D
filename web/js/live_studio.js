@@ -330,8 +330,8 @@ export function initLiveStudio(getLang, openLightbox, onModeChange = null) {
           <p style="margin:0;color:var(--ink-secondary)">
             ${
               th
-                ? "โมเดลทุกชิ้นในแกลเลอรีนี้สร้างจริง 100% บน MacBook Air M4 16 GB ด้วย <strong>Pocket3D v9.5</strong> — ลากเมาส์หมุน 360°, กดสลับ <strong>Smooth 3D ↔ Voxel 96³</strong>, หรือดูโครง <strong>Clay / Wireframe</strong> บนเบราว์เซอร์ได้ทันที (รัน <code>python web/serve.py</code> บนเครื่องเพื่อเปิดระบบปั้นสดและเปลี่ยนสี AI)"
-                : "Every 3D asset in this gallery is <strong>100% locally generated on MacBook Air M4 (16 GB)</strong> by Pocket3D v9.5 — drag to orbit 360°, toggle <strong>Smooth 3D ↔ Voxel 96³</strong>, or inspect <strong>Clay / Wireframe</strong> directly in your browser. Run <code>python web/serve.py</code> locally to unlock live AI generation &amp; CIELAB recoloring."
+                ? "โมเดลทุกชิ้นในแกลเลอรีนี้สร้างจริง 100% บน MacBook Air M4 16 GB ด้วย <strong>Pocket3D v9.8</strong> (SAM 2.1 Multi-Mesh + True glTF 2.0 PBR) — ลากเมาส์หมุน 360°, กดสลับ <strong>Smooth PBR ↔ Voxel 96³</strong>, หรือดูโครง <strong>Clay / Wireframe</strong> บนเบราว์เซอร์ได้ทันที (รัน <code>python3 web/serve.py</code> บนเครื่องเพื่อเปิดระบบปั้นสดและเปลี่ยนสี AI)"
+                : "Every 3D asset in this gallery is <strong>100% locally generated on MacBook Air M4 (16 GB)</strong> by Pocket3D v9.8 (SAM 2.1 Multi-Mesh + True glTF 2.0 PBR) — drag to orbit 360°, toggle <strong>Smooth PBR ↔ Voxel 96³</strong>, or inspect <strong>Clay / Wireframe</strong> directly in your browser. Run <code>python3 web/serve.py</code> locally to unlock live AI generation &amp; CIELAB recoloring."
             }
           </p>
         </div>`;
@@ -704,12 +704,12 @@ export function initLiveStudio(getLang, openLightbox, onModeChange = null) {
       const th = getLang() === "th";
       if (rt === "auto") {
         genModeSummary.textContent = th
-          ? "พิมพ์คำอธิบายไทย/อังกฤษได้เลย — ระบบคัดแยกอัตโนมัติ: เฟอร์นิเจอร์/ระบุ ซม.-มม. → Multi-Mesh CAD + สไลเดอร์ | ตัวละคร/สัตว์/ของทั่วไป → Pocket3D v9.5+ (Multi-Mesh 360° UV + Voxel + Rig-Ready .fbx)"
-          : "Smart Auto Mode: Furniture / cm-mm prompts → Multi-Mesh CAD + Live Sliders | Characters, animals & general objects → Pocket3D v9.5+ (E12 Auto Multi-Mesh 360° UV + Voxel + Rig-Ready .fbx).";
+          ? "พิมพ์คำอธิบายไทย/อังกฤษได้เลย — ระบบคัดแยกอัตโนมัติ: เฟอร์นิเจอร์/ระบุ ซม.-มม. → Multi-Mesh CAD + สไลเดอร์ | ตัวละคร/สัตว์/อุปกรณ์ทั่วไป → Pocket3D v9.8 (Smart 2mini↔1.1B + SAM 2.1 แยกเมช + True glTF 2.0 PBR + Voxel + Rig-Ready .fbx)"
+          : "Smart Auto Mode: Furniture / cm-mm prompts → Multi-Mesh CAD + Live Sliders | Characters, electronics & general objects → Pocket3D v9.8 (Smart 2mini↔1.1B Auto-Router + SAM 2.1 Multi-Mesh + True glTF 2.0 PBR + Voxel + Rig-Ready .fbx).";
       } else if (rt === "text_to_mesh" || rt === "realistic_mesh") {
         genModeSummary.textContent = th
-          ? "บังคับโหมด Pocket3D v9.5+ (E12 Auto Multi-Mesh 360° UV + ปุ่มสลับ Voxel + เปลี่ยนสีรายชิ้น + Rig-Ready .fbx)"
-          : "Forced Pocket3D v9.5+ mode: E12 Auto Multi-Mesh 360° UV + Instant Voxel + Part-Exact Recolor + Rig-Ready .fbx.";
+          ? "บังคับโหมด Pocket3D v9.8 (Smart 2mini↔1.1B + 2048px UV + SAM 2.1 แยกเมช + True PBR + ปุ่มสลับ Voxel + เปลี่ยนสีรายชิ้น + Rig-Ready .fbx)"
+          : "Forced Pocket3D v9.8 mode: Smart 2mini↔1.1B + 2048px UV + SAM 2.1 Multi-Mesh + True glTF 2.0 PBR + Instant Voxel + Part-Exact Recolor + Rig-Ready .fbx.";
       } else if (rt === "multipart_v5" || rt === "parametric_cad") {
         genModeSummary.textContent = th
           ? "โหมด CAD สไลเดอร์มิลลิเมตรแม่นยำ (หลาย Mesh แยกชิ้น · Track A v5 / RAG-3877)"
@@ -1689,6 +1689,58 @@ export function initLiveStudio(getLang, openLightbox, onModeChange = null) {
   // ------------------------------------------------------------------ Initial Boot (Live M4 Server OR Static GitHub Pages Mode)
   const STATIC_V95_PRESETS = [
     {
+      id: "pub_e17_vespa_pbr",
+      name_en: "v9.8 PBR · Mint Vespa 5-Mesh (Cycles AgX 9.2/10 · +1.8)",
+      name_th: "v9.8 PBR · เวสป้ามินต์ 5 เมช PBR แท้ (Cycles AgX 9.2/10 · +1.8)",
+      family: "Pocket3D v9.8 · E16 SAM 2.1 + E17 True glTF 2.0 PBR",
+      category: "pocket3d_v9",
+      desc_en: "Pocket3D v9.8 flagship (E16+E17, 0 Colab Units): per-part glTF 2.0 metallicRoughnessTexture + normalTexture synthesized on M4 CPU (~0.3s) — glossy mint lacquer body, chrome fork/headlight, matte tires & satin leather seat (r=0.60), verified +1.8 pts under Cycles AgX (7.4→9.2/10)!",
+      desc_th: "ผลงานเรือธง Pocket3D v9.8 (E16+E17 · 0 Colab Units): สร้างแผนที่ metallicRoughness + Normal แยกรายวัสดุใน ~0.3 วิ — ตัวถังสีมินต์เคลือบเงา โครเมียมสะท้อนแสง ยางด้าน และเบาะหนังกึ่งด้าน ตรวจจริงใน Cycles AgX พุ่ง 7.4→9.2/10 (+1.8)!",
+      code: "",
+      params: [],
+      glb_url: "./assets/v95_public/e17_vespa_pbr.glb",
+      voxel_glb_url: "./assets/v95_public/vespa_voxel96.glb",
+    },
+    {
+      id: "pub_e17_pcb_pbr",
+      name_en: "v9.8 PBR · Flagship 1.1B Green PCB (9.1/10 · SAM2 + Normal Relief)",
+      name_th: "v9.8 PBR · แผงวงจรเขียว 1.1B PBR แท้ (9.1/10 · SAM2 + ลายทองแดงนูน)",
+      family: "Pocket3D v9.8 · E18 1.1B Auto-Router + E16 SAM 2.1 + E17 PBR",
+      category: "pocket3d_v9",
+      desc_en: "E18 Smart Auto-Router selects 1.1B flagship for rigid electronics → E16 SAM 2.1 separates FR-4 board from raised 3D components (8.9/10) → E17 adds 3D copper-trace normal relief & metallic capacitor/solder glints (7.6→9.1/10 under Cycles AgX, +1.5)!",
+      desc_th: "E18 Auto-Router เลือก 1.1B ให้บอร์ดอิเล็กทรอนิกส์ → SAM 2.1 แยกแผ่นบอร์ดออกจากตัวเก็บประจุ (8.9/10) → E17 เติมแผนที่ Normal ลายทองแดงนูนและเงาโลหะตะกั่ว (7.6→9.1/10 ใน Cycles AgX, +1.5)!",
+      code: "",
+      params: [],
+      glb_url: "./assets/v95_public/e17_pcb_pbr.glb",
+      voxel_glb_url: "./assets/v95_public/e14_pcb_v2_voxel96.glb",
+    },
+    {
+      id: "pub_e16_umbrella_pbr",
+      name_en: "v9.8 PBR · Black Umbrella 3-Mesh (SAM2 9.7/10 · PBR 8.6/10)",
+      name_th: "v9.8 PBR · ร่มสีดำแยก 3 เมช (SAM2 9.7/10 · PBR 8.6/10)",
+      family: "Pocket3D v9.8 · E13 Rescue + E16 SAM 2.1 Monochrome Split + E17 PBR",
+      category: "pocket3d_v9",
+      desc_en: "E16 SAM 2.1 + 3D radius-neck detector splits monochrome black umbrella into 3 clean meshes (100% unified canopy + razor-sharp metal shaft + curved J-handle, 9.7/10) → E17 adds matte nylon fabric canopy vs dark anodized gunmetal shaft (7.5→8.6/10 Cycles AgX)!",
+      desc_th: "E16 SAM 2.1 ผสานตัวจับคอคอด 3 มิติ แยกร่มสีดำล้วนเป็น 3 เมชคมกริบ (ผ้าใบ 100% + แกนโลหะ + ด้ามตัว J ได้ 9.7/10) → E17 แยกผิวผ้าไนลอนด้านกับแกนโลหะรมดำ (7.5→8.6/10 ใน Cycles AgX)!",
+      code: "",
+      params: [],
+      glb_url: "./assets/v95_public/e16_umbrella_pbr.glb",
+      voxel_glb_url: "./assets/v95_public/e13_umbrella_voxel96.glb",
+    },
+    {
+      id: "pub_e16_keyboard_pbr",
+      name_en: "v9.8 PBR · Mechanical Keyboard (~97% Keycaps 9.2 · PBT PBR 8.8)",
+      name_th: "v9.8 PBR · คีย์บอร์ดกลไก (SAM2 แยกปุ่ม ~97% 9.2 · PBT PBR 8.8)",
+      family: "Pocket3D v9.8 · E13 Auto-Level + E16 SAM 2.1 + E17 Dielectric PBT",
+      category: "pocket3d_v9",
+      desc_en: "E16 SAM 2.1 calibrates the exact 3D elevation lip to separate ~97% of all monochrome black keycaps from the chassis (9.2/10 vs 96% fused) → E17 enforces strict dielectric charcoal PBT keycaps (m=0.0, r=0.49) vs matte case (7.7→8.8/10 Cycles AgX)!",
+      desc_th: "E16 SAM 2.1 คาลิเบรตระดับความสูง 3 มิติ แยกปุ่มคีย์บอร์ดสีดำได้ ~97% จากตัวเคส (9.2/10 จากเดิมเชื่อมติด 96%) → E17 คุมวัสดุพลาสติก PBT แท้ (m=0.0, r=0.49) ไร้เงาฟอยล์ (7.7→8.8/10 ใน Cycles AgX)!",
+      code: "",
+      params: [],
+      glb_url: "./assets/v95_public/e16_keyboard_pbr.glb",
+      voxel_glb_url: "./assets/v95_public/e13_keyboard_voxel96.glb",
+    },
+    {
       id: "pub_e13_umbrella",
       name_en: "E13 · Full-Handle Umbrella (Solves F17 · 8.9/10)",
       name_th: "E13 · ร่มกู้ก้านและด้ามจับครบ (แก้ F17 · 8.9/10)",
@@ -1880,9 +1932,9 @@ export function initLiveStudio(getLang, openLightbox, onModeChange = null) {
     offlineBanner.style.borderColor = "rgba(15,118,110,0.28)";
     offlineBanner.innerHTML = th
       ? `<span class="tag tag-teal">STATIC SHOWCASE</span>
-        <span>หน้าเว็บสาธารณะ (GitHub Pages) — หมุนชม 8 โมเดล <strong>100% Local AI</strong> จาก Pocket3D v9.5+ (รวม E11 WiSE-FT ไร้ Glossary &amp; Recolor · สลับ Smooth ↔ Voxel 96³) และผลวิจัยครบ <strong>E01–E11</strong> ด้านล่าง (รัน <code>python3 web/serve.py</code> บน M4 เพื่อเปิดโหมดปั้นสด)</span>`
+        <span>หน้าเว็บสาธารณะ (GitHub Pages) — หมุนชม 18 โมเดล <strong>100% Local AI</strong> จาก <strong>Pocket3D v9.8</strong> (รวม E16–E17 SAM 2.1 Multi-Mesh + True glTF 2.0 PBR, E13–E14 Rescue/1.1B, E11–E12 WiSE-FT/Multi-Mesh · สลับ Smooth PBR ↔ Voxel 96³) และผลวิจัยครบ <strong>E01–E18</strong> ด้านล่าง (รัน <code>python3 web/serve.py</code> บน M4 เพื่อเปิดโหมดปั้นสด)</span>`
       : `<span class="tag tag-teal">STATIC SHOWCASE</span>
-        <span>Interactive 3D Project Page (GitHub Pages) — Orbit 8 real <strong>100% Local AI</strong> Pocket3D v9.5+ models (incl. E11 WiSE-FT Zero-Glossary &amp; Recolor · Smooth ↔ Voxel 96³) &amp; browse full <strong>E01–E11</strong> timeline below. Run <code>python3 web/serve.py</code> on M4 for live AI generation.</span>`;
+        <span>Interactive 3D Project Page (GitHub Pages) — Orbit 18 real <strong>100% Local AI</strong> <strong>Pocket3D v9.8</strong> models (incl. E16–E17 SAM 2.1 Multi-Mesh &amp; True glTF 2.0 PBR, E13–E14 Rescue/1.1B, E11–E12 WiSE-FT/Multi-Mesh · Smooth PBR ↔ Voxel 96³) &amp; browse full <strong>E01–E18</strong> timeline below. Run <code>python3 web/serve.py</code> on M4 for live AI generation.</span>`;
   }
 
   async function bootStaticShowcase() {

@@ -1,4 +1,4 @@
-// Main orchestrator for Pocket3D Showcase v9.5 (Phases 1–10 · E01–E10)
+// Main orchestrator for Pocket3D Showcase v9.8 (Phases 1–18 · E01–E18)
 
 import { applyLanguage } from "./i18n.js";
 import { initLiveStudio } from "./live_studio.js";
