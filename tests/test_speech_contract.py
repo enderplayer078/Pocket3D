@@ -215,6 +215,65 @@ class TestSpeechContractsAndPipeline(unittest.TestCase):
             m = json.loads(m_p.read_text(encoding="utf-8"))
             self.assertEqual(m.get("colab_units_used"), 0)
 
+    def test_e21d_field_mic_bench_preflight_and_replay_report(self) -> None:
+        if not module_delivered("src/speech/field_mic_bench.py"):
+            self.skipTest("src/speech/field_mic_bench.py not yet delivered")
+        import math
+        import struct
+        import tempfile
+        import wave
+
+        import speech.field_mic_bench as fmb
+
+        self.assertEqual(len(fmb.FIELD_PROMPTS_12), 12)
+        langs = {p["lang"] for p in fmb.FIELD_PROMPTS_12}
+        self.assertTrue({"th", "isan", "mixed", "en"}.issubset(langs))
+
+        def _mkwav(path: Path, samples: list[int], sr: int = 16000) -> None:
+            with wave.open(str(path), "wb") as wf:
+                wf.setnchannels(1)
+                wf.setsampwidth(2)
+                wf.setframerate(sr)
+                wf.writeframes(struct.pack(f"<{len(samples)}h", *samples))
+
+        with tempfile.TemporaryDirectory() as td:
+            d = Path(td)
+            p_short = d / "short.wav"
+            _mkwav(p_short, [int(8000 * math.sin(2 * math.pi * 440 * i / 16000)) for i in range(3200)])
+            r_short = fmb.audio_preflight_check(p_short)
+            self.assertFalse(r_short.passed)
+            self.assertIn("TOO_SHORT", r_short.flags)
+
+            p_quiet = d / "quiet.wav"
+            _mkwav(p_quiet, [10 if i % 2 else -10 for i in range(32000)])
+            r_quiet = fmb.audio_preflight_check(p_quiet)
+            self.assertFalse(r_quiet.passed)
+            self.assertIn("TOO_QUIET", r_quiet.flags)
+
+            p_clip = d / "clip.wav"
+            _mkwav(p_clip, [32767 if (i // 20) % 2 else -32768 for i in range(32000)])
+            r_clip = fmb.audio_preflight_check(p_clip)
+            self.assertFalse(r_clip.passed)
+            self.assertIn("CLIPPED", r_clip.flags)
+
+            p_clean = d / "clean.wav"
+            amps = [5 if i % 2 else -5 for i in range(8000)]
+            amps += [int(6000 * math.sin(2 * math.pi * 440 * i / 16000)) for i in range(24000)]
+            amps += [5 if i % 2 else -5 for i in range(8000)]
+            _mkwav(p_clean, amps)
+            r_clean = fmb.audio_preflight_check(p_clean)
+            self.assertTrue(r_clean.passed)
+            self.assertEqual(r_clean.flags, [])
+
+        rep_p = RESULTS / "v11_field_mic_bench" / "field_bench_report.json"
+        if rep_p.is_file():
+            rep = json.loads(rep_p.read_text(encoding="utf-8"))
+            self.assertEqual(rep["preflight_summary"]["passed"], 12)
+            poopey = rep["engines"]["poopey_asr"]
+            self.assertLess(poopey["postprocessed"]["mean_cer_nospace"], poopey["raw"]["mean_cer_nospace"])
+            self.assertEqual(poopey["postprocessed"]["route_accuracy_pct"], 100.0)
+            self.assertTrue((RESULTS / "v11_field_mic_bench" / "field_bench_summary.md").is_file())
+
 
 if __name__ == "__main__":
     unittest.main()

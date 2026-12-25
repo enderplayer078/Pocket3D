@@ -808,7 +808,7 @@ export function initLiveStudio(getLang, openLightbox, onModeChange = null) {
         const isV5 = (p.category === "pocket3d_v9" || p.category === "v5_ai" || p.category === "pocketvoxel_v7") ? "is-v5" : "";
         const lbl = th ? p.name_th : p.name_en;
         const badge = p.category === "pocket3d_v9" ? "★" : (p.category === "pocketvoxel_v7" ? "◆" : (p.category === "v5_ai" ? "✦" : (p.category === "starter" ? "★" : "●")));
-        return `<button class="preset-pill ${isV5} ${active}" data-preset-id="${escapeHtml(p.id)}" title="${escapeHtml(p.family)}">
+        return `<button type="button" class="preset-pill ${isV5} ${active}" data-preset-id="${escapeHtml(p.id)}" title="${escapeHtml(p.family)}">
           <span class="preset-dot">${badge}</span>
           <span>${escapeHtml(lbl)}</span>
         </button>`;
@@ -819,7 +819,18 @@ export function initLiveStudio(getLang, openLightbox, onModeChange = null) {
       btn.addEventListener("click", () => {
         const pid = btn.getAttribute("data-preset-id");
         const found = presets.find((x) => x.id === pid);
-        if (found) loadRecipe(found);
+        if (!found) return;
+        btn.blur();
+        const prevScrollY = window.scrollY;
+        loadRecipe(found).finally(() => {
+          const rect = stageEl.getBoundingClientRect();
+          if (rect.top < 68 || rect.top > window.innerHeight * 0.72) {
+            const stageWrap = stageEl.closest(".live-stage-col") || stageEl;
+            stageWrap.scrollIntoView({ behavior: "smooth", block: "nearest" });
+          } else if (Math.abs(window.scrollY - prevScrollY) > 120) {
+            window.scrollTo({ top: prevScrollY, behavior: "instant" });
+          }
+        });
       });
     });
     updatePresetDesc();
@@ -2477,7 +2488,28 @@ export function initLiveStudio(getLang, openLightbox, onModeChange = null) {
     if (typeof onModeChange === "function") onModeChange(false);
   }
 
+  function isLikelyStaticHost() {
+    try {
+      const params = new URLSearchParams(window.location.search || "");
+      if (params.get("live") === "1") return false;
+      const proto = window.location.protocol;
+      const host = (window.location.hostname || "").toLowerCase();
+      if (proto === "file:") return true;
+      if (host.endsWith("github.io") || host.endsWith("pages.dev") || host.endsWith("netlify.app") || host.endsWith("vercel.app")) {
+        return true;
+      }
+      const isLocal = host === "localhost" || host === "127.0.0.1" || host === "::1" || host === "[::1]" || host.endsWith(".local");
+      return !isLocal;
+    } catch (_err) {
+      return false;
+    }
+  }
+
   async function connectBackend() {
+    if (isLikelyStaticHost()) {
+      await bootStaticShowcase();
+      return;
+    }
     try {
       const resp = await fetch("/api/status");
       if (!resp.ok) throw new Error(`HTTP ${resp.status}`);

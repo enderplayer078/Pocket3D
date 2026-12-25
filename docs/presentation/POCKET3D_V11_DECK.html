@@ -48,22 +48,24 @@
     -webkit-font-smoothing: antialiased;
   }
 
-  /* Stage container for 16:9 responsive scaling */
+  /* Stage container for 16:9 responsive scaling (fits strictly inside 100vw at any width) */
   .stage-wrap {
-    flex: 1;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 18px 20px 58px 20px;
-    position: relative;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 49px;
     overflow: hidden;
   }
 
   .deck-viewport {
+    position: absolute;
+    top: 50%;
+    left: 50%;
     width: 1280px;
     height: 720px;
-    position: relative;
     transform-origin: center center;
+    transform: translate(-50%, -50%) scale(1);
     box-shadow: var(--shadow-deck);
     border-radius: 10px;
     overflow: hidden;
@@ -129,6 +131,8 @@
     border-radius: 99px;
     font-size: 10.5px;
     letter-spacing: 0.04em;
+    white-space: nowrap;
+    flex-shrink: 0;
   }
 
   .slide-head h1, .slide-head h2 {
@@ -166,12 +170,18 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 14px;
     border-top: 1px solid var(--border);
     padding-top: 9px;
     margin-top: 12px;
     font-size: 11.5px;
     color: var(--ink-muted);
     font-family: var(--font-mono);
+  }
+  .slide-foot > span:first-child,
+  .slide-foot > span:last-child {
+    white-space: nowrap;
+    flex-shrink: 0;
   }
 
   /* Layout Helpers */
@@ -326,7 +336,13 @@
     color: var(--ink-muted);
     display: flex;
     justify-content: space-between;
-    gap: 8px;
+    align-items: baseline;
+    gap: 10px;
+  }
+  .fig-cap > span:last-child,
+  .fig-cap code {
+    white-space: nowrap;
+    flex-shrink: 0;
   }
   .fig-cap strong { color: var(--ink); }
 
@@ -633,6 +649,10 @@
     line-height: 1.3;
   }
 
+  @media (max-width: 1020px) {
+    .kbd-hint { display: none; }
+  }
+
   /* Print / PDF Export (1 landscape 16:9 slide per page) */
   @page {
     size: 1280px 720px;
@@ -650,11 +670,16 @@
     }
     .dock, .progress-track, .notes-drawer, .grid-modal { display: none !important; }
     .stage-wrap {
+      position: static !important;
+      bottom: auto !important;
       padding: 0 !important;
       display: block !important;
       overflow: visible !important;
     }
     .deck-viewport {
+      position: relative !important;
+      top: auto !important;
+      left: auto !important;
       width: 1280px !important;
       height: auto !important;
       transform: none !important;
@@ -2071,10 +2096,10 @@
   }
 
   function fitDeck() {
-    const availW = Math.max(320, stageWrap.clientWidth - 28);
-    const availH = Math.max(200, stageWrap.clientHeight - 66);
+    const availW = Math.max(280, stageWrap.clientWidth - 24);
+    const availH = Math.max(160, stageWrap.clientHeight - 20);
     const scale = Math.min(availW / 1280, availH / 720);
-    viewport.style.transform = "scale(" + scale.toFixed(4) + ")";
+    viewport.style.transform = "translate(-50%, -50%) scale(" + scale.toFixed(5) + ")";
   }
 
   function updateNotes() {

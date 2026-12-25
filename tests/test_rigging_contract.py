@@ -259,6 +259,43 @@ class TestRiggingContractsAndGlbIntegrity(unittest.TestCase):
         self.assertIn(b"Kaydara FBX Binary", (loco / "unity_unreal_blender.fbx").read_bytes()[:24])
         self.assertIn("Frames: 180", (loco / "mixamo_motion.bvh").read_text(encoding="utf-8"))
 
+    def test_v11_1_demo_reel_engine_and_manifest(self) -> None:
+        reel_script = ROOT / "src" / "eval" / "render_demo_reel.py"
+        if not reel_script.is_file():
+            self.skipTest("src/eval/render_demo_reel.py not yet delivered")
+        import subprocess
+
+        # 1. Verify --dry-run CLI succeeds cleanly with all 4 input GLBs present
+        proc = subprocess.run(
+            [sys.executable, str(reel_script), "--dry-run"],
+            capture_output=True,
+            text=True,
+            timeout=15,
+        )
+        self.assertEqual(proc.returncode, 0, f"render_demo_reel --dry-run failed:\n{proc.stderr}")
+        self.assertIn('"all_inputs_exist": true', proc.stdout)
+
+        # 2. Verify rendered MP4, 8-frame storyboard, and manifest metadata
+        reel_dir = RESULTS / "v11_demo_reel"
+        man_p = reel_dir / "reel_manifest.json"
+        if not man_p.is_file():
+            self.skipTest("results/v11_demo_reel/reel_manifest.json not yet generated")
+        man = json.loads(man_p.read_text(encoding="utf-8"))
+        fp = man["ffprobe"]
+        self.assertTrue(fp["ok"])
+        self.assertEqual(fp["video_codec"], "h264")
+        self.assertEqual(fp["pix_fmt"], "yuv420p")
+        self.assertEqual((fp["width"], fp["height"]), (1280, 720))
+        self.assertEqual(fp["fps"], 24.0)
+        self.assertAlmostEqual(fp["duration_sec"], 18.0, places=1)
+        self.assertTrue(fp["has_audio"] and fp["audio_codec"] == "aac")
+        self.assertLessEqual(fp["file_mb"], 12.0)
+
+        mp4_p = reel_dir / "pocket3d_v11_demo_reel.mp4"
+        sb_p = reel_dir / "reel_storyboard_qa.png"
+        self.assertTrue(mp4_p.is_file() and mp4_p.stat().st_size == fp["file_bytes"])
+        self.assertTrue(sb_p.is_file() and sb_p.stat().st_size > 100_000)
+
 
 if __name__ == "__main__":
     unittest.main()

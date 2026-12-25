@@ -93,3 +93,35 @@ HF_HOME="/Volumes/A/AI Workshop II/cache/hf" \
   - Storage hygiene: `~/.cache/huggingface` = `36 KiB` (`<= 64K`), `0.00` Colab Units spent (`431.35` remaining).
 - **Pocket3D v11 Grand Closure Verdict:** **FULL PASS — READY TO PUBLISH.**
 
+---
+
+## v11.1 Polish, Demo Reel & Engine Export Audit Log (#104)
+
+### 2026-12-25 — `E21d` Live-Mic Thai/Isan Field-Bench CLI Audit (`@speech-track`, #105)
+- **Code & Cross-Venv Hygiene (PASS):** Audited `src/speech/field_mic_bench.py` (`918` lines): `FIELD_PROMPTS_12` covers Thai Central (`6`), Khon Kaen Isan (`2`), TH-EN code-switch (`3`), and EN (`1`); GPU/MLX engines auto-wrapped via `scripts/with_gpu_lock.sh`; clean `/tmp python -I` imports with zero eager GPU/ASR module loads across `.venvs/speech-mlx`, `.venvs/mesh3d`, and `.venvs/wepm-mlx`; CLI `--help` valid; `0` leaks.
+- **Deterministic Preflight & Replay Verification (PASS):** Verified pure-stdlib `audio_preflight_check()` across all 4 synthetic edge cases (`TOO_SHORT`, `TOO_QUIET`, `CLIPPED`, `CLEAN` PASS) plus `MISSING_FILE`. Cross-checked `results/v11_field_mic_bench/field_bench_report.json` ↔ `field_bench_summary.md` digit-for-digit (`12/12` preflight PASS, `poopey_asr` CER `18.32% → 6.43%`, WER `34.46% → 15.06%`, KW `66.7% → 92.3%`, CAD `0/4 → 3/4`, Route `9/12 → 12/12`, Intent `12/12`).
+- **Regression Lock:** Added `test_e21d_field_mic_bench_preflight_and_replay_report` to `tests/test_speech_contract.py` (`50/50` PASS, `0` skips); `pre_publish_audit.py` EXIT=0.
+- **E21d Verdict:** **PASS**.
+
+### 2026-12-25 — Browser QA & Panel C Figure Polish Audit (`@studio-web` #109 + `@research` #110)
+- **Web Showcase & Panel C (`@studio-web`, #109 — PASS):** Visually re-audited `results/figures/e24_e27_v11_frontier_suite.png` (and `web/assets/figures/` copy): all 5 `PoopeyASR + E21b` labels sit cleanly in open whitespace with zero overlap. Verified `isLikelyStaticHost()` static-host `/api/status` 404 guard and bounded preset-click viewport restoration in `web/js/live_studio.js`, `white-space:nowrap` on all 4 `(0 U)` KPI labels in `web/index.html`, `6/6` JS `node --check`, and `pre_publish_audit.py` EXIT=0.
+- **Presentation Deck Responsive CSS (`@research`, #110 — PASS):** Verified centered `1280×720` `.deck-viewport` (`translate(-50%, -50%) scale(...)`) with clean `@media print` reset, `white-space: nowrap` on footer/pill counters, `17/17` slides & relative figures (`0` missing, `0` CDN, `0` leaks), and inline JS `node --check` PASS.
+
+### 2026-12-25 — Godot 4 (`.tscn`) & Editable Blender (`.blend`) Studio Project Exporter Audit (`@track-b-room`, #111)
+- **Code & Cross-Venv Hygiene (PASS):** Pure stdlib at import time across `mesh3d`, `sand3d-bpy`, and `wepm-mlx` via `/tmp python -I` (`0` eager `torch`/`mlx`/`bpy`/`numpy` imports), `0` leaks.
+- **Godot 4.3+ Project & Validator Verification (PASS):** Verified both `garage_vespa_fusion` (`load_steps=6`, `7` nodes, `uid://orkwdlbyn6nf`) and `robot_locomotion_mix` (`load_steps=8`, `8` nodes incl. `StudioPedestal`, `uid://kqgf604wcdiu`) generate clean `gd_scene format=3` scenes + typed GDScript 2.0 `orbit_walk_camera.gd` (WASD+RMB, Space orbit/walk, Tab `AnimationPlayer` cycler). Confirmed negative validation: injecting bogus `ExtResource("999_bogus")` is caught immediately (`passed=False`).
+- **Independent Headless Blender `.blend` Reload & Visual QA (PASS):** Opened both `.blend` files directly via `.venvs/sand3d-bpy` (`open_mainfile`): `garage_vespa_fusion.blend` (`4.44 MB`, `CYCLES`/`AgX`, `['01_Scene_Or_Model', '02_Studio_Lighting', '03_Cameras']`, `136` meshes, `15/15` packed PBR imgs) and `robot_locomotion_mix.blend` (`2.55 MB`, `CYCLES`/`AgX`, 3 collections, `2` meshes, `1` armature, `5` actions `idle/run/showcase_mix/walk/wave`, `1/1` packed img). Visually audited `v11_engine_exports_preview.png` (high-res): crisp Cycles AgX renders (`wave@24` hero pose, zero clipping).
+- **Regression Lock:** Added `test_v11_1_godot4_and_blender_engine_project_exporter` to `tests/test_scene_v2.py` (`51/51` PASS, `0` skips); `pre_publish_audit.py` EXIT=0.
+- **Engine Exporter Verdict:** **PASS**.
+
+### 2026-12-26 — Auto Showcase Demo Reel & Turntable Video Engine Audit (`@rig-track`, #119)
+- **Code, CLI & Cross-Venv Hygiene (PASS):** Clean `/tmp python -I` imports on `.venvs/mesh3d` (py3.11) and `.venvs/sand3d-bpy` (py3.13) with zero eager `bpy`/`torch`/`mlx` imports; `render_demo_reel.py --dry-run` EXIT=0 (`all_inputs_exist: true`, `18.0s` 4-chapter plan); `0` private/`file:///` leaks in script or `reel_manifest.json`.
+- **Independent `ffprobe` & Audio Verification (PASS):** `results/v11_demo_reel/pocket3d_v11_demo_reel.mp4` (`2.046 MiB <= 12 MB`, `2,145,124 B`) verified via `ffprobe`: `h264`/`yuv420p`, `1280×720`, `24.0 fps`, `432` frames, `18.000s` exact duration, `aac` `44100 Hz` (`777` frames) non-silent 4-chapter Thai `Kanya` narration (`ffmpeg volumedetect`: `mean_volume -15.3 dB`, `max_volume -4.7 dB`, zero clipping); matches `reel_manifest.json` digit-for-digit.
+- **Visual Storyboard QA (PASS):** High-resolution audit of `results/v11_demo_reel/reel_storyboard_qa.png` (`1310×1534`, 8-frame 4×2 Cycles AgX storyboard) confirmed all 4 chapters (`E24` 6K Vespa PBR turntable, `E27` 5-part exploded Vespa, `E25` Garage v2 + Vespa PBR cutaway sweep, `E27` 21-bone Robot `showcase_mix` walk/wave) frame 100% head-to-toe cleanly above the broadcast lower-third bar with progress indicator and crisp lighting.
+- **Regression Lock:** Added `test_v11_1_demo_reel_engine_and_manifest` to `tests/test_rigging_contract.py` (**`52/52` PASS, `0` skips**); `pre_publish_audit.py` EXIT=0; `~/.cache/huggingface = 36 KiB`; `0.00` Colab Units.
+- **Demo Reel & Pocket3D v11.1 Sprint Verdict:** **FULL PASS — ALL 4 v11.1 WORKSTREAMS SIGNED OFF.**
+
+
+
+
+

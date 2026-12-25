@@ -228,6 +228,48 @@ class TestSceneV2OrientationCatalogAndMetrics(unittest.TestCase):
                 self.assertTrue(art.collision_free)
                 self.assertTrue(art.orientation_verified)
 
+    def test_v11_1_godot4_and_blender_engine_project_exporter(self) -> None:
+        if not module_delivered("src/scene_3d/engine_project_exporter.py"):
+            self.skipTest("src/scene_3d/engine_project_exporter.py not yet delivered")
+        import shutil
+        import tempfile
+        from pathlib import Path
+        import scene_3d.engine_project_exporter as epe
+
+        for fn in ("export_godot4_project", "validate_godot4_project", "export_editable_blend"):
+            self.assertTrue(callable(getattr(epe, fn, None)), f"Missing {fn}")
+
+        base = RESULTS / "v11_engine_exports"
+        rep_p = base / "export_verification_report.json"
+        if not rep_p.is_file():
+            self.skipTest("results/v11_engine_exports/export_verification_report.json not yet generated")
+        rep = json.loads(rep_p.read_text(encoding="utf-8"))
+        self.assertEqual(rep.get("exports_passed"), 2)
+        self.assertEqual(rep.get("exports_total"), 2)
+        self.assertTrue((base / "v11_engine_exports_preview.png").is_file())
+
+        for name in ("garage_vespa_fusion", "robot_locomotion_mix"):
+            gdir = base / name / "godot4_project"
+            blend = base / name / "blender_studio" / f"{name}.blend"
+            with self.subTest(export=name):
+                self.assertTrue(blend.is_file() and blend.stat().st_size > 100_000)
+                vres = epe.validate_godot4_project(gdir)
+                self.assertTrue(vres.get("passed"), f"Godot4 validation failed: {vres}")
+                self.assertEqual(vres.get("errors"), [])
+                # Negative check: corrupt ExtResource must be rejected
+                with tempfile.TemporaryDirectory() as td:
+                    tdir = Path(td) / "proj"
+                    shutil.copytree(gdir, tdir)
+                    tscn = tdir / "scenes" / "main_showcase.tscn"
+                    tscn.write_text(
+                        tscn.read_text(encoding="utf-8")
+                        + '\n[node name="Broken" parent="." instance=ExtResource("999_bogus")]\n',
+                        encoding="utf-8",
+                    )
+                    bad = epe.validate_godot4_project(tdir)
+                    self.assertFalse(bad.get("passed"))
+                    self.assertTrue(bad.get("errors"))
+
 
 if __name__ == "__main__":
     unittest.main()
