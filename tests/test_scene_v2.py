@@ -206,6 +206,28 @@ class TestSceneV2OrientationCatalogAndMetrics(unittest.TestCase):
                 self.assertTrue(art.collision_free)
                 self.assertTrue(art.orientation_verified)
 
+    def test_e25_hero_room_fusion_provider_and_three_scenes(self) -> None:
+        if not module_delivered("src/scene_3d/hero_room_fusion.py"):
+            self.skipTest("src/scene_3d/hero_room_fusion.py not yet delivered")
+        import scene_3d.hero_room_fusion as hrf
+        from contracts.scene import SCENE_REGISTRY, RoomSceneArtifact, SceneComposerProvider
+
+        self.assertTrue(callable(hrf.compose_hero_room_fusion))
+        self.assertIn("pocket3d_hero_room_fusion", SCENE_REGISTRY)
+        prov = SCENE_REGISTRY.get("pocket3d_hero_room_fusion", require_available=False)
+        self.assertIsInstance(prov, SceneComposerProvider)
+
+        e25_dir = RESULTS / "e25_hero_room_fusion"
+        if not (e25_dir / "e25_metrics.json").is_file():
+            self.skipTest("results/e25_hero_room_fusion/e25_metrics.json not yet generated")
+        for name in ("garage_vespa_pbr", "studio_keyboard_pcb_pbr", "bedroom_rigged_robot_hero"):
+            with self.subTest(scene=name):
+                art = RoomSceneArtifact.load_json(e25_dir / f"{name}_artifact.json")
+                self.assertTrue(art.is_valid(), f"{name} invalid: {art.validate()}")
+                self.assertEqual(art.missing_files(), [])
+                self.assertTrue(art.collision_free)
+                self.assertTrue(art.orientation_verified)
+
 
 if __name__ == "__main__":
     unittest.main()

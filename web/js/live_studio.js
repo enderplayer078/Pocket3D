@@ -92,6 +92,10 @@ export function initLiveStudio(getLang, openLightbox, onModeChange = null) {
   const animBar = document.getElementById("live-anim-bar");
   const animClipsEl = document.getElementById("live-anim-clips");
   const btnAnimToggle = document.getElementById("live-btn-anim-toggle");
+  const v11ActionsEl = document.getElementById("live-v11-actions");
+  const btnRetopo = document.getElementById("live-btn-retopo");
+  const btnExplode = document.getElementById("live-btn-explode");
+  const btnPlaceRoom = document.getElementById("live-btn-place-room");
   const rigControlsEl = document.getElementById("live-rig-controls");
   const rigModeSelect = document.getElementById("live-rig-mode");
   const btnAutoRig = document.getElementById("live-btn-autorig");
@@ -255,6 +259,9 @@ export function initLiveStudio(getLang, openLightbox, onModeChange = null) {
     }
     if (rigControlsEl) {
       rigControlsEl.style.display = (meshSourceGlbUrl && apiOnline) ? "inline-flex" : "none";
+    }
+    if (v11ActionsEl) {
+      v11ActionsEl.style.display = (meshSourceGlbUrl && apiOnline) ? "inline-flex" : "none";
     }
   }
 
@@ -1827,6 +1834,141 @@ export function initLiveStudio(getLang, openLightbox, onModeChange = null) {
     });
   }
 
+  if (btnRetopo) {
+    btnRetopo.addEventListener("click", async () => {
+      if (!meshSourceGlbUrl || !apiOnline) return;
+      const origTxt = btnRetopo.textContent;
+      btnRetopo.disabled = true;
+      btnRetopo.textContent = getLang() === "th" ? "กำลังอบ 6K..." : "Baking 6K...";
+      setError("");
+      try {
+        const resp = await fetch("/api/retopologize", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ glb_url: meshSourceGlbUrl, target_faces: 6000, tex_size: 2048, bake_samples: 8 }),
+        });
+        const data = await resp.json();
+        btnRetopo.disabled = false;
+        btnRetopo.textContent = origTxt;
+        if (!data.ok || !data.retopo_glb_url) {
+          setError(data.error || "6K Retopology failed");
+          return;
+        }
+        meshSourceGlbUrl = data.retopo_glb_url;
+        currentGlbUrl = data.retopo_glb_url;
+        if (btnDownloadGlb) btnDownloadGlb.disabled = false;
+        await vp.load(data.retopo_glb_url, { preserveRotation: true });
+        syncAnimationBar();
+        telBuildMs.textContent = `${data.elapsed_sec}s (6K)`;
+        telMeshes.textContent = String(data.mesh_count || 1);
+        telFaces.textContent = Number(data.low_faces || 6000).toLocaleString();
+        const st = document.getElementById("v9-recolor-status");
+        if (st) {
+          const rms = data.surface_deviation_summary?.weighted_rms_pct_diag ?? 0;
+          st.textContent = getLang() === "th"
+            ? `E24 6K Retopo สำเร็จ! ${Number(data.orig_faces).toLocaleString()} → ${Number(data.low_faces).toLocaleString()} faces (−${data.poly_reduction_pct}% · RMS ${rms}% · 0 บั๊ก)`
+            : `E24 6K Retopo complete! ${Number(data.orig_faces).toLocaleString()} → ${Number(data.low_faces).toLocaleString()} faces (−${data.poly_reduction_pct}% · RMS ${rms}% · 0 defects)`;
+        }
+      } catch (err) {
+        btnRetopo.disabled = false;
+        btnRetopo.textContent = origTxt;
+        setError(`Retopo error: ${err.message}`);
+      }
+    });
+  }
+
+  if (btnExplode) {
+    btnExplode.addEventListener("click", async () => {
+      if (!meshSourceGlbUrl || !apiOnline) return;
+      const origTxt = btnExplode.textContent;
+      btnExplode.disabled = true;
+      btnExplode.textContent = getLang() === "th" ? "กำลังแยกชิ้น..." : "Exploding...";
+      setError("");
+      try {
+        const resp = await fetch("/api/explode-view", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ glb_url: meshSourceGlbUrl, archetype: "auto", frames: 90, fps: 30 }),
+        });
+        const data = await resp.json();
+        btnExplode.disabled = false;
+        btnExplode.textContent = origTxt;
+        if (!data.ok || !data.exploded_glb_url) {
+          setError(data.error || "Exploded view generation failed");
+          return;
+        }
+        meshSourceGlbUrl = data.exploded_glb_url;
+        currentGlbUrl = data.exploded_glb_url;
+        if (btnDownloadGlb) btnDownloadGlb.disabled = false;
+        await vp.load(data.exploded_glb_url, { preserveRotation: true });
+        syncAnimationBar();
+        telBuildMs.textContent = `${data.elapsed_sec}s (Explode)`;
+        telMeshes.textContent = `${data.part_count} parts`;
+        const st = document.getElementById("v9-recolor-status");
+        if (st) {
+          st.textContent = getLang() === "th"
+            ? `E27 Exploded View สำเร็จ! ${data.part_count} ชิ้นส่วน (${data.exploded_overlaps} ชนทับ) — กดเล่นในแถบ ANIM ด้านบน!`
+            : `E27 Exploded View ready! ${data.part_count} parts (${data.exploded_overlaps} overlaps) — play explode_assemble in the ANIM bar!`;
+        }
+      } catch (err) {
+        btnExplode.disabled = false;
+        btnExplode.textContent = origTxt;
+        setError(`Exploded View error: ${err.message}`);
+      }
+    });
+  }
+
+  if (btnPlaceRoom) {
+    btnPlaceRoom.addEventListener("click", async () => {
+      if (!meshSourceGlbUrl || !apiOnline) return;
+      const origTxt = btnPlaceRoom.textContent;
+      btnPlaceRoom.disabled = true;
+      btnPlaceRoom.textContent = getLang() === "th" ? "กำลังจัดฉาก..." : "Fusing Room...";
+      setError("");
+      try {
+        const themeVal = roomThemeSelect?.value && roomThemeSelect.value !== "auto" ? roomThemeSelect.value : "garage";
+        const promptVal = (roomPromptInput?.value || "").trim();
+        const resp = await fetch("/api/hero-room-fusion", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            glb_url: meshSourceGlbUrl,
+            room_prompt: promptVal,
+            theme: themeVal,
+            target_zone: themeVal === "studio" ? "desk_top" : (themeVal === "bedroom" ? "rug_center" : "floor_bay"),
+            scale_m: themeVal === "studio" ? 0.5 : 1.25,
+            samples: 20,
+            res: 768,
+          }),
+        });
+        const data = await resp.json();
+        btnPlaceRoom.disabled = false;
+        btnPlaceRoom.textContent = origTxt;
+        if (!data.ok || !data.scene_glb_url) {
+          setError(data.error || "Hero room fusion failed");
+          return;
+        }
+        meshSourceGlbUrl = data.scene_glb_url;
+        currentGlbUrl = data.scene_glb_url;
+        if (btnDownloadGlb) btnDownloadGlb.disabled = false;
+        await vp.load(data.scene_glb_url, { preserveRotation: false });
+        syncAnimationBar();
+        telBuildMs.textContent = `${data.elapsed_sec}s (E25)`;
+        telMeshes.textContent = `${data.n_objects} objs`;
+        const st = document.getElementById("v9-recolor-status");
+        if (st) {
+          st.textContent = getLang() === "th"
+            ? `E25 ผสานลงห้อง ${data.theme} สำเร็จ! (${data.n_objects} ชิ้น · collision_free=${data.collision_free})`
+            : `E25 Hero fused into ${data.theme} room! (${data.n_objects} objects · collision_free=${data.collision_free})`;
+        }
+      } catch (err) {
+        btnPlaceRoom.disabled = false;
+        btnPlaceRoom.textContent = origTxt;
+        setError(`Hero Room Fusion error: ${err.message}`);
+      }
+    });
+  }
+
   if (btnDownloadFbx) {
     btnDownloadFbx.addEventListener("click", async () => {
       if (!meshSourceGlbUrl || !apiOnline) return;
@@ -1950,6 +2092,58 @@ export function initLiveStudio(getLang, openLightbox, onModeChange = null) {
 
   // ------------------------------------------------------------------ Initial Boot (Live M4 Server OR Static GitHub Pages Mode)
   const STATIC_V95_PRESETS = [
+    {
+      id: "pub_e27_vespa_exploded",
+      name_en: "v11 Exploded · Vespa 5-Part PBR Assembly (Live 90f Explode↔Assemble!)",
+      name_th: "v11 Exploded · เวสป้าแยกชิ้น 5 เมช PBR (กดเล่นแอนิเมชันแยก-ประกอบสด!)",
+      family: "Pocket3D v11 · E27 Automatic Exploded-View PBR Assembly Reel",
+      category: "pocket3d_v9",
+      desc_en: "E27 Automatic Technical Exploded-View Assembly (Blender 5.2.5 bpy, 0 overlaps, 1.68× CAD envelope, 15 PBR maps preserved): press play in the ANIM bar above to watch all 5 SAM2 PBR parts disassemble & reassemble live!",
+      desc_th: "E27 ระบบแยกชิ้นประกอบ 3 มิติอัตโนมัติ (0 ชนทับ, กรอบ CAD 1.68×, คงแผนที่ PBR 15 ภาพครบ): กดเล่นคลิป explode_assemble ในแถบ ANIM ด้านบนเพื่อดูชิ้นส่วนเวสป้าแยกและประกอบสด!",
+      code: "",
+      params: [],
+      glb_url: "./assets/v11_public/e27_vespa_exploded.glb",
+      voxel_glb_url: null,
+    },
+    {
+      id: "pub_e27_robot_locomotion_mix",
+      name_en: "v11 Motion Pack · Robot SLERP Mix (5 Clips: idle→walk→run→wave!)",
+      name_th: "v11 Motion Pack · หุ่นยนต์ SLERP 5 ท่าต่อเนื่อง (idle→walk→run→wave!)",
+      family: "Pocket3D v11 · E27 Quaternion-SLERP Multi-Engine Bundle (2.03 MB)",
+      category: "pocket3d_v9",
+      desc_en: "E27 Certified Multi-Engine Bundle (godot_webgl.glb 2.03 MB · 21 bones · 5 clips: showcase_mix 180f/6.0s + idle/walk/run/wave, eval minZ=0.0000m across all 180 frames, 0 NaN) — switch clips live in the ANIM bar!",
+      desc_th: "E27 แพ็กเกจพร้อมเกมเอนจิน (2.03 MB · 21 กระดูก · 5 คลิป: showcase_mix 180 เฟรม + idle/walk/run/wave, เท้าแตะพื้น 0.0000m ทุกเฟรม 0 NaN) — สลับคลิปสดในแถบ ANIM ด้านบน!",
+      code: "",
+      params: [],
+      glb_url: "./assets/v11_public/e27_robot_locomotion_mix.glb",
+      voxel_glb_url: null,
+    },
+    {
+      id: "pub_e25_garage_vespa_fusion",
+      name_en: "v11 Room Fusion · Garage v2 + Track A AI Vespa PBR (0 Col · 9.3/10)",
+      name_th: "v11 Room Fusion · โรงรถ v2 + เวสป้า AI PBR แท้ (ชน 0 · 9.3/10)",
+      family: "Pocket3D v11 · E25 Track A ↔ Track B Hero AI Asset-in-Room Fusion",
+      category: "pocket3d_v9",
+      desc_en: "E25 Cross-Track Hero Fusion (Cycles AgX 9.3/10, 0 collisions, 63mm wall clearance): Track A 5-part Delight PBR Vespa calibrated via Orient-Anything (+40.7° yaw, 0.993 conf) & parked cleanly inside E20 Garage v2!",
+      desc_th: "E25 ผสาน Track A ↔ Track B (Cycles AgX 9.3/10, ชน 0, ห่างผนัง 63mm): นำเวสป้า PBR 5 เมชจาก Track A ปรับทิศด้วย Orient-Anything (+40.7°) มาจอดในโรงรถ E20 อย่างสมจริง!",
+      code: "",
+      params: [],
+      glb_url: "./assets/v11_public/e25_garage_vespa_fusion.glb",
+      voxel_glb_url: null,
+    },
+    {
+      id: "pub_e24_robot_retopo_6k",
+      name_en: "v11 6K Retopo · Game-Ready Baked Robot (−89.1% · 0.026% RMS · 0 Errs)",
+      name_th: "v11 6K Retopo · หุ่นยนต์ Low-Poly 6K อบ Normal/PBR (−89.1% · 0 บั๊ก)",
+      family: "Pocket3D v11 · E24 High→Low Cycles Normal-Baked Game-Ready Retopology",
+      category: "pocket3d_v9",
+      desc_en: "E24 Zero-CUDA High→Low Cycles Normal & ORM Baker: reduces 54,998 dense faces → 6,000 game-ready faces (−89.09%, 0 wire/non-manifold defects vs 1,434 in Naive Decimate, 0.026% RMS deviation, full PBR upgraded)!",
+      desc_th: "E24 ระบบลดโพลีกอนระดับเกมพร้อมอบแผนที่ Normal/ORM ด้วย Cycles: ลด 54,998 → 6,000 เฟซ (−89.09%, 0 บั๊กเทียบกับ 1,434 ขอบขาดใน Naive Decimate, RMS 0.026%)!",
+      code: "",
+      params: [],
+      glb_url: "./assets/v11_public/e24_robot_retopo_6k.glb",
+      voxel_glb_url: null,
+    },
     {
       id: "pub_e22_robot_rigged",
       name_en: "v10 Auto-Rig · Robot Hero (21 Bones · Live Walk/Wave/Idle!)",
@@ -2246,9 +2440,9 @@ export function initLiveStudio(getLang, openLightbox, onModeChange = null) {
     offlineBanner.style.borderColor = "rgba(15,118,110,0.28)";
     offlineBanner.innerHTML = th
       ? `<span class="tag tag-teal">STATIC SHOWCASE</span>
-        <span>หน้าเว็บสาธารณะ (GitHub Pages) — หมุนชม 22 โมเดล <strong>100% Local AI</strong> จาก <strong>Pocket3D v10 (E01–E23)</strong> รวมหุ่นยนต์ใส่กระดูก 21 ชิ้นขยับสด (E22), ห้อง 7 ธีม Room v2 (E20), ร่มลบเงา Delight PBR (E19) และรายงาน E23 TripoSG/PartCrafter! รัน <code>python3 web/serve.py</code> บน M4 เพื่อเปิดไมค์สั่งเสียง E21+E21b และ Auto-Rig สด</span>`
+        <span>หน้าเว็บสาธารณะ (GitHub Pages) — หมุนชม 26 โมเดล <strong>100% Local AI</strong> จาก <strong>Pocket3D v11 (E01–E27)</strong> รวมเวสป้าแยกชิ้น PBR สด (E27), หุ่นยนต์ SLERP 5 ท่า (E27), โรงรถผสานเวสป้า AI (E25), หุ่นยนต์ 6K อบ Normal (E24) และคลัง E19–E23! รัน <code>python3 web/serve.py</code> บน M4 เพื่อปลดล็อก API ครบทุกปุ่ม</span>`
       : `<span class="tag tag-teal">STATIC SHOWCASE</span>
-        <span>Interactive 3D Project Page (GitHub Pages) — Orbit 22 real <strong>100% Local AI</strong> <strong>Pocket3D v10 (E01–E23)</strong> models (incl. live animated E22 21-bone Auto-Rigged Robot, E20 7-Theme Room v2, E19 Delight PBR &amp; E23 TripoSG/PartCrafter pilot). Run <code>python3 web/serve.py</code> on M4 for live Voice-to-3D (E21+E21b) &amp; 1-Click Auto-Rig (E22).</span>`;
+        <span>Interactive 3D Project Page (GitHub Pages) — Orbit 26 real <strong>100% Local AI</strong> <strong>Pocket3D v11 (E01–E27)</strong> models (incl. live animated E27 Exploded Vespa &amp; 5-Clip SLERP Robot, E25 Garage+Vespa Fusion, E24 6K Normal-Baked Retopo &amp; E19–E23 suite). Run <code>python3 web/serve.py</code> on M4 for full Live Studio v11 APIs.</span>`;
   }
 
   async function bootStaticShowcase() {
@@ -2263,6 +2457,7 @@ export function initLiveStudio(getLang, openLightbox, onModeChange = null) {
     if (presetFilterBar) presetFilterBar.style.display = "none";
     if (voiceCard) voiceCard.style.display = "none";
     if (rigControlsEl) rigControlsEl.style.display = "none";
+    if (v11ActionsEl) v11ActionsEl.style.display = "none";
     const btnCode = document.getElementById("live-btn-toggle-code");
     const btnRstP = document.getElementById("live-btn-reset-params");
     if (btnCode) btnCode.style.display = "none";

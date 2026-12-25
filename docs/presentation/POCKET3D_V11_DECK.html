@@ -1,0 +1,2209 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pocket3D v10 → v11 — CP412704 AI Workshop II Presentation Deck</title>
+<style>
+  :root {
+    --bg-canvas: #161513;
+    --paper: #F7F4EE;
+    --paper-alt: #EFEAE0;
+    --card: #FFFFFF;
+    --ink: #191815;
+    --ink-soft: #4F4B42;
+    --ink-muted: #767166;
+    --border: #DFD8CA;
+    --border-strong: #C9BFA9;
+    --accent: #C84B31;
+    --accent-soft: #FBECE8;
+    --teal: #176968;
+    --teal-soft: #E4F2F1;
+    --amber: #A66B14;
+    --amber-soft: #FAF1DF;
+    --green: #256F46;
+    --green-soft: #E5F4EB;
+    --slate: #2D3B4E;
+    --slate-soft: #EAF0F6;
+    --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Thonburi", "Ayuthaya", "Sukhumvit Set", "Noto Sans Thai", "Segoe UI", Roboto, system-ui, sans-serif;
+    --font-mono: "SF Mono", ui-monospace, Menlo, Monaco, Consolas, monospace;
+    --shadow-deck: 0 24px 64px rgba(0, 0, 0, 0.45);
+    --shadow-card: 0 2px 10px rgba(25, 24, 21, 0.05);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html[data-lang="en"] .th { display: none !important; }
+  html[data-lang="th"] .en { display: none !important; }
+
+  body {
+    background: var(--bg-canvas);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    height: 100vh;
+    width: 100vw;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Stage container for 16:9 responsive scaling */
+  .stage-wrap {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 18px 20px 58px 20px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .deck-viewport {
+    width: 1280px;
+    height: 720px;
+    position: relative;
+    transform-origin: center center;
+    box-shadow: var(--shadow-deck);
+    border-radius: 10px;
+    overflow: hidden;
+    background: var(--paper);
+  }
+
+  .slide {
+    position: absolute;
+    inset: 0;
+    width: 1280px;
+    height: 720px;
+    background:
+      radial-gradient(circle at 96% 4%, rgba(200, 75, 49, 0.06), transparent 36%),
+      radial-gradient(circle at 4% 96%, rgba(23, 105, 104, 0.06), transparent 38%),
+      linear-gradient(to right, rgba(25, 24, 21, 0.028) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(25, 24, 21, 0.028) 1px, transparent 1px),
+      var(--paper);
+    background-size: 100% 100%, 100% 100%, 40px 40px, 40px 40px, 100% 100%;
+    padding: 36px 46px 40px 46px;
+    display: none;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .slide.active {
+    display: flex;
+    animation: slideIn 0.22s ease-out;
+  }
+
+  @keyframes slideIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Slide Header */
+  .slide-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    border-bottom: 1.5px solid var(--border);
+    padding-bottom: 12px;
+    margin-bottom: 16px;
+    gap: 18px;
+  }
+
+  .kicker {
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 4px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .kicker .pill-mini {
+    background: var(--teal-soft);
+    color: var(--teal);
+    padding: 2px 7px;
+    border-radius: 99px;
+    font-size: 10.5px;
+    letter-spacing: 0.04em;
+  }
+
+  .slide-head h1, .slide-head h2 {
+    font-size: 27px;
+    line-height: 1.18;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+  }
+
+  .slide-badge {
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 5px 11px;
+    border-radius: 6px;
+    border: 1px solid var(--border-strong);
+    background: var(--card);
+    color: var(--ink-soft);
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  /* Slide Body */
+  .slide-body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    min-height: 0;
+  }
+
+  /* Slide Footer */
+  .slide-foot {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid var(--border);
+    padding-top: 9px;
+    margin-top: 12px;
+    font-size: 11.5px;
+    color: var(--ink-muted);
+    font-family: var(--font-mono);
+  }
+
+  /* Layout Helpers */
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; flex: 1; min-height: 0; }
+  .grid-2-wide { display: grid; grid-template-columns: 1.18fr 0.82fr; gap: 16px; flex: 1; min-height: 0; }
+  .grid-2-fig { display: grid; grid-template-columns: 0.88fr 1.12fr; gap: 16px; flex: 1; min-height: 0; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; flex: 1; min-height: 0; }
+  .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+  .grid-2x2 { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 12px; flex: 1; min-height: 0; }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 15px 17px;
+    box-shadow: var(--shadow-card);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-height: 0;
+  }
+
+  .card.accent-top { border-top: 3px solid var(--accent); }
+  .card.teal-top { border-top: 3px solid var(--teal); }
+  .card.amber-top { border-top: 3px solid var(--amber); }
+  .card.green-top { border-top: 3px solid var(--green); }
+  .card.slate-top { border-top: 3px solid var(--slate); }
+
+  .card h3 {
+    font-size: 15px;
+    font-weight: 750;
+    color: var(--ink);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .tag {
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 5px;
+    background: var(--paper-alt);
+    color: var(--ink-soft);
+    white-space: nowrap;
+  }
+  .tag.pass { background: var(--green-soft); color: var(--green); }
+  .tag.warn { background: var(--amber-soft); color: var(--amber); }
+  .tag.fail { background: var(--accent-soft); color: var(--accent); }
+  .tag.teal { background: var(--teal-soft); color: var(--teal); }
+  .tag.slate { background: var(--slate-soft); color: var(--slate); }
+
+  ul.clean {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 6.5px;
+    font-size: 13.4px;
+    line-height: 1.42;
+    color: var(--ink-soft);
+  }
+  ul.clean li {
+    position: relative;
+    padding-left: 15px;
+  }
+  ul.clean li::before {
+    content: "▪";
+    position: absolute;
+    left: 0;
+    top: 0;
+    color: var(--accent);
+    font-size: 12px;
+  }
+  ul.clean li strong { color: var(--ink); }
+
+  code {
+    font-family: var(--font-mono);
+    font-size: 0.88em;
+    background: var(--paper-alt);
+    padding: 1px 5px;
+    border-radius: 4px;
+    color: var(--slate);
+  }
+
+  /* Stat / KPI Boxes */
+  .kpi-row {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 11px;
+  }
+  .kpi {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 12px 13px;
+    box-shadow: var(--shadow-card);
+  }
+  .kpi .val {
+    font-size: 22px;
+    font-weight: 850;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    line-height: 1.15;
+  }
+  .kpi .val.accent { color: var(--accent); }
+  .kpi .val.teal { color: var(--teal); }
+  .kpi .val.green { color: var(--green); }
+  .kpi .lbl {
+    font-size: 11.2px;
+    color: var(--ink-muted);
+    margin-top: 3px;
+    line-height: 1.28;
+  }
+
+  /* Figures */
+  .fig-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px;
+    box-shadow: var(--shadow-card);
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-height: 0;
+    overflow: hidden;
+  }
+  .fig-img-wrap {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #FAF9F6;
+    border-radius: 6px;
+    overflow: hidden;
+    border: 1px solid #EDE8DE;
+  }
+  .fig-img-wrap img {
+    max-width: 100%;
+    max-height: 100%;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    display: block;
+  }
+  .fig-cap {
+    font-size: 11.3px;
+    line-height: 1.32;
+    color: var(--ink-muted);
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .fig-cap strong { color: var(--ink); }
+
+  /* Compact Tables */
+  table.data {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12.2px;
+  }
+  table.data th {
+    text-align: left;
+    font-family: var(--font-mono);
+    font-size: 10.6px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--ink-muted);
+    border-bottom: 1.5px solid var(--border-strong);
+    padding: 6px 8px;
+    background: var(--paper);
+  }
+  table.data td {
+    padding: 6.5px 8px;
+    border-bottom: 1px solid var(--border);
+    color: var(--ink-soft);
+    vertical-align: top;
+    line-height: 1.32;
+  }
+  table.data tr:last-child td { border-bottom: none; }
+  table.data td strong { color: var(--ink); }
+  table.data tr.hl td { background: var(--green-soft); }
+  table.data tr.warn-row td { background: var(--amber-soft); }
+
+  /* Callout Strip */
+  .callout {
+    background: var(--teal-soft);
+    border-left: 4px solid var(--teal);
+    border-radius: 6px;
+    padding: 9px 13px;
+    font-size: 12.6px;
+    line-height: 1.38;
+    color: var(--ink);
+  }
+  .callout.accent {
+    background: var(--accent-soft);
+    border-left-color: var(--accent);
+  }
+  .callout.amber {
+    background: var(--amber-soft);
+    border-left-color: var(--amber);
+  }
+
+  /* Title Slide Special Styling */
+  .slide-title {
+    background:
+      radial-gradient(circle at 88% 18%, rgba(200, 75, 49, 0.13), transparent 42%),
+      radial-gradient(circle at 12% 85%, rgba(23, 105, 104, 0.12), transparent 44%),
+      linear-gradient(to right, rgba(25, 24, 21, 0.035) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(25, 24, 21, 0.035) 1px, transparent 1px),
+      var(--paper);
+    background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px, 100% 100%;
+    padding: 46px 54px 40px 54px;
+  }
+  .hero-title {
+    font-size: 46px;
+    font-weight: 880;
+    line-height: 1.07;
+    letter-spacing: -0.03em;
+    color: var(--ink);
+    margin: 12px 0 14px 0;
+  }
+  .hero-title .hl { color: var(--accent); }
+  .hero-sub {
+    font-size: 18px;
+    line-height: 1.44;
+    color: var(--ink-soft);
+    max-width: 920px;
+  }
+  .meta-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 20px;
+    margin-top: 18px;
+    padding: 12px 16px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    font-size: 13px;
+    color: var(--ink-soft);
+  }
+  .meta-bar span strong { color: var(--ink); }
+
+  /* V11 Live Slot Cards */
+  .v11-slot {
+    position: relative;
+    border: 1.5px solid var(--border-strong);
+  }
+  .v11-slot-body {
+    display: grid;
+    grid-template-columns: 1.16fr 0.84fr;
+    gap: 10px;
+    flex: 1;
+    min-height: 0;
+    align-items: stretch;
+  }
+  .v11-thumb {
+    background: #FAF9F6;
+    border: 1px solid #E5DFD3;
+    border-radius: 6px;
+    padding: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    min-height: 0;
+  }
+  .v11-thumb img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    display: block;
+  }
+  .v11-thumb-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    min-height: 0;
+  }
+  .v11-thumb-stack .v11-thumb {
+    flex: 1;
+  }
+  .v11-slot .slot-meta {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    margin-top: auto;
+    padding-top: 5px;
+    border-top: 1px dashed var(--border);
+    font-family: var(--font-mono);
+    font-size: 10.6px;
+    color: var(--ink-muted);
+  }
+
+  /* Bottom Control Dock */
+  .dock {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 46px;
+    background: rgba(22, 21, 19, 0.94);
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 18px;
+    color: #EAE5DC;
+    font-size: 12.5px;
+    z-index: 50;
+    backdrop-filter: blur(8px);
+  }
+  .dock-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .dock button {
+    background: rgba(255, 255, 255, 0.08);
+    color: #F4F0E8;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 6px;
+    padding: 5px 10px;
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    cursor: pointer;
+    transition: background 0.15s, border-color 0.15s;
+  }
+  .dock button:hover {
+    background: rgba(255, 255, 255, 0.18);
+    border-color: rgba(255, 255, 255, 0.3);
+  }
+  .dock button.active-btn {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #FFF;
+    font-weight: 700;
+  }
+  .progress-track {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 46px;
+    height: 3px;
+    background: rgba(255, 255, 255, 0.12);
+    z-index: 51;
+  }
+  .progress-fill {
+    height: 100%;
+    background: var(--accent);
+    width: 0%;
+    transition: width 0.2s ease;
+  }
+  .slide-counter {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    min-width: 58px;
+    text-align: center;
+    color: #D2CBC0;
+  }
+  .kbd-hint {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: #9A9386;
+  }
+
+  /* Speaker Notes Drawer */
+  .notes-drawer {
+    position: fixed;
+    left: 20px;
+    right: 20px;
+    bottom: 56px;
+    max-height: 210px;
+    background: rgba(24, 23, 21, 0.96);
+    color: #F2EDE4;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 10px;
+    padding: 14px 18px;
+    z-index: 60;
+    display: none;
+    flex-direction: column;
+    gap: 6px;
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5);
+    overflow-y: auto;
+  }
+  .notes-drawer.open { display: flex; }
+  .notes-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #E39B89;
+  }
+  .notes-body {
+    font-size: 13.5px;
+    line-height: 1.5;
+    color: #EDE8DE;
+  }
+
+  /* Slide Overview Grid Overlay */
+  .grid-modal {
+    position: fixed;
+    inset: 0 0 46px 0;
+    background: rgba(18, 17, 15, 0.96);
+    z-index: 70;
+    display: none;
+    flex-direction: column;
+    padding: 22px 28px;
+    overflow-y: auto;
+  }
+  .grid-modal.open { display: flex; }
+  .grid-modal-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+    color: #F4F0E8;
+  }
+  .grid-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 12px;
+  }
+  .grid-item {
+    background: #252320;
+    border: 1px solid #3C3831;
+    border-radius: 8px;
+    padding: 12px 14px;
+    cursor: pointer;
+    color: #EAE5DC;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    transition: border-color 0.15s, transform 0.15s;
+  }
+  .grid-item:hover {
+    border-color: var(--accent);
+    transform: translateY(-2px);
+  }
+  .grid-item.current {
+    border-color: var(--accent);
+    background: #302521;
+  }
+  .grid-item .g-num {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: #E39B89;
+  }
+  .grid-item .g-title {
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.3;
+  }
+
+  /* Print / PDF Export (1 landscape 16:9 slide per page) */
+  @page {
+    size: 1280px 720px;
+    margin: 0;
+  }
+  @media print {
+    body {
+      background: var(--paper) !important;
+      height: auto !important;
+      width: auto !important;
+      overflow: visible !important;
+      display: block !important;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+    .dock, .progress-track, .notes-drawer, .grid-modal { display: none !important; }
+    .stage-wrap {
+      padding: 0 !important;
+      display: block !important;
+      overflow: visible !important;
+    }
+    .deck-viewport {
+      width: 1280px !important;
+      height: auto !important;
+      transform: none !important;
+      box-shadow: none !important;
+      border-radius: 0 !important;
+      overflow: visible !important;
+    }
+    .slide {
+      position: relative !important;
+      display: flex !important;
+      page-break-after: always !important;
+      break-after: page !important;
+      width: 1280px !important;
+      height: 720px !important;
+      animation: none !important;
+    }
+    .slide:last-child {
+      page-break-after: auto !important;
+      break-after: auto !important;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="stage-wrap" id="stageWrap">
+  <div class="deck-viewport" id="deckViewport">
+
+    <!-- ================================================================ -->
+    <!-- SLIDE 01: TITLE & HERO SUMMARY -->
+    <!-- ================================================================ -->
+    <section class="slide slide-title active" data-title-en="Pocket3D: Local-First Bilingual 3D Studio" data-title-th="Pocket3D: สตูดิโอ 3D สองภาษาบนเครื่อง Mac M4">
+      <div class="notes-src" hidden>
+        <span class="en">Welcome everyone and Advisor Dr. Teerapong. Today we present Pocket3D v11 Frontier (E01–E27): a complete local-first Thai/English voice-to-3D, Multi-Mesh PBR, 6K normal-baked retopology, hero-in-room fusion, exploded-view, and multi-engine auto-rigging studio running on a single 16 GB MacBook Air M4 with 49/49 passing tests and 431.35 of 591.40 Colab Pro Units preserved.</span>
+        <span class="th">สวัสดีอาจารย์ที่ปรึกษา ดร.ธีระพงษ์ และเพื่อนร่วมคลาสครับ วันนี้ขอนำเสนอ Pocket3D v11 Frontier (E01–E27) สตูดิโอสร้างโมเดล 3D พร้อมวัสดุ PBR รีโทโปโลยี 6K ผสานโมเดลลงห้อง 3D และใส่กระดูกพร้อมแพ็กแอนิเมชัน รองรับเสียงไทย/อังกฤษ รันบน MacBook Air M4 16 GB ผ่าน Unit Test 49/49 และประหยัดหน่วย Colab Pro ไว้ถึง 431.35 จาก 591.40 หน่วยครับ</span>
+      </div>
+
+      <div>
+        <div class="kicker">
+          <span>CP412704 • ARTIFICIAL INTELLIGENCE WORKSHOP II • KKU 2026s2</span>
+          <span class="pill-mini">POCKET3D v11 VERIFIED • E01–E27</span>
+        </div>
+        <h1 class="hero-title">
+          <span class="en">Pocket3D: <span class="hl">Local-First</span> Bilingual Thai/EN<br>Multimodal 3D Creation Studio</span>
+          <span class="th">Pocket3D: สตูดิโอสร้างโมเดล 3D สองภาษา<br><span class="hl">แบบรันบนเครื่องจริง</span> บน Apple Silicon M4</span>
+        </h1>
+        <p class="hero-sub">
+          <span class="en">From 0% Code-to-3D to plug-and-play Speech-to-3D, Neural Delighting &amp; 6K Cycles Normal-Baked PBR, Hero-in-Room Fusion, and Zero-CUDA Multi-Engine Rigging — engineered honestly on a 16 GB MacBook Air M4.</span>
+          <span class="th">เส้นทางวิจัยจาก Code-to-3D 0% สู่ระบบ 4 สายแบบ Plug-and-Play: เสียงไทย/อังกฤษ → โมเดล 3D PBR &amp; Retopo 6K → ผสานลงห้องไม่ชนกัน → ระเบิดชิ้นส่วน &amp; ใส่กระดูกพร้อมใช้ในเกม บน MacBook Air M4 16 GB ครบทุกความล้มเหลว (F01–F23)</span>
+        </p>
+
+        <div class="meta-bar">
+          <span><strong><span class="en">Course:</span><span class="th">รายวิชา:</span></strong> CP412704 AI Workshop II (Khon Kaen University)</span>
+          <span><strong><span class="en">Advisor:</span><span class="th">อาจารย์ที่ปรึกษา:</span></strong> Dr. Teerapong Panboonyuen (P'Kao)</span>
+          <span><strong><span class="en">Hardware:</span><span class="th">เครื่องทดลอง:</span></strong> MacBook Air M4 16 GB + External SSD</span>
+          <span><strong><span class="en">Evidence:</span><span class="th">หลักฐานวิจัย:</span></strong> 27 Experiments (E01–E27) • F01–F23</span>
+        </div>
+      </div>
+
+      <div>
+        <div class="kpi-row">
+          <div class="kpi">
+            <div class="val green">0.00 Units</div>
+            <div class="lbl"><span class="en">Colab Units spent across E12–E27 (431.35 / 591.40 saved)</span><span class="th">ใช้หน่วย Colab 0.00 ตลอด E12–E27 (คงเหลือ 431.35 / 591.40)</span></div>
+          </div>
+          <div class="kpi">
+            <div class="val accent">1.4 → 8.94</div>
+            <div class="lbl"><span class="en">Visual QA leap (/10), Cycles PBR 8.93 &amp; -89.1% 6K Retopo</span><span class="th">คุณภาพภาพพุ่ง 1.4 → 8.94/10, PBR 8.93 และ Retopo ลด 89.1%</span></div>
+          </div>
+          <div class="kpi">
+            <div class="val teal">4.17% CER</div>
+            <div class="lbl"><span class="en">Thai 3D ASR + 200-run noise bench &amp; 3-turn dialogue</span><span class="th">CER ไทย 4.17% + ทดสอบเสียงรบกวน 200 ครั้ง &amp; คุยแก้ 3 รอบ</span></div>
+          </div>
+          <div class="kpi">
+            <div class="val">9.2–9.3/10</div>
+            <div class="lbl"><span class="en">Hero-in-Room Cycles AgX fusion (R=1.000, 0 collisions)</span><span class="th">ผสานฮีโร่ลงห้อง 3D Cycles AgX (วางครบ 100%, ไม่ชนกัน)</span></div>
+          </div>
+          <div class="kpi">
+            <div class="val green">49/49 PASS</div>
+            <div class="lbl"><span class="en">Zero-dep contracts, 0 skips, 58 verified BibTeX entries</span><span class="th">ผ่าน Unit Test 49/49, 0 skips และอ้างอิง BibTeX 58 รายการ</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-foot">
+        <span>Pocket3D v11 • CP412704 AI Workshop II</span>
+        <span>Press ←/→ Navigate • L EN/TH • N Notes • G Grid • F Fullscreen</span>
+        <span>01 / 17</span>
+      </div>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- SLIDE 02: PROBLEM STATEMENT & 16 GB M4 ENVELOPE -->
+    <!-- ================================================================ -->
+    <section class="slide" data-title-en="Problem & 16 GB Apple Silicon Envelope" data-title-th="โจทย์วิจัยและข้อจำกัดฮาร์ดแวร์ 16 GB M4">
+      <div class="notes-src" hidden>
+        <span class="en">Most 2025–2026 3D foundation models assume 24–80 GB NVIDIA CUDA GPUs and English-only prompts. Our goal was to prove a full Thai/English multimodal 3D creation studio can run reproducibly on a student's 16 GB MacBook Air M4 without filling the 256 GB internal SSD or burning paid GPU credits unnecessarily.</span>
+        <span class="th">โมเดล 3D ยุคใหม่ปี 2025–2026 ส่วนใหญ่ออกแบบมาสำหรับการ์ดจอ NVIDIA 24–80 GB และรองรับแค่ภาษาอังกฤษ โจทย์ของ Pocket3D คือการพิสูจน์ว่านักศึกษาสามารถรันสตูดิโอ 3D ครบวงจรภาษาไทย/อังกฤษบน MacBook Air M4 16 GB ได้จริง โดยไม่ทำ SSD ภายในเต็มและไม่เผาหน่วย Colab โดยเปล่าประโยชน์ครับ</span>
+      </div>
+
+      <div class="slide-head">
+        <div>
+          <div class="kicker"><span>01 • MOTIVATION &amp; CONSTRAINTS</span><span class="pill-mini">HARDWARE REALITY</span></div>
+          <h2>
+            <span class="en">Why 3D AI Fails on Student Laptops — and Pocket3D's Four Invariants</span>
+            <span class="th">เหตุใด AI สร้างโมเดล 3D จึงล่มบนโน้ตบุ๊กนักศึกษา — และ 4 กฎเหล็กของ Pocket3D</span>
+          </h2>
+        </div>
+        <div class="slide-badge">MacBook Air M4 • 16 GB Unified RAM</div>
+      </div>
+
+      <div class="slide-body">
+        <div class="grid-2">
+          <div class="card accent-top">
+            <h3>
+              <span class="en">Four Frontier Barriers We Encountered</span>
+              <span class="th">4 อุปสรรคจริงที่พบในงานวิจัย 3D ยุคใหม่</span>
+              <span class="tag fail">REAL CONSTRAINTS</span>
+            </h3>
+            <ul class="clean">
+              <li><span class="en"><strong>CUDA-Only 3D Stack:</strong> <code>spconv</code>, <code>nvdiffrast</code>, <code>FlexGEMM</code>, and <code>torch_scatter</code> block UniRig, TRELLIS.2, and Hi3DGen from running natively on Apple MPS.</span><span class="th"><strong>ไลบรารีผูกติด CUDA:</strong> <code>spconv</code>, <code>nvdiffrast</code>, <code>FlexGEMM</code> ทำให้ UniRig, TRELLIS.2 และ Hi3DGen รันบน Apple MPS โดยตรงไม่ได้</span></li>
+              <li><span class="en"><strong>16 GB Unified RAM Ceiling:</strong> Loading a 2D diffusion generator + 3D DiT + VLM simultaneously triggers swap thrashing or OOM (&gt;14 GiB RSS).</span><span class="th"><strong>เพดานแรมรวม 16 GB:</strong> การโหลดโมเดลภาพ + 3D DiT + VLM พร้อมกันทำให้เครื่องค้างหรือ OOM (&gt;14 GiB RSS)</span></li>
+              <li><span class="en"><strong>Thai 3D Domain OOV:</strong> Generic ASR hallucinates Thai phonetic compounds (e.g., <em>ตุ๊กตุ๊ก → ทุกๆ</em>, <em>เวสป้า → เวสปา</em>, <code>20 ซม.</code>), breaking downstream 3D routing (<code>F21</code>).</span><span class="th"><strong>คำศัพท์ 3D ภาษาไทยเฉพาะทาง:</strong> ASR ทั่วไปฟังเพี้ยน (<em>ตุ๊กตุ๊ก → ทุกๆ</em>, <em>เวสป้า → เวสปา</em>) ทำให้ตัววางแผน 3D เลือกหมวดผิด (<code>F21</code>)</span></li>
+              <li><span class="en"><strong>Proxy Metrics Lie:</strong> Code pass-rate &amp; CLIP/SigLIP proxies can hit <code>+0.852</code> while blind human/VLM visual QA collapses to <code>2.22/10</code> (<code>F13</code>).</span><span class="th"><strong>ตัวชี้วัดตัวแทนหลอกตา:</strong> ค่า CLIP/SigLIP สูงถึง <code>+0.852</code> แต่เมื่อตรวจแบบปิดป้าย (Blind QA) รูปทรงกลับได้แค่ <code>2.22/10</code> (<code>F13</code>)</span></li>
+            </ul>
+          </div>
+
+          <div class="card teal-top">
+            <h3>
+              <span class="en">Pocket3D Engineering Invariants</span>
+              <span class="th">4 กฎเหล็กทางวิศวกรรมของ Pocket3D</span>
+              <span class="tag teal">VERIFIED IN CI</span>
+            </h3>
+            <ul class="clean">
+              <li><span class="en"><strong>1. External SSD Only Storage:</strong> Every weight, venv, and HF cache lives on <code>/Volumes/A/AI Workshop II/cache/hf</code>; internal <code>~/.cache/huggingface</code> stays <strong>36 KiB</strong>.</span><span class="th"><strong>1. เก็บข้อมูลหนักบน SSD ภายนอกเท่านั้น:</strong> แคชและ venv ทั้งหมดอยู่บน External SSD ทำให้ <code>~/.cache/huggingface</code> ในเครื่องเหลือเพียง <strong>36 KiB</strong></span></li>
+              <li><span class="en"><strong>2. Sequential Peak-RAM Budgeting:</strong> Explicit <code>gc.collect()</code> + <code>mps.empty_cache()</code> stage handoffs keep every production pipeline under <strong>8.0 GiB</strong> peak RAM.</span><span class="th"><strong>2. บริหารแรมทีละขั้นตอน:</strong> เคลียร์หน่วยความจำ MPS ระหว่างขั้น ทำให้ทุกสายงานโปรดักชันใช้แรมต่ำกว่า <strong>8.0 GiB</strong></span></li>
+              <li><span class="en"><strong>3. Zero-Dep Plug-and-Play Contracts:</strong> Pure-stdlib <code>src/contracts/</code> (5 registries) decouple Python 3.11, Python 3.13 MLX, Blender 5.2.5, and Cloud Colab backends.</span><span class="th"><strong>3. สัญญา I/O ไร้ไลบรารีหนัก:</strong> <code>src/contracts/</code> ใช้เพียง Python stdlib เชื่อม Python 3.11, MLX 3.13, Blender 5.2.5 และ Colab ได้ทันที</span></li>
+              <li><span class="en"><strong>4. Radical Scientific Honesty:</strong> Every failed hypothesis is cataloged as <code>F01–F23</code> with reproducible artifacts and blind-label Cycles AgX visual audits.</span><span class="th"><strong>4. ความซื่อสัตย์ทางวิทยาศาสตร์:</strong> บันทึกทุกความล้มเหลว <code>F01–F23</code> พร้อมหลักฐานตัวเลขและภาพเรนเดอร์ Cycles AgX แบบไม่คัดเฉพาะรูปสวย</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="callout">
+          <strong><span class="en">Resource Discipline Result:</span><span class="th">ผลลัพธ์ด้านความคุ้มค่าทรัพยากร:</span></strong>
+          <span class="en">After initial 2B/4B/7B training in E01–E11, Pocket3D achieved <strong>16 consecutive major breakthroughs (E12–E27)</strong> using <strong>0.00 Colab Units</strong> — preserving <code>431.35</code> Units for optional v11.5 cloud frontier batches.</span>
+          <span class="th">หลังเทรนโมเดลใน E01–E11 ทีมสามารถสร้างความก้าวหน้าต่อเนื่อง <strong>16 การทดลองรวด (E12–E27)</strong> โดยใช้ <strong>0.00 หน่วย Colab</strong> คงเหลือถึง <code>431.35</code> หน่วยสำหรับชุดอัปเกรดบนคลาวด์</span>
+        </div>
+      </div>
+
+      <div class="slide-foot">
+        <span>Pocket3D • Motivation &amp; Engineering Invariants</span>
+        <span>Internal HF Cache: 36 KiB • Production Peak RAM: &lt;8.0 GiB</span>
+        <span>02 / 17</span>
+      </div>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- SLIDE 03: MODULAR 4-TRACK ARCHITECTURE & CONTRACTS -->
+    <!-- ================================================================ -->
+    <section class="slide" data-title-en="Modular 4-Track System Architecture" data-title-th="สถาปัตยกรรม 4 สายแบบ Plug-and-Play">
+      <div class="notes-src" hidden>
+        <span class="en">Rather than a monolithic script, Pocket3D v10/v11 is built around 5 pure-stdlib ProviderRegistries in src/contracts/. Any teammate or future backbone — whether OpenThai2.1, TripoSG, TRELLIS.2, or UniRig — plugs in via a single environment variable without editing downstream modules.</span>
+        <span class="th">แทนที่จะเขียนสคริปต์ก้อนเดียว Pocket3D v10/v11 ออกแบบด้วย ProviderRegistry 5 ชุดใน src/contracts/ ที่ใช้แค่ stdlib ทำให้เพื่อนร่วมทีมทั้ง 4 สายหรือโมเดลยุคหน้าอย่าง TRELLIS.2 / UniRig สามารถเสียบสลับได้ผ่านตัวแปร Environment เพียงบรรทัดเดียวโดยไม่กระทบโค้ดส่วนอื่นครับ</span>
+      </div>
+
+      <div class="slide-head">
+        <div>
+          <div class="kicker"><span>02 • ARCHITECTURE</span><span class="pill-mini">CONTRACT_VERSION = "1.0"</span></div>
+          <h2>
+            <span class="en">Zero-Dependency Plug-and-Play 4-Track Modular Architecture</span>
+            <span class="th">สถาปัตยกรรมโมดูลาร์ 4 สาย แบบถอดสลับโมเดลได้ทันที (Hot-Swap)</span>
+          </h2>
+        </div>
+        <div class="slide-badge">5 ProviderRegistries • 49/49 Tests</div>
+      </div>
+
+      <div class="slide-body">
+        <!-- Crisp Inline SVG Flow Diagram -->
+        <div class="card" style="padding: 12px 14px;">
+          <svg viewBox="0 0 1160 225" width="100%" height="210" xmlns="http://www.w3.org/2000/svg" style="font-family: -apple-system, system-ui, sans-serif;">
+            <defs>
+              <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#4F4B42"/>
+              </marker>
+            </defs>
+            <!-- Track 1 -->
+            <rect x="10" y="18" width="210" height="118" rx="10" fill="#E4F2F1" stroke="#176968" stroke-width="2"/>
+            <text x="24" y="42" font-size="11" font-weight="800" fill="#176968" font-family="monospace">TRACK 1 • SPEECH I/O</text>
+            <text x="24" y="64" font-size="14" font-weight="750" fill="#191815">Thai / EN Voice</text>
+            <text x="24" y="84" font-size="11.5" fill="#4F4B42">• OpenThai2.1-MLX (4.17% CER)</text>
+            <text x="24" y="101" font-size="11.5" fill="#4F4B42">• PoopeyASR ONNX (45.8 ms)</text>
+            <text x="24" y="118" font-size="11.5" fill="#4F4B42">• E21b Guard (&lt;0.04 ms) + TTS</text>
+
+            <line x1="220" y1="77" x2="255" y2="77" stroke="#4F4B42" stroke-width="2" marker-end="url(#arr)"/>
+
+            <!-- Planner / Router -->
+            <rect x="260" y="18" width="205" height="118" rx="10" fill="#FAF1DF" stroke="#A66B14" stroke-width="2"/>
+            <text x="274" y="42" font-size="11" font-weight="800" fill="#A66B14" font-family="monospace">BILINGUAL PLANNER</text>
+            <text x="274" y="64" font-size="14" font-weight="750" fill="#191815">WePM-4B WiSE-FT</text>
+            <text x="274" y="84" font-size="11.5" fill="#4F4B42">• WiSE25 (0.876, 92% Route)</text>
+            <text x="274" y="101" font-size="11.5" fill="#4F4B42">• 100% E2E Asset-Type (10/10)</text>
+            <text x="274" y="118" font-size="11.5" fill="#4F4B42">• Route: Asset | Room | Edit</text>
+
+            <line x1="465" y1="77" x2="500" y2="77" stroke="#4F4B42" stroke-width="2" marker-end="url(#arr)"/>
+
+            <!-- Track A -->
+            <rect x="505" y="18" width="215" height="118" rx="10" fill="#FBECE8" stroke="#C84B31" stroke-width="2"/>
+            <text x="519" y="42" font-size="11" font-weight="800" fill="#C84B31" font-family="monospace">TRACK A • CORE 3D</text>
+            <text x="519" y="64" font-size="14" font-weight="750" fill="#191815">Multi-Mesh + PBR</text>
+            <text x="519" y="84" font-size="11.5" fill="#4F4B42">• Hunyuan3D-2mini / TripoSG</text>
+            <text x="519" y="101" font-size="11.5" fill="#4F4B42">• SAM 2.1 + Marigold Delight</text>
+            <text x="519" y="118" font-size="11.5" fill="#4F4B42">• v11: Retopo + TRELLIS.2-4B</text>
+
+            <line x1="720" y1="77" x2="755" y2="77" stroke="#4F4B42" stroke-width="2" marker-end="url(#arr)"/>
+
+            <!-- Track 3 -->
+            <rect x="760" y="18" width="185" height="118" rx="10" fill="#E5F4EB" stroke="#256F46" stroke-width="2"/>
+            <text x="774" y="42" font-size="11" font-weight="800" fill="#256F46" font-family="monospace">TRACK 3 • RIGGING</text>
+            <text x="774" y="64" font-size="14" font-weight="750" fill="#191815">Zero-CUDA Rig</text>
+            <text x="774" y="84" font-size="11.5" fill="#4F4B42">• Prop + 21-Bone Humanoid</text>
+            <text x="774" y="101" font-size="11.5" fill="#4F4B42">• MIT gait-motion (.glb/.fbx)</text>
+            <text x="774" y="118" font-size="11.5" fill="#4F4B42">• Cloud Swap: UniRig (MIT)</text>
+
+            <line x1="945" y1="77" x2="975" y2="77" stroke="#4F4B42" stroke-width="2" marker-end="url(#arr)"/>
+
+            <!-- Track B -->
+            <rect x="980" y="18" width="170" height="118" rx="10" fill="#EAF0F6" stroke="#2D3B4E" stroke-width="2"/>
+            <text x="992" y="42" font-size="11" font-weight="800" fill="#2D3B4E" font-family="monospace">TRACK B • ROOM</text>
+            <text x="992" y="64" font-size="14" font-weight="750" fill="#191815">Room Composer v2</text>
+            <text x="992" y="84" font-size="11.5" fill="#4F4B42">• 7 Bilingual Themes</text>
+            <text x="992" y="101" font-size="11.5" fill="#4F4B42">• Orient-Anything + SigLIP</text>
+            <text x="992" y="118" font-size="11.5" fill="#4F4B42">• v11: Hero-in-Room</text>
+
+            <!-- Bottom Contract Bus -->
+            <rect x="10" y="158" width="1140" height="54" rx="8" fill="#191815"/>
+            <text x="28" y="182" font-size="12" font-weight="800" fill="#E39B89" font-family="monospace">SHARED STDLIB CONTRACT BUS (src/contracts/ • JSON Schema 2020-12 • Asset Quality Gate 13/13)</text>
+            <text x="28" y="201" font-size="11.5" fill="#DFD8CA" font-family="monospace">SpeechTranscriptionResult  ──►  Mesh3DArtifact (.glb + PBRMapSet + PartManifest)  ──►  RigArtifact (joints + clips + QA)  ──►  RoomSceneArtifact (Cycles AgX)</text>
+          </svg>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <h3>
+              <span class="en">5 Hot-Swappable Registries (<code>src/contracts/</code>)</span>
+              <span class="th">5 Registry สลับโมเดลได้ใน 1 บรรทัด (<code>src/contracts/</code>)</span>
+            </h3>
+            <table class="data">
+              <thead>
+                <tr>
+                  <th>Registry</th>
+                  <th>Env Override</th>
+                  <th>v10 Default → v11 Swap</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td><code>ASR_REGISTRY</code></td><td><code>POCKET3D_ASR_PROVIDER</code></td><td><code>openthaiv21_mlx</code> / <code>poopey_asr</code></td></tr>
+                <tr><td><code>TTS_REGISTRY</code></td><td><code>POCKET3D_TTS_PROVIDER</code></td><td><code>macos_say</code> / <code>f5_tts_thai</code></td></tr>
+                <tr><td><code>CORE3D_REGISTRY</code></td><td><code>POCKET3D_MESH3D_PROVIDER</code></td><td><code>hunyuan3d_2mini</code> → <code>triposg</code> / <code>trellis2</code></td></tr>
+                <tr><td><code>RIG_REGISTRY</code></td><td><code>POCKET3D_RIG_PROVIDER</code></td><td><code>local_blender_rig</code> → <code>unirig_external</code></td></tr>
+                <tr><td><code>SCENE_REGISTRY</code></td><td><code>POCKET3D_SCENE_PROVIDER</code></td><td><code>room_v2</code> → <code>pocket3d_hero_room_fusion</code></td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="card">
+            <h3>
+              <span class="en">Unified 3D &amp; QA Standards Across Every Track</span>
+              <span class="th">มาตรฐานพิกัด 3D และประตูตรวจคุณภาพอัตโนมัติ</span>
+            </h3>
+            <ul class="clean">
+              <li><span class="en"><strong>Canonical glTF 2.0 Pose:</strong> <code>+Y</code> Up, <code>+Z</code> Front, metric meters, base/feet grounded at <code>Y = 0.0</code>, centered at <code>(0, 0)</code>.</span><span class="th"><strong>พิกัดมาตรฐาน glTF 2.0:</strong> แกน <code>+Y</code> ชี้ขึ้น, <code>+Z</code> หันหน้า, หน่วยเมตร, ฐานวางสนิทพื้น <code>Y = 0.0</code></span></li>
+              <li><span class="en"><strong>Pure-Stdlib Asset Quality Gate (<code>E22</code>):</strong> Parses binary GLB chunks directly — checks <code>0</code> NaN vertices, PBR maps, <code>skins[]</code>, <code>JOINTS_0</code>/<code>WEIGHTS_0</code>, and animations (<strong>13/13 PASS</strong>).</span><span class="th"><strong>ประตูตรวจคุณภาพอัตโนมัติ (<code>E22</code>):</strong> อ่านไฟล์ GLB โดยตรงไม่ต้องใช้ Blender ตรวจ NaN, PBR, โครงกระดูก และแอนิเมชัน (<strong>ผ่าน 13/13</strong>)</span></li>
+              <li><span class="en"><strong>Cross-Env Portability:</strong> Runs identically across <code>mesh3d</code> (Py 3.11), <code>wepm-mlx</code> (Py 3.13), Blender 5.2.5, and Colab CUDA notebooks.</span><span class="th"><strong>ข้ามสภาพแวดล้อมได้ไร้รอยต่อ:</strong> import ได้ทั้งใน Py 3.11, Py 3.13 MLX, Blender 5.2.5 และ Colab CUDA</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-foot">
+        <span>Pocket3D • Modular Contracts (TEAM_IO_CONTRACT_V3.md)</span>
+        <span>Forward-Compatible extra{} Fields • Pure Python Stdlib</span>
+        <span>03 / 17</span>
+      </div>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- SLIDE 04: CODE-TO-3D EVOLUTION (E01-E07) -->
+    <!-- ================================================================ -->
+    <section class="slide" data-title-en="Code-to-3D Evolution (E01–E07)" data-title-th="วิวัฒนาการ Code-to-3D (E01–E07)">
+      <div class="notes-src" hidden>
+        <span class="en">In Phases 1–7 (E01–E07), we pushed procedural Blender-Python code generation from 0% to 100% Closed-Loop pass on SimReady-10 using rsLoRA SFT, GRPO, and 4B scaling. Crucially, we diagnosed two major optimization pitfalls: Step-80 GRPO reward collapse (F08) and 125.2% 4-bit LoRA erasure (F09), which we solved with Lossless Runtime BF16 MLX LoRA (0.0% degradation at 5.19 GiB).</span>
+        <span class="th">ในระยะแรก E01–E07 เราพัฒนาการสร้างโค้ด Blender-Python จาก 0% จนผ่าน 100% แบบ Closed-Loop บน SimReady-10 ด้วย rsLoRA SFT, GRPO และการขยายเป็นรุ่น 4B พร้อมค้นพบและแก้ปัญหาสำคัญ 2 เรื่องคือ GRPO ล่มที่ Step 80 (F08) และปัญหา 4-bit LoRA ลบความรู้ไป 125.2% (F09) ซึ่งแก้ขาดด้วย Lossless Runtime BF16 MLX LoRA (สูญเสีย 0.0%, ใช้แรม 5.19 GiB)</span>
+      </div>
+
+      <div class="slide-head">
+        <div>
+          <div class="kicker"><span>03 • EXPERIMENTS E01–E07</span><span class="pill-mini">0% → 100% CLOSED-LOOP</span></div>
+          <h2>
+            <span class="en">Code-to-3D Mastery: SimReady-10 0% → 100% &amp; Lossless BF16 MLX LoRA</span>
+            <span class="th">ความก้าวหน้า Code-to-3D: จาก 0% สู่ 100% และแก้ปัญหา 4-bit LoRA (F09)</span>
+          </h2>
+        </div>
+        <div class="slide-badge">4.21–5.19 GiB on M4</div>
+      </div>
+
+      <div class="slide-body">
+        <div class="grid-2-fig">
+          <div class="card">
+            <h3>
+              <span class="en">Controlled Progression (<code>E01 → E07</code>)</span>
+              <span class="th">ผลทดลองแบบควบคุมตัวแปร (<code>E01 → E07</code>)</span>
+            </h3>
+            <table class="data">
+              <thead>
+                <tr><th>Exp</th><th>Method / Milestone</th><th>SimReady-10 / Metric</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><code>E01</code></td><td>Zero-Shot Base + RAG</td><td><code>0% → 10%</code> (+8pp RAG)</td></tr>
+                <tr><td><code>E02</code></td><td><code>rsLoRA</code> SFT (<code>r=32</code>)</td><td><code>20%</code> single-shot</td></tr>
+                <tr><td><code>E03</code></td><td>Verifiable GRPO RL</td><td><code>50%</code> (+30pp gain)</td></tr>
+                <tr><td><code>E04</code></td><td>Visual Critic Closed-Loop (2B)</td><td><code>80%</code> (self-debug)</td></tr>
+                <tr class="hl"><td><code>E05</code></td><td><strong>4B-SFT Closed-Loop (M4)</strong></td><td><strong><code>100%</code></strong> (C=<code>0.926</code>, vis=<code>0.857</code>, <code>4.21 GiB</code>)</td></tr>
+                <tr class="hl"><td><code>E06</code></td><td><strong>Qwen2.5-Coder-7B Ret-Edit</strong></td><td><strong><code>100%</code></strong> Pass/Dim/Color (<code>0.9973</code>), Router <code>14/14</code></td></tr>
+                <tr class="hl"><td><code>E07</code></td><td><strong>Runtime BF16 MLX LoRA</strong></td><td>Fixes <code>F09</code> (<code>125.2% → 0.0%</code> loss, <code>5.19 GiB</code>)</td></tr>
+              </tbody>
+            </table>
+            <div class="callout accent" style="margin-top: auto;">
+              <strong><span class="en">Key Pitfalls Caught:</span><span class="th">บทเรียนสำคัญที่ค้นพบ:</span></strong>
+              <span class="en"><code>F08</code> Step-80 GRPO collapse (40% vs 100% SFT) proved held-out checkpointing is mandatory; <code>F09</code> showed baking LoRA into 4-bit weights destroys fine deltas.</span>
+              <span class="th"><code>F08</code> GRPO ล่มที่ Step 80 ยืนยันว่าต้องคัด checkpoint ด้วยชุดประเมินแยก และ <code>F09</code> พิสูจน์ว่าการควบรวม LoRA ลง 4-bit ทำให้ความแม่นยำพัง</span>
+            </div>
+          </div>
+
+          <div style="display: flex; flex-direction: column; gap: 12px; min-height: 0;">
+            <div class="fig-card" style="flex: 1;">
+              <div class="fig-img-wrap">
+                <img src="../../results/figures/phase4_progression_across_phases.png" alt="Phase 1 to 4 Progression">
+              </div>
+              <div class="fig-cap">
+                <span><strong>E01–E04:</strong> <span class="en">0% → 80% SimReady-10 via RAG, rsLoRA, GRPO &amp; Closed-Loop</span><span class="th">ความก้าวหน้า 0% → 80% ผ่าน RAG, rsLoRA, GRPO และ Closed-Loop</span></span>
+                <span><code>phase4_progression</code></span>
+              </div>
+            </div>
+            <div class="fig-card" style="flex: 1;">
+              <div class="fig-img-wrap">
+                <img src="../../results/figures/phase6_scaling_2b_vs_4b.png" alt="2B vs 4B Scaling">
+              </div>
+              <div class="fig-cap">
+                <span><strong>E05 Scaling:</strong> <span class="en">2B vs 4B Closed-Loop (100% pass, 4.21 GiB M4) &amp; F08 Step-80 collapse</span><span class="th">เทียบ 2B กับ 4B Closed-Loop (ผ่าน 100%, 4.21 GiB) และ F08</span></span>
+                <span><code>phase6_scaling_2b_vs_4b</code></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-foot">
+        <span>Pocket3D • Code-to-3D &amp; Quantization Engineering</span>
+        <span>Mode J Hybrid Router: 14/14 • Lossless BF16 MLX LoRA: 0.0% Drift</span>
+        <span>04 / 17</span>
+      </div>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- SLIDE 05: SCIENTIFIC HONESTY & BLIND-LABEL PIVOT (E08-E10) -->
+    <!-- ================================================================ -->
+    <section class="slide" data-title-en="Scientific Honesty & The E10 Hybrid Pivot" data-title-th="ความซื่อสัตย์ทางวิทยาศาสตร์และการพลิกเกม E10">
+      <div class="notes-src" hidden>
+        <span class="en">Slide 5 is the turning point of our entire project. In E09, SigLIP reward aligned our RL objective (+0.852 rank correlation), yet when we ran a strict Blind-Label visual QA test, pure-LLM voxel code still looked unrecognizable (2.22/10 EN, 2.60/10 TH — F13). Instead of cherry-picking, we pivoted in E10 to Pocket3D Hybrid Studio: jumping to 8.94/10 Smooth UV and 8.66/10 Direct Voxel in 0.27s, plus live CIELAB recolor and rig-ready A-pose export.</span>
+        <span class="th">สไลด์นี้คือจุดเปลี่ยนสำคัญที่สุดของโปรเจกต์ครับ ใน E09 เราแก้รางวัล SigLIP จนค่าสหสัมพันธ์พุ่งเป็น +0.852 แต่เมื่อตรวจด้วย Blind-Label QA แบบปิดชื่อวัตถุ โค้ดว็อกเซลจาก LLM ล้วนยังคงดูไม่ออก (2.22/10 EN, 2.60/10 TH — F13) เราจึงไม่ฝืนหลอกตัวเอง แต่พลิกสถาปัตยกรรมใน E10 สู่ Hybrid Studio จนคุณภาพกระโดดจาก 1.4 เป็น 8.94/10 พร้อมระบบเปลี่ยนสีสดใน 0.57 วินาทีครับ</span>
+      </div>
+
+      <div class="slide-head">
+        <div>
+          <div class="kicker"><span>04 • EXPERIMENTS E08–E10</span><span class="pill-mini">TURNING POINT: F13 → HYBRID</span></div>
+          <h2>
+            <span class="en">When Proxy Rewards Lied (F13) — and How E10 Hybrid Leapt 1.4 → 8.94/10</span>
+            <span class="th">เมื่อรางวัลตัวแทนหลอกตา (F13) — และการก้าวกระโดดของ E10 Hybrid สู่ 8.94/10</span>
+          </h2>
+        </div>
+        <div class="slide-badge">Blind-Label QA Driven</div>
+      </div>
+
+      <div class="slide-body">
+        <div class="grid-2-fig">
+          <div class="card accent-top">
+            <h3>
+              <span class="en">Honest Diagnosis → Architectural Leap</span>
+              <span class="th">วินิจฉัยตรงไปตรงมา → พลิกสถาปัตยกรรม</span>
+            </h3>
+            <ul class="clean">
+              <li><span class="en"><strong><code>E08–E09</code> Honest Failure (<code>F11–F13</code>):</strong> SigLIP reward fixed proxy rank correlation (<code>ρ: -0.009 → +0.852</code>), <strong>yet Blind-Label Visual QA scored only <code>2.22/10</code> EN / <code>2.60/10</code> TH</strong> — LLMs cannot paint organic 3D geometry as raw coordinate arrays.</span><span class="th"><strong>ความล้มเหลวที่บันทึกตรง (<code>F11–F13</code>):</strong> รางวัล SigLIP ดันค่าสหสัมพันธ์เป็น <code>+0.852</code> <strong>แต่ Blind QA ได้แค่ <code>2.22/10</code> EN / <code>2.60/10</code> TH</strong> เพราะ LLM วาดรูปทรงออร์แกนิกจากพิกัดดิบไม่ได้</span></li>
+              <li><span class="en"><strong><code>E10</code> Smooth UV Hybrid:</strong> Bilingual Planner + 2D Diffusion ref + 3D DiT + UV texture bake leaps <strong><code>1.4 → 8.94/10</code></strong> on open-vocab &amp; Thai prompts (Tuk-Tuk, Cactus, Vespa).</span><span class="th"><strong><code>E10</code> Smooth UV Hybrid:</strong> ผสาน Planner สองภาษา + Diffusion 2D + 3D DiT พุ่งจาก <strong><code>1.4 → 8.94/10</code></strong> บนคำสั่งไทย (ตุ๊กตุ๊ก, กระบองเพชร, เวสป้า)</span></li>
+              <li><span class="en"><strong>Direct Mesh-to-Voxel (<code>0.27s</code>):</strong> Deterministic voxelization hits <strong><code>8.66/10</code></strong> vs <code>2.22/10</code> blind 7B voxel LLM.</span><span class="th"><strong>แปลง Mesh เป็น Voxel ตรง (<code>0.27 วินาที</code>):</strong> ได้คะแนน <strong><code>8.66/10</code></strong> เทียบกับ LLM 7B ที่ได้ <code>2.22/10</code></span></li>
+              <li><span class="en"><strong>Interactive Studio Primitives:</strong> Live CIELAB part recolor in <code>&lt;0.57s</code> (<code>0</code> GPU cost) + Rig-Ready A-Pose <code>.fbx</code> export in <code>0.36s</code>.</span><span class="th"><strong>ฟีเจอร์โต้ตอบจริง:</strong> เปลี่ยนสีแยกชิ้นด้วย CIELAB ใน <code>&lt;0.57 วินาที</code> และส่งออกหุ่น A-Pose <code>.fbx</code> ใน <code>0.36 วินาที</code></span></li>
+            </ul>
+          </div>
+
+          <div style="display: flex; flex-direction: column; gap: 12px; min-height: 0;">
+            <div class="fig-card" style="flex: 1.05;">
+              <div class="fig-img-wrap">
+                <img src="../../results/figures/e10_hybrid_vs_blind7b.png" alt="E10 Hybrid vs Blind 7B">
+              </div>
+              <div class="fig-cap">
+                <span><strong>E10 Proof:</strong> <span class="en">Blind-Label 7B Voxel (2.22/10) vs Hybrid Direct Voxel (8.66) &amp; Smooth UV (8.94)</span><span class="th">เทียบ Blind 7B Voxel (2.22) กับ Direct Voxel (8.66) และ Smooth UV (8.94)</span></span>
+                <span><code>e10_hybrid_vs_blind7b</code></span>
+              </div>
+            </div>
+            <div class="fig-card" style="flex: 0.95;">
+              <div class="fig-img-wrap">
+                <img src="../../results/figures/e10_v9_thai_cactus_tuktuk.png" alt="Thai Cactus and Tuk-Tuk">
+              </div>
+              <div class="fig-cap">
+                <span><strong>Thai Open-Vocab:</strong> <span class="en">Native Thai prompts → Cactus &amp; Bangkok Tuk-Tuk 3D assets on M4</span><span class="th">คำสั่งภาษาไทยล้วน → โมเดลกระบองเพชรและตุ๊กตุ๊กกรุงเทพฯ บน M4</span></span>
+                <span><code>e10_v9_thai_cactus_tuktuk</code></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-foot">
+        <span>Pocket3D • Scientific Pivot Driven by Blind-Label QA</span>
+        <span>Smooth UV: 8.94/10 • Direct Voxel: 8.66/10 (0.27s) • Recolor: &lt;0.57s</span>
+        <span>05 / 17</span>
+      </div>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- SLIDE 06: ZERO-GLOSSARY THAI PLANNING & WISE-FT (E11) -->
+    <!-- ================================================================ -->
+    <section class="slide" data-title-en="Zero-Glossary Thai Planning & WiSE-FT (E11)" data-title-th="การวางแผนภาษาไทยไร้ดิกชันนารีด้วย WiSE-FT (E11)">
+      <div class="notes-src" hidden>
+        <span class="en">In E11 we eliminated brittle hardcoded Thai-to-English glossaries. Pure SFT LoRA overfit and leaked Thai characters (F15). Instead of spending more Colab Units, we applied Weight-Space Ensembling (WiSE-FT, Wortsman et al. CVPR'22) directly on Apple Silicon at 0.00 Units: λ=0.25 hit 0.876 composite score with 14× lower Thai leakage, directly paralleling our Week 05 Qwen4 held-out checkpoint lesson.</span>
+        <span class="th">ใน E11 เราเลิกใช้พจนานุกรมแปลคำศัพท์แบบฮาร์ดโค้ด เมื่อเทรน LoRA ล้วนพบว่าเกิด Overfit และภาษาไทยหลุดปนเข้า prompt อังกฤษ (F15) แทนที่จะเสียหน่วย Colab เทรนใหม่ เราใช้เทคนิค WiSE-FT ผสมน้ำหนักฐานกับ LoRA บนเครื่อง Mac โดยใช้ 0 หน่วย Colab ได้รุ่น WiSE25 คะแนนรวม 0.876 และลดการหลุดภาษาไทยลง 14 เท่า ซึ่งสอดคล้องโดยตรงกับแล็บ Qwen4 สัปดาห์ที่ 5 ครับ</span>
+      </div>
+
+      <div class="slide-head">
+        <div>
+          <div class="kicker"><span>05 • EXPERIMENT E11</span><span class="pill-mini">0.00 EXTRA COLAB UNITS</span></div>
+          <h2>
+            <span class="en">Zero-Glossary Thai Architect: Curing F15 Overfitting with WiSE-FT</span>
+            <span class="th">วางแผน 3D ภาษาไทยไร้พจนานุกรม: แก้ LoRA Overfit (F15) ด้วย WiSE-FT</span>
+          </h2>
+        </div>
+        <div class="slide-badge">WiSE25: 0.876 • 14× Less Leak</div>
+      </div>
+
+      <div class="slide-body">
+        <div class="grid-2-fig">
+          <div style="display: flex; flex-direction: column; gap: 12px;">
+            <div class="card teal-top" style="flex: 1;">
+              <h3>
+                <span class="en">Weight-Space Pareto Sweep (<code>λ ∈ [0, 1]</code>)</span>
+                <span class="th">การกวาดค่าน้ำหนัก Pareto (<code>λ ∈ [0, 1]</code>)</span>
+              </h3>
+              <table class="data">
+                <thead>
+                  <tr><th>Model</th><th>Route Acc</th><th>Thai Leak</th><th>Cluster F1</th><th>Composite</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>Base <code>4B</code> (<code>λ=0.00</code>)</td><td><code>76.0%</code></td><td><code>2.50%</code></td><td><code>88.4%</code></td><td><code>0.818</code></td></tr>
+                  <tr class="warn-row"><td>Pure LoRA (<code>λ=1.00</code>, <code>F15</code>)</td><td><code>88.0%</code></td><td><code>23.3%</code></td><td><code>95.2%</code></td><td><code>0.805</code></td></tr>
+                  <tr class="hl"><td><strong>WiSE25 (<code>λ=0.25</code>)</strong></td><td><strong><code>92.0%</code></strong></td><td><strong><code>1.67%</code></strong></td><td><code>96.0%</code></td><td><strong><code>0.876</code></strong></td></tr>
+                  <tr><td><strong>WiSE45 (<code>λ=0.45</code>)</strong></td><td><code>90.0%</code></td><td><code>3.33%</code></td><td><strong><code>98.1%</code></strong></td><td><code>0.871</code></td></tr>
+                </tbody>
+              </table>
+              <ul class="clean" style="margin-top: 6px;">
+                <li><span class="en"><strong>14× Lower Leakage:</strong> Interpolating <code>W_wise = (1-λ)W_base + λW_lora</code> drops Thai leak from <code>23.3% → 1.67%</code> while beating both endpoints on routing!</span><span class="th"><strong>ลดคำไทยหลุด 14 เท่า:</strong> การผสมน้ำหนัก <code>W_wise = (1-λ)W_base + λW_lora</code> ลดคำหลุดจาก <code>23.3% → 1.67%</code> และแม่นยำกว่าทั้งสองปลายทาง</span></li>
+                <li><span class="en"><strong>Course Synergy (Week 05 Qwen4 Lab):</strong> Mirrors Dr. Teerapong's Qwen4 GRPO insight — raw fine-tuning drifts OOD unless guarded by held-out validation &amp; weight regularization.</span><span class="th"><strong>เชื่อมโยงบทเรียนสัปดาห์ที่ 5 (Qwen4):</strong> สะท้อนบทเรียนเดียวกันว่าการไฟน์จูนแบบไม่คุม regularization ทำให้โมเดลเสื่อมบนข้อมูลนอกโดเมน</span></li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="fig-card">
+            <div class="fig-img-wrap">
+              <img src="../../results/figures/e11_wise_ft_pareto.png" alt="E11 WiSE-FT Pareto Frontier">
+            </div>
+            <div class="fig-cap">
+              <span><strong>E11 Pareto Curve:</strong> <span class="en">WiSE-FT λ=0.25 &amp; 0.45 dominate both untuned Base and overfit LoRA (0 GPU units)</span><span class="th">เส้นโค้ง Pareto แสดง WiSE25/45 เหนือกว่าทั้ง Base และ LoRA ที่ overfit โดยไม่เสียหน่วย GPU</span></span>
+              <span><code>e11_wise_ft_pareto</code></span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-foot">
+        <span>Pocket3D • E11 WiSE-FT Bilingual Architect</span>
+        <span>Wortsman et al. (CVPR'22) • Zero-Cost Local Weight Interpolation</span>
+        <span>06 / 17</span>
+      </div>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- SLIDE 07: v9.8 3D ASSET QUALITY LEAP (E12-E18) -->
+    <!-- ================================================================ -->
+    <section class="slide" data-title-en="v9.8 Quality Suite: Multi-Mesh, SAM 2.1 & PBR (E12–E18)" data-title-th="ยกระดับคุณภาพ 3D v9.8: Multi-Mesh, SAM 2.1 และ PBR (E12–E18)">
+      <div class="notes-src" hidden>
+        <span class="en">Experiments E12 through E18 solved our remaining core 3D geometry and material failures locally on M4: E12 split monochrome blobs into true multi-mesh sub-parts (Vespa 4.8 to 8.4); E13 rescued thin structures like umbrella handles (4.5 to 8.9); E15 logged an honest negative for 2-view stitching (F18); E16 introduced SAM 2.1 semantic splitting (8.90/10); and E17 lifted Cycles AgX PBR realism from 7.55 to 8.93/10 with 4/4 wins.</span>
+        <span class="th">การทดลอง E12–E18 แก้ปัญหาเรขาคณิตและพื้นผิวบน M4 ครบชุด: E12 แยกชิ้นส่วน Multi-Mesh (เวสป้า 4.8 → 8.4), E13 กู้โครงสร้างบางอย่างก้านร่ม (4.5 → 8.9), E15 บันทึกผลลบ F18 อย่างตรงไปตรงมา, E16 ใช้ SAM 2.1 แยกส่วนวัตถุสีเดียว (8.90/10) และ E17 ยกระดับวัสดุ Cycles AgX PBR จาก 7.55 → 8.93/10 ชนะ 4/4 ชิ้นครับ</span>
+      </div>
+
+      <div class="slide-head">
+        <div>
+          <div class="kicker"><span>06 • EXPERIMENTS E12–E18</span><span class="pill-mini">4/4 CYCLES AgX PBR WINS</span></div>
+          <h2>
+            <span class="en">v9.8 Core 3D Quality Suite: Multi-Mesh, Thin-Part Rescue, SAM 2.1 &amp; PBR</span>
+            <span class="th">ชุดอัปเกรดคุณภาพ 3D v9.8: Multi-Mesh, กู้ชิ้นส่วนบาง, SAM 2.1 และ Cycles AgX PBR</span>
+          </h2>
+        </div>
+        <div class="slide-badge">PBR: 7.55 → 8.93/10 (+1.38)</div>
+      </div>
+
+      <div class="slide-body">
+        <div class="grid-2-fig">
+          <div style="display: flex; flex-direction: column; gap: 10px;">
+            <div class="card">
+              <h3>
+                <span class="en">Seven Surgical Local Upgrades (<code>0</code> Units)</span>
+                <span class="th">7 การอัปเกรดเชิงลึกบนเครื่อง (<code>0</code> หน่วย Colab)</span>
+              </h3>
+              <ul class="clean">
+                <li><span class="en"><strong><code>E12</code> Multi-Mesh Split (Fixes <code>F16</code>):</strong> Per-part UV &amp; material separation lifted Vespa <code>4.8 → 8.4/10</code> &amp; wooden chest clean joints.</span><span class="th"><strong><code>E12</code> แยกชิ้น Multi-Mesh (แก้ <code>F16</code>):</strong> ยกคะแนนเวสป้าจาก <code>4.8 → 8.4/10</code> แยกตัวถัง-ล้อ-เบาะชัดเจน</span></li>
+                <li><span class="en"><strong><code>E13–E14</code> Shadow-Proof Thin Rescue (Fixes <code>F17</code>):</strong> Recovers delicate geometry — Umbrella <code>4.5 → 8.9</code>, Keyboard <code>6.4 → 8.5</code>; <code>1.1B</code> wins PCB at <code>9.1/10</code>.</span><span class="th"><strong><code>E13–E14</code> กู้ชิ้นส่วนบาง (แก้ <code>F17</code>):</strong> ร่มใสพุ่ง <code>4.5 → 8.9</code>, คีย์บอร์ด <code>6.4 → 8.5</code>, แผงวงจร PCB <code>9.1/10</code></span></li>
+                <li><span class="en"><strong><code>E15</code> Honest Negative (<code>F18</code>):</strong> Naive 2-view MV synthesis degraded quality (<code>7.33</code> vs <code>8.63</code>) — rejected rather than hidden.</span><span class="th"><strong><code>E15</code> ผลลัพธ์เชิงลบ (<code>F18</code>):</strong> การต่อภาพ 2 มุมแบบดื้อๆ ทำคะแนนตก (<code>7.33</code> vs <code>8.63</code>) จึงตัดออกอย่างตรงไปตรงมา</span></li>
+                <li><span class="en"><strong><code>E16</code> SAM 2.1 Monochrome Split:</strong> Separates uniform-color sub-parts (keyboard frame vs keycaps, umbrella ribs) → <strong><code>8.90/10</code></strong> avg (<code>9.7 / 9.2 / 8.9 / 7.8</code>).</span><span class="th"><strong><code>E16</code> แยกส่วนด้วย SAM 2.1:</strong> แยกชิ้นส่วนสีใกล้เคียงกันได้แม่นยำ คะแนนเฉลี่ย <strong><code>8.90/10</code></strong></span></li>
+                <li><span class="en"><strong><code>E17–E18</code> Cycles AgX PBR + Fast Router:</strong> PBR maps jumped <strong><code>7.55 → 8.93/10</code></strong> (<code>4/4</code> wins); <code>aligned_uv_auto</code> (<code>8/8</code>) + <strong><code>2.11×</code></strong> UV cache speedup.</span><span class="th"><strong><code>E17–E18</code> PBR + แคชเร็วขึ้น 2.11×:</strong> คะแนน Cycles AgX พุ่ง <strong><code>7.55 → 8.93/10</code></strong> ชนะครบ 4/4 ชิ้น</span></li>
+              </ul>
+            </div>
+            <div class="fig-card" style="height: 158px;">
+              <div class="fig-img-wrap">
+                <img src="../../results/figures/e12_multimesh_f16_fix.png" alt="E12 Multi-Mesh Fix">
+              </div>
+              <div class="fig-cap">
+                <span><strong>E12 (F16 Fix):</strong> <span class="en">Vespa 4.8 → 8.4/10 Multi-Mesh separation</span><span class="th">แยกชิ้นส่วนเวสป้าจาก 4.8 → 8.4/10</span></span>
+                <span><code>e12_multimesh_f16_fix</code></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="fig-card">
+            <div class="fig-img-wrap">
+              <img src="../../results/figures/e15_e18_v98_quality_suite.png" alt="E15 to E18 v9.8 Quality Suite">
+            </div>
+            <div class="fig-cap">
+              <span><strong>E15–E18 Master Figure:</strong> <span class="en">F18 honest negative, SAM 2.1 monochrome masks (8.90/10), &amp; Cycles AgX PBR before/after (7.55 → 8.93/10)</span><span class="th">ภาพรวม E15–E18: F18, การแยกส่วน SAM 2.1 (8.90/10) และ Cycles AgX PBR (7.55 → 8.93/10)</span></span>
+              <span><code>e15_e18_v98_quality_suite</code></span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-foot">
+        <span>Pocket3D • v9.8 Asset Quality Engineering</span>
+        <span>SAM 2.1: 8.90/10 • Cycles AgX PBR: 8.93/10 • UV Cache: 2.11×</span>
+        <span>07 / 17</span>
+      </div>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- SLIDE 08: v10 TRACK A — NEURAL DELIGHTING & MV (E19) -->
+    <!-- ================================================================ -->
+    <section class="slide" data-title-en="v10 Track A: Neural Delighting & MV Feasibility (E19)" data-title-th="v10 สาย A: ลบแสงสะท้อนด้วย AI และประเมิน Multi-View (E19)">
+      <div class="notes-src" hidden>
+        <span class="en">In v10 Track A (E19), we tested neural intrinsic image decomposition (Marigold-IID-Appearance FP16) locally on M4 to remove baked studio glare before UV baking. It reduced specular highlights by up to 41.9% with zero regressions across all 4 Cycles AgX assets while staying under 5.7 GiB RAM. We also caught and clamped OOD metallic over-prediction (F19) and honestly measured Zero123++ v1.2's 13.71 GiB ceiling on M4.</span>
+        <span class="th">ใน v10 สาย A (E19) เราทดสอบ Marigold-IID-Appearance FP16 บน M4 เพื่อลบแสงสะท้อนปลอมก่อนอบผิว UV ผลคือลดเงาสะท้อนบนเบาะเวสป้าได้ถึง 41.9% โดยไม่ทำให้คุณภาพตกลงเลยใน 4/4 ชิ้น ใช้แรมเพียง 5.28–5.66 GiB พร้อมแก้บั๊ก F19 เรื่องค่าโลหะเกินจริง และวัดต้นทุน Zero123++ v1.2 อย่างตรงไปตรงมาที่ 13.71 GiB ครับ</span>
+      </div>
+
+      <div class="slide-head">
+        <div>
+          <div class="kicker"><span>07 • v10 TRACK A (E19)</span><span class="pill-mini">MARIGOLD-IID FP16 + ZERO123++</span></div>
+          <h2>
+            <span class="en">Neural Delighting Eliminates Baked Glare Under 5.7 GiB RAM</span>
+            <span class="th">ลบแสงสะท้อนฝังผิวด้วย Marigold-IID FP16 ภายใต้แรม 5.7 GiB</span>
+          </h2>
+        </div>
+        <div class="slide-badge">0 Regressions (4/4 Cycles AgX)</div>
+      </div>
+
+      <div class="slide-body">
+        <div class="grid-2-fig">
+          <div style="display: flex; flex-direction: column; gap: 12px;">
+            <div class="card teal-top">
+              <h3>
+                <span class="en"><code>Marigold-IID-Appearance</code> FP16 (<code>2.58 GB</code>)</span>
+                <span class="th"><code>Marigold-IID-Appearance</code> FP16 (<code>2.58 GB</code>)</span>
+                <span class="tag pass">LOCAL M4 READY</span>
+              </h3>
+              <ul class="clean">
+                <li><span class="en"><strong>True Albedo Recovery:</strong> Removes baked specular highlights across matte/dielectric surfaces — Vespa seat <strong><code>-41.9%</code></strong> glare, PCB IC chips <strong><code>-30.1%</code></strong>, keycaps <strong><code>-22.9%</code></strong>.</span><span class="th"><strong>ดึงสีพื้นแท้ (True Albedo):</strong> ลดแสงสะท้อนปลอมบนเบาะเวสป้า <strong><code>-41.9%</code></strong>, ชิป PCB <strong><code>-30.1%</code></strong>, คีย์แคป <strong><code>-22.9%</code></strong></span></li>
+                <li><span class="en"><strong>Safe Memory Footprint:</strong> Peak RSS <strong><code>5.28–5.66 GiB</code></strong> on M4 with <strong><code>0</code> visual regressions</strong> across all <code>4/4</code> Cycles AgX renders.</span><span class="th"><strong>ประหยัดแรม:</strong> ใช้แรมสูงสุดเพียง <strong><code>5.28–5.66 GiB</code></strong> และ <strong>ไม่ลดคุณภาพเลยใน 4/4 ชิ้น</strong></span></li>
+                <li><span class="en"><strong>Honest Clamp (<code>F19</code>):</strong> Raw Marigold predicted OOD metallic <code>0.60–0.85</code> on dark matte rubber/leather → fused with SAM 2.1 semantic class priors to clamp safely.</span><span class="th"><strong>แก้จุดอ่อน <code>F19</code>:</strong> Marigold ดิบทำนายค่ายาง/หนังสีดำเป็นโลหะ (<code>0.60–0.85</code>) → ใช้มาสก์ SAM 2.1 คุมเพดานตามชนิดวัสดุ</span></li>
+              </ul>
+            </div>
+
+            <div class="card amber-top">
+              <h3>
+                <span class="en"><code>Zero123++ v1.2</code> Multi-View Feasibility</span>
+                <span class="th">ผลประเมิน <code>Zero123++ v1.2</code> บน Mac M4</span>
+                <span class="tag warn">OPT-IN ONLY</span>
+              </h3>
+              <ul class="clean">
+                <li><span class="en"><strong>Cures <code>F18</code> Rear Hallucination:</strong> Consistent 6-view Tuk-Tuk color drift drops to <code>ΔE = 3.63</code>.</span><span class="th"><strong>แก้ปัญหา <code>F18</code> ด้านหลังเพี้ยน:</strong> สีด้านหลังตุ๊กตุ๊ก 6 มุมคลาดเคลื่อนเพียง <code>ΔE = 3.63</code></span></li>
+                <li><span class="en"><strong>Honest M4 Budget Limit:</strong> Requires <code>13.71 GiB</code> RSS and <code>240–335s</code> on 16 GB M4 → exposed as opt-in toggle, not default.</span><span class="th"><strong>ข้อจำกัดบน M4 16 GB:</strong> กินแรม <code>13.71 GiB</code> และใช้เวลา <code>240–335 วินาที</code> จึงตั้งเป็นตัวเลือกเสริม</span></li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="fig-card">
+            <div class="fig-img-wrap">
+              <img src="../../results/figures/e13_e14_quality_benchmark.png" alt="Track A Benchmark Suite">
+            </div>
+            <div class="fig-cap">
+              <span><strong>Track A Benchmark Assets:</strong> <span class="en">Vespa, Umbrella, Keyboard &amp; PCB progression feeding E19 Marigold-IID delighting &amp; Cycles AgX verification</span><span class="th">ชุดโมเดลมาตรฐานสาย A (เวสป้า, ร่ม, คีย์บอร์ด, PCB) ที่ผ่านการลบแสงสะท้อน E19 และตรวจสอบด้วย Cycles AgX</span></span>
+              <span><code>e13_e14_quality_benchmark</code></span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-foot">
+        <span>Pocket3D • v10 Track A Neural Delighting &amp; PBR Hygiene</span>
+        <span>Marigold-IID: 5.28–5.66 GiB • F19 Semantic Clamped • Zero123++ ΔE=3.63</span>
+        <span>08 / 17</span>
+      </div>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- SLIDE 09: v10 TRACK B — ISOMETRIC ROOM COMPOSER V2 (E20) -->
+    <!-- ================================================================ -->
+    <section class="slide" data-title-en="v10 Track B: Bilingual Room Composer v2 (E20)" data-title-th="v10 สาย B: ระบบจัดห้องไอโซเมตริกสองภาษา v2 (E20)">
+      <div class="notes-src" hidden>
+        <span class="en">Track B (E20) upgraded our isometric room composer to 7 bilingual Thai/English room themes with 18/18 routing accuracy. Using Orient-Anything (4/4 ground-truth yaw), 60 CC0 glTF furniture assets, and a two-stage FTS5-to-SigLIP visual reranker (15/15 standard + 5/5 adversarial prompts, eliminating classic false matches like whiteboard-to-basketball-hoop), all 7 rooms placed with R=1.000, zero collisions, and 9.0–9.2/10 Cycles AgX quality.</span>
+        <span class="th">สาย B (E20) อัปเกรดระบบจัดห้องไอโซเมตริกเป็น 7 ธีมภาษาไทย/อังกฤษ แยกธีมแม่น 18/18 ใช้ Orient-Anything หันหน้าเฟอร์นิเจอร์ถูก 4/4 คลังไฟล์ CC0 60 ชิ้น และค้นหาแบบสองชั้น FTS5 → SigLIP (แม่น 15/15 + ชุดลวง 5/5 ไม่หยิบแป้นบาสมาแทนไวท์บอร์ดอีกต่อไป) วางครบทุกชิ้นไม่ชนกัน 7/7 ห้อง และเรนเดอร์ Cycles AgX ได้ 9.0–9.2/10 ครับ</span>
+      </div>
+
+      <div class="slide-head">
+        <div>
+          <div class="kicker"><span>08 • v10 TRACK B (E20)</span><span class="pill-mini">0 COLLISIONS • 9.0–9.2/10</span></div>
+          <h2>
+            <span class="en">Bilingual Isometric Room Composer v2: Oriented, Grounded, Collision-Free</span>
+            <span class="th">ระบบจัดห้อง 3D สองภาษา v2: หันหน้าถูกทิศ วางครบทุกชิ้น ไม่มีวัตถุชนกัน</span>
+          </h2>
+        </div>
+        <div class="slide-badge">7 Themes • 60 CC0 Assets</div>
+      </div>
+
+      <div class="slide-body">
+        <div class="fig-card" style="height: 292px;">
+          <div class="fig-img-wrap">
+            <img src="../../results/figures/e20_extended_3themes_cycles_agx.png" alt="E20 3 Thai Room Themes Cycles AgX">
+          </div>
+          <div class="fig-cap">
+            <span><strong>E20 Cycles AgX Gallery:</strong> <span class="en">Bilingual Thai/EN rooms (Cozy Bedroom, Minimalist Cafe, Developer Studio) — physically grounded, 45.6–71.0 mm wall clearance</span><span class="th">ตัวอย่างห้อง 3D ไทย/อังกฤษ (ห้องนอนอบอุ่น, คาเฟ่มินิมอล, สตูดิโอนักพัฒนา) เรนเดอร์ Cycles AgX ระยะห่างผนัง 45.6–71.0 มม.</span></span>
+            <span><code>e20_extended_3themes_cycles_agx</code></span>
+          </div>
+        </div>
+
+        <div class="grid-3">
+          <div class="card teal-top">
+            <h3><span class="en">1. Semantic Retrieval</span><span class="th">1. ค้นหาเฟอร์นิเจอร์ 2 ชั้น</span><span class="tag pass">20/20</span></h3>
+            <ul class="clean">
+              <li><span class="en"><strong>60 CC0 glTF Assets</strong> (Kenney / Quaternius, 100% redistributable).</span><span class="th"><strong>คลังเฟอร์นิเจอร์ CC0 60 ชิ้น</strong> (ลิขสิทธิ์เผยแพร่ได้ 100%)</span></li>
+              <li><span class="en"><strong>FTS5 → SigLIP Rerank:</strong> <code>15/15</code> standard + <code>5/5</code> adversarial (<code>0</code> whiteboard→hoop errors).</span><span class="th"><strong>FTS5 → SigLIP:</strong> แม่น <code>15/15</code> + ชุดลวง <code>5/5</code> (แก้ปัญหาหยิบของผิดหมวด)</span></li>
+            </ul>
+          </div>
+
+          <div class="card accent-top">
+            <h3><span class="en">2. Canonical Orientation</span><span class="th">2. หันหน้าเฟอร์นิเจอร์อัตโนมัติ</span><span class="tag pass">4/4 GT</span></h3>
+            <ul class="clean">
+              <li><span class="en"><strong><code>Orient-Anything</code>:</strong> Recovers front yaw on <code>4/4</code> GT furniture before wall-alignment.</span><span class="th"><strong><code>Orient-Anything</code>:</strong> จับทิศด้านหน้าเฟอร์นิเจอร์แม่น <code>4/4</code> ก่อนวางชิดผนัง</span></li>
+              <li><span class="en"><strong>7 Thai/EN Room Themes:</strong> <code>18/18</code> bilingual theme routing accuracy.</span><span class="th"><strong>7 ธีมสองภาษา:</strong> แยกคำสั่งธีมห้องไทย/อังกฤษแม่น <code>18/18</code></span></li>
+            </ul>
+          </div>
+
+          <div class="card green-top">
+            <h3><span class="en">3. Layout Solver &amp; QA</span><span class="th">3. ตัวจัดวางไร้การชน</span><span class="tag pass">R=1.000</span></h3>
+            <ul class="clean">
+              <li><span class="en"><strong><code>7/7</code> Rooms <code>R=1.000</code>:</strong> <code>0</code> inter-object collisions &amp; <code>45.6–71.0 mm</code> wall clearance.</span><span class="th"><strong><code>7/7</code> ห้องวางครบ 100%:</strong> ชนกัน <code>0</code> ครั้ง เว้นระยะผนัง <code>45.6–71.0 มม.</code></span></li>
+              <li><span class="en"><strong>6 Cycles AgX Renders:</strong> Scored <strong><code>9.0–9.2/10</code></strong>; ready for v11 Hero-in-Room (<code>E25</code>).</span><span class="th"><strong>เรนเดอร์ Cycles AgX 6 ห้อง:</strong> คะแนน <strong><code>9.0–9.2/10</code></strong> พร้อมต่อยอด <code>E25</code></span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-foot">
+        <span>Pocket3D • v10 Track B Room Composer v2</span>
+        <span>LayoutVLM-Inspired Constraint Solving • 100% Local on M4</span>
+        <span>09 / 17</span>
+      </div>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- SLIDE 10: v10 TRACK 1 — SPEECH-TO-3D & E21b (E21) -->
+    <!-- ================================================================ -->
+    <section class="slide" data-title-en="v10 Track 1: Thai/EN Speech-to-3D & E21b (E21)" data-title-th="v10 สาย 1: เสียงไทย/อังกฤษสู่ 3D และ E21b (E21)">
+      <div class="notes-src" hidden>
+        <span class="en">Track 1 (E21 & E21b) brings true local Thai/English voice control. OpenThai2.1-MLX achieves 4.17% CER at just 1.51 GiB RAM, while ultra-light PoopeyASR (55 MB ONNX CPU) runs in 45.8 ms (86.46× faster than real-time!). Crucially, directly applying Course Menu #5 (Domain Post-Correction), our <0.04 ms deterministic Thai 3D post-processor eliminated F21 phonetic confusions, boosting live WePM-4B end-to-end Asset-Type accuracy from 90% to 100% (10/10) with 12/12 botanical anti-regression pass.</span>
+        <span class="th">สาย 1 (E21 &amp; E21b) ทำให้สั่งงานด้วยเสียงไทย/อังกฤษบนเครื่องได้จริง OpenThai2.1-MLX ทำ CER 4.17% ด้วยแรม 1.51 GiB ส่วน PoopeyASR (55 MB ONNX CPU) ใช้เวลาแค่ 45.8 มิลลิวินาที (เร็วกว่าเรียลไทม์ 86.46 เท่า!) และเมื่อประยุกต์เมนูวิชาข้อ 5 สร้างตัวแก้คำศัพท์ 3D ไทย (&lt;0.04 ms) ช่วยแก้ F21 ดันความแม่นยำ E2E ของ WePM-4B จาก 90% → 100% (10/10) โดยไม่ทำให้คำทั่วไปเพี้ยน (ผ่าน 12/12) ครับ</span>
+      </div>
+
+      <div class="slide-head">
+        <div>
+          <div class="kicker"><span>09 • v10 TRACK 1 (E21 &amp; E21b)</span><span class="pill-mini">COURSE MENU #5 • E2E 90% → 100%</span></div>
+          <h2>
+            <span class="en">Bilingual Speech-to-3D: 4.17% CER, 45.8 ms Edge ASR &amp; Zero-Hallucination Guard</span>
+            <span class="th">เสียงไทย/อังกฤษสู่ 3D: CER 4.17%, ASR เร็ว 45.8 ms และแก้คำเพี้ยน F21</span>
+          </h2>
+        </div>
+        <div class="slide-badge">10/10 Live WePM-4B E2E</div>
+      </div>
+
+      <div class="slide-body">
+        <div class="card">
+          <h3>
+            <span class="en">Local M4 ASR Benchmark Before &amp; After <code>thai_3d_postprocessor.py</code> (<code>&lt;0.04 ms</code>)</span>
+            <span class="th">ผลทดสอบ ASR บน Mac M4 ก่อนและหลังใช้ <code>thai_3d_postprocessor.py</code> (<code>&lt;0.04 ms</code>)</span>
+            <span class="tag pass">F21 CURED</span>
+          </h3>
+          <table class="data">
+            <thead>
+              <tr>
+                <th>Provider (<code>ASR_REGISTRY</code>)</th>
+                <th>Size / Peak RSS</th>
+                <th>Latency / Speed</th>
+                <th>Raw CER → Post CER</th>
+                <th>3D KW / CAD Dim</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="hl">
+                <td><strong><code>openthaiv21_mlx</code></strong> (iApp, 100% MLX)</td>
+                <td><code>1.54 GB</code> / <code>1.51 GiB</code></td>
+                <td>Fast M4 MLX</td>
+                <td><code>9.91%</code> → <strong><code>4.17%</code></strong></td>
+                <td><strong><code>95.45%</code></strong> 3D KW</td>
+              </tr>
+              <tr class="hl">
+                <td><strong><code>poopey_asr</code></strong> (Paxa, ONNX CPU)</td>
+                <td><code>55 MB</code> / <code>0.46 GiB</code></td>
+                <td><strong><code>45.8 ms</code> (<code>86.46×</code> RT)</strong></td>
+                <td><code>17.66%</code> → <strong><code>7.04%</code></strong></td>
+                <td>CAD Dim: <strong><code>0% → 80%</code></strong></td>
+              </tr>
+              <tr>
+                <td><code>whisper_th_mlx</code> (Biodatlab)</td>
+                <td><code>~1.5 GB</code> / MLX</td>
+                <td>Real-time MLX</td>
+                <td>Fallback EN/TH</td>
+                <td>Hot-swap verified</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="grid-2">
+          <div class="card teal-top">
+            <h3>
+              <span class="en"><code>E21b</code> Live End-to-End <code>WePM-4B</code> Proof</span>
+              <span class="th">ผลทดลอง <code>E21b</code> ต่อตรงเข้า <code>WePM-4B</code> จริง</span>
+              <span class="tag pass">10/10 PASS</span>
+            </h3>
+            <ul class="clean">
+              <li><span class="en"><strong>Root Cause (<code>F21</code>):</strong> Raw ASR transcribed Thai <em>ตุ๊กตุ๊ก</em> → <em>ทุกๆ</em> and <em>เวสป้า</em> → <em>เวสปา</em>, causing downstream planner misclassification.</span><span class="th"><strong>ต้นเหตุ <code>F21</code>:</strong> ASR แปลคำไทย <em>ตุ๊กตุ๊ก</em> เป็น <em>ทุกๆ</em> และ <em>เวสป้า</em> เป็น <em>เวสปา</em> ทำให้ Planner ตีความชนิดวัตถุพลาด</span></li>
+              <li><span class="en"><strong>Context-Gated Guard (<code>&lt;0.04 ms</code>):</strong> Rule-based + CAD dimension normalizer lifted live <code>WePM-4B</code> E2E Asset-Type accuracy <strong><code>90% → 100%</code> (<code>10/10</code>)</strong>.</span><span class="th"><strong>ตัวแก้แบบตรวจบริบท (<code>&lt;0.04 ms</code>):</strong> แก้คำเฉพาะทางและหน่วย CAD ดันความแม่นยำ E2E จาก <strong><code>90% → 100%</code> (<code>10/10</code>)</strong></span></li>
+              <li><span class="en"><strong>Zero False-Positive Guarantee:</strong> Verified <strong><code>12/12</code></strong> botanical &amp; general Thai anti-regression test cases (never corrupts non-3D words).</span><span class="th"><strong>รับประกันไม่แก้คำทั่วไปผิด:</strong> ผ่านชุดทดสอบป้องกันการแก้เกิน (Anti-Regression) <strong><code>12/12</code></strong> เคส</span></li>
+            </ul>
+          </div>
+
+          <div class="card accent-top">
+            <h3>
+              <span class="en">Why Two Complementary ASR Engines?</span>
+              <span class="th">ทำไมต้องมี ASR สองตัวคู่กัน?</span>
+              <span class="tag teal">DUAL PROFILE</span>
+            </h3>
+            <ul class="clean">
+              <li><span class="en"><strong>Accuracy Tier (<code>openthaiv21_mlx</code>):</strong> Best for rich Thai creative descriptions &amp; multi-object room scenes (<code>4.17%</code> CER, <code>95.45%</code> 3D keywords).</span><span class="th"><strong>โหมดแม่นยำสูง (<code>openthaiv21_mlx</code>):</strong> เหมาะกับคำบรรยายห้องหรือโมเดลซับซ้อน (CER <code>4.17%</code>)</span></li>
+              <li><span class="en"><strong>Ultra-Low-Latency Tier (<code>poopey_asr</code>):</strong> <code>55 MB</code> CPU-only ONNX leaves <strong>100% of M4 GPU free</strong> for 3D generation while replying in <strong><code>45.8 ms</code></strong>!</span><span class="th"><strong>โหมดความหน่วงต่ำ (<code>poopey_asr</code>):</strong> ใช้แค่ CPU <code>55 MB</code> เปิดทางให้ GPU M4 ว่าง 100% สำหรับเรนเดอร์ 3D ตอบกลับใน <strong><code>45.8 ms</code></strong></span></li>
+              <li><span class="en"><strong>v11 Extension (<code>E26</code>):</strong> Stress-testing SNR noise/reverb + 3-turn Thai voice-edit dialogue sessions.</span><span class="th"><strong>ต่อยอดใน v11 (<code>E26</code>):</strong> ทดสอบเสียงรบกวนจริง (SNR/Reverb) และบทสนทนาแก้โมเดล 3 รอบ</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-foot">
+        <span>Pocket3D • v10 Track 1 Bilingual Speech-to-3D</span>
+        <span>OpenThai2.1-MLX (4.17% CER) • PoopeyASR (45.8 ms) • WePM-4B E2E 100%</span>
+        <span>10 / 17</span>
+      </div>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- SLIDE 11: v10 TRACK 3 — ZERO-CUDA AUTO-RIGGING (E22) -->
+    <!-- ================================================================ -->
+    <section class="slide" data-title-en="v10 Track 3: Zero-CUDA Auto-Rigging & E2E (E22)" data-title-th="v10 สาย 3: ใส่กระดูกไร้ CUDA และประตูตรวจคุณภาพ (E22)">
+      <div class="notes-src" hidden>
+        <span class="en">Track 3 (E22) delivered full auto-rigging and motion on Mac M4 with zero CUDA dependency. Using headless Blender 5.2.5 and the MIT na-bey/gait-motion bridge, we rigged 4/4 multi-mesh props and 2/2 21-bone humanoids in 1.07–4.84 seconds with 0 NaN weights, 0.0 weight normalization error, and exact 0.0000m foot grounding. We also verified a zero-code PartCrafter-to-Rig bridge and 3/3 full multimodal end-to-end traces.</span>
+        <span class="th">สาย 3 (E22) ทำระบบใส่กระดูกและแอนิเมชันบน Mac M4 โดยไม่ต้องพึ่ง CUDA ด้วย Blender 5.2.5 และไลบรารี MIT gait-motion ใส่กระดูกให้วัตถุ Multi-Mesh ครบ 4/4 และตัวละคร 21 กระดูกครบ 2/2 ภายใน 1.07–4.84 วินาที ไม่มีค่า NaN น้ำหนักครบ 1.0 เป๊ะ และเท้าติดพื้น 0.0000 เมตร พร้อมสะพานเชื่อม PartCrafter → Rig และผ่านทดสอบ E2E ครบ 3/3 เส้นทางครับ</span>
+      </div>
+
+      <div class="slide-head">
+        <div>
+          <div class="kicker"><span>10 • v10 TRACK 3 (E22)</span><span class="pill-mini">ZERO-CUDA • 0.0000m FOOT GROUND</span></div>
+          <h2>
+            <span class="en">Zero-CUDA Auto-Rigging, MIT Gait-Motion &amp; Multimodal E2E Traces</span>
+            <span class="th">ระบบใส่กระดูกอัตโนมัติไร้ CUDA, ท่าเดิน MIT Gait-Motion และ E2E ครบวงจร</span>
+          </h2>
+        </div>
+        <div class="slide-badge">6/6 Rigged • 13/13 Gate PASS</div>
+      </div>
+
+      <div class="slide-body">
+        <div class="grid-2-fig">
+          <div style="display: flex; flex-direction: column; gap: 11px;">
+            <div class="card green-top">
+              <h3>
+                <span class="en">Deterministic Rigging QA (<code>1.07–4.84s</code>)</span>
+                <span class="th">ผลตรวจสอบคุณภาพการใส่กระดูก (<code>1.07–4.84 วินาที</code>)</span>
+                <span class="tag pass">0 NaN</span>
+              </h3>
+              <ul class="clean">
+                <li><span class="en"><strong>Prop Rigging (<code>4/4</code>):</strong> Vespa wheels/steer, umbrella canopy/shaft, wooden chest hinge, keyboard — exported as <code>.glb</code> + <code>.fbx</code>.</span><span class="th"><strong>ใส่กระดูกวัตถุ (<code>4/4</code>):</strong> ล้อ/แฮนด์เวสป้า, ก้านร่ม, ฝาหีบสมบัติ, คีย์บอร์ด ส่งออก <code>.glb</code> + <code>.fbx</code></span></li>
+                <li><span class="en"><strong>21-Bone Humanoid (<code>2/2</code>):</strong> Built-in MIT <code>na-bey/gait-motion</code> clips (<code>idle</code>, <code>wave</code>, <code>walk</code>) + <code>.bvh</code> export; <strong><code>0.0</code></strong> weight err &amp; <strong><code>0.0000m</code></strong> foot ground!</span><span class="th"><strong>หุ่นมนุษย์ 21 กระดูก (<code>2/2</code>):</strong> ท่าเดิน/โบกมือจาก MIT <code>gait-motion</code> ค่าน้ำหนักคลาดเคลื่อน <strong><code>0.0</code></strong> เท้าติดพื้น <strong><code>0.0000m</code></strong></span></li>
+                <li><span class="en"><strong>Zero-Code <code>PartCrafter → Rig</code> Bridge:</strong> Auto-discovers semantic parts → <code>5</code> clean articulated joints, <code>0</code> seam splits.</span><span class="th"><strong>เชื่อม <code>PartCrafter → Rig</code> ไร้แก้โค้ด:</strong> สร้างข้อต่อ <code>5</code> จุดอัตโนมัติโดยรอยต่อไม่ฉีกขาด</span></li>
+                <li><span class="en"><strong>Full Multimodal CLI (<code>3/3</code> Traces):</strong> Voice <code>.wav</code> → <code>WePM-4B</code> → 3D PBR → Rig / Room verified end-to-end.</span><span class="th"><strong>ทดสอบครบวงจร <code>3/3</code> เส้นทาง:</strong> เสียงไทย <code>.wav</code> → <code>WePM-4B</code> → 3D PBR → Rig / จัดห้อง</span></li>
+              </ul>
+            </div>
+
+            <div class="callout">
+              <strong><span class="en">Teammate Hot-Swap Ready:</span><span class="th">พร้อมให้เพื่อนร่วมทีมเสียบโมเดลใหม่:</span></strong>
+              <span class="en"><code>Team_Starter_Kit/Update2/</code> ships T4 Free &amp; v11 Colab Pro templates so Track 3 can swap in <code>UniRig</code> (MIT) via <code>POCKET3D_RIG_PROVIDER=unirig_external</code>.</span>
+              <span class="th"><code>Team_Starter_Kit/Update2/</code> มีเทมเพลต Colab Free T4 และ Pro v11 ให้เสียบ <code>UniRig</code> (MIT) ได้ในบรรทัดเดียว</span>
+            </div>
+          </div>
+
+          <div class="fig-card">
+            <div class="fig-img-wrap">
+              <img src="../../results/figures/e19_e22_v10_multimodal_suite.png" alt="v10 Multimodal 4-Track Master Suite">
+            </div>
+            <div class="fig-cap">
+              <span><strong>v10 4-Track Master Proof (QA 9.5/10):</strong> <span class="en">E19 Delighting, E20 Room v2, E21 Speech-to-3D, and E22 Zero-CUDA Prop &amp; Humanoid Rigging</span><span class="th">ภาพหลัก v10 ทั้ง 4 สาย (คะแนน QA 9.5/10): E19 ลบแสง, E20 จัดห้อง, E21 เสียงสู่ 3D และ E22 ใส่กระดูก</span></span>
+              <span><code>e19_e22_v10_multimodal_suite</code></span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-foot">
+        <span>Pocket3D • v10 Track 3 Auto-Rigging &amp; Multimodal E2E</span>
+        <span>Blender 5.2.5 + MIT gait-motion • asset_quality_gate 13/13 PASS</span>
+        <span>11 / 17</span>
+      </div>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- SLIDE 12: v10 NEXT-GEN 3D BACKBONE PILOT (E23) -->
+    <!-- ================================================================ -->
+    <section class="slide" data-title-en="v10 Next-Gen 3D Backbone Pilot (E23)" data-title-th="ทดสอบโมเดล 3D ยุคถัดไปบน M4 (E23)">
+      <div class="notes-src" hidden>
+        <span class="en">In E23 we probed 2025–2026 MIT next-gen 3D foundation models natively on our 16 GB M4 via nextgen_backbones.py. TripoSG 1.5B (7.95 GB) was a major local win — producing razor-sharp rigid geometry (PCB 0.9308 silhouette IoU, watertight Robot 0.8891 IoU) in under 8 GiB RAM. Conversely, PartCrafter (3.97 GB) revealed honest failure F22: 98.0–98.7% dominant-slot collapse on multi-part assets and OOD shredding on the PCB at 512 tokens.</span>
+        <span class="th">ใน E23 เราทดสอบโมเดล 3D ยุคใหม่ปี 2025–2026 ลิขสิทธิ์ MIT บนเครื่อง M4 16 GB โดยตรง TripoSG 1.5B ชนะขาดด้านรูปทรงแข็งและคมกริบ (PCB IoU 0.9308, หุ่นยนต์ปิดทึบ watertight IoU 0.8891 ใช้แรมไม่เกิน 8 GiB) ส่วน PartCrafter พบผลลบ F22 อย่างตรงไปตรงมาคืออาการ slot เดียวกลืนเมชถึง 98.0–98.7% และ PCB แตกเป็นชิ้นเมื่อใช้ 512 token ครับ</span>
+      </div>
+
+      <div class="slide-head">
+        <div>
+          <div class="kicker"><span>11 • EXPERIMENT E23</span><span class="pill-mini">TRIPOSG 1.5B WIN • PARTCRAFTER F22</span></div>
+          <h2>
+            <span class="en">Next-Gen 3D Backbone Pilot: TripoSG 1.5B Shines Locally, PartCrafter Exposes F22</span>
+            <span class="th">ทดสอบ Backbone 3D ยุคใหม่บน M4: TripoSG 1.5B คมกริบ ส่วน PartCrafter พบ F22</span>
+          </h2>
+        </div>
+        <div class="slide-badge">&lt;8 GiB RAM • 0 Colab Units</div>
+      </div>
+
+      <div class="slide-body">
+        <div class="grid-2-fig">
+          <div style="display: flex; flex-direction: column; gap: 11px;">
+            <div class="card green-top">
+              <h3>
+                <span class="en"><code>TripoSG 1.5B</code> (MIT, <code>7.95 GB</code>)</span>
+                <span class="th"><code>TripoSG 1.5B</code> (MIT, <code>7.95 GB</code>)</span>
+                <span class="tag pass">LOCAL WINNER</span>
+              </h3>
+              <ul class="clean">
+                <li><span class="en"><strong>Rigid Industrial Standout:</strong> Electronics <code>PCB</code> reached <strong><code>0.9308</code> silhouette IoU</strong> with crisp board edges &amp; IC relief.</span><span class="th"><strong>โดดเด่นงานอุตสาหกรรม:</strong> แผงวงจร <code>PCB</code> ได้ <strong><code>0.9308</code> IoU</strong> ขอบคมและมิติชิปชัด</span></li>
+                <li><span class="en"><strong>Watertight Character Mesh:</strong> A-Pose <code>Robot</code> achieved <strong><code>0.8891</code> IoU</strong>, watertight manifold ready for rigging.</span><span class="th"><strong>ตัวละครปิดทึบไร้รูรั่ว:</strong> หุ่นยนต์ A-Pose ได้ <strong><code>0.8891</code> IoU</strong> พร้อมส่งต่อสาย Rig</span></li>
+                <li><span class="en"><strong>M4 Friendly:</strong> Runs in <code>&lt;8 GiB</code> RAM on Apple Silicon — promoted in v11 <code>E24</code> to full Multi-Mesh PBR!</span><span class="th"><strong>รันบน M4 สบาย:</strong> ใช้แรมต่ำกว่า <code>8 GiB</code> จึงต่อยอดเป็น Multi-Mesh PBR เต็มรูปแบบใน v11 <code>E24</code></span></li>
+              </ul>
+            </div>
+
+            <div class="card accent-top">
+              <h3>
+                <span class="en"><code>PartCrafter</code> &amp; <code>Hi3DGen</code> Honest Limits</span>
+                <span class="th">ข้อจำกัดที่พบจริงของ <code>PartCrafter</code> และ <code>Hi3DGen</code></span>
+                <span class="tag fail">F22 LOGGED</span>
+              </h3>
+              <ul class="clean">
+                <li><span class="en"><strong><code>PartCrafter</code> (MIT, <code>3.97 GB</code> — <code>F22</code>):</strong> Exhibits <strong><code>98.0–98.7%</code> dominant-slot collapse</strong> on vehicles/robots and shreds OOD <code>PCB</code> at <code>512</code> tokens (furniture-biased training).</span><span class="th"><strong><code>PartCrafter</code> (<code>F22</code>):</strong> เกิดอาการ slot หลักกลืนโพลีกอน <strong><code>98.0–98.7%</code></strong> และแผง PCB แตกกระจายที่ 512 token เพราะเทรนหนักทางเฟอร์นิเจอร์</span></li>
+                <li><span class="en"><strong><code>Hi3DGen</code>:</strong> CUDA-gated ops require Colab Pro A100 — cataloged in <code>V11_3D_QUALITY_UPGRADE_PLAYBOOK.md</code>.</span><span class="th"><strong><code>Hi3DGen</code>:</strong> ติดข้อจำกัด CUDA จึงจัดลงคู่มือ Colab Pro A100</span></li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="fig-card">
+            <div class="fig-img-wrap">
+              <img src="../../results/figures/e23_nextgen_3d_cycles_agx_master.png" alt="E23 Next-Gen 3D Cycles AgX Master">
+            </div>
+            <div class="fig-cap">
+              <span><strong>E23 Cycles AgX Side-by-Side:</strong> <span class="en">TripoSG 1.5B crisp PCB (0.9308) &amp; Robot (0.8891) vs PartCrafter F22 dominant-slot collapse</span><span class="th">เทียบ Cycles AgX: TripoSG 1.5B (PCB 0.9308, หุ่นยนต์ 0.8891) กับ PartCrafter ที่มีอาการ F22</span></span>
+              <span><code>e23_nextgen_3d_cycles_agx_master</code></span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-foot">
+        <span>Pocket3D • E23 Next-Gen 3D Backbone Pilot</span>
+        <span>TripoSG 1.5B Promoted to E24 • PartCrafter F22 Documented Honestly</span>
+        <span>12 / 17</span>
+      </div>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- SLIDE 13: COMPLETE HONEST FAILURE TAXONOMY (F01-F23) -->
+    <!-- ================================================================ -->
+    <section class="slide" data-title-en="Honest Failure Taxonomy (F01–F23)" data-title-th="อนุกรมวิธานความล้มเหลวอย่างซื่อสัตย์ (F01–F23)">
+      <div class="notes-src" hidden>
+        <span class="en">Every great engineering system is defined by the bugs it refuses to hide. Across E01 to E27 we logged 23 explicit failure modes (F01–F23), clustered into 4 scientific lessons: Optimization & Quantization, Proxy vs Human Perception, 3D Geometry & Materials (including F22 PartCrafter slot collapse and F23 TreeMeshGPT M4 retopo blocker), and Multilingual/Hardware Boundaries. Every single major breakthrough in Pocket3D came directly from fixing one of these documented failures.</span>
+        <span class="th">จุดแข็งทางวิชาการของ Pocket3D คือเราไม่ซ่อนความล้มเหลวครับ ตลอด E01–E27 เราบันทึกความล้มเหลวไว้ครบ 23 กรณี (F01–F23) รวมทั้ง F22 PartCrafter และ F23 TreeMeshGPT แบ่งเป็น 4 บทเรียนหลัก และทุกความสำเร็จใหญ่ของระบบล้วนเกิดจากการไล่แก้ปัญหาเหล่านี้อย่างเป็นระบบครับ</span>
+      </div>
+
+      <div class="slide-head">
+        <div>
+          <div class="kicker"><span>12 • SCIENTIFIC RIGOR</span><span class="pill-mini">23 DOCUMENTED FAILURES</span></div>
+          <h2>
+            <span class="en">Complete Honest Failure Taxonomy (<code>F01–F23</code>): Every Bug Drove a Breakthrough</span>
+            <span class="th">สรุปบทเรียนความล้มเหลวครบ <code>F01–F23</code>: ทุกปัญหาที่บันทึกนำไปสู่การแก้ที่ตรงจุด</span>
+          </h2>
+        </div>
+        <div class="slide-badge">Zero Cherry-Picking Policy</div>
+      </div>
+
+      <div class="slide-body">
+        <div class="grid-2x2">
+          <div class="card accent-top">
+            <h3>
+              <span class="en">1. Optimization &amp; Quantization (<code>F01–F09</code>)</span>
+              <span class="th">1. การเทรนและควอนไทซ์ (<code>F01–F09</code>)</span>
+              <span class="tag pass">SOLVED</span>
+            </h3>
+            <ul class="clean">
+              <li><span class="en"><strong><code>F01–F07</code>:</strong> Zero-shot Blender API drift, ungrounded coordinates, and reward hacking on code length.</span><span class="th"><strong><code>F01–F07</code>:</strong> โค้ด Blender API เพี้ยน, วัตถุลอยเหนือพื้น และอาการโกงรางวัลความยาวโค้ด</span></li>
+              <li><span class="en"><strong><code>F06 / F08</code> GRPO Step-80 Collapse:</strong> 4B GRPO collapsed to 2-primitive shapes → enforced held-out checkpointing &amp; Closed-Loop SFT.</span><span class="th"><strong><code>F06 / F08</code> GRPO ล่มที่ Step 80:</strong> ยุบเหลือ 2 ชิ้น → บังคับใช้ชุดประเมินแยกเลือก checkpoint</span></li>
+              <li><span class="en"><strong><code>F09</code> 4-Bit LoRA Erasure (<code>125.2%</code>):</strong> Fixed via Runtime BF16 MLX LoRA (<code>0.0%</code> loss, <code>5.19 GiB</code>).</span><span class="th"><strong><code>F09</code> 4-bit ลบ LoRA 125.2%:</strong> แก้ด้วย Runtime BF16 MLX LoRA (สูญเสีย <code>0.0%</code>)</span></li>
+            </ul>
+          </div>
+
+          <div class="card amber-top">
+            <h3>
+              <span class="en">2. Proxy Metrics vs Vision &amp; OOD (<code>F10–F15</code>)</span>
+              <span class="th">2. ตัวชี้วัดตัวแทนและ Overfit (<code>F10–F15</code>)</span>
+              <span class="tag pass">SOLVED</span>
+            </h3>
+            <ul class="clean">
+              <li><span class="en"><strong><code>F10–F12</code>:</strong> CLIP misalignment &amp; brittle English-only glossaries on cultural Thai prompts.</span><span class="th"><strong><code>F10–F12</code>:</strong> CLIP จับภาพเพี้ยน และพจนานุกรมคำไทยแบบตายตัวพังบนคำศัพท์วัฒนธรรม</span></li>
+              <li><span class="en"><strong><code>F13</code> Blind-Label Collapse (<code>2.22/10</code>):</strong> Even with <code>ρ=+0.852</code> SigLIP, LLM voxels failed blind human QA → sparked <code>E10</code> Hybrid Studio (<code>8.94/10</code>).</span><span class="th"><strong><code>F13</code> Blind QA ล่ม (<code>2.22/10</code>):</strong> แม้ SigLIP สูงแต่ดูรูปไม่ออก → พลิกสู่ <code>E10</code> Hybrid (<code>8.94/10</code>)</span></li>
+              <li><span class="en"><strong><code>F14–F15</code> LoRA Leak (<code>23.3%</code>):</strong> Fixed at <code>0</code> Units via <code>E11</code> WiSE-FT <code>λ=0.25</code> (<code>1.67%</code> leak).</span><span class="th"><strong><code>F14–F15</code> LoRA คำไทยหลุด (<code>23.3%</code>):</strong> แก้ด้วย <code>E11</code> WiSE-FT <code>λ=0.25</code> เหลือ <code>1.67%</code></span></li>
+            </ul>
+          </div>
+
+          <div class="card teal-top">
+            <h3>
+              <span class="en">3. 3D Geometry, Multi-View &amp; Retopo (<code>F16–F20, F22–F23</code>)</span>
+              <span class="th">3. เรขาคณิต 3D, PBR และ Retopo (<code>F16–F20, F22–F23</code>)</span>
+              <span class="tag teal">DIAGNOSED / FIXED</span>
+            </h3>
+            <ul class="clean">
+              <li><span class="en"><strong><code>F16–F19</code>:</strong> Fixed Multi-Mesh (<code>E12</code>), Thin Rescue (<code>E13</code>), rejected naive <code>2mv</code> (<code>E15</code>), &amp; clamped Marigold metal (<code>E19</code>).</span><span class="th"><strong><code>F16–F19</code>:</strong> แก้ Multi-Mesh, กู้ชิ้นบาง, ตัด <code>2mv</code> และคุมค่าโลหะ Marigold</span></li>
+              <li><span class="en"><strong><code>F20 / F22</code> Slot Collapse:</strong> Logged PartCrafter <code>98.0–98.7%</code> dominant-slot bias &amp; PCB OOD shredding at 512 tok.</span><span class="th"><strong><code>F20 / F22</code> แยกชิ้นล่ม:</strong> บันทึกอาการ PartCrafter รวมเมชไว้ใน slot เดียว <code>98.7%</code></span></li>
+              <li><span class="en"><strong><code>F23</code> Neural Retopo Blocker (<code>E24</code>):</strong> <code>TreeMeshGPT</code> MPS (<code>32.0 tok/s</code>, <code>≥171.9s</code>) destroys SAM 2.1 parts &amp; PBR → solved with Blender Cycles High→Low <code>6K</code> Baking (<code>0</code> defects).</span><span class="th"><strong><code>F23</code> Neural Retopo (<code>E24</code>):</strong> <code>TreeMeshGPT</code> ช้า (<code>32.0 tok/s</code>) และทำลาย PBR → แก้ด้วย Cycles High→Low <code>6K</code> Baking</span></li>
+            </ul>
+          </div>
+
+          <div class="card slate-top">
+            <h3>
+              <span class="en">4. Thai Speech &amp; Edge Hardware (<code>F21</code> + CUDA)</span>
+              <span class="th">4. เสียงภาษาไทยและขอบเขตฮาร์ดแวร์ (<code>F21</code>)</span>
+              <span class="tag pass">MITIGATED</span>
+            </h3>
+            <ul class="clean">
+              <li><span class="en"><strong><code>F21</code> Thai 3D ASR Homophones:</strong> <em>ตุ๊กตุ๊ก → ทุกๆ</em> &amp; noisy mic reverb cured via <code>E21b</code> + <code>E26</code> (<code>90% → 100%</code> E2E, <code>poopey_asr</code> flat <code>80%</code> CAD across all 5 noise tiers).</span><span class="th"><strong><code>F21</code> คำพ้องเสียง 3D ไทย:</strong> แก้ด้วย <code>E21b</code> + <code>E26</code> (E2E <code>100%</code> และ <code>poopey_asr</code> คง CAD <code>80%</code> ทุกสภาพเสียง)</span></li>
+              <li><span class="en"><strong>CUDA-Only Frontier Models:</strong> Isolated <code>TRELLIS.2-4B</code>, <code>BPT 8K</code>, &amp; <code>UniRig</code> into ready-to-approve Colab Pro notebooks with verified contracts &amp; auto-disconnect guards.</span><span class="th"><strong>โมเดลบังคับ CUDA:</strong> แยก <code>TRELLIS.2</code>, <code>BPT</code>, <code>UniRig</code> ลงโน้ตบุ๊ก Colab Pro พร้อมสัญญา JSON และระบบตัดงบอัตโนมัติ</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-foot">
+        <span>Pocket3D • Honest Failure Ledger (F01–F23)</span>
+        <span>Every Negative Result Has Reproducible Artifacts in results/</span>
+        <span>13 / 17</span>
+      </div>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- SLIDE 14: POCKET3D v11 FRONTIER UPGRADE (E24-E27 VERIFIED PASS) -->
+    <!-- ================================================================ -->
+    <section class="slide" data-title-en="Pocket3D v11 Frontier Results (E24–E27)" data-title-th="ผลวิจัย Pocket3D v11 Frontier (E24–E27)">
+      <div class="notes-src" hidden>
+        <span class="en">Slide 14 presents the verified results of all four Pocket3D v11 Frontier tracks (E24–E27), all completed locally on M4 at 0.00 Colab Units and independently signed off PASS by QA: E24 High-to-Low Cycles Normal-Baked 6K retopology (-89.09% faces, 0 defects) plus TripoSG v11 Multi-Mesh PBR (6/6 PASS); E25 Hero-in-Room Cycles AgX fusion (3/3 R=1.000, 0 collisions, 9.2–9.3/10); E26 200-inference acoustic/mic robustness bench plus 3-turn Thai Vespa voice-edit dialogue (0% spillover, 3/3 PASS); and E27 5/5 animated exploded-view PBR GLBs plus 180-frame SLERP multi-engine locomotion pack (minZ=0.0000m across all 180 frames, 6/6 PASS).</span>
+        <span class="th">สไลด์ที่ 14 แสดงผลวิจัยจริงที่ผ่าน QA ครบทั้ง 4 สายของ Pocket3D v11 Frontier (E24–E27) รันบน M4 ด้วย 0.00 หน่วย Colab: E24 Retopo 6K ลดโพลีกอน 89.09% ไร้ตำหนิ + TripoSG PBR ผ่าน 6/6, E25 ผสานโมเดลฮีโร่ลงห้อง Cycles AgX 9.2–9.3/10 ไม่ชนกัน 3/3, E26 ทดสอบเสียงรบกวน 200 ครั้ง + สนทนาไทยแก้ Vespa 3 รอบสีไม่ล้น 0% ผ่าน 3/3 และ E27 ระเบิดชิ้นส่วน PBR 5/5 + แพ็กท่าทาง 180 เฟรมเท้าติดพื้น 0.0000m ผ่าน 6/6 ครับ</span>
+      </div>
+
+      <div class="slide-head">
+        <div>
+          <div class="kicker"><span>13 • v11 FRONTIER UPGRADE (E24–E27)</span><span class="pill-mini">ALL 4 TRACKS VERIFIED PASS • 0.00 UNITS</span></div>
+          <h2>
+            <span class="en">Pocket3D v11 Frontier: Game-Ready Retopo, Room Fusion, Noise Robustness &amp; Motion Pack</span>
+            <span class="th">ผลลัพธ์ Pocket3D v11 Frontier: Retopo 6K, ผสานห้อง, ทนเสียงรบกวน และแพ็กแอนิเมชัน</span>
+          </h2>
+        </div>
+        <div class="slide-badge">49/49 Tests • 18/18 v11 GLBs PASS</div>
+      </div>
+
+      <div class="slide-body">
+        <div class="grid-2x2">
+          <!-- SLOT E24 -->
+          <div class="card accent-top v11-slot" data-v11-slot="E24">
+            <h3>
+              <span><code>E24</code> • <span class="en">6K Baked Retopo &amp; TripoSG PBR</span><span class="th">Retopo 6K และ TripoSG PBR</span></span>
+              <span class="tag pass" data-v11-status="E24">VERIFIED PASS</span>
+            </h3>
+            <div class="v11-slot-body">
+              <ul class="clean" style="font-size:12.2px; gap:4px;">
+                <li><span class="en"><strong>Honest <code>F23</code>:</strong> <code>TreeMeshGPT</code> MPS (<code>32.0 tok/s</code>, <code>≥171.9s</code>) destroys SAM2/PBR.</span><span class="th"><strong>ผลตรวจ <code>F23</code>:</strong> <code>TreeMeshGPT</code> ช้า (<code>32 tok/s</code>) และทำลาย PBR</span></li>
+                <li><span class="en"><strong>Cycles <code>2048px</code> Bake:</strong> <code>55K → 6K</code> (<strong><code>-89.09%</code></strong>), <strong><code>0</code> defects</strong> (vs <code>1,149–1,934</code> Naive wires), <code>0.0146–0.0721%</code> RMS dev (<code>12.2–37.4s</code>).</span><span class="th"><strong>Cycles <code>2048px</code> Bake:</strong> <code>55K → 6K</code> (<strong><code>-89.09%</code></strong>), <strong><code>0</code> ตำหนิ</strong>, RMS <code>0.015–0.072%</code></span></li>
+                <li><span class="en"><strong><code>TripoSG</code> v11 PBR:</strong> PCB (<code>3</code> parts+<code>6K</code>) &amp; Robot (<code>2</code> parts, White Guard) — <strong><code>6/6</code> PASS</strong>.</span><span class="th"><strong><code>TripoSG</code> PBR:</strong> PCB (<code>3</code> ส่วน+<code>6K</code>) &amp; หุ่นยนต์ (กันเงาโลหะ) — <strong>ผ่าน <code>6/6</code></strong></span></li>
+              </ul>
+              <div class="v11-thumb">
+                <img src="../../results/figures/e24_retopo_and_triposg_pbr_master.png" alt="E24 Retopology and TripoSG v11 PBR Master">
+              </div>
+            </div>
+            <div class="slot-meta" data-v11-metrics="E24">
+              <span>Vespa 5,998f • PCB 5,999f • Robot 6,000f</span>
+              <span>Gate: 6/6 --require-pbr PASS</span>
+            </div>
+          </div>
+
+          <!-- SLOT E25 -->
+          <div class="card slate-top v11-slot" data-v11-slot="E25">
+            <h3>
+              <span><code>E25</code> • <span class="en">Hero-in-Room Cycles Fusion</span><span class="th">ผสานโมเดลฮีโร่ลงห้อง 3D</span></span>
+              <span class="tag pass" data-v11-status="E25">VERIFIED PASS</span>
+            </h3>
+            <div class="v11-slot-body">
+              <ul class="clean" style="font-size:12.2px; gap:4px;">
+                <li><span class="en"><strong><code>SCENE_REGISTRY</code>:</strong> <code>pocket3d_hero_room_fusion</code> + 4-view <code>Orient-Anything</code> (<code>+40.7°</code> Vespa <code>conf=0.993</code>) &amp; <code>wave@24</code> pose bake.</span><span class="th"><strong><code>SCENE_REGISTRY</code>:</strong> หมุนทิศต่อเนื่อง (<code>+40.7°</code> เวสป้า) + อบท่าหุ่นยนต์ <code>wave@24</code></span></li>
+                <li><span class="en"><strong>3 Cycles AgX Scenes (<code>48</code> spp):</strong> Garage+Vespa <strong><code>9.3/10</code></strong> (<code>63mm</code>), Studio+Kbd/PCB <strong><code>9.2/10</code></strong> (<code>61mm</code>), Bedroom+Robot <strong><code>9.2/10</code></strong> (<code>45.6mm</code>).</span><span class="th"><strong>3 ฉาก Cycles AgX:</strong> โรงรถ+เวสป้า <strong><code>9.3</code></strong>, สตูดิโอ+Kbd/PCB <strong><code>9.2</code></strong>, ห้องนอน+หุ่นยนต์ <strong><code>9.2</code></strong></span></li>
+              </ul>
+              <div class="v11-thumb">
+                <img src="../../results/figures/e25_hero_room_fusion_cycles_agx.png" alt="E25 Hero-in-Room Fusion Cycles AgX">
+              </div>
+            </div>
+            <div class="slot-meta" data-v11-metrics="E25">
+              <span>3/3 R=1.000 • 0 Col • 15–18 PBR imgs</span>
+              <span>Gate: 3/3 PASS (2/2 strict PBR)</span>
+            </div>
+          </div>
+
+          <!-- SLOT E26 -->
+          <div class="card teal-top v11-slot" data-v11-slot="E26">
+            <h3>
+              <span><code>E26</code> • <span class="en">Acoustic Bench &amp; 3-Turn Dialogue</span><span class="th">ทนเสียงรบกวน &amp; คุยแก้ 3 รอบ</span></span>
+              <span class="tag pass" data-v11-status="E26">VERIFIED PASS</span>
+            </h3>
+            <div class="v11-slot-body">
+              <ul class="clean" style="font-size:12.2px; gap:4px;">
+                <li><span class="en"><strong>200-Run Bench (<code>E21c</code>):</strong> <code>openthaiv21+E21b</code> Clean <code>4.17%</code> → SNR15 <code>6.94%</code> → SNR8 <code>9.71%</code> → Reverb <code>15.34%</code> (CAD <code>0→3/5</code>); <code>poopey+E21b</code> flat <strong><code>80%</code> CAD</strong> all 5!</span><span class="th"><strong>ทดสอบ 200 ครั้ง:</strong> <code>openthaiv21</code> กู้ Reverb CAD <code>0→3/5</code>; <code>poopey</code> คง <strong><code>80%</code> CAD</strong> ทุกสภาพ</span></li>
+                <li><span class="en"><strong>3-Turn Vespa Dialogue:</strong> Create Mint → Ferrari Red (<code>0.0%</code> seat/chrome spill, <code>3</code> guarded) → Rig (<code>5</code> joints, <code>2</code> clips).</span><span class="th"><strong>คุยแก้ 3 รอบ:</strong> สร้างเขียวมิ้นต์ → แดงเฟอร์รารี (สีไม่ล้น <code>0%</code>) → Rig <code>5</code> ข้อ</span></li>
+              </ul>
+              <div class="v11-thumb-stack">
+                <div class="v11-thumb"><img src="../../results/figures/e26_asr_robustness_curves.png" alt="E26 ASR Robustness Curves"></div>
+                <div class="v11-thumb"><img src="../../results/figures/e26_voice_dialogue_3turn_cycles.png" alt="E26 3-Turn Voice Dialogue Cycles"></div>
+              </div>
+            </div>
+            <div class="slot-meta" data-v11-metrics="E26">
+              <span>5 Noise Tiers • 0.0% Spillover • 3/3 TTS</span>
+              <span>Gate: 3/3 Dialogue GLBs PASS</span>
+            </div>
+          </div>
+
+          <!-- SLOT E27 -->
+          <div class="card green-top v11-slot" data-v11-slot="E27">
+            <h3>
+              <span><code>E27</code> • <span class="en">Exploded Reel &amp; Locomotion Pack</span><span class="th">ระเบิดชิ้นส่วน &amp; แพ็กท่าทาง</span></span>
+              <span class="tag pass" data-v11-status="E27">VERIFIED PASS</span>
+            </h3>
+            <div class="v11-slot-body">
+              <ul class="clean" style="font-size:12.2px; gap:4px;">
+                <li><span class="en"><strong>Exploded PBR Reels:</strong> <strong><code>5/5</code></strong> loopable <code>90</code>-frame <code>.glb</code>s (<code>0.37–2.13s</code>, <code>0</code> AABB overlaps, <code>minY=0.0m</code>, <code>4/4</code> PBR PASS; MIT <code>open-3d-skills</code>).</span><span class="th"><strong>ระเบิดชิ้นส่วน PBR:</strong> <strong><code>5/5</code></strong> ไฟล์ <code>90</code> เฟรม (<code>0</code> ชน, <code>4/4</code> PBR PASS)</span></li>
+                <li><span class="en"><strong>SLERP Locomotion Pack:</strong> <code>180</code>-frame <code>6.0s</code> <code>showcase_mix</code> (<code>minZ=0.0000m</code> all 180 frames) → <code>godot_webgl.glb</code> (<code>2.03 MB</code>, <code>5</code> clips) + <code>.fbx</code> + <code>.bvh</code>.</span><span class="th"><strong>แพ็ก SLERP <code>180</code> เฟรม:</strong> เท้าติดพื้น <code>0.0000m</code> ครบชุด Godot/Unity/Mixamo</span></li>
+              </ul>
+              <div class="v11-thumb">
+                <img src="../../results/figures/e27_master_exploded_and_locomotion_cycles_agx.png" alt="E27 Exploded View and Locomotion Master">
+              </div>
+            </div>
+            <div class="slot-meta" data-v11-metrics="E27">
+              <span>5 Exploded GLBs + 21-Bone Engine Pack</span>
+              <span>Gate: 6/6 Certified PASS</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-foot">
+        <span>Pocket3D v11 • Verified E24–E27 Local M4 Deliverables</span>
+        <span>All 4 Tracks Independently Audited PASS • Zero Colab Units Burned</span>
+        <span>14 / 17</span>
+      </div>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- SLIDE 15: POCKET3D v11 MASTER CYCLES AgX PROOF SUITE (E24-E27) -->
+    <!-- ================================================================ -->
+    <section class="slide" data-title-en="v11 Master Cycles AgX Visual Proof (E24–E27)" data-title-th="ภาพหลักยืนยันผล v11 Cycles AgX (E24–E27)">
+      <div class="notes-src" hidden>
+        <span class="en">Slide 15 displays our unified four-panel Pocket3D v11 Frontier visual proof rendered in real Blender 5.2.5 LTS Cycles AgX: top-left shows E24's -89.09% normal-baked 6K retopology and TripoSG v11 Multi-Mesh PBR; top-right shows E25's collision-free Hero-in-Room fusion across Garage, Studio, and Bedroom; bottom-left shows E26's 200-inference acoustic robustness curves and 3-turn Thai Vespa voice-edit progression; and bottom-right shows E27's exploded PBR assemblies and 6-frame quaternion-SLERP locomotion sequence with exact 0.0000m foot grounding.</span>
+        <span class="th">สไลด์ที่ 15 แสดงภาพหลักรวม 4 พาเนลของ Pocket3D v11 Frontier ที่เรนเดอร์ด้วย Blender 5.2.5 Cycles AgX จริง: ซ้ายบนคือ E24 Retopo 6K ลดโพลีกอน 89.09% และ TripoSG PBR, ขวาบนคือ E25 ผสานฮีโร่ลงห้อง 3 ธีมไม่ชนกัน, ซ้ายล่างคือ E26 กราฟทนเสียงรบกวน 200 ครั้งและบทสนทนาแก้ Vespa 3 รอบ, ขวาล่างคือ E27 ระเบิดชิ้นส่วน PBR และท่าทาง SLERP 6 เฟรมเท้าติดพื้น 0.0000m เป๊ะครับ</span>
+      </div>
+
+      <div class="slide-head">
+        <div>
+          <div class="kicker"><span>14 • v11 VISUAL PROOF GALLERY</span><span class="pill-mini">REAL BLENDER 5.2.5 CYCLES AgX</span></div>
+          <h2>
+            <span class="en">Pocket3D v11 Frontier Suite (<code>E24–E27</code>): Unified 4-Track Visual Evidence</span>
+            <span class="th">ภาพหลักรวม 4 สายงาน Pocket3D v11 Frontier (<code>E24–E27</code>) ด้วย Cycles AgX จริง</span>
+          </h2>
+        </div>
+        <div class="slide-badge">e24_e27_v11_frontier_suite.png</div>
+      </div>
+
+      <div class="slide-body">
+        <div class="fig-card" style="flex: 1;">
+          <div class="fig-img-wrap">
+            <img src="../../results/figures/e24_e27_v11_frontier_suite.png" alt="Pocket3D v11 Frontier 4-Track Master Proof Suite">
+          </div>
+          <div class="fig-cap">
+            <span><strong>v11 Master Proof:</strong> <span class="en">(A) E24 6K Baked Retopo &amp; TripoSG PBR • (B) E25 Hero-in-Room Fusion (9.2–9.3/10) • (C) E26 Acoustic Robustness &amp; 3-Turn Voice Dialogue • (D) E27 Exploded PBR &amp; SLERP Locomotion</span><span class="th">(A) E24 Retopo 6K &amp; TripoSG PBR • (B) E25 ผสานฮีโร่ลงห้อง (9.2–9.3/10) • (C) E26 ทนเสียงรบกวน &amp; สนทนา 3 รอบ • (D) E27 ระเบิดชิ้นส่วน &amp; ท่าทาง SLERP</span></span>
+            <span><code>0.00 Colab Units</code></span>
+          </div>
+        </div>
+
+        <div class="grid-4">
+          <div class="kpi" style="padding: 8px 11px;">
+            <div class="val accent" style="font-size:17px;">-89.09% Faces</div>
+            <div class="lbl"><span class="en">E24: 55K → 6K, 0 defects, 6/6 PBR PASS</span><span class="th">E24: ลด 55K → 6K ไร้ตำหนิ ผ่าน 6/6</span></div>
+          </div>
+          <div class="kpi" style="padding: 8px 11px;">
+            <div class="val teal" style="font-size:17px;">9.3 / 9.2 / 9.2</div>
+            <div class="lbl"><span class="en">E25: 3 Hero-in-Room scenes, 0 col</span><span class="th">E25: ห้องผสาน 3 ฉาก ชนกัน 0 ครั้ง</span></div>
+          </div>
+          <div class="kpi" style="padding: 8px 11px;">
+            <div class="val" style="font-size:17px;">200 Runs + 3 Turns</div>
+            <div class="lbl"><span class="en">E26: 80% flat CAD + 0% recolor spill</span><span class="th">E26: CAD คงที่ 80% + สีไม่ล้น 0%</span></div>
+          </div>
+          <div class="kpi" style="padding: 8px 11px;">
+            <div class="val green" style="font-size:17px;">0.0000m Ground</div>
+            <div class="lbl"><span class="en">E27: 5 exploded + 180f Godot/Unity/BVH</span><span class="th">E27: 5 ระเบิดชิ้นส่วน + 180f ครบเอนจิน</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-foot">
+        <span>Pocket3D v11 • Full Cycles AgX Evidence (Zero Cherry-Picking)</span>
+        <span>Live Studio v11 Endpoints: /api/retopologize • /api/explode-view • /api/hero-room-fusion • /api/voice-dialogue</span>
+        <span>15 / 17</span>
+      </div>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- SLIDE 16: CP412704 COURSE ALIGNMENT & TEAM HANDOFF -->
+    <!-- ================================================================ -->
+    <section class="slide" data-title-en="CP412704 Course Alignment & Team Handoff" data-title-th="ความสอดคล้องกับรายวิชาและการส่งมอบทีม">
+      <div class="notes-src" hidden>
+        <span class="en">Pocket3D directly embodies every core module taught in CP412704 AI Workshop II — from RAG, rsLoRA, GRPO, and Course Menu #5 post-correction to our Week 04 top-venue paper analyses (LayoutVLM CVPR'25 & UniRig SIGGRAPH'25) and Week 05 Qwen4 held-out GRPO validation parallel. For our teammates, Team_Starter_Kit/Update2/ packages both Free T4 templates and ready-to-approve Colab Pro v11 Frontier batch notebooks costing just 6–9 core (11–16 full) of our 431.35 remaining Units.</span>
+        <span class="th">Pocket3D เชื่อมโยงเนื้อหาวิชา CP412704 ครบทุกสัปดาห์ ทั้ง RAG, rsLoRA, GRPO, เมนูข้อ 5 Post-Correction, งานวิจัยสัปดาห์ที่ 4 (LayoutVLM &amp; UniRig) และแล็บ Qwen4 สัปดาห์ที่ 5 พร้อมชุด Team_Starter_Kit/Update2/ ที่มีทั้งโน้ตบุ๊ก Colab Free T4 และชุด Colab Pro v11 Frontier ที่พร้อมขออนุมัติรันโดยใช้งบเพียง 6–9 หน่วยหลัก (หรือ 11–16 หน่วยเต็มชุด) จากที่เหลือ 431.35 หน่วยครับ</span>
+      </div>
+
+      <div class="slide-head">
+        <div>
+          <div class="kicker"><span>15 • COURSE ALIGNMENT &amp; COLLABORATION</span><span class="pill-mini">WEEKS 01–09 • STARTER KIT UPDATE 2</span></div>
+          <h2>
+            <span class="en">CP412704 Curriculum Synergy &amp; Ready-to-Approve Colab Pro v11 Kit</span>
+            <span class="th">ความสอดคล้องหลักสูตร CP412704 และชุดเครื่องมือส่งมอบทีม (Update 2)</span>
+          </h2>
+        </div>
+        <div class="slide-badge">58 Verified BibTeX • MIT/Apache</div>
+      </div>
+
+      <div class="slide-body">
+        <div class="grid-2">
+          <div class="card teal-top">
+            <h3>
+              <span class="en">CP412704 Weeks 01–09 Alignment Matrix</span>
+              <span class="th">แผนผังเชื่อมโยงบทเรียน CP412704 สัปดาห์ 01–09</span>
+            </h3>
+            <table class="data">
+              <thead>
+                <tr><th>Course Module</th><th>Pocket3D Implementation</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>RAG &amp; Retrieval</strong></td><td><code>E01</code> Code RAG (+8pp), <code>E20</code> FTS5→SigLIP (<code>20/20</code>)</td></tr>
+                <tr><td><strong>LoRA / rsLoRA &amp; RL</strong></td><td><code>E02–E05</code> rsLoRA + GRPO → <code>100%</code> Closed-Loop</td></tr>
+                <tr><td><strong>Week 04 Paper Reading</strong></td><td><strong>LayoutVLM</strong> (CVPR'25) → <code>E20/E25</code>; <strong>UniRig</strong> (SIGGRAPH'25) → <code>E22/E27</code></td></tr>
+                <tr><td><strong>Week 05 Qwen4 Lab</strong></td><td>Held-out GRPO checkpoint lesson ↔ <code>E05 F06</code> &amp; <code>E11</code> WiSE-FT</td></tr>
+                <tr><td><strong>Course Menu #5</strong></td><td><code>E21b + E26</code> <code>thai_3d_postprocessor.py</code> → <code>90% → 100%</code> E2E &amp; flat <code>80%</code> CAD</td></tr>
+                <tr><td><strong>Open-Source Ethics</strong></td><td><code>58</code> brace-balanced BibTeX, CC0 rooms, <code>pre_publish_audit</code> EXIT=0</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="card accent-top">
+            <h3>
+              <span class="en">Ready-to-Approve Colab Pro v11 Batch Kit</span>
+              <span class="th">ชุดโน้ตบุ๊ก Colab Pro v11 พร้อมขออนุมัติรัน</span>
+              <span class="tag teal">~6–9 CORE / 431.35 U</span>
+            </h3>
+            <ul class="clean">
+              <li><span class="en"><strong><code>01_Colab_Pro_A100_TRELLIS2_4B_Batch.ipynb</code> (MIT):</strong> Native <code>512³</code>/<code>1024³</code> O-Voxel BaseColor+Roughness+Metallic+Opacity PBR on 8 benchmark assets (A100, est. <strong><code>~4–6</code> Units</strong>).</span><span class="th"><strong><code>01_TRELLIS2_4B</code> (MIT, A100):</strong> สร้างโมเดล O-Voxel PBR พร้อมค่าโปร่งแสงครบ 8 ชิ้น (ประมาณ <strong><code>4–6</code> หน่วย</strong>)</span></li>
+              <li><span class="en"><strong><code>02_Colab_Pro_L4_BPT_8K_and_UniRig_Batch.ipynb</code> (MIT):</strong> <code>whaohan/BPT</code> 8K artist retopology + <code>VAST-AI/UniRig</code> neural skeleton/skin exporting verified <code>RigArtifact</code> JSON (L4, est. <strong><code>~2–3</code> Units</strong>).</span><span class="th"><strong><code>02_BPT_8K + UniRig</code> (MIT, L4):</strong> รีโทโปโลยีระดับศิลปิน 8K และใส่กระดูกนิวรัลส่งออก <code>RigArtifact</code> (ประมาณ <strong><code>2–3</code> หน่วย</strong>)</span></li>
+              <li><span class="en"><strong>Built-in Cost Guards:</strong> Cell 1 Drive mount + per-asset atomic zip sync + automatic <code>google.colab.runtime.unassign()</code> at end — <strong>0 Units spent until explicitly approved!</strong></span><span class="th"><strong>ระบบกันงบบานปลาย:</strong> ซิงก์ซิปลง Google Drive ทีละชิ้น + ตัดการเชื่อมต่อ GPU อัตโนมัติ (<strong>ยังไม่ใช้สักหน่วยจนกว่าจะอนุมัติ</strong>)</span></li>
+            </ul>
+            <div class="callout amber" style="margin-top: auto;">
+              <strong><span class="en">Location:</span><span class="th">ตำแหน่งไฟล์:</span></strong>
+              <code>Team_Starter_Kit/Update2/02_colab_pro_v11_frontier/</code> (+ Free T4 template in <code>01_colab_free_t4/</code>)
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-foot">
+        <span>Pocket3D • Course Alignment &amp; Teammate Enablement</span>
+        <span>0 Units Executed Automatically • &gt;415 Units Preserved Even After Full v11 Cloud Batch</span>
+        <span>16 / 17</span>
+      </div>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- SLIDE 17: LIVE DEMO SCRIPT & v11.5/v12 ROADMAP -->
+    <!-- ================================================================ -->
+    <section class="slide" data-title-en="Live Demo Script & v11.5/v12 Frontier Roadmap" data-title-th="สคริปต์เดโมสดและโรดแมป v11.5/v12">
+      <div class="notes-src" hidden>
+        <span class="en">To close, here is our 3-minute live classroom demo script running entirely locally on this MacBook Air M4 — speak Thai for 3-turn Vespa creation/recolor/rig, inspect 6K normal-baked retopology and exploded-view PBR reels, play the 180-frame SLERP locomotion pack, and view the E25 Hero-in-Room Cycles AgX fusion — followed by our clear v11.5/v12 frontier roadmap (TRELLIS.2-4B, BPT, UniRig, and Qwen4-35B-A3B). Thank you, and we welcome your questions!</span>
+        <span class="th">ปิดท้ายด้วยสคริปต์เดโมสด 3 นาทีบน MacBook Air M4 เครื่องนี้ครับ: สั่งเสียงไทย 3 รอบสร้าง/เปลี่ยนสี/ใส่กระดูก → ดู Retopo 6K และวิดีโอระเบิดชิ้นส่วน PBR → เล่นแพ็กท่าทาง SLERP 180 เฟรม → ชมฉากผสานฮีโร่ลงห้อง E25 พร้อมแผนอัปเกรด v11.5/v12 (TRELLIS.2-4B, BPT, UniRig และ Qwen4-35B-A3B) ขอบคุณอาจารย์และเพื่อนๆ ทุกท่าน เชิญซักถามได้เลยครับ!</span>
+      </div>
+
+      <div class="slide-head">
+        <div>
+          <div class="kicker"><span>16 • LIVE DEMO &amp; FUTURE HORIZON</span><span class="pill-mini">100% OFFLINE CAPABLE</span></div>
+          <h2>
+            <span class="en">3-Minute Live Classroom Demo &amp; Pocket3D v11.5/v12 Roadmap</span>
+            <span class="th">สคริปต์เดโมสด 3 นาทีในห้องเรียน และโรดแมป Pocket3D v11.5/v12</span>
+          </h2>
+        </div>
+        <div class="slide-badge">Thank You • Q&amp;A</div>
+      </div>
+
+      <div class="slide-body">
+        <div class="grid-4">
+          <div class="card teal-top">
+            <h3><span>Step 1</span><span class="tag teal">0:00–0:45</span></h3>
+            <div style="font-weight:750; font-size:14px;"><span class="en">3-Turn Thai Voice Edit</span><span class="th">สั่งเสียงไทยแก้ 3 รอบ</span></div>
+            <p style="font-size:12.4px; color:var(--ink-soft); line-height:1.4;">
+              <span class="en">Speak <em>"สร้างเวสป้าสีเขียวมิ้นต์ → แดงเฟอร์รารี → ใส่กระดูก"</em> via <code>E26</code> stateful session (<code>0.0%</code> spillover, <code>45.8 ms</code> PoopeyASR).</span>
+              <span class="th">พูดสั่งสร้าง → เปลี่ยนสีแดงเฟอร์รารี (สีไม่ล้น <code>0%</code>) → ใส่กระดูกผ่าน <code>E26</code> ต่อเนื่อง</span>
+            </p>
+          </div>
+          <div class="card accent-top">
+            <h3><span>Step 2</span><span class="tag fail">0:45–1:30</span></h3>
+            <div style="font-weight:750; font-size:14px;"><span class="en">6K Retopo &amp; Exploded PBR</span><span class="th">Retopo 6K &amp; ระเบิดชิ้นส่วน</span></div>
+            <p style="font-size:12.4px; color:var(--ink-soft); line-height:1.4;">
+              <span class="en">Compare <code>55K → 6K</code> (<code>-89.09%</code>, <code>0</code> defects) <code>E24</code> normal bake &amp; play <code>E27</code> loopable exploded-view PBR assembly.</span>
+              <span class="th">เทียบเมช <code>55K → 6K</code> ไร้ตำหนิจาก <code>E24</code> และเล่นแอนิเมชันระเบิดชิ้นส่วน PBR จาก <code>E27</code></span>
+            </p>
+          </div>
+          <div class="card green-top">
+            <h3><span>Step 3</span><span class="tag pass">1:30–2:15</span></h3>
+            <div style="font-weight:750; font-size:14px;"><span class="en">180-Frame SLERP Motion</span><span class="th">แพ็กท่าทาง SLERP 180 เฟรม</span></div>
+            <p style="font-size:12.4px; color:var(--ink-soft); line-height:1.4;">
+              <span class="en">Play <code>showcase_mix</code> (<code>idle→walk→run→wave</code>, <code>0.0000m</code> grounded) in <code>godot_webgl.glb</code> + Unity/Unreal <code>.fbx</code>.</span>
+              <span class="th">เล่นท่าผสม <code>idle→walk→run→wave</code> (เท้าติดพื้น <code>0.0000m</code>) พร้อมไฟล์ Godot/Unity/Unreal</span>
+            </p>
+          </div>
+          <div class="card slate-top">
+            <h3><span>Step 4</span><span class="tag slate">2:15–3:00</span></h3>
+            <div style="font-weight:750; font-size:14px;"><span class="en">Hero-in-Room &amp; 49/49 QA</span><span class="th">ผสานฮีโร่ลงห้อง &amp; QA 49/49</span></div>
+            <p style="font-size:12.4px; color:var(--ink-soft); line-height:1.4;">
+              <span class="en">Show <code>E25</code> Garage+Vespa (<code>9.3/10</code>) &amp; Studio+Kbd/PCB (<code>9.2/10</code>, <code>0</code> col) + live <code>49/49</code> unit test suite!</span>
+              <span class="th">โชว์ <code>E25</code> โรงรถ+เวสป้า (<code>9.3</code>) &amp; สตูดิโอ+Kbd/PCB (<code>9.2</code>, <code>0</code> ชน) + Unit Test <code>49/49</code></span>
+            </p>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <h3>
+              <span class="en">v11.5/v12 Frontier Upgrade Horizon (<code>V11_3D_QUALITY_UPGRADE_PLAYBOOK.md</code>)</span>
+              <span class="th">โรดแมปอัปเกรดยุคถัดไป v11.5/v12</span>
+            </h3>
+            <table class="data">
+              <thead>
+                <tr><th>Track</th><th>Next Frontier Backbone (Verified MIT / Apache)</th><th>Target Compute</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>Core 3D + PBR</strong></td><td><code>microsoft/TRELLIS.2-4B</code> (O-Voxel native opacity/PBR)</td><td>Colab Pro A100 (<code>4–6</code> U)</td></tr>
+                <tr><td><strong>Artist Retopo</strong></td><td><code>whaohan/BPT</code> (8K quad-like artist topology)</td><td>Colab Pro L4 (<code>1–2</code> U)</td></tr>
+                <tr><td><strong>Neural Rigging</strong></td><td><code>VAST-AI/UniRig</code> (Tree-tokenized skeleton + skinning)</td><td>Colab Free T4 / L4</td></tr>
+                <tr><td><strong>Local Planner</strong></td><td><code>Qwen4-35B-A3B</code> MoE (quantized MLX local upgrade)</td><td>Apple Silicon M4/Pro</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="card" style="justify-content: space-between; background: linear-gradient(135deg, #FFFFFF 0%, #FBF7F0 100%);">
+            <div>
+              <h3>
+                <span class="en">Take-Home Scientific Message</span>
+                <span class="th">ข้อคิดสำคัญจากงานวิจัย Pocket3D</span>
+              </h3>
+              <p style="font-size: 14px; line-height: 1.52; color: var(--ink-soft); margin-top: 8px;">
+                <span class="en"><strong>Clean contracts + honest blind-label evaluation beat brute-force GPU spend.</strong> By auditing every failure (<code>F01–F23</code>) and decoupling 4 specialist tracks, a single 16 GB laptop delivers a reproducible, bilingual 3D studio ready to absorb every 2026 frontier backbone in one line of config.</span>
+                <span class="th"><strong>สัญญา I/O ที่สะอาด + การประเมินแบบปิดป้ายอย่างซื่อสัตย์ ชนะการเผา GPU แบบดื้อๆ</strong> การบันทึกความล้มเหลวครบ <code>F01–F23</code> และแยก 4 สายงานอิสระ ทำให้แล็ปท็อป 16 GB เครื่องเดียวสร้างสตูดิโอ 3D สองภาษาที่พร้อมรับโมเดลยุคใหม่ปี 2026 ได้ทันทีในบรรทัดเดียว</span>
+              </p>
+            </div>
+            <div style="display:flex; justify-content:space-between; align-items:center; padding-top:10px; border-top:1px solid var(--border); font-family:var(--font-mono); font-size:11.5px; color:var(--ink-muted);">
+              <span>docs/FINAL_REPORT.md • docs/REFERENCES_AND_CREDITS.md</span>
+              <strong style="color:var(--accent);">Questions Welcome!</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-foot">
+        <span>Pocket3D v11 • CP412704 AI Workshop II (KKU 2026s2)</span>
+        <span>Zero External Dependencies • Print-Ready PDF (Cmd+P)</span>
+        <span>17 / 17</span>
+      </div>
+    </section>
+
+  </div><!-- /deck-viewport -->
+</div><!-- /stage-wrap -->
+
+<!-- Progress bar -->
+<div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+
+<!-- Speaker Notes Drawer -->
+<aside class="notes-drawer" id="notesDrawer" aria-label="Speaker Notes">
+  <div class="notes-head">
+    <span id="notesHeaderLabel">Speaker Notes — Slide 1</span>
+    <button type="button" onclick="toggleNotes()" style="background:none;border:none;color:#E39B89;cursor:pointer;font-family:monospace;">[N / Esc to close]</button>
+  </div>
+  <div class="notes-body" id="notesBody"></div>
+</aside>
+
+<!-- Overview Grid Modal -->
+<div class="grid-modal" id="gridModal" aria-label="Slide Grid Overview">
+  <div class="grid-modal-head">
+    <strong style="font-size:16px;"><span class="en">Slide Overview (Click to Jump)</span><span class="th">ภาพรวมสไลด์ทั้งหมด (คลิกเพื่อกระโดดไป)</span></strong>
+    <button type="button" onclick="toggleGrid()" style="background:#333;color:#fff;border:1px solid #555;border-radius:6px;padding:6px 12px;cursor:pointer;font-family:monospace;">Close [G / Esc]</button>
+  </div>
+  <div class="grid-cards" id="gridCards"></div>
+</div>
+
+<!-- Bottom Interactive Control Dock -->
+<nav class="dock" aria-label="Presentation Controls">
+  <div class="dock-group">
+    <button type="button" id="btnPrev" title="Previous Slide (←)">← Prev</button>
+    <span class="slide-counter" id="slideCounter">01 / 17</span>
+    <button type="button" id="btnNext" title="Next Slide (→ / Space)">Next →</button>
+  </div>
+
+  <div class="dock-group">
+    <button type="button" id="btnLang" class="active-btn" title="Toggle English / Thai (L)">EN / ไทย</button>
+    <button type="button" id="btnNotes" title="Toggle Speaker Notes (N)">Notes [N]</button>
+    <button type="button" id="btnGrid" title="Slide Grid Overview (G)">Grid [G]</button>
+    <button type="button" id="btnFull" title="Toggle Fullscreen (F)">Fullscreen [F]</button>
+    <button type="button" id="btnPrint" title="Print / Save as PDF">PDF</button>
+  </div>
+
+  <div class="kbd-hint">←/→ Space • L Lang • N Notes • G Grid • F Full</div>
+</nav>
+
+<script>
+(function () {
+  "use strict";
+
+  const slides = Array.from(document.querySelectorAll(".slide"));
+  const viewport = document.getElementById("deckViewport");
+  const stageWrap = document.getElementById("stageWrap");
+  const progressFill = document.getElementById("progressFill");
+  const slideCounter = document.getElementById("slideCounter");
+  const notesDrawer = document.getElementById("notesDrawer");
+  const notesBody = document.getElementById("notesBody");
+  const notesHeaderLabel = document.getElementById("notesHeaderLabel");
+  const gridModal = document.getElementById("gridModal");
+  const gridCards = document.getElementById("gridCards");
+  const btnLang = document.getElementById("btnLang");
+  const btnNotes = document.getElementById("btnNotes");
+  const btnGrid = document.getElementById("btnGrid");
+
+  let currentIndex = 0;
+
+  function pad2(n) {
+    return String(n).padStart(2, "0");
+  }
+
+  function fitDeck() {
+    const availW = Math.max(320, stageWrap.clientWidth - 28);
+    const availH = Math.max(200, stageWrap.clientHeight - 66);
+    const scale = Math.min(availW / 1280, availH / 720);
+    viewport.style.transform = "scale(" + scale.toFixed(4) + ")";
+  }
+
+  function updateNotes() {
+    const slide = slides[currentIndex];
+    const lang = document.documentElement.dataset.lang || "en";
+    const src = slide.querySelector(".notes-src ." + lang);
+    notesHeaderLabel.textContent = (lang === "th" ? "สคริปต์บรรยาย — สไลด์ที่ " : "Speaker Notes — Slide ") + (currentIndex + 1) + " / " + slides.length;
+    notesBody.textContent = src ? src.textContent.trim() : "";
+  }
+
+  function renderGrid() {
+    const lang = document.documentElement.dataset.lang || "en";
+    gridCards.innerHTML = "";
+    slides.forEach((s, idx) => {
+      const card = document.createElement("button");
+      card.type = "button";
+      card.className = "grid-item" + (idx === currentIndex ? " current" : "");
+      card.style.textAlign = "left";
+      const title = s.dataset[lang === "th" ? "titleTh" : "titleEn"] || ("Slide " + (idx + 1));
+      card.innerHTML = '<span class="g-num">SLIDE ' + pad2(idx + 1) + '</span><span class="g-title"></span>';
+      card.querySelector(".g-title").textContent = title;
+      card.addEventListener("click", function () {
+        goTo(idx);
+        toggleGrid(false);
+      });
+      gridCards.appendChild(card);
+    });
+  }
+
+  function goTo(idx) {
+    const clamped = Math.max(0, Math.min(slides.length - 1, idx));
+    slides[currentIndex].classList.remove("active");
+    currentIndex = clamped;
+    slides[currentIndex].classList.add("active");
+    slideCounter.textContent = pad2(currentIndex + 1) + " / " + pad2(slides.length);
+    progressFill.style.width = (((currentIndex + 1) / slides.length) * 100).toFixed(2) + "%";
+    if (window.location.hash !== "#slide-" + (currentIndex + 1)) {
+      history.replaceState(null, "", "#slide-" + (currentIndex + 1));
+    }
+    updateNotes();
+    if (gridModal.classList.contains("open")) {
+      renderGrid();
+    }
+  }
+
+  function toggleLang() {
+    const cur = document.documentElement.dataset.lang || "en";
+    const next = cur === "en" ? "th" : "en";
+    document.documentElement.dataset.lang = next;
+    document.documentElement.lang = next;
+    btnLang.textContent = next === "en" ? "EN / ไทย" : "ไทย / EN";
+    updateNotes();
+    if (gridModal.classList.contains("open")) {
+      renderGrid();
+    }
+  }
+
+  function toggleNotes(force) {
+    const open = typeof force === "boolean" ? force : !notesDrawer.classList.contains("open");
+    notesDrawer.classList.toggle("open", open);
+    btnNotes.classList.toggle("active-btn", open);
+    if (open) updateNotes();
+  }
+
+  function toggleGrid(force) {
+    const open = typeof force === "boolean" ? force : !gridModal.classList.contains("open");
+    gridModal.classList.toggle("open", open);
+    btnGrid.classList.toggle("active-btn", open);
+    if (open) renderGrid();
+  }
+
+  function toggleFullscreen() {
+    if (!document.fullscreenElement) {
+      document.documentElement.requestFullscreen().catch(function () {});
+    } else {
+      document.exitFullscreen().catch(function () {});
+    }
+  }
+
+  window.toggleNotes = toggleNotes;
+  window.toggleGrid = toggleGrid;
+
+  document.getElementById("btnPrev").addEventListener("click", function () { goTo(currentIndex - 1); });
+  document.getElementById("btnNext").addEventListener("click", function () { goTo(currentIndex + 1); });
+  btnLang.addEventListener("click", toggleLang);
+  btnNotes.addEventListener("click", function () { toggleNotes(); });
+  btnGrid.addEventListener("click", function () { toggleGrid(); });
+  document.getElementById("btnFull").addEventListener("click", toggleFullscreen);
+  document.getElementById("btnPrint").addEventListener("click", function () { window.print(); });
+
+  document.addEventListener("keydown", function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    if (e.key === "ArrowRight" || e.key === " " || e.key === "PageDown") {
+      e.preventDefault();
+      goTo(currentIndex + 1);
+    } else if (e.key === "ArrowLeft" || e.key === "PageUp") {
+      e.preventDefault();
+      goTo(currentIndex - 1);
+    } else if (e.key === "Home") {
+      e.preventDefault();
+      goTo(0);
+    } else if (e.key === "End") {
+      e.preventDefault();
+      goTo(slides.length - 1);
+    } else if (e.key === "l" || e.key === "L") {
+      toggleLang();
+    } else if (e.key === "n" || e.key === "N") {
+      toggleNotes();
+    } else if (e.key === "g" || e.key === "G") {
+      toggleGrid();
+    } else if (e.key === "f" || e.key === "F") {
+      toggleFullscreen();
+    } else if (e.key === "Escape") {
+      toggleGrid(false);
+      toggleNotes(false);
+    }
+  });
+
+  window.addEventListener("resize", fitDeck);
+  window.addEventListener("hashchange", function () {
+    const m = /^#slide-(\d+)$/.exec(window.location.hash);
+    if (m) goTo(parseInt(m[1], 10) - 1);
+  });
+
+  // Init from hash if present
+  const initMatch = /^#slide-(\d+)$/.exec(window.location.hash);
+  goTo(initMatch ? parseInt(initMatch[1], 10) - 1 : 0);
+  fitDeck();
+})();
+</script>
+</body>
+</html>

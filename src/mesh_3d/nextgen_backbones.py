@@ -336,6 +336,178 @@ def _cleanup_mps() -> None:
         pass
 
 
+def upgrade_glb_to_multimesh_pbr(
+    uv_glb_path: str | Path,
+    out_glb_path: str | Path,
+    *,
+    prompt_hint: str = "",
+    sam2_mode: str = "auto",
+    target_parts: int = 6,
+    max_parts: int = 8,
+    pbr_map_size: int = 1024,
+    delight_mode: str = "off",
+    delight_variant: str = "candidate_a",
+    debug_glb_path: str | Path | None = None,
+    retopologize_target_faces: int | None = None,
+    retopo_out_glb_path: str | Path | None = None,
+) -> dict[str, Any]:
+    """E24 Part B: Chain E16 SAM 2.1 Multi-Mesh + E17/E19 True PBR (+ optional E24 Retopo) onto any UV GLB.
+
+    Upgrades a single-mesh UV-baked `.glb` (such as `TripoSG 1.5B` + Pocket3D 2048px Aligned-UV) into
+    a production v11 multi-mesh `.glb` with isolated semantic sub-meshes, calibrated per-part glTF 2.0
+    `metallicRoughnessTexture` + `normalTexture`, exact Y=0 floor grounding, optional E19 neural
+    delighting (`delight_mode="neural"`), and optional E24 High->Low normal-baked retopology.
+    """
+    import numpy as np
+    import trimesh
+
+    t0 = time.monotonic()
+    in_p = Path(uv_glb_path)
+    out_p = Path(out_glb_path)
+    if not in_p.is_file():
+        return {"ok": False, "error": f"Input UV GLB not found: {in_p}"}
+
+    try:
+        from .part_segmenter import segment_glb_to_multimesh
+    except ImportError:
+        from part_segmenter import segment_glb_to_multimesh
+
+    out_p.parent.mkdir(parents=True, exist_ok=True)
+    dm = str(delight_mode or "off").lower()
+    use_delight_pass = dm in ("neural", "auto")
+    seg_out = out_p if not use_delight_pass else out_p.with_name(f"{out_p.stem}_e17_pre_delight.glb")
+
+    seg_meta = segment_glb_to_multimesh(
+        in_p,
+        seg_out,
+        target_parts=int(target_parts),
+        max_parts=int(max_parts),
+        save_debug_glb=debug_glb_path,
+        sam2_mode=str(sam2_mode),
+        enable_pbr_maps=True,
+        pbr_map_size=int(pbr_map_size),
+        prompt_hint=str(prompt_hint),
+    )
+    if not seg_meta.get("ok") or not seg_out.is_file():
+        return {"ok": False, "error": "E16/E17 part_segmenter failed", "segment": seg_meta}
+
+    active_glb = seg_out
+    delight_meta: dict[str, Any] = {"delight_mode": dm, "used_neural": False}
+    if use_delight_pass:
+        try:
+            try:
+                from .delight_pbr import delight_glb_multiview_pbr, neural_delight_available
+            except ImportError:
+                from delight_pbr import delight_glb_multiview_pbr, neural_delight_available
+
+            eff_variant = str(delight_variant) if (dm == "neural" or neural_delight_available()) else "analytical"
+            dl_res = delight_glb_multiview_pbr(
+                seg_out,
+                out_p,
+                variant=eff_variant,  # type: ignore[arg-type]
+                prompt_hint=str(prompt_hint),
+                map_size=int(pbr_map_size),
+            )
+            delight_meta = dl_res
+            if dl_res.get("ok") and out_p.is_file():
+                active_glb = out_p
+            elif active_glb != out_p:
+                import shutil
+
+                shutil.copy2(active_glb, out_p)
+                active_glb = out_p
+        except Exception as exc:
+            delight_meta = {"ok": False, "delight_mode": dm, "error": f"{type(exc).__name__}: {exc}"}
+            if active_glb != out_p:
+                import shutil
+
+                shutil.copy2(active_glb, out_p)
+                active_glb = out_p
+
+    # Guarantee exact Y=0 floor grounding + High-L White Dielectric Guard (prevents bright white visors/enamel
+    # with L>=80 from being misclassified as bare chrome_metal when prompt mentions "robot"/"metallic"!)
+    white_guarded_parts: list[str] = []
+    try:
+        from PIL import Image
+
+        sc = trimesh.load(str(active_glb))
+        if isinstance(sc, trimesh.Scene) and sc.geometry:
+            modified = False
+            bmin_y = min(float(g.bounds[0][1]) for g in sc.geometry.values() if isinstance(g, trimesh.Trimesh) and len(g.vertices) > 0)
+            if abs(bmin_y) > 1e-5:
+                for g in sc.geometry.values():
+                    if isinstance(g, trimesh.Trimesh):
+                        g.apply_translation([0.0, -bmin_y, 0.0])
+                modified = True
+
+            part_by_name = {str(p.get("name", "")): p for p in seg_meta.get("parts", [])}
+            for gname, g in sc.geometry.items():
+                if not isinstance(g, trimesh.Trimesh):
+                    continue
+                pinfo = part_by_name.get(gname, {})
+                lab_med = pinfo.get("lab_median") or [50.0, 0.0, 0.0]
+                is_bright_white = ("white" in gname.lower()) or (float(lab_med[0]) >= 80.0 and float(np.hypot(lab_med[1], lab_med[2])) < 8.0)
+                mat = getattr(g.visual, "material", None)
+                mr_tex = getattr(mat, "metallicRoughnessTexture", None) if mat is not None else None
+                if is_bright_white and mr_tex is not None:
+                    mr_arr = np.asarray(mr_tex.convert("RGB"), dtype=np.float32) / 255.0
+                    if float(mr_arr[:, :, 2].mean()) > 0.35:
+                        # Clamp white dielectricvisor/armor to glossy white enamel (metallic=0.04, roughness~0.24)
+                        ao_ch = np.clip(mr_arr[:, :, 0], 0.78, 1.0)
+                        r_var = np.clip((mr_arr[:, :, 1] - float(mr_arr[:, :, 1].mean())) * 0.4 + 0.24, 0.16, 0.36)
+                        m_ch = np.full_like(r_var, 0.04)
+                        fixed_mr = np.clip(np.round(np.stack([ao_ch, r_var, m_ch], axis=-1) * 255.0), 0, 255).astype(np.uint8)
+                        mat.metallicRoughnessTexture = Image.fromarray(fixed_mr, mode="RGB")
+                        if hasattr(mat, "metallicFactor"):
+                            mat.metallicFactor = 1.0
+                        if hasattr(mat, "roughnessFactor"):
+                            mat.roughnessFactor = 1.0
+                        if isinstance(pinfo.get("pbr"), dict):
+                            pinfo["pbr"]["material_class"] = "glossy_white_enamel_guarded"
+                            pinfo["pbr"]["metallic"] = 0.04
+                            pinfo["pbr"]["roughness"] = 0.24
+                        white_guarded_parts.append(gname)
+                        modified = True
+            if modified:
+                sc.export(str(active_glb))
+    except Exception:
+        pass
+
+    retopo_meta: dict[str, Any] | None = None
+    if retopologize_target_faces and int(retopologize_target_faces) > 0:
+        try:
+            try:
+                from .retopology_engine import retopologize_glb
+            except ImportError:
+                from retopology_engine import retopologize_glb
+
+            rt_out = Path(retopo_out_glb_path) if retopo_out_glb_path else out_p.with_name(f"{out_p.stem}_retopo_{int(retopologize_target_faces)}.glb")
+            retopo_meta = retopologize_glb(
+                active_glb,
+                rt_out,
+                target_faces=int(retopologize_target_faces),
+                tex_size=2048,
+                mr_tex_size=1024,
+            )
+        except Exception as exc:
+            retopo_meta = {"ok": False, "error": f"{type(exc).__name__}: {exc}"}
+
+    return {
+        "ok": True,
+        "in_glb": str(in_p),
+        "out_glb": str(active_glb),
+        "out_glb_bytes": active_glb.stat().st_size,
+        "mesh_count": int(seg_meta.get("mesh_count", 1)),
+        "total_faces": int(seg_meta.get("total_faces", 0)),
+        "sam2": seg_meta.get("sam2", {}),
+        "parts": seg_meta.get("parts", []),
+        "white_dielectric_guarded_parts": white_guarded_parts,
+        "delight": delight_meta,
+        "retopology": retopo_meta,
+        "total_seconds": round(time.monotonic() - t0, 2),
+    }
+
+
 class PartCrafterProvider:
     """Plug-and-play `Core3DProvider` for `wgsxm/PartCrafter` (NeurIPS 2025, MIT, Native Multi-Part 3D)."""
 
@@ -764,8 +936,9 @@ class TripoSGProvider:
 
         final_glb = raw_glb
         uv_meta: dict[str, Any] = {}
+        mm_pbr_meta: dict[str, Any] = {}
         # Optional plug-and-play test: feed TripoSG geometry straight into Pocket3D's 2048px Aligned-UV baker!
-        if bool(extra.get("bake_aligned_uv", False)):
+        if bool(extra.get("bake_aligned_uv", False)) or bool(extra.get("enable_multimesh_pbr", False)):
             try:
                 try:
                     from .silhouette_texture import bake_aligned_uv_texture
@@ -779,33 +952,71 @@ class TripoSGProvider:
                     uv_glb,
                     tex_size=int(extra.get("tex_size", 2048)),
                     target_faces=int(extra.get("target_faces", 55000)),
-                    delight_mode=str(request.delight_mode or "off"),
+                    delight_mode="off" if bool(extra.get("enable_multimesh_pbr", False)) else str(request.delight_mode or "off"),
                 )
                 if uv_meta.get("ok") and uv_glb.is_file():
                     final_glb = uv_glb
             except Exception as exc:
                 uv_meta = {"ok": False, "error": f"{type(exc).__name__}: {exc}"}
 
-        return Mesh3DArtifact(
-            item_id=request.item_id,
-            backbone_id=self.backbone_id,
-            glb_path=str(final_glb),
-            ref_image_path=str(prep_png),
-            parts_manifest=[
+        # E24 Part B: Optional E16 SAM 2.1 Multi-Mesh + E17/E19 True PBR (+ optional E24 Retopo) chain
+        manifest: list[PartManifestEntry] = []
+        mat_classes: list[str] = []
+        if bool(extra.get("enable_multimesh_pbr", False)) and final_glb != raw_glb:
+            mm_glb = out_dir / f"{request.item_id}_triposg_multimesh_pbr.glb"
+            mm_pbr_meta = upgrade_glb_to_multimesh_pbr(
+                final_glb,
+                mm_glb,
+                prompt_hint=str(request.prompt or ""),
+                sam2_mode=str(extra.get("sam2_mode", "auto")),
+                target_parts=int(extra.get("target_parts", 6)),
+                max_parts=int(extra.get("max_parts", 8)),
+                pbr_map_size=int(extra.get("pbr_map_size", 1024)),
+                delight_mode=str(request.delight_mode or "auto"),
+                delight_variant=str(extra.get("delight_variant", "candidate_a")),
+                retopologize_target_faces=extra.get("retopologize_target_faces"),
+            )
+            if mm_pbr_meta.get("ok") and mm_glb.is_file():
+                final_glb = mm_glb
+                for pinfo in mm_pbr_meta.get("parts", []):
+                    pbr_d = pinfo.get("pbr") or {}
+                    mcls = str(pbr_d.get("material_class", "satin_pbr"))
+                    mat_classes.append(mcls)
+                    manifest.append(
+                        PartManifestEntry(
+                            part_id=str(pinfo.get("name", f"part_{pinfo.get('part_id', 0)}")),
+                            label=str(pinfo.get("role", "part")),
+                            material_class=mcls,
+                            face_count=int(pinfo.get("faces", 0)),
+                            mean_metallic=pbr_d.get("metallic"),
+                            mean_roughness=pbr_d.get("roughness"),
+                        )
+                    )
+
+        if not manifest:
+            mat_classes = ["uv_baked" if final_glb != raw_glb else "clay_sdf"]
+            manifest = [
                 PartManifestEntry(
                     part_id="triposg_mesh_0",
                     label="triposg_single_mesh",
-                    material_class="uv_baked" if final_glb != raw_glb else "clay_sdf",
+                    material_class=mat_classes[0],
                     face_count=int(len(mesh.faces)),
                     vertex_count=int(len(mesh.vertices)),
                     bbox_min=bmin,
                     bbox_max=bmax,
                     extra={"watertight": bool(mesh.is_watertight), "raw_glb": str(raw_glb)},
                 )
-            ],
+            ]
+
+        return Mesh3DArtifact(
+            item_id=request.item_id,
+            backbone_id=self.backbone_id,
+            glb_path=str(final_glb),
+            ref_image_path=str(prep_png),
+            parts_manifest=manifest,
             pbr_maps=PBRMapSet(
                 delight_mode=str(request.delight_mode or "off"),
-                material_classes=["uv_baked" if final_glb != raw_glb else "clay_sdf"],
+                material_classes=sorted(set(mat_classes)),
             ),
             canonical_pose=CanonicalPose(
                 up_axis="+Y",
@@ -835,6 +1046,7 @@ class TripoSGProvider:
                 "mem_peak": mem_peak,
                 "peak_memory_gib": mem_peak["unified_est_gib"],
                 "uv_bake": uv_meta,
+                "multimesh_pbr": mm_pbr_meta,
             },
             prompt=request.prompt,
             engine=self.provider_id,

@@ -1,9 +1,9 @@
 {
   "meta": {
     "project": "Pocket3D",
-    "version": "v10.0 (Phases 1–23 · E01–E23)",
-    "subtitle_en": "End-to-End Local Multimodal 3D Research Studio on Apple Silicon (E01–E23): E19 Marigold-IID Delight PBR (−41.9% Glare), E20 7-Theme Room v2 (0 Col., 9.0–9.2/10), E21+E21b TH/EN/Isan Speech-to-3D (4.17% CER / 100% Asset-Type), E22 Zero-CUDA Auto-Rig (6/6, 13/13 QA Gate) & E23 Next-Gen 3D Pilot (TripoSG 1.5B PCB 0.931 IoU · Honest PartCrafter F22)",
-    "subtitle_th": "สตูดิโอวิจัยสร้างโมเดล 3D ออฟไลน์แบบ 4 แทร็กบน Apple Silicon (E01–E23): E19 ลบเงา Marigold-IID (−41.9%), E20 ห้อง 7 ธีม v2 (ชน 0, 9.0–9.2/10), E21+E21b เสียงไทย/EN/อีสาน→3D (CER 4.17% / Asset-Type 100%), E22 ใส่กระดูก 0-CUDA (6/6, ผ่าน QA Gate 13/13) และ E23 Pilot โมเดลรุ่นใหม่ (TripoSG 1.5B PCB IoU 0.931 · ผลลบ PartCrafter F22)",
+    "version": "v11.0 (Phases 1–27 · E01–E27)",
+    "subtitle_en": "End-to-End Local Multimodal 3D Research Studio on Apple Silicon (E01–E27): E24 Game-Ready 6K Cycles Normal-Baked Retopo (−89.1%, 0 Defects) & TripoSG v11 PBR, E25 Track A↔B Hero Asset-in-Room Fusion (3/3, 0 Col., 9.2–9.3/10), E26 Acoustic ASR Robustness (200 Runs) & 3-Turn Thai Voice-Edit Dialogue (0% Spillover), and E27 Exploded-View PBR Reels (5/5) & Quaternion-SLERP Multi-Engine Pack (godot_webgl.glb 2.03 MB · 6/6 QA Gate)!",
+    "subtitle_th": "สตูดิโอวิจัยสร้างโมเดล 3D ออฟไลน์แบบ 4 แทร็กบน Apple Silicon (E01–E27): E24 ลดโพลีกอนระดับเกม 6K อบ Normal/PBR (−89.1%, 0 บั๊ก) + TripoSG v11 PBR, E25 ผสาน Track A↔B วางวัตถุ AI ในห้อง 3D (3/3, ชน 0, 9.2–9.3/10), E26 ทดสอบเสียงรบกวน 200 รอบ + สั่งเสียงแก้โมเดลไทย 3 เทิร์นต่อเนื่อง, และ E27 แยกชิ้นประกอบ PBR (5/5) + แพ็กเกจ SLERP พร้อมเกมเอนจิน (2.03 MB · ผ่าน QA 6/6)!",
     "course": "CP412704 — Artificial Intelligence Workshop II",
     "institution": "College of Computing, Khon Kaen University · Semester 2 / 2026",
     "instructor": "Dr. Teerapong Panboonyuen (P'Kao)",
@@ -9350,6 +9350,12 @@
     }
   ],
   "figures": {
+    "e24_e27_v11_frontier_suite": "./assets/figures/e24_e27_v11_frontier_suite.png",
+    "e24_retopo_and_triposg_pbr_master": "./assets/figures/e24_retopo_and_triposg_pbr_master.png",
+    "e25_hero_room_fusion_cycles_agx": "./assets/figures/e25_hero_room_fusion_cycles_agx.png",
+    "e26_asr_robustness_curves": "./assets/figures/e26_asr_robustness_curves.png",
+    "e26_voice_dialogue_3turn_cycles": "./assets/figures/e26_voice_dialogue_3turn_cycles.png",
+    "e27_master_exploded_and_locomotion_cycles_agx": "./assets/figures/e27_master_exploded_and_locomotion_cycles_agx.png",
     "phase1_baseline_eval": "./assets/figures/phase1_baseline_eval.png",
     "phase1_rag_retrieval": "./assets/figures/phase1_rag_retrieval.png",
     "phase2_ablation_comparison": "./assets/figures/phase2_ablation_comparison.png",
@@ -10412,6 +10418,686 @@
       ],
       "figure": "results/figures/e23_nextgen_3d_cycles_agx_master.png",
       "report": "docs/experiments/E23_nextgen_3d_backbone_pilot.md"
+    }
+  },
+  "v11_e24_e27": {
+    "E24": {
+      "date": "2026-12-25",
+      "hardware": "MacBook Air M4 16 GB Unified RAM (0 Colab Units)",
+      "colab_units_used": 0.0,
+      "colab_units_remaining": 431.35,
+      "module": "src/mesh_3d/retopology_engine.py",
+      "treemeshgpt_probe": {
+        "paper": "TreeMeshGPT: Artistic Mesh Generation with Autoregressive Tree Sequencing (CVPR 2025)",
+        "license": "MIT",
+        "total_params": 420504514,
+        "ckpt_7bit_gb": 5.05,
+        "ckpt_9bit_gb": 5.07,
+        "mps_tokens_per_sec": 32.0,
+        "est_seconds_5500f_lower_bound": 171.9,
+        "est_seconds_11000f_lower_bound": 343.8,
+        "cpu_rss_gib": 1.846,
+        "mps_driver_gib": 3.141
+      },
+      "retopology_3obj": {
+        "vespa": {
+          "title": "Vespa Scooter",
+          "mesh_count": 5,
+          "orig_faces": 54998,
+          "low_faces": 5998,
+          "poly_reduction_pct": 89.09,
+          "naive_wire_edges": 1149,
+          "naive_rms_pct_diag": 0.1805,
+          "baked_wire_edges": 0,
+          "baked_clean_zero_defects": true,
+          "baked_rms_pct_diag": 0.0721,
+          "baked_p95_pct_diag": 0.1963,
+          "baked_seconds": 37.42,
+          "baked_glb_mb": 11.103,
+          "baked_embedded_images": 15,
+          "qa_baked_passed": true
+        },
+        "pcb": {
+          "title": "Electronics PCB",
+          "mesh_count": 3,
+          "orig_faces": 54998,
+          "low_faces": 5999,
+          "poly_reduction_pct": 89.09,
+          "naive_wire_edges": 1934,
+          "naive_rms_pct_diag": 0.1138,
+          "baked_wire_edges": 0,
+          "baked_clean_zero_defects": true,
+          "baked_rms_pct_diag": 0.0146,
+          "baked_p95_pct_diag": 0.1055,
+          "baked_seconds": 15.34,
+          "baked_glb_mb": 8.718,
+          "baked_embedded_images": 9,
+          "qa_baked_passed": true
+        },
+        "robot": {
+          "title": "Chibi Robot Hero",
+          "mesh_count": 1,
+          "orig_faces": 54998,
+          "low_faces": 6000,
+          "poly_reduction_pct": 89.09,
+          "naive_wire_edges": 1434,
+          "naive_rms_pct_diag": 0.1355,
+          "baked_wire_edges": 0,
+          "baked_clean_zero_defects": true,
+          "baked_rms_pct_diag": 0.026,
+          "baked_p95_pct_diag": 0.0501,
+          "baked_seconds": 12.2,
+          "baked_glb_mb": 4.071,
+          "baked_embedded_images": 3,
+          "qa_baked_passed": true
+        }
+      },
+      "triposg_v11_multimesh_pbr": {
+        "pcb": {
+          "title": "Electronics PCB",
+          "e23_silhouette_iou": 0.9308,
+          "mesh_count": 3,
+          "faces": 55000,
+          "min_y_m": 0.0,
+          "embedded_images": 9,
+          "has_pbr_maps": true,
+          "file_mb": 19.408,
+          "qa_passed": true,
+          "composable_retopo_6k": {
+            "faces": 5997,
+            "mesh_count": 3,
+            "file_mb": 14.004,
+            "passed": true
+          }
+        },
+        "robot": {
+          "title": "Chibi Robot Hero",
+          "e23_silhouette_iou": 0.8891,
+          "mesh_count": 2,
+          "faces": 55000,
+          "min_y_m": 0.0,
+          "embedded_images": 6,
+          "has_pbr_maps": true,
+          "file_mb": 10.097,
+          "qa_passed": true,
+          "composable_retopo_6k": null
+        }
+      },
+      "quality_gate_passed": 6,
+      "quality_gate_total": 6,
+      "cycles_engine": "CYCLES",
+      "cycles_view_transform": "AgX",
+      "cycles_samples": 32,
+      "findings": [
+        "F23_autoregressive_mesh_retopo_drops_pbr_and_parts"
+      ],
+      "figure": "results/figures/e24_retopo_and_triposg_pbr_master.png",
+      "master_suite_figure": "results/figures/e24_e27_v11_frontier_suite.png",
+      "report": "docs/experiments/E24_retopology_and_triposg_pbr.md"
+    },
+    "E25": {
+      "date": "2026-12-25",
+      "hardware": "MacBook Air M4 16 GB (0 Colab Units)",
+      "colab_units_used": 0.0,
+      "colab_units_remaining": 431.35,
+      "module": "src/scene_3d/hero_room_fusion.py",
+      "provider_id": "pocket3d_hero_room_fusion",
+      "renderer": "Blender 5.2.5 LTS Cycles AgX (48 samples, 960x960)",
+      "scenes": {
+        "garage_vespa_pbr": {
+          "theme": "garage",
+          "room_size_m": [
+            4.6,
+            4.4,
+            2.55
+          ],
+          "n_objects": 12,
+          "n_heroes": 1,
+          "collision_free": true,
+          "orientation_verified": true,
+          "contract_valid": true,
+          "spatial_reward": 1.0,
+          "tabletop_collision_count": 0,
+          "min_wall_margin_mm": 63.0,
+          "faces": 77695,
+          "glb_mb": 12.22,
+          "render_seconds": 24.2,
+          "visual_qa_10": 9.3,
+          "heroes": [
+            {
+              "name": "hero_vespa_pbr",
+              "target_zone": "floor_bay",
+              "canonical_yaw_deg": 40.7,
+              "orientation_method": "orient_anything_4view_continuous",
+              "orientation_confidence": 0.993,
+              "pose_clip": null,
+              "embedded_images": 15,
+              "grounding_z_m": 0.0
+            }
+          ]
+        },
+        "studio_keyboard_pcb_pbr": {
+          "theme": "studio",
+          "room_size_m": [
+            4.4,
+            4.2,
+            2.5
+          ],
+          "n_objects": 15,
+          "n_heroes": 2,
+          "collision_free": true,
+          "orientation_verified": true,
+          "contract_valid": true,
+          "spatial_reward": 1.0,
+          "tabletop_collision_count": 0,
+          "min_wall_margin_mm": 61.0,
+          "faces": 167153,
+          "glb_mb": 29.48,
+          "render_seconds": 24.21,
+          "visual_qa_10": 9.2,
+          "heroes": [
+            {
+              "name": "hero_pcb_pbr",
+              "target_zone": "desk_top",
+              "canonical_yaw_deg": 0.0,
+              "orientation_method": "flat_aspect_canonical",
+              "orientation_confidence": 0.96,
+              "pose_clip": null,
+              "embedded_images": 9,
+              "grounding_z_m": 0.001
+            },
+            {
+              "name": "hero_keyboard_pbr",
+              "target_zone": "desk_top",
+              "canonical_yaw_deg": 90.0,
+              "orientation_method": "flat_aspect_canonical",
+              "orientation_confidence": 0.96,
+              "pose_clip": null,
+              "embedded_images": 9,
+              "grounding_z_m": 0.001
+            }
+          ]
+        },
+        "bedroom_rigged_robot_hero": {
+          "theme": "bedroom",
+          "room_size_m": [
+            4.4,
+            4.2,
+            2.5
+          ],
+          "n_objects": 13,
+          "n_heroes": 1,
+          "collision_free": true,
+          "orientation_verified": true,
+          "contract_valid": true,
+          "spatial_reward": 1.0,
+          "tabletop_collision_count": 0,
+          "min_wall_margin_mm": 45.6,
+          "faces": 65152,
+          "glb_mb": 2.33,
+          "render_seconds": 26.07,
+          "visual_qa_10": 9.2,
+          "heroes": [
+            {
+              "name": "hero_robot_rigged",
+              "target_zone": "rug_center",
+              "canonical_yaw_deg": 0.0,
+              "orientation_method": "orient_anything_4view_continuous",
+              "orientation_confidence": 0.992,
+              "pose_clip": "wave",
+              "embedded_images": 1,
+              "grounding_z_m": 0.0
+            }
+          ]
+        }
+      },
+      "asset_quality_gate_passed": 3,
+      "asset_quality_gate_total": 3,
+      "strict_pbr_gate_passed": 2,
+      "strict_pbr_gate_total": 2,
+      "figure": "results/figures/e25_hero_room_fusion_cycles_agx.png",
+      "master_suite_figure": "results/figures/e24_e27_v11_frontier_suite.png",
+      "report": "docs/experiments/E25_hero_asset_room_fusion.md"
+    },
+    "E26": {
+      "date": "2026-12-25",
+      "hardware": "MacBook Air M4 16 GB Unified Memory (External SSD /Volumes/A)",
+      "colab_units_used": 0.0,
+      "colab_units_remaining": 431.35,
+      "modules": [
+        "src/speech/robustness_bench.py",
+        "src/speech/voice_dialogue_session.py"
+      ],
+      "part_a_acoustic_robustness_e21c": {
+        "n_clips_per_condition": 20,
+        "n_conditions": 5,
+        "total_inferences": 200,
+        "summary_by_engine": {
+          "poopey_asr": {
+            "clean": {
+              "label": "Clean Studio",
+              "mean_latency_s": 0.0288,
+              "rtf": 0.0073,
+              "raw": {
+                "mean_cer_nospace": 0.1766,
+                "mean_wer": 0.3523,
+                "keyword_exact_match_pct": 65.15,
+                "keyword_hits": "43/66",
+                "cad_dim_extract_pct": 0.0,
+                "cad_dim_hits": "0/5",
+                "intent_accuracy_pct": 100.0
+              },
+              "postprocessed": {
+                "mean_cer_nospace": 0.0704,
+                "mean_wer": 0.1706,
+                "keyword_exact_match_pct": 87.88,
+                "keyword_hits": "58/66",
+                "cad_dim_extract_pct": 80.0,
+                "cad_dim_hits": "4/5",
+                "intent_accuracy_pct": 100.0
+              }
+            },
+            "noise_snr15": {
+              "label": "Café Noise (15 dB)",
+              "mean_latency_s": 0.0293,
+              "rtf": 0.0074,
+              "raw": {
+                "mean_cer_nospace": 0.1915,
+                "mean_wer": 0.4134,
+                "keyword_exact_match_pct": 57.58,
+                "keyword_hits": "38/66",
+                "cad_dim_extract_pct": 0.0,
+                "cad_dim_hits": "0/5",
+                "intent_accuracy_pct": 100.0
+              },
+              "postprocessed": {
+                "mean_cer_nospace": 0.1143,
+                "mean_wer": 0.316,
+                "keyword_exact_match_pct": 69.7,
+                "keyword_hits": "46/66",
+                "cad_dim_extract_pct": 80.0,
+                "cad_dim_hits": "4/5",
+                "intent_accuracy_pct": 100.0
+              }
+            },
+            "noise_snr8": {
+              "label": "Heavy Noise (8 dB)",
+              "mean_latency_s": 0.0296,
+              "rtf": 0.0075,
+              "raw": {
+                "mean_cer_nospace": 0.2531,
+                "mean_wer": 0.5121,
+                "keyword_exact_match_pct": 51.52,
+                "keyword_hits": "34/66",
+                "cad_dim_extract_pct": 0.0,
+                "cad_dim_hits": "0/5",
+                "intent_accuracy_pct": 100.0
+              },
+              "postprocessed": {
+                "mean_cer_nospace": 0.1774,
+                "mean_wer": 0.4219,
+                "keyword_exact_match_pct": 62.12,
+                "keyword_hits": "41/66",
+                "cad_dim_extract_pct": 80.0,
+                "cad_dim_hits": "4/5",
+                "intent_accuracy_pct": 100.0
+              }
+            },
+            "laptop_mic_reverb": {
+              "label": "Laptop Mic + Reverb",
+              "mean_latency_s": 0.0329,
+              "rtf": 0.0078,
+              "raw": {
+                "mean_cer_nospace": 0.3125,
+                "mean_wer": 0.5883,
+                "keyword_exact_match_pct": 43.94,
+                "keyword_hits": "29/66",
+                "cad_dim_extract_pct": 0.0,
+                "cad_dim_hits": "0/5",
+                "intent_accuracy_pct": 100.0
+              },
+              "postprocessed": {
+                "mean_cer_nospace": 0.2421,
+                "mean_wer": 0.5239,
+                "keyword_exact_match_pct": 50.0,
+                "keyword_hits": "33/66",
+                "cad_dim_extract_pct": 80.0,
+                "cad_dim_hits": "4/5",
+                "intent_accuracy_pct": 100.0
+              }
+            },
+            "fast_speech_1_2x": {
+              "label": "Fast Speech (1.20×)",
+              "mean_latency_s": 0.0299,
+              "rtf": 0.0091,
+              "raw": {
+                "mean_cer_nospace": 0.3424,
+                "mean_wer": 0.6865,
+                "keyword_exact_match_pct": 25.76,
+                "keyword_hits": "17/66",
+                "cad_dim_extract_pct": 0.0,
+                "cad_dim_hits": "0/5",
+                "intent_accuracy_pct": 90.0
+              },
+              "postprocessed": {
+                "mean_cer_nospace": 0.2731,
+                "mean_wer": 0.6283,
+                "keyword_exact_match_pct": 31.82,
+                "keyword_hits": "21/66",
+                "cad_dim_extract_pct": 80.0,
+                "cad_dim_hits": "4/5",
+                "intent_accuracy_pct": 90.0
+              }
+            }
+          },
+          "openthaiv21_mlx": {
+            "clean": {
+              "label": "Clean Studio",
+              "mean_latency_s": 2.8796,
+              "rtf": 0.7276,
+              "raw": {
+                "mean_cer_nospace": 0.0991,
+                "mean_wer": 0.1842,
+                "keyword_exact_match_pct": 77.27,
+                "keyword_hits": "51/66",
+                "cad_dim_extract_pct": 80.0,
+                "cad_dim_hits": "4/5",
+                "intent_accuracy_pct": 100.0
+              },
+              "postprocessed": {
+                "mean_cer_nospace": 0.0417,
+                "mean_wer": 0.0536,
+                "keyword_exact_match_pct": 95.45,
+                "keyword_hits": "63/66",
+                "cad_dim_extract_pct": 100.0,
+                "cad_dim_hits": "5/5",
+                "intent_accuracy_pct": 100.0
+              }
+            },
+            "noise_snr15": {
+              "label": "Café Noise (15 dB)",
+              "mean_latency_s": 5.6008,
+              "rtf": 1.4153,
+              "raw": {
+                "mean_cer_nospace": 0.1444,
+                "mean_wer": 0.2653,
+                "keyword_exact_match_pct": 72.73,
+                "keyword_hits": "48/66",
+                "cad_dim_extract_pct": 20.0,
+                "cad_dim_hits": "1/5",
+                "intent_accuracy_pct": 100.0
+              },
+              "postprocessed": {
+                "mean_cer_nospace": 0.0694,
+                "mean_wer": 0.1477,
+                "keyword_exact_match_pct": 87.88,
+                "keyword_hits": "58/66",
+                "cad_dim_extract_pct": 80.0,
+                "cad_dim_hits": "4/5",
+                "intent_accuracy_pct": 100.0
+              }
+            },
+            "noise_snr8": {
+              "label": "Heavy Noise (8 dB)",
+              "mean_latency_s": 5.9743,
+              "rtf": 1.5097,
+              "raw": {
+                "mean_cer_nospace": 0.1859,
+                "mean_wer": 0.3082,
+                "keyword_exact_match_pct": 66.67,
+                "keyword_hits": "44/66",
+                "cad_dim_extract_pct": 20.0,
+                "cad_dim_hits": "1/5",
+                "intent_accuracy_pct": 100.0
+              },
+              "postprocessed": {
+                "mean_cer_nospace": 0.0971,
+                "mean_wer": 0.193,
+                "keyword_exact_match_pct": 81.82,
+                "keyword_hits": "54/66",
+                "cad_dim_extract_pct": 80.0,
+                "cad_dim_hits": "4/5",
+                "intent_accuracy_pct": 100.0
+              }
+            },
+            "laptop_mic_reverb": {
+              "label": "Laptop Mic + Reverb",
+              "mean_latency_s": 5.9193,
+              "rtf": 1.4069,
+              "raw": {
+                "mean_cer_nospace": 0.2231,
+                "mean_wer": 0.4258,
+                "keyword_exact_match_pct": 57.58,
+                "keyword_hits": "38/66",
+                "cad_dim_extract_pct": 0.0,
+                "cad_dim_hits": "0/5",
+                "intent_accuracy_pct": 100.0
+              },
+              "postprocessed": {
+                "mean_cer_nospace": 0.1534,
+                "mean_wer": 0.3426,
+                "keyword_exact_match_pct": 66.67,
+                "keyword_hits": "44/66",
+                "cad_dim_extract_pct": 60.0,
+                "cad_dim_hits": "3/5",
+                "intent_accuracy_pct": 100.0
+              }
+            },
+            "fast_speech_1_2x": {
+              "label": "Fast Speech (1.20×)",
+              "mean_latency_s": 6.303,
+              "rtf": 1.9113,
+              "raw": {
+                "mean_cer_nospace": 0.2026,
+                "mean_wer": 0.4652,
+                "keyword_exact_match_pct": 51.52,
+                "keyword_hits": "34/66",
+                "cad_dim_extract_pct": 60.0,
+                "cad_dim_hits": "3/5",
+                "intent_accuracy_pct": 95.0
+              },
+              "postprocessed": {
+                "mean_cer_nospace": 0.1724,
+                "mean_wer": 0.4263,
+                "keyword_exact_match_pct": 56.06,
+                "keyword_hits": "37/66",
+                "cad_dim_extract_pct": 100.0,
+                "cad_dim_hits": "5/5",
+                "intent_accuracy_pct": 95.0
+              }
+            }
+          }
+        }
+      },
+      "part_b_voice_dialogue_3turn": {
+        "session_id": "e26_vespa_3turn_th",
+        "all_turns_ok": true,
+        "turn_count": 3,
+        "all_quality_gates_passed": true,
+        "turns_summary": [
+          {
+            "turn": 1,
+            "intent": "create_3d",
+            "raw_transcript": "สร้างรถเวสป้าสีเขียวมิ้น",
+            "corrected_transcript": "สร้างรถเวสป้าสีเขียวมิ้นต์",
+            "status": "ok",
+            "quality_gate_passed": true,
+            "quality_gate_exit_code": 0,
+            "elapsed_seconds": 7.828
+          },
+          {
+            "turn": 2,
+            "intent": "recolor_edit",
+            "raw_transcript": "เปลี่ยนสีตัวรถเป็นสีแดงเฟอรารี",
+            "corrected_transcript": "เปลี่ยนสีตัวรถเป็นสีแดงเฟอร์รารี",
+            "status": "ok",
+            "quality_gate_passed": true,
+            "quality_gate_exit_code": 0,
+            "elapsed_seconds": 37.531,
+            "edited_parts": [
+              "part_0_mint_green_core"
+            ],
+            "guard_dropped_count": 3,
+            "vlm_peak_gib": 3.975
+          },
+          {
+            "turn": 3,
+            "intent": "rig_animate",
+            "raw_transcript": "ใส่กระดูกและทำให้เคลื่อนไหวได้",
+            "corrected_transcript": "ใส่กระดูกและทำให้เคลื่อนไหวได้",
+            "status": "ok",
+            "quality_gate_passed": true,
+            "quality_gate_exit_code": 0,
+            "elapsed_seconds": 12.091,
+            "joint_count": 5,
+            "animation_names": [
+              "articulate_demo",
+              "idle"
+            ],
+            "fbx_exported": true
+          }
+        ]
+      },
+      "figures": [
+        "results/figures/e26_asr_robustness_curves.png",
+        "results/figures/e26_voice_dialogue_3turn_cycles.png"
+      ],
+      "master_suite_figure": "results/figures/e24_e27_v11_frontier_suite.png",
+      "report": "docs/experiments/E26_speech_noise_robustness_and_voice_dialogue.md"
+    },
+    "E27": {
+      "date": "2026-12-25",
+      "hardware": "MacBook Air M4 16 GB (0 CUDA, 0 Colab Units)",
+      "colab_units_used": 0.0,
+      "colab_units_remaining": 431.35,
+      "blender_version": "5.2.5 LTS (sand3d-bpy)",
+      "modules": [
+        "src/mesh_3d/exploded_view_reel.py",
+        "src/mesh_3d/animation_blender_pack.py"
+      ],
+      "attributions": [
+        "Moh4696/open-3d-skills (MIT License — exploded technical assembly reel workflow inspiration)",
+        "na-bey/gait-motion (MIT License, Copyright (c) 2026 Gait Motion contributors — mix.bvh locomotion & 2-bone knee IK foundation)"
+      ],
+      "summary": {
+        "exploded_assets_generated": 5,
+        "exploded_all_passed": true,
+        "exploded_zero_overlaps_all": true,
+        "exploded_pbr_preserved_count": 4,
+        "engine_pack_certified": true,
+        "engine_pack_clips": 5,
+        "showcase_mix_frames": 180,
+        "showcase_mix_duration_sec": 6.0,
+        "showcase_mix_min_z_m": -0.0,
+        "showcase_mix_max_z_m": -0.0,
+        "all_6_glbs_quality_gate_pass": true
+      },
+      "part_a_exploded_views": {
+        "box": {
+          "part_count": 2,
+          "strategy": "generic_radial_axial",
+          "exploded_overlaps": 0,
+          "min_part_clearance_m": 0.01052,
+          "frame_count": 90,
+          "duration_sec": 3.0,
+          "faces": 55000,
+          "min_y_m": 0.0,
+          "has_pbr_maps": false,
+          "embedded_images": 2,
+          "glb_mb": 7.41,
+          "quality_gate_passed": true,
+          "elapsed_sec": 0.37,
+          "height_expansion_ratio": null
+        },
+        "keyboard": {
+          "part_count": 3,
+          "strategy": "vertical_axial_keyboard",
+          "exploded_overlaps": 0,
+          "min_part_clearance_m": 0.05155,
+          "frame_count": 90,
+          "duration_sec": 3.0,
+          "faces": 54995,
+          "min_y_m": 0.0,
+          "has_pbr_maps": true,
+          "embedded_images": 9,
+          "glb_mb": 12.51,
+          "quality_gate_passed": true,
+          "elapsed_sec": 0.61,
+          "height_expansion_ratio": 3.79
+        },
+        "pcb": {
+          "part_count": 3,
+          "strategy": "vertical_axial_pcb",
+          "exploded_overlaps": 0,
+          "min_part_clearance_m": 0.05022,
+          "frame_count": 90,
+          "duration_sec": 3.0,
+          "faces": 54998,
+          "min_y_m": 0.0,
+          "has_pbr_maps": true,
+          "embedded_images": 9,
+          "glb_mb": 15.96,
+          "quality_gate_passed": true,
+          "elapsed_sec": 0.59,
+          "height_expansion_ratio": 4.62
+        },
+        "umbrella": {
+          "part_count": 3,
+          "strategy": "vertical_axial_umbrella",
+          "exploded_overlaps": 0,
+          "min_part_clearance_m": 0.08158,
+          "frame_count": 90,
+          "duration_sec": 3.0,
+          "faces": 54998,
+          "min_y_m": 0.0,
+          "has_pbr_maps": true,
+          "embedded_images": 9,
+          "glb_mb": 8.09,
+          "quality_gate_passed": true,
+          "elapsed_sec": 0.54,
+          "height_expansion_ratio": 1.67
+        },
+        "vespa": {
+          "part_count": 5,
+          "strategy": "cad_vehicle_radial_axial",
+          "exploded_overlaps": 0,
+          "min_part_clearance_m": 0.00792,
+          "frame_count": 90,
+          "duration_sec": 3.0,
+          "faces": 54998,
+          "min_y_m": 0.0,
+          "has_pbr_maps": true,
+          "embedded_images": 15,
+          "glb_mb": 11.6,
+          "quality_gate_passed": true,
+          "elapsed_sec": 2.13,
+          "height_expansion_ratio": 1.68
+        }
+      },
+      "part_b_locomotion_engine_pack": {
+        "item_id": "v95_robot_hero_th",
+        "bone_count": 21,
+        "godot_webgl_glb_mb": 2.03,
+        "unity_unreal_blender_fbx_mb": 2.9,
+        "mixamo_motion_bvh_kb": 90.2,
+        "clips": [
+          "showcase_mix",
+          "idle",
+          "walk",
+          "run",
+          "wave"
+        ],
+        "showcase_mix_frames": 180,
+        "showcase_mix_fps": 30.0,
+        "showcase_mix_duration_sec": 6.0,
+        "strictly_grounded_0mm_all_180_frames": true,
+        "asset_quality_gate_passed": true,
+        "certified_pass": true,
+        "elapsed_sec": 5.93
+      },
+      "figure": "results/figures/e27_master_exploded_and_locomotion_cycles_agx.png",
+      "master_suite_figure": "results/figures/e24_e27_v11_frontier_suite.png",
+      "report": "docs/experiments/E27_exploded_view_and_motion_suite.md"
     }
   }
 }

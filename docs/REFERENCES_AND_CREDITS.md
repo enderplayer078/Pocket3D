@@ -1,7 +1,7 @@
-# Pocket3D (v10 · E01–E23) — Academic References, Open-Source Attribution & Credits
+# Pocket3D (v11 · E01–E27) — Academic References, Open-Source Attribution & Credits
 
 > **Project:** Pocket3D (`CP412704 — Artificial Intelligence Workshop II`, College of Computing, Khon Kaen University, Academic Year 2026s2)
-> **Purpose:** Complete scholarly citation ledger, license audit, and component-level credit attribution for every research paper, open-source repository, pretrained checkpoint, and dataset used or surveyed across Pocket3D E01–E23 (including WePocketModel, sand3d, Hunyuan3D-2/2.1, TRELLIS.2, StableDelight, Marigold-IID, MV-Adapter, Zero123++, TripoSG, PartCrafter, OmniPart, PartField, Hi3DGen, Direct3D-S2, Step1X-3D, Orient-Anything, LayoutVLM, Holodeck, MIDI-3D, OpenThai2.1, Paxa PoopeyASR, Thonburian Whisper, MMS-TTS-Tha, F5-TTS Thai/MLX, UniRig, RigAnything, MagicArticulate, Puppeteer, Make-It-Animatable, `gait-motion`, Qwen4-35B-A3B, Z-Image-Turbo/mflux, SigLIP, Qwen2.5-Coder, Blender/bpy, xatlas, rembg, Kenney/Quaternius CC0 packs, and Three.js).
+> **Purpose:** Complete scholarly citation ledger, license audit, and component-level credit attribution for every research paper, open-source repository, pretrained checkpoint, and dataset used or surveyed across Pocket3D E01–E27 (including WePocketModel, sand3d, Hunyuan3D-2/2.1, TRELLIS.2, StableDelight, Marigold-IID, MV-Adapter, Zero123++, TripoSG, PartCrafter, OmniPart, PartField, Hi3DGen, Direct3D-S2, Step1X-3D, TreeMeshGPT, BPT, MeshAnything V2, Orient-Anything, LayoutVLM, Holodeck, MIDI-3D, OpenThai2.1, Paxa PoopeyASR, Thonburian Whisper, MMS-TTS-Tha, F5-TTS Thai/MLX, UniRig, RigAnything, MagicArticulate, Puppeteer, Make-It-Animatable, `gait-motion`, `open-3d-skills`, MikkTSpace tangent-space baking, Quaternion SLERP, Qwen4-35B-A3B, Z-Image-Turbo/mflux, SigLIP, Qwen2.5-Coder, Blender Cycles/AgX (`bpy` 5.2.5 LTS), xatlas, rembg, Kenney/Quaternius CC0 packs, and Three.js).
 > **Academic Integrity Statement:** All third-party datasets (including CC BY-NC 4.0 derived assemblies) are used strictly for non-commercial university coursework and academic research. Our `PocketVoxel` engine (`src/voxel_3d/pocket_voxel.py`) and verifier (`src/voxel_3d/verifier.py`) are clean-room NumPy/PyTorch implementations inspired by the published mathematical formulations cited below, with full author attribution.
 
 ---
@@ -48,12 +48,14 @@
 | 36 | **Step1X-3D** | Weiyu Li, Xuanyang Zhang, Zheng Sun, Di Qi, Hao Li, et al. *(StepFun AI)* | **arXiv May 2025** | `stepfun-ai/Step1X-3D` · HF `stepfun-ai/Step1X-3D` · [arXiv:2505.07747](https://arxiv.org/abs/2505.07747) | **Apache-2.0** | **v11 Colab Controllable Textured 3D Reference (`19.64 GB`, `27–29 GB` VRAM):** `1.3B` TSDF DiT + `3.5B` SDXL texture module with 2D→3D LoRA transfer and open 800K curated Objaverse/XL UID list. |
 | 37 | **MeshAnything V2** | Yiwen Chen, Yikai Wang, Yihao Luo, Zhengyi Wang, Zilong Chen, Jun Zhu, Chi Zhang, Guosheng Lin *(NTU, Tsinghua, Tencent)* | **arXiv Aug 2024** | `buaacyw/MeshAnythingV2` · HF `Yiwen-ntu/MeshAnythingV2` · [arXiv:2408.02555](https://arxiv.org/abs/2408.02555) | **MIT** | **v11 Artist-Grade Topology Reference (`2.00 GB`, `350M`):** Adjacent Mesh Tokenization (AMT) generating clean artist meshes up to `1,600` faces (`flash-attn` CUDA). |
 | 38 | **BPT** *(Blocked & Patchified Tokenization)* | Haohan Weng, Zibo Zhao, Biwen Lei, Xianghui Yang, Jian Liu, Zeqiang Lai, et al. *(Tencent Hunyuan)* | **arXiv Nov 2024** | `Tencent-Hunyuan/bpt` · HF `whaohan/BPT` · [arXiv:2411.07025](https://arxiv.org/abs/2411.07025) | **MIT** *(HF card)* | **v11 Colab `8K`-Face Artist Retopology Candidate (`1.64 GB`, `~12 GB` FP16 VRAM):** Block-wise indexing + patch aggregation compresses mesh sequences `-75%` to generate `>8,000`-face clean artist meshes. |
-| 39 | **TreeMeshGPT** | Stefan Lionar, Jiabin Liang, Gim Hee Lee *(Sea AI Lab, NUS)* | **CVPR 2025** | `sail-sg/TreeMeshGPT` · [arXiv:2503.11629](https://arxiv.org/abs/2503.11629) | **MIT** | **v11 Local/Colab Artist Topology Candidate (`<2 GB`):** Autoregressive Tree Sequencing generates locally coherent meshes up to `5,500` faces using pure PyTorch `≥2.5` (no `flash-attn` required for inference). |
+| 39 | **TreeMeshGPT** | Stefan Lionar, Jiabin Liang, Gim Hee Lee *(Sea AI Lab, NUS)* | **CVPR 2025** | `sail-sg/TreeMeshGPT` · [arXiv:2503.11629](https://arxiv.org/abs/2503.11629) | **MIT** | **`E24` M4 MPS Feasibility Probe & Honest `F23` Diagnosis (`420.5M` params, `5.05 GB` 7-bit / `5.07 GB` 9-bit GDrive ckpts):** Live MPS microbench (`32.0 tok/s`, `>=171.9–343.8s` lower bound) proved autoregressive quantized triangle regeneration destroys `E16` SAM 2.1 parts & `E17/E19` PBR maps → motivated zero-CUDA Blender Cycles High→Low `2048px` Normal/ORM baking. |
 | 40 | **Chord** *(Ubisoft LaForge)* | Zhi Ying, Boxiang Rong, Jingyu Wang, Maoyuan Xu *(Ubisoft LaForge)* | **SIGGRAPH Asia 2025** | HF `Ubisoft/ubisoft-laforge-chord` · [arXiv:2509.09952](https://arxiv.org/abs/2509.09952) | **Ubisoft ML License (Research-Only Copyleft, `gated: auto`)** | **Surveyed SVBRDF Material Estimator (`2.76 GB`):** Chain-of-Rendering Decomposition trained on `MatSynth` extracting Base Color/Normal/Height/Roughness/Metalness; academic reference only due to copyleft research license. |
 | 41 | **RGB↔X** | Zheng Zeng, Valentin Deschaintre, Iliyan Georgiev, Yannick Hold-Geoffroy, Yiwei Hu, Fujun Luan, Ling-Qi Yan, Miloš Hašan *(UCSB, Adobe Research)* | **SIGGRAPH 2024** | `zheng95z/rgbx` · HF `zheng95z/rgb-to-x` · [arXiv:2405.00666](https://arxiv.org/abs/2405.00666) | **Adobe Research License** *(Non-Commercial Only)* | **Surveyed Bidirectional Intrinsic Diffusion (`5.16 GB`):** Historical baseline for `RGB → PBR`; superseded in Pocket3D by `Marigold-IID-Appearance` (upstream combined roughness+metallic ckpt missing + Adobe non-commercial restriction). |
 | 42 | **Material Anything** | Xin Huang, Tengfei Wang, Ziwei Liu, Qing Wang *(NPU, NTU)* | **arXiv Nov 2024** | `xhuangcv/MaterialAnything` · [arXiv:2411.15138](https://arxiv.org/abs/2411.15138) | Unreleased *(Project page stub only)* | **Watchlist PBR Architecture Reference:** Triple-head PBR diffusion + confidence masks + UV-space material refiner; no public weights released on HF as of audit date. |
 | 43 | **Zero123++ (`v1.2`)** | Ruoxi Shi, Hansheng Chen, Zhuoyang Zhang, Minghua Liu, Chao Xu, Xinyue Wei, Linghao Chen, Chong Zeng, Hao Su *(SUDO AI, UCSD)* | **arXiv Oct 2023** | `SUDO-AI-3D/zero123plus` · HF `sudo-ai/zero123plus-v1.2` · [arXiv:2310.15110](https://arxiv.org/abs/2310.15110) | Apache-2.0 | **`E19` Bounded Multi-View Consistency Feasibility (`5.58 GB` on SSD):** Visually solves `F18` thin-pillar conflict (`Tuk-Tuk ΔE 3.63`), but hits `13.71 GiB` unified RAM & `4.0–5.6 min/obj` on M4 16 GB → reserved for `≥24 GB`/Colab. |
 | 44 | **Meta MMS (`mms-tts-tha`)** | Vineel Pratap, Andros Tjandra, Bowen Shi, Paden Tomasello, Arun Babu, et al. *(Meta AI)* | **arXiv May 2023 / JMLR 2024** | HF `facebook/mms-tts-tha` · [arXiv:2305.13516](https://arxiv.org/abs/2305.13516) | **CC-BY-NC-4.0** *(Non-Commercial Academic Only)* | **`E21` Offline Neural Thai VITS TTS (`145 MB`, `769.8 ms`, `RTF 0.128`):** Evaluated alongside built-in `macos_say` inside `TTS_REGISTRY` for Thai spoken status feedback. |
+| 45 | **MikkTSpace Tangent-Space Normal Mapping** | Morten S. Mikkelsen *(Univ. of Copenhagen)* | **M.Sc. Thesis 2008** | `mmikk/MikkTSpace` · Blender `mesh.calc_tangents()` | **Zlib / Public Reference** | **`E24` Game-Ready High→Low Retopology (`retopology_engine.py`):** Industry-standard tangent-space basis matching glTF 2.0, Blender Cycles, Godot 4, Unity, and Unreal Engine 5 so `2048px` baked normal maps render seam-free on `6K` retopologized meshes. |
+| 46 | **Quaternion SLERP** | Ken Shoemake *(Singer-Link)* | **ACM SIGGRAPH 1985** | `DOI: 10.1145/325165.325242` | **Foundational Algorithm** | **`E27` Multi-Clip Locomotion Blending (`animation_blender_pack.py`):** Shortest-arc unit-quaternion spherical linear interpolation (`quat_slerp`) + C¹ smoothstep blending unifying `idle → walk → run → wave → idle` (`180` frames, `0.0000 m` foot ground). |
 
 ---
 
@@ -73,14 +75,14 @@
 | **SAM 2.1 (`sam2.1-hiera-tiny`)** | Nikhila Ravi et al. *(Meta FAIR)* | `facebook/sam2.1-hiera-tiny` · [arXiv:2408.00714](https://arxiv.org/abs/2408.00714) | Apache-2.0 | **`E16` Vision-Guided Calibrated Multi-Mesh (`149 MB` MPS, `0.49s` load):** Lifts 2D semantic part masks onto 3D faces to calibrate monochrome flat-deck (`Keyboard 9.2/10`, `PCB 8.9/10`) and cross-section neck (`Umbrella 9.7/10`) multi-mesh splits. |
 | **Z-Image-Turbo & `mflux`** | Tongyi-MAI / Filip Strand | `Tongyi-MAI/Z-Image-Turbo` · `filipstrand/mflux` | Apache-2.0 / MIT | E10 Pocket3D v9.5 local 4-bit MLX concept image generator and orthographic Back+Top img2img texture painter (`~11–18s` on M4). |
 | **Apple MLX (`mlx` / `mlx-lm`)** | Apple Machine Learning Research | `ml-explore/mlx` · `ml-explore/mlx-lm` | MIT | Unified-memory Apple Silicon inference and Lossless Runtime BF16 LoRA deployment on MacBook Air M4 16 GB. |
-| **Blender / Cycles (`bpy`), `trimesh`, `xatlas`, `rembg` (U²-Net)** | Blender Foundation · `mikedh` · `jpcy` · `danielgatis` | `blender.org` · `mikedh/trimesh` · `jpcy/xatlas` · `danielgatis/rembg` | GPL / MIT | Headless Cycles PBR rendering, Warm Blender CAD compilation, automated manifold/16K Rig-Ready `.fbx/.glb/.obj` prep, UV atlas unwrapping, and foreground matting. |
+| **Blender / Cycles AgX (`bpy` 5.2.5 LTS), `trimesh`, `xatlas`, `rembg` (U²-Net)** | Blender Foundation · `mikedh` · `jpcy` · `danielgatis` | `blender.org` · `mikedh/trimesh` · `jpcy/xatlas` · `danielgatis/rembg` | GPL / MIT | Headless Cycles AgX PBR rendering & `E24` High→Low `2048px` Normal/Albedo/ORM baking, Warm Blender CAD compilation, automated manifold/16K Rig-Ready `.fbx/.glb/.obj` prep, `E22`/`E27` zero-CUDA rigging & exploded-view export, UV atlas unwrapping, and foreground matting. |
 | **Three.js** | Ricardo Cabello (`mrdoob`) & contributors | `mrdoob/three.js` · `threejs.org` | MIT | Offline vendored WebGL PBR 3D studio viewport & side-by-side comparator on the interactive project page. |
 | **OpenThai2.1 ASR Offline** | iApp Technology *(OpenThai)* | HF `iapp/OpenThai2.1-ASR-Offline-20261212` · `openthai.ai` | OpenThai Community License 1.1 *(`<10M USD/yr` + ShareAlike)* | **v10 `E21` Primary Offline Thai/EN/Isan ASR (`3.24 GB`, `whisper-large-v3-turbo` 809M):** #1 Thai offline leaderboard (`13.67` CER; Khon Kaen Isan `2.52%`) running locally on M4 MPS. |
 | **Thonburian Whisper (`whisper-th-medium-combined`)** | Biodatlab *(Looloo Tech / Mahidol)* | HF `biodatlab/whisper-th-medium-combined` | Apache-2.0 | **v10 `E21` Apache-2.0 Thai Whisper Baseline (`1.64 GB`):** Fine-tuned `openai/whisper-medium` on Thai Common Voice 13, FLEURS, and Gowajee. |
 | **`mlx-whisper` (`whisper-large-v3-turbo`)** | Apple MLX Community / OpenAI | `ml-explore/mlx-examples` · HF `mlx-community/whisper-large-v3-turbo` | MIT | **v10 `E21` Fast Native Apple Silicon MLX ASR Baseline (`1.61 GB`).** |
-| **`gait-motion` (`v0.1.0`)** | `@na-bey` *(Physical Therapist)* | `github.com/na-bey/gait-motion` | **MIT** | **v10 `E22` Procedural 27-Joint Locomotion Engine (`10 KB`, Python 3.10+ stdlib 0-deps):** Analytic 2D knee IK + pelvis-thorax counter-rotation generating Blender-ready `walk.bvh`/`run.bvh`/`mix.bvh` + `knee_deg`/`lowest_cm` ground-contact QA CSV. |
-| **Kenney Furniture Kit & Quaternius CC0 Packs** | Kenney (`kenney.nl`) · Quaternius (`quaternius.com`) | `kenney.nl/assets/furniture-kit` · `quaternius.com/packs/ultimatehomeinterior.html`, `ultimatefurniture.html`, `universalbasecharacters.html` | **CC0 1.0 Universal (Public Domain)** | **v10 `E20`/`E22` Verified CC0 Low-Poly glTF/FBX Asset Packs:** Commercial-safe interior furniture (140+ Kenney assets, Quaternius interior/furniture) & rigged base humanoid test meshes. |
-| **HD-2D World Builder, Open 3D Skills, Material Painter & ThreeRT** | `Return7-T` · `Moh4696` · `alla2001` · MeshyAI | `Return7-T/hd2d-world-builder` (MIT) · `Moh4696/open-3d-skills` (MIT) · `alla2001/material-painter` (GPL-3.0) · `meshy-dev/ThreeRT` (MIT SDK) | MIT / GPL-3.0 | **Tech Radar Engineering References:** Walkable clearance QA (`check-clearance.py`), headless 60 fps Three.js reel/capture patterns, native Rust+wgpu Metal PBR painting, and future `9.9 MB` native WebGPU app packaging. |
+| **`gait-motion` (`v0.1.0`)** | `@na-bey` *(Physical Therapist)* | `github.com/na-bey/gait-motion` | **MIT** | **`E22` & `E27` Procedural 27-Joint Locomotion Engine (`10 KB`, Python 3.10+ stdlib 0-deps):** Analytic 2D knee IK + pelvis-thorax counter-rotation generating Blender-ready `walk.bvh`/`run.bvh`/`mix.bvh` + `knee_deg`/`lowest_cm` ground-contact QA CSV and inspiring `E27` `animation_blender_pack.py` `showcase_mix` multi-engine packaging. |
+| **Kenney Furniture Kit & Quaternius CC0 Packs** | Kenney (`kenney.nl`) · Quaternius (`quaternius.com`) | `kenney.nl/assets/furniture-kit` · `quaternius.com/packs/ultimatehomeinterior.html`, `ultimatefurniture.html`, `universalbasecharacters.html` | **CC0 1.0 Universal (Public Domain)** | **v10 `E20`/`E22`/`E25` Verified CC0 Low-Poly glTF/FBX Asset Packs:** Commercial-safe interior furniture (140+ Kenney assets, Quaternius interior/furniture) & rigged base humanoid test meshes. |
+| **HD-2D World Builder, Open 3D Skills, Material Painter & ThreeRT** | `Return7-T` · `Moh4696` · `alla2001` · MeshyAI | `Return7-T/hd2d-world-builder` (MIT) · `Moh4696/open-3d-skills` (MIT) · `alla2001/material-painter` (GPL-3.0) · `meshy-dev/ThreeRT` (MIT SDK) | MIT / GPL-3.0 | **Tech Radar & `E27` Engineering References:** `Moh4696/open-3d-skills` (MIT) directly inspired `E27` `src/mesh_3d/exploded_view_reel.py` technical exploded-view assembly reels; walkable clearance QA (`check-clearance.py`), native Rust+wgpu Metal PBR painting, and future `9.9 MB` native WebGPU app packaging. |
 | **`img2threejs`, `cpp-3d-styles` & `Lemo-Opuscar`** | `hoainho` · `petergpt` · Lemomo/LemoLab | `hoainho/img2threejs` (Apache-2.0) · `petergpt/cpp-3d-styles` (MIT) · `lemomo-ai/lemo-opuscar` (Code MIT / Docs `CC BY-NC 4.0`) | Apache-2.0 / MIT / Split `CC BY-NC 4.0` | **Tech Radar Procedural 3D & Demo Video References:** Pure TypeScript `THREE.Group` + Python stdlib QA gate (`img2threejs`) and deterministic 1080p code-to-video presentation reels (`cpp-3d-styles` MIT / `Lemo-Opuscar` academic coursework). |
 
 ---
@@ -497,5 +499,38 @@
   author  = {Pratap, Vineel and Tjandra, Andros and Shi, Bowen and Tomasello, Paden and Babu, Arun and Kundu, Sayani and Elkahky, Ali and Ni, Zhaoheng and Vyas, Apoorv and Fazel-Zarandi, Maryam and Baevski, Alexei and Adi, Yossi and Zhang, Xiaohui and Hsu, Wei-Ning and Conneau, Alexis and Auli, Michael},
   journal = {arXiv preprint arXiv:2305.13516},
   year    = {2023}
+}
+
+@misc{moh4696_open3dskills,
+  title        = {open-3d-skills: Agentic 3D Viewport, Exploded-View Assembly Reels, and Headless Frame Capture Skills},
+  author       = {{Moh4696}},
+  year         = {2026},
+  howpublished = {\url{https://github.com/Moh4696/open-3d-skills}},
+  note         = {MIT License; inspired Pocket3D E27 exploded\_view\_reel.py}
+}
+
+@mastersthesis{mikkelsen2008mikktspace,
+  title  = {Simulation of Wrinkled Surfaces Revisited},
+  author = {Mikkelsen, Morten S.},
+  school = {Department of Computer Science, University of Copenhagen},
+  year   = {2008},
+  note   = {Origin of MikkTSpace tangent-space normal-map standard used in Blender Cycles baking and glTF 2.0 (Pocket3D E24)}
+}
+
+@misc{blender2025cycles,
+  title        = {Blender 5.2 LTS and Cycles Physically-Based Renderer with AgX Color Management},
+  author       = {{Blender Online Community}},
+  year         = {2025},
+  howpublished = {\url{https://www.blender.org/}},
+  note         = {GNU GPL-3.0; used for headless bpy 5.2.5 Cycles AgX rendering, High-to-Low normal/ORM baking (E24), and zero-CUDA rigging (E22, E27)}
+}
+
+@inproceedings{shoemake1985slerp,
+  title     = {Animating Rotation with Quaternion Curves},
+  author    = {Shoemake, Ken},
+  booktitle = {Proceedings of the 12th Annual Conference on Computer Graphics and Interactive Techniques (SIGGRAPH)},
+  pages     = {245--254},
+  year      = {1985},
+  doi       = {10.1145/325165.325242}
 }
 ```

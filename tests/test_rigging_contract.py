@@ -231,6 +231,34 @@ class TestRiggingContractsAndGlbIntegrity(unittest.TestCase):
                 self.assertEqual(rep["n_joints"], 5)
                 self.assertTrue(rep["grounded_ok"])
 
+    def test_e27_exploded_view_and_locomotion_engine_pack(self) -> None:
+        if not module_delivered("src/mesh_3d/exploded_view_reel.py"):
+            self.skipTest("src/mesh_3d/exploded_view_reel.py not yet delivered")
+        import mesh_3d.animation_blender_pack as ab
+        import mesh_3d.exploded_view_reel as ev
+
+        self.assertTrue(callable(ev.compute_exploded_offsets))
+        self.assertTrue(callable(ab.quat_slerp))
+
+        e27_dir = RESULTS / "e27_exploded_and_motion_pack"
+        if not (e27_dir / "e27_metrics.json").is_file():
+            self.skipTest("results/e27_exploded_and_motion_pack/e27_metrics.json not yet generated")
+        data = json.loads((e27_dir / "e27_metrics.json").read_text(encoding="utf-8"))
+        s = data["summary"]
+        self.assertEqual(s["exploded_assets_generated"], 5)
+        self.assertTrue(s["exploded_zero_overlaps_all"])
+        self.assertTrue(s["engine_pack_certified"])
+        self.assertEqual(s["showcase_mix_frames"], 180)
+
+        loco = e27_dir / "locomotion_pack" / "v95_robot_hero_th"
+        rep = audit_rigged_glb(loco / "godot_webgl.glb")
+        self.assertEqual(rep["n_joints"], 21)
+        self.assertEqual(rep["n_animations"], 5)
+        self.assertGreaterEqual(rep["max_duration_s"], 5.9)
+        self.assertTrue(rep["grounded_ok"])
+        self.assertIn(b"Kaydara FBX Binary", (loco / "unity_unreal_blender.fbx").read_bytes()[:24])
+        self.assertIn("Frames: 180", (loco / "mixamo_motion.bvh").read_text(encoding="utf-8"))
+
 
 if __name__ == "__main__":
     unittest.main()

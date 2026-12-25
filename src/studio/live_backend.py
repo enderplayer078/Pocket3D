@@ -469,8 +469,8 @@ class LiveStudioBackend:
             rag_indexes.append({"id": "wepm2b", "label": "WePM-2B SimReady-120 (85.3% R@5)", "size": 120})
         return {
             "ok": True,
-            "version": "v10.0",
-            "milestones": "E01-E23",
+            "version": "v11.0",
+            "milestones": "E01-E27",
             "live_api": True,
             "hybrid_studio": True,
             "warm_blender_ready": self.builder.is_warm(),
@@ -478,10 +478,14 @@ class LiveStudioBackend:
             "mesh_ready": bool(mesh_engines),
             "speech_ready": SPEECH_PYTHON.is_file(),
             "rig_ready": SAND3D_PYTHON.is_file(),
+            "retopo_ready": SAND3D_PYTHON.is_file(),
+            "exploded_ready": SAND3D_PYTHON.is_file(),
+            "hero_fusion_ready": SAND3D_PYTHON.is_file(),
             "models": models,
             "mesh_engines": mesh_engines,
             "delight_modes": ["off", "auto", "neural"],
             "room_v2_themes": ["auto", "library", "classroom", "garage", "bedroom", "cafe", "studio"],
+            "hero_fusion_zones": ["floor_bay", "desk_top", "rug_center", "display_pedestal"],
             "rag_count": len(self._rag_meta),
             "rag_index_tag": self._rag_index_tag,
             "rag_indexes": rag_indexes,
@@ -580,6 +584,14 @@ class LiveStudioBackend:
                 priority=100,
                 description="Pocket3D Track B v2 Theme-Adaptive CC0 + SigLIP + Orient-Anything Isometric Room Composer",
             )
+        if "pocket3d_hero_room_fusion" not in SCENE_REGISTRY:
+            SCENE_REGISTRY.register(
+                "pocket3d_hero_room_fusion",
+                "scene_3d.hero_room_fusion:Pocket3DHeroRoomFusionProvider",
+                default=False,
+                priority=90,
+                description="Pocket3D v11 E25 Track A/Rig Hero Asset-in-Room Fusion Composer",
+            )
         return {
             "contract_version": CONTRACT_VERSION,
             "asr": ASR_REGISTRY,
@@ -667,7 +679,7 @@ class LiveStudioBackend:
 
         return {
             "ok": True,
-            "version": "v10.0",
+            "version": "v11.0",
             "contract_version": regs["contract_version"],
             "registries": {
                 "ASR": {
@@ -706,7 +718,7 @@ class LiveStudioBackend:
                 "TTS": "POCKET3D_TTS_PROVIDER=macos_say|mms_tts_tha|f5_tts_thai|http_webhook_tts",
                 "CORE3D": "POCKET3D_MESH3D_PROVIDER=pocket3d_core|triposg_mps_local|partcrafter_mps_local|hi3dgen_colab_remote",
                 "RIG": "POCKET3D_RIG_PROVIDER=local_auto_rigger|local_prop_articulator|local_humanoid_autorig|unirig_external",
-                "SCENE": "POCKET3D_SCENE_PROVIDER=pocket3d_scene_v2",
+                "SCENE": "POCKET3D_SCENE_PROVIDER=pocket3d_scene_v2|pocket3d_hero_room_fusion",
             },
         }
 
@@ -1009,9 +1021,509 @@ print("__AUTO_RIG_JSON__" + json.dumps(out, ensure_ascii=False))
         except Exception as exc:
             return {"ok": False, "error": str(exc)}
 
+    # ------------------------------------------------------------------ Pocket3D v11 Frontier Endpoints (E24-E27)
+    def retopologize_mesh(
+        self,
+        glb_url: str,
+        *,
+        target_faces: int = 6000,
+        tex_size: int = 2048,
+        mr_tex_size: int = 1024,
+        bake_samples: int = 8,
+        naive_only: bool = False,
+    ) -> dict[str, Any]:
+        """POST /api/retopologize — E24 Zero-CUDA Game-Ready 6K Retopology + High->Low Cycles Normal/PBR Baker."""
+        glb_path = self._resolve_web_asset_path(glb_url)
+        if glb_path is None:
+            return {"ok": False, "error": "Source GLB not found inside web assets"}
+        if not SAND3D_PYTHON.is_file():
+            return {"ok": False, "error": "Blender sand3d-bpy venv not found"}
+
+        clean_faces = max(1000, min(24000, int(target_faces)))
+        clean_tex = int(tex_size) if int(tex_size) in (512, 1024, 2048) else 2048
+        clean_mr = int(mr_tex_size) if int(mr_tex_size) in (512, 1024) else 1024
+        clean_spp = max(2, min(32, int(bake_samples)))
+        stem = re.sub(r"[^a-zA-Z0-9_-]", "_", re.sub(r"_(smooth|best|voxel\d+|retopo\d*k?)$", "", glb_path.stem))[:36] or "asset"
+        out_dir = LIVE_DIR / "retopo_v11"
+        out_dir.mkdir(parents=True, exist_ok=True)
+        out_glb = out_dir / f"{stem}_retopo_{clean_faces // 1000}k_{uuid.uuid4().hex[:6]}.glb"
+
+        cmd = [
+            str(SAND3D_PYTHON),
+            "-u",
+            str(ROOT / "src" / "mesh_3d" / "retopology_engine.py"),
+            "--in-glb",
+            str(glb_path),
+            "--out-glb",
+            str(out_glb),
+            "--target-faces",
+            str(clean_faces),
+            "--tex-size",
+            str(clean_tex),
+            "--mr-tex-size",
+            str(clean_mr),
+            "--bake-samples",
+            str(clean_spp),
+        ]
+        if naive_only:
+            cmd.append("--naive-only")
+
+        t0 = time.monotonic()
+        try:
+            proc = subprocess.run(cmd, capture_output=True, text=True, timeout=240, env=self._ssd_env())
+            parsed = None
+            for ln in reversed(proc.stdout.splitlines()):
+                if ln.startswith("__E24_RETOPO__"):
+                    parsed = json.loads(ln[len("__E24_RETOPO__") :])
+                    break
+            if not parsed or not parsed.get("ok") or not out_glb.is_file():
+                err = (parsed or {}).get("error") or (proc.stderr or proc.stdout).strip()[-300:] or "Retopology failed"
+                return {"ok": False, "error": err}
+            ts = int(time.time() * 1000)
+            return {
+                "ok": True,
+                "retopo_glb_url": f"./{out_glb.relative_to(WEB_DIR).as_posix()}?t={ts}",
+                "engine": parsed.get("engine", "blender_cycles_high_to_low_retopo_v1"),
+                "mesh_count": int(parsed.get("mesh_count") or 1),
+                "orig_faces": int(parsed.get("orig_faces") or 0),
+                "low_faces": int(parsed.get("low_faces") or 0),
+                "poly_reduction_pct": float(parsed.get("poly_reduction_pct") or 0.0),
+                "topology_summary": parsed.get("topology_summary") or {},
+                "surface_deviation_summary": parsed.get("surface_deviation_summary") or {},
+                "out_glb_bytes": out_glb.stat().st_size,
+                "elapsed_sec": round(time.monotonic() - t0, 2),
+            }
+        except Exception as exc:
+            return {"ok": False, "error": str(exc)}
+
+    def explode_view_mesh(
+        self,
+        glb_url: str,
+        *,
+        archetype: str = "auto",
+        explode_scale: float = 1.0,
+        fps: float = 30.0,
+        frames: int = 90,
+    ) -> dict[str, Any]:
+        """POST /api/explode-view — E27 Automatic Non-Overlapping Exploded-View PBR Assembly GLB."""
+        glb_path = self._resolve_web_asset_path(glb_url)
+        if glb_path is None:
+            return {"ok": False, "error": "Source GLB not found inside web assets"}
+        if not SAND3D_PYTHON.is_file():
+            return {"ok": False, "error": "Blender sand3d-bpy venv not found"}
+
+        clean_arch = archetype if archetype in ("auto", "vespa", "umbrella", "keyboard", "pcb", "box", "generic") else "auto"
+        clean_scale = max(0.4, min(2.5, float(explode_scale)))
+        clean_fps = max(12.0, min(60.0, float(fps)))
+        clean_frames = max(30, min(180, int(frames)))
+        stem = re.sub(r"[^a-zA-Z0-9_-]", "_", re.sub(r"_(smooth|best|voxel\d+|exploded)$", "", glb_path.stem))[:32] or "asset"
+        out_dir = LIVE_DIR / "exploded_v11" / f"{stem}_{uuid.uuid4().hex[:6]}"
+        out_dir.mkdir(parents=True, exist_ok=True)
+
+        cmd = [
+            str(SAND3D_PYTHON),
+            "-u",
+            str(ROOT / "src" / "mesh_3d" / "exploded_view_reel.py"),
+            "--in-glb",
+            str(glb_path),
+            "--out-dir",
+            str(out_dir),
+            "--item-id",
+            stem,
+            "--archetype",
+            clean_arch,
+            "--explode-scale",
+            str(clean_scale),
+            "--fps",
+            str(clean_fps),
+            "--frames",
+            str(clean_frames),
+        ]
+        t0 = time.monotonic()
+        try:
+            proc = subprocess.run(cmd, capture_output=True, text=True, timeout=180, env=self._ssd_env())
+            parsed = None
+            for ln in reversed(proc.stdout.splitlines()):
+                if ln.startswith("__EXPLODED_MANIFEST__"):
+                    parsed = json.loads(ln[len("__EXPLODED_MANIFEST__") :])
+                    break
+            if not parsed or not parsed.get("exploded_glb"):
+                err = (proc.stderr or proc.stdout).strip()[-300:] or "Exploded view export failed"
+                return {"ok": False, "error": err}
+            exp_p = Path(parsed["exploded_glb"])
+            if not exp_p.is_file():
+                return {"ok": False, "error": f"Exploded GLB missing at {exp_p}"}
+            ts = int(time.time() * 1000)
+            return {
+                "ok": True,
+                "exploded_glb_url": f"./{exp_p.relative_to(WEB_DIR).as_posix()}?t={ts}",
+                "part_count": int(parsed.get("part_count") or 1),
+                "strategy": parsed.get("strategy", "auto"),
+                "exploded_overlaps": int(parsed.get("exploded_overlaps") or 0),
+                "min_part_clearance_m": parsed.get("min_part_clearance_m"),
+                "animation": parsed.get("animation") or {},
+                "elapsed_sec": round(time.monotonic() - t0, 2),
+            }
+        except Exception as exc:
+            return {"ok": False, "error": str(exc)}
+
+    def hero_room_fusion(
+        self,
+        glb_url: str,
+        *,
+        room_prompt: str = "",
+        theme: str = "auto",
+        target_zone: str = "floor_bay",
+        scale_m: float = 1.2,
+        pose_clip: str | None = None,
+        samples: int = 24,
+        res: int = 768,
+    ) -> dict[str, Any]:
+        """POST /api/hero-room-fusion — E25 Place Track A / Rig GLB inside an E20 Isometric Room v2."""
+        glb_path = self._resolve_web_asset_path(glb_url)
+        if glb_path is None:
+            return {"ok": False, "error": "Hero GLB not found inside web assets"}
+        if not SAND3D_PYTHON.is_file():
+            return {"ok": False, "error": "Blender sand3d-bpy venv not found"}
+
+        clean_theme = theme if theme in ("auto", "library", "classroom", "garage", "bedroom", "cafe", "studio", "default") else "auto"
+        clean_zone = target_zone if target_zone in ("floor_bay", "desk_top", "rug_center", "display_pedestal") else "floor_bay"
+        clean_scale = max(0.15, min(2.4, float(scale_m)))
+        clean_spp = max(12, min(48, int(samples)))
+        clean_res = max(512, min(1024, int(res)))
+        prompt_txt = (room_prompt or "").strip()
+        if not prompt_txt:
+            prompt_map = {
+                "garage": "โรงรถซ่อมมอเตอร์ไซค์ พื้นคอนกรีต ประตูม้วนเหล็ก โต๊ะช่าง ตู้เครื่องมือ",
+                "studio": "สตูดิโอครีเอเตอร์ทันสมัย มีโต๊ะทำงานคอมพิวเตอร์ เก้าอี้ ชั้นวางของ",
+                "bedroom": "ห้องนอนอบอุ่น มีเตียงนอน พรมกลางห้อง ตู้เสื้อผ้า โต๊ะอ่านหนังสือ",
+                "library": "ห้องสมุดคลาสสิกผนังไม้คิ้วบัว มีชั้นหนังสือ โต๊ะอ่านหนังสือ",
+                "classroom": "ห้องเรียนไอโซเมตริกมีกระดานดำ โต๊ะนักเรียน โต๊ะครู",
+                "cafe": "ร้านกาแฟสไตล์ญี่ปุ่นอบอุ่น พื้นไม้ เคาน์เตอร์บาร์",
+            }
+            prompt_txt = prompt_map.get(clean_theme, prompt_map["garage"])
+
+        stem = re.sub(r"[^a-zA-Z0-9_-]", "_", glb_path.stem)[:24] or "hero"
+        scene_id = f"fusion_{stem}_{uuid.uuid4().hex[:6]}"
+        out_dir = LIVE_DIR / "hero_fusion_v11" / scene_id
+        out_dir.mkdir(parents=True, exist_ok=True)
+
+        py_exe = str(MESH_PYTHON) if MESH_PYTHON.is_file() else (str(MLX_PYTHON) if MLX_PYTHON.is_file() else sys.executable)
+        cmd = [
+            py_exe,
+            "-u",
+            str(ROOT / "src" / "scene_3d" / "hero_room_fusion.py"),
+            "--prompt",
+            prompt_txt,
+            "--scene-id",
+            scene_id,
+            "--theme",
+            clean_theme,
+            "--hero-glb",
+            str(glb_path),
+            "--hero-zone",
+            clean_zone,
+            "--hero-scale",
+            str(clean_scale),
+            "--out-dir",
+            str(out_dir),
+            "--samples",
+            str(clean_spp),
+            "--res",
+            str(clean_res),
+        ]
+        if pose_clip and str(pose_clip).strip():
+            cmd.extend(["--hero-pose", str(pose_clip).strip()])
+
+        t0 = time.monotonic()
+        try:
+            proc = subprocess.run(cmd, capture_output=True, text=True, timeout=300, env=self._ssd_env())
+            stdout_txt = proc.stdout.strip()
+            parsed = None
+            idx_brace = stdout_txt.rfind("\n{")
+            cand_json = stdout_txt[idx_brace + 1 :] if idx_brace >= 0 else stdout_txt
+            try:
+                parsed = json.loads(cand_json)
+            except Exception:
+                art_p = out_dir / f"{scene_id}_artifact.json"
+                if art_p.is_file():
+                    parsed = json.loads(art_p.read_text(encoding="utf-8"))
+            if not parsed or parsed.get("status") != "ok":
+                err = (parsed or {}).get("error") or (proc.stderr or stdout_txt).strip()[-320:] or "Hero room fusion failed"
+                return {"ok": False, "error": err}
+
+            ts = int(time.time() * 1000)
+            s_glb = Path(parsed["scene_glb"]) if parsed.get("scene_glb") else None
+            r_png = Path(parsed["render_png"]) if parsed.get("render_png") else None
+            return {
+                "ok": True,
+                "scene_id": scene_id,
+                "theme": parsed.get("theme", clean_theme),
+                "provider_id": parsed.get("provider_id", "pocket3d_hero_room_fusion"),
+                "scene_glb_url": f"./{s_glb.relative_to(WEB_DIR).as_posix()}?t={ts}" if (s_glb and s_glb.is_file()) else None,
+                "render_url": f"./{r_png.relative_to(WEB_DIR).as_posix()}?t={ts}" if (r_png and r_png.is_file()) else None,
+                "collision_free": bool(parsed.get("collision_free")),
+                "orientation_verified": bool(parsed.get("orientation_verified")),
+                "n_objects": len(parsed.get("objects") or []),
+                "qa_metrics": parsed.get("qa_metrics") or {},
+                "elapsed_sec": round(time.monotonic() - t0, 2),
+            }
+        except Exception as exc:
+            return {"ok": False, "error": str(exc)}
+
+    def voice_dialogue_turn(
+        self,
+        *,
+        session_id: str | None = None,
+        audio_b64: str | None = None,
+        audio_bytes: bytes | None = None,
+        audio_path: str | None = None,
+        text_prompt: str | None = None,
+        filename: str = "recording.webm",
+        language: str = "th",
+        asr_provider: str | None = None,
+        tts_provider: str | None = None,
+        active_glb_url: str | None = None,
+        rig_archetype: str = "auto",
+        dry_run_3d: bool = True,
+        speak_feedback: bool = True,
+    ) -> dict[str, Any]:
+        """POST /api/voice-dialogue — E26 Stateful Multi-Turn Voice-Edit Dialogue Session (Create/Recolor/Rig)."""
+        clean_sid = re.sub(r"[^a-zA-Z0-9_-]", "_", (session_id or "").strip())[:36] or f"vdlg_{uuid.uuid4().hex[:8]}"
+        sess_dir = LIVE_DIR / "voice_dialogue" / clean_sid
+        sess_dir.mkdir(parents=True, exist_ok=True)
+        state_file = sess_dir / "session_meta.json"
+
+        raw_bytes: bytes | None = audio_bytes
+        src_audio: Path | None = None
+        if raw_bytes is None and audio_b64:
+            try:
+                raw_bytes = base64.b64decode(audio_b64.split(",", 1)[-1])
+            except Exception as exc:
+                return {"ok": False, "error": f"Invalid audio_b64: {exc}"}
+        if raw_bytes is None and audio_path:
+            cand = Path(audio_path)
+            cand = (ROOT / cand).resolve() if not cand.is_absolute() else cand.resolve()
+            try:
+                cand.relative_to(ROOT.resolve())
+            except ValueError:
+                return {"ok": False, "error": "audio_path must reside inside the Pocket3D workspace"}
+            if not cand.is_file():
+                return {"ok": False, "error": f"audio_path not found: {audio_path}"}
+            src_audio = cand
+
+        cleanup_audio: Path | None = None
+        if raw_bytes is not None:
+            suffix = Path(filename or "recording.webm").suffix or ".webm"
+            if len(suffix) > 8 or not re.fullmatch(r"\.[a-zA-Z0-9]+", suffix):
+                suffix = ".webm"
+            cleanup_audio = sess_dir / f"turn_in_{uuid.uuid4().hex[:8]}{suffix}"
+            cleanup_audio.write_bytes(raw_bytes)
+            src_audio = cleanup_audio
+
+        clean_text = (text_prompt or "").strip() or None
+        if src_audio is None and clean_text is None:
+            return {"ok": False, "error": "Provide audio_b64/audio_bytes/audio_path or text_prompt."}
+
+        active_glb_path = None
+        if active_glb_url:
+            p_res = self._resolve_web_asset_path(active_glb_url)
+            if p_res is not None:
+                active_glb_path = str(p_res)
+        elif state_file.is_file():
+            try:
+                prev = json.loads(state_file.read_text(encoding="utf-8"))
+                if prev.get("active_glb") and Path(prev["active_glb"]).is_file():
+                    active_glb_path = prev["active_glb"]
+            except Exception:
+                pass
+
+        py_exe = str(SPEECH_PYTHON) if (src_audio is not None and SPEECH_PYTHON.is_file()) else (str(MLX_PYTHON) if MLX_PYTHON.is_file() else sys.executable)
+        runner = r"""
+import json, sys
+from pathlib import Path
+ROOT = Path("/Volumes/A/AI Workshop II")
+sys.path.insert(0, str(ROOT / "src"))
+from contracts.mesh3d import Mesh3DArtifact
+from speech.voice_dialogue_session import VoiceDialogueSession
+
+payload = json.loads(sys.stdin.read())
+sess_dir = Path(payload["sess_dir"])
+state_p = sess_dir / "session_meta.json"
+prev_turns = 0
+if state_p.is_file():
+    try:
+        prev_turns = int(json.loads(state_p.read_text(encoding="utf-8")).get("turn_count", 0))
+    except Exception:
+        prev_turns = 0
+
+sess = VoiceDialogueSession(
+    out_dir=sess_dir,
+    session_id=payload["session_id"],
+    asr_provider_id=payload.get("asr_provider") or None,
+    tts_provider_id=payload.get("tts_provider") or "macos_say",
+    dry_run_3d=bool(payload.get("dry_run_3d", True)),
+    enable_postprocess=True,
+    speak_feedback=bool(payload.get("speak_feedback", True)),
+)
+if payload.get("active_glb_path"):
+    gp = Path(payload["active_glb_path"])
+    sess.active_mesh = Mesh3DArtifact(glb_path=str(gp), prompt=gp.stem, status="ok")
+    sess.active_slug = gp.stem
+
+# Offset history length so turn directories never collide across stateless HTTP turns
+sess.history = [None] * prev_turns  # type: ignore[list-item]
+rec = sess.handle_turn(
+    audio_path=payload.get("audio_path"),
+    text_prompt=payload.get("text_prompt"),
+    language=payload.get("language", "th"),
+    rig_archetype=payload.get("rig_archetype", "auto"),
+)
+out = rec.to_dict()
+out["ok"] = rec.action_status == "ok"
+out["session_id"] = payload["session_id"]
+state_p.write_text(
+    json.dumps(
+        {
+            "session_id": payload["session_id"],
+            "turn_count": prev_turns + 1,
+            "active_glb": rec.rigged_glb_after or rec.active_glb_after or payload.get("active_glb_path"),
+            "last_intent": rec.intent,
+        },
+        ensure_ascii=False,
+        indent=2,
+    ),
+    encoding="utf-8",
+)
+print("__VOICE_DIALOGUE__" + json.dumps(out, ensure_ascii=False))
+"""
+        t0 = time.monotonic()
+        try:
+            proc = subprocess.run(
+                [py_exe, "-u", "-c", runner],
+                input=json.dumps(
+                    {
+                        "sess_dir": str(sess_dir),
+                        "session_id": clean_sid,
+                        "audio_path": str(src_audio) if src_audio else None,
+                        "text_prompt": clean_text,
+                        "language": language if language in ("auto", "th", "en") else "th",
+                        "asr_provider": asr_provider or None,
+                        "tts_provider": tts_provider or "macos_say",
+                        "active_glb_path": active_glb_path,
+                        "rig_archetype": rig_archetype or "auto",
+                        "dry_run_3d": bool(dry_run_3d),
+                        "speak_feedback": bool(speak_feedback),
+                    },
+                    ensure_ascii=False,
+                ),
+                capture_output=True,
+                text=True,
+                timeout=240,
+                env=self._ssd_env(),
+            )
+            parsed = None
+            for ln in reversed(proc.stdout.splitlines()):
+                if ln.startswith("__VOICE_DIALOGUE__"):
+                    parsed = json.loads(ln[len("__VOICE_DIALOGUE__") :])
+                    break
+            if not parsed:
+                return {"ok": False, "error": (proc.stderr or proc.stdout).strip()[-320:] or "Voice dialogue turn failed"}
+
+            ts = int(time.time() * 1000)
+
+            def _web_url(path_str: str | None) -> str | None:
+                if not path_str:
+                    return None
+                p = Path(path_str)
+                if not p.is_file():
+                    return None
+                try:
+                    return f"./{p.resolve().relative_to(WEB_DIR.resolve()).as_posix()}?t={ts}"
+                except ValueError:
+                    # Copy generated artifact into session folder inside web/assets/live/ for browser playback
+                    dst = sess_dir / p.name
+                    if dst.resolve() != p.resolve():
+                        shutil.copy2(p, dst)
+                    return f"./{dst.relative_to(WEB_DIR).as_posix()}?t={ts}"
+
+            parsed["active_glb_url"] = _web_url(parsed.get("active_glb_after"))
+            parsed["rigged_glb_url"] = _web_url(parsed.get("rigged_glb_after"))
+            parsed["tts_wav_url"] = _web_url(parsed.get("tts_wav_path"))
+            parsed["elapsed_sec"] = round(time.monotonic() - t0, 2)
+            return parsed
+        except Exception as exc:
+            return {"ok": False, "error": str(exc)}
+        finally:
+            if cleanup_audio is not None:
+                cleanup_audio.unlink(missing_ok=True)
+
     # ------------------------------------------------------------------ Presets
     def get_presets(self) -> dict[str, Any]:
         presets: list[dict[str, Any]] = []
+
+        # -2.8 Pocket3D v11 Verified Frontier Showcase (E24 6K Retopo · E25 Hero Fusion · E27 Exploded & SLERP!)
+        v11_dir = WEB_DIR / "assets" / "v11_public"
+        v11_pub_items = [
+            (
+                "pub_e27_vespa_exploded",
+                "e27_vespa_exploded.glb",
+                None,
+                "v11 Exploded · Vespa 5-Part PBR Assembly (Live 90f Explode↔Assemble!)",
+                "v11 Exploded · เวสป้าแยกชิ้น 5 เมช PBR (กดเล่นแอนิเมชันแยก-ประกอบสด!)",
+                "Pocket3D v11 · E27 Automatic Exploded-View PBR Assembly Reel",
+                "E27 Automatic Technical Exploded-View Assembly (Blender 5.2.5 bpy, 0 overlaps, 1.68× CAD envelope, 15 PBR maps preserved): press play in the ANIM bar above to watch the 5 SAM2 PBR parts disassemble & reassemble live!",
+                "E27 ระบบแยกชิ้นประกอบ 3 มิติอัตโนมัติ (0 ชนทับ, กรอบ CAD 1.68×, คงแผนที่ PBR 15 ภาพครบ): กดเล่นคลิป explode_assemble ด้านบนเพื่อดูชิ้นส่วนเวสป้าแยกและประกอบสด!",
+            ),
+            (
+                "pub_e27_robot_locomotion_mix",
+                "e27_robot_locomotion_mix.glb",
+                None,
+                "v11 Motion Pack · Robot SLERP Mix (5 Clips: idle→walk→run→wave!)",
+                "v11 Motion Pack · หุ่นยนต์ SLERP 5 ท่าต่อเนื่อง (idle→walk→run→wave!)",
+                "Pocket3D v11 · E27 Quaternion-SLERP Multi-Engine Bundle (2.03 MB)",
+                "E27 Certified Engine Pack (godot_webgl.glb 2.03 MB · 21 bones · 5 clips: showcase_mix 180f/6.0s + idle/walk/run/wave, eval minZ=0.0000m across all 180 frames, 0 NaN) — switch clips live in the ANIM bar!",
+                "E27 แพ็กเกจพร้อมเกมเอนจิน (2.03 MB · 21 กระดูก · 5 คลิป: showcase_mix 180 เฟรม + idle/walk/run/wave, เท้าแตะพื้น 0.0000m ทุกเฟรม 0 NaN) — สลับคลิปสดในแถบ ANIM ด้านบน!",
+            ),
+            (
+                "pub_e25_garage_vespa_fusion",
+                "e25_garage_vespa_fusion.glb",
+                None,
+                "v11 Room Fusion · Garage v2 + Track A AI Vespa PBR (0 Col · 9.3/10)",
+                "v11 Room Fusion · โรงรถ v2 + เวสป้า AI PBR แท้ (ชน 0 · 9.3/10)",
+                "Pocket3D v11 · E25 Track A ↔ Track B Hero AI Asset-in-Room Fusion",
+                "E25 Cross-Track Hero Fusion (Cycles AgX 9.3/10, 0 collisions, 63mm wall clearance): Track A 5-part Delight PBR Vespa calibrated via Orient-Anything (+40.7° yaw, 0.993 conf) & parked cleanly inside E20 Garage v2!",
+                "E25 ผสาน Track A ↔ Track B (Cycles AgX 9.3/10, ชน 0, ห่างผนัง 63mm): นำเวสป้า PBR 5 เมชจาก Track A ปรับทิศด้วย Orient-Anything (+40.7°) มาจอดในโรงรถ E20 อย่างสมจริง!",
+            ),
+            (
+                "pub_e24_robot_retopo_6k",
+                "e24_robot_retopo_6k.glb",
+                None,
+                "v11 6K Retopo · Game-Ready Baked Robot (−89.1% · 0.026% RMS · 0 Errs)",
+                "v11 6K Retopo · หุ่นยนต์ Low-Poly 6K อบ Normal/PBR (−89.1% · 0 บั๊ก)",
+                "Pocket3D v11 · E24 High→Low Cycles Normal-Baked Game-Ready Retopology",
+                "E24 Zero-CUDA High→Low Cycles Normal & ORM Baker: reduces 54,998 dense faces → 6,000 game-ready faces (−89.09%, 0 wire/non-manifold defects vs 1,434 in Naive Decimate, 0.026% RMS deviation, full PBR upgraded)!",
+                "E24 ระบบลดโพลีกอนระดับเกมพร้อมอบแผนที่ Normal/ORM ด้วย Cycles: ลด 54,998 → 6,000 เฟซ (−89.09%, 0 บั๊กเทียบกับ 1,434 ขอบขาดใน Naive Decimate, RMS 0.026%)!",
+            ),
+        ]
+        for pid, sm_name, vx_name, name_en, name_th, fam, desc_en, desc_th in v11_pub_items:
+            sm_p = v11_dir / sm_name
+            if sm_p.is_file():
+                presets.append(
+                    {
+                        "id": pid,
+                        "name_en": name_en,
+                        "name_th": name_th,
+                        "family": fam,
+                        "category": "pocket3d_v9",
+                        "desc_en": desc_en,
+                        "desc_th": desc_th,
+                        "code": "",
+                        "params": [],
+                        "glb_url": f"./{sm_p.relative_to(WEB_DIR).as_posix()}",
+                        "voxel_glb_url": None,
+                    }
+                )
 
         # -2.5 Pocket3D v10 Verified Multimodal Showcase (E19 Delight PBR · E20 Room v2 · E22 Live Animated Auto-Rig!)
         v10_dir = WEB_DIR / "assets" / "v10_public"

@@ -420,5 +420,71 @@ class TestE23NextGenBackbones(unittest.TestCase):
                     self.assertEqual(art.missing_files(), [])
 
 
+class TestE24RetopoAndTripoSGPBR(unittest.TestCase):
+    """v11 E24: Blender High->Low baked retopology (~6K) + TripoSG multi-mesh PBR."""
+
+    E24 = RESULTS / "e24_retopo_triposg_pbr"
+    RETOPO = ("vespa", "pcb", "robot")
+
+    def test_retopology_engine_public_api(self) -> None:
+        import ast
+
+        src = (ROOT / "src" / "mesh_3d" / "retopology_engine.py").read_text(encoding="utf-8")
+        names = {n.name for n in ast.parse(src).body if isinstance(n, (ast.FunctionDef, ast.ClassDef))}
+        for sym in ("retopologize_glb", "probe_treemeshgpt_feasibility", "main"):
+            self.assertIn(sym, names)
+
+    def test_e24_metrics_baked_beats_naive(self) -> None:
+        m_path = self.E24 / "e24_metrics.json"
+        if not m_path.is_file():
+            self.skipTest("results/e24_retopo_triposg_pbr/e24_metrics.json not yet generated")
+        data = json.loads(m_path.read_text(encoding="utf-8"))
+        probe = data["part_a1_treemeshgpt_probe"]["mps_microbench"]
+        self.assertTrue(probe["ok"])
+        self.assertEqual(probe["total_params"], 420504514)
+        for obj in self.RETOPO:
+            with self.subTest(obj=obj):
+                r = data["part_a2_retopology"][obj]
+                naive, baked = r["naive_result"], r["baked_result"]
+                self.assertLessEqual(baked["low_faces"], 6000)
+                self.assertEqual(baked["topology_summary"]["wire_edges"], 0)
+                self.assertEqual(baked["topology_summary"]["degenerate_faces"], 0)
+                self.assertGreater(naive["topology_summary"]["wire_edges"], 0)
+                self.assertLess(
+                    baked["surface_deviation_summary"]["weighted_rms_pct_diag"],
+                    naive["surface_deviation_summary"]["weighted_rms_pct_diag"],
+                )
+                self.assertEqual(r["qa_baked"]["geometry"]["min_y_m"], 0.0)
+
+    def test_e24_six_primary_glbs_have_full_pbr(self) -> None:
+        glbs = [self.E24 / "retopo" / f"{o}_retopo_baked_6k.glb" for o in self.RETOPO] + [
+            self.E24 / "triposg_pbr" / n
+            for n in (
+                "pcb_triposg_multimesh_pbr.glb",
+                "pcb_triposg_multimesh_pbr_retopo_6k.glb",
+                "robot_triposg_multimesh_pbr.glb",
+            )
+        ]
+        if not all(p.is_file() for p in glbs):
+            self.skipTest("E24 primary GLBs not yet generated")
+        for p in glbs:
+            with self.subTest(glb=p.name):
+                gltf, _ = read_glb(p)
+                self.assertGreater(len(gltf.get("images", [])), 0)
+                mats = gltf.get("materials", [])
+                self.assertGreater(len(mats), 0)
+                for mat in mats:
+                    pbr = mat.get("pbrMetallicRoughness", {})
+                    self.assertIn("baseColorTexture", pbr)
+                    self.assertIn("metallicRoughnessTexture", pbr)
+                    self.assertIn("normalTexture", mat)
+                faces = 0
+                for mesh in gltf["meshes"]:
+                    for prim in mesh["primitives"]:
+                        faces += gltf["accessors"][prim["indices"]]["count"] // 3
+                if "retopo" in p.name:
+                    self.assertLessEqual(faces, 6000, p.name)
+
+
 if __name__ == "__main__":
     unittest.main()

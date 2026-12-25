@@ -1204,6 +1204,20 @@ class Pocket3DSceneComposerV2:
                 error="; ".join(errs),
             )
 
+        if (request.extra or {}).get("hero_assets"):
+            from scene_3d.hero_room_fusion import compose_hero_room_fusion
+
+            return compose_hero_room_fusion(
+                room_prompt=request.prompt,
+                hero_assets=list(request.extra["hero_assets"]),
+                scene_id=request.scene_id,
+                out_dir=Path(request.out_dir) if request.out_dir else (ROOT / "results" / "e25_hero_room_fusion"),
+                theme=request.theme,
+                room_size_m=list(request.room_size_m),
+                samples=int(request.samples),
+                res=int((request.extra or {}).get("resolution", 960)),
+            )
+
         out_dir = Path(request.out_dir) if request.out_dir else (ROOT / "results" / "e20_room_v2" / request.scene_id)
         strategy = str((request.extra or {}).get("layout_strategy", "hybrid"))
         res_px = int((request.extra or {}).get("resolution", 960))

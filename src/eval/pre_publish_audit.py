@@ -148,13 +148,24 @@ def main() -> int:
                     f"[SYNC DRIFT] Latest metrics.json milestone '{latest_exp}' not found in {rel_t} — update before pushing!"
                 )
 
-    # 5. Pocket3D v10 Live Studio API contract route integrity check
+    # 5. Pocket3D v10/v11 Live Studio API contract route integrity check
     serve_p = ROOT / "web" / "serve.py"
     if serve_p.is_file():
         serve_txt = serve_p.read_text(encoding="utf-8", errors="ignore")
-        for req_ep in ("/api/providers", "/api/speech/providers", "/api/voice-to-3d", "/api/tts-reply", "/api/rig/providers", "/api/auto-rig"):
+        for req_ep in (
+            "/api/providers",
+            "/api/speech/providers",
+            "/api/voice-to-3d",
+            "/api/tts-reply",
+            "/api/rig/providers",
+            "/api/auto-rig",
+            "/api/retopologize",
+            "/api/explode-view",
+            "/api/hero-room-fusion",
+            "/api/voice-dialogue",
+        ):
             if req_ep not in serve_txt:
-                errors.append(f"[API DRIFT] Expected v10 endpoint '{req_ep}' missing from web/serve.py")
+                errors.append(f"[API DRIFT] Expected v10/v11 endpoint '{req_ep}' missing from web/serve.py")
 
     print(f"=== Pocket3D Pre-Publish Privacy & Sync Audit ===")
     print(f"Scanned git candidates : {len(candidates)}")

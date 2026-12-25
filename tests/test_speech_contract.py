@@ -193,6 +193,28 @@ class TestSpeechContractsAndPipeline(unittest.TestCase):
                 out = postprocess_3d_transcript(prompt)
                 self.assertEqual(out.corrected_text, prompt, f"False rewrite: {out.edits}")
 
+    def test_e26_robustness_bench_and_3turn_voice_dialogue_session(self) -> None:
+        if not module_delivered("src/speech/voice_dialogue_session.py"):
+            self.skipTest("src/speech/voice_dialogue_session.py not yet delivered")
+        import speech.robustness_bench as rb
+        import speech.voice_dialogue_session as vds
+
+        self.assertIsNotNone(rb)
+        self.assertTrue(hasattr(vds, "VoiceDialogueSession"))
+
+        e26_dir = RESULTS / "e26_speech_robustness"
+        rec_p = e26_dir / "voice_dialogue_vespa" / "dialogue_session_receipt.json"
+        if not rec_p.is_file():
+            self.skipTest("E26 dialogue_session_receipt.json not yet generated")
+        rec = json.loads(rec_p.read_text(encoding="utf-8"))
+        self.assertTrue(rec.get("all_turns_ok"))
+        self.assertEqual(rec.get("turn_count"), 3)
+
+        m_p = e26_dir / "e26_metrics.json"
+        if m_p.is_file():
+            m = json.loads(m_p.read_text(encoding="utf-8"))
+            self.assertEqual(m.get("colab_units_used"), 0)
+
 
 if __name__ == "__main__":
     unittest.main()

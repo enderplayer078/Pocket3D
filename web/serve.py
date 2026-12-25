@@ -97,9 +97,9 @@ class Pocket3DHandler(http.server.SimpleHTTPRequestHandler):
         parsed = urlparse(self.path)
         path = parsed.path
 
-        # Support raw binary audio uploads directly on /api/voice-to-3d as well as JSON payloads
+        # Support raw binary audio uploads directly on /api/voice-to-3d and /api/voice-dialogue
         ctype = (self.headers.get("Content-Type") or "").lower()
-        if path == "/api/voice-to-3d" and (ctype.startswith("audio/") or ctype == "application/octet-stream"):
+        if path in ("/api/voice-to-3d", "/api/voice-dialogue") and (ctype.startswith("audio/") or ctype == "application/octet-stream"):
             try:
                 length = int(self.headers.get("Content-Length", "0"))
                 if length <= 0 or length > 20 * 1024 * 1024:
@@ -108,7 +108,19 @@ class Pocket3DHandler(http.server.SimpleHTTPRequestHandler):
                 fname = self.headers.get("X-Audio-Filename") or "recording.webm"
                 lang = self.headers.get("X-Audio-Language") or "auto"
                 prov = self.headers.get("X-ASR-Provider") or None
-                res = self.backend.voice_to_3d(audio_bytes=raw_audio, filename=fname, language=lang, provider_id=prov)
+                if path == "/api/voice-dialogue":
+                    sid = self.headers.get("X-Session-Id") or None
+                    active_glb = self.headers.get("X-Active-Glb-Url") or None
+                    res = self.backend.voice_dialogue_turn(
+                        session_id=sid,
+                        audio_bytes=raw_audio,
+                        filename=fname,
+                        language=lang if lang != "auto" else "th",
+                        asr_provider=prov,
+                        active_glb_url=active_glb,
+                    )
+                else:
+                    res = self.backend.voice_to_3d(audio_bytes=raw_audio, filename=fname, language=lang, provider_id=prov)
                 self._send_json(res, status=200 if res.get("ok") else 400)
             except Exception as exc:
                 self._send_json({"ok": False, "error": str(exc)}, status=400)
@@ -196,6 +208,57 @@ class Pocket3DHandler(http.server.SimpleHTTPRequestHandler):
                     archetype=str(body.get("archetype", "auto")),
                     export_fbx=bool(body.get("export_fbx", True)),
                     ground_feet=bool(body.get("ground_feet", True)),
+                )
+                self._send_json(res, status=200 if res.get("ok") else 400)
+                return
+            if path == "/api/retopologize":
+                res = self.backend.retopologize_mesh(
+                    str(body.get("glb_url", "")),
+                    target_faces=int(body.get("target_faces", 6000)),
+                    tex_size=int(body.get("tex_size", 2048)),
+                    mr_tex_size=int(body.get("mr_tex_size", 1024)),
+                    bake_samples=int(body.get("bake_samples", 8)),
+                    naive_only=bool(body.get("naive_only", False)),
+                )
+                self._send_json(res, status=200 if res.get("ok") else 400)
+                return
+            if path == "/api/explode-view":
+                res = self.backend.explode_view_mesh(
+                    str(body.get("glb_url", "")),
+                    archetype=str(body.get("archetype", "auto")),
+                    explode_scale=float(body.get("explode_scale", 1.0)),
+                    fps=float(body.get("fps", 30.0)),
+                    frames=int(body.get("frames", 90)),
+                )
+                self._send_json(res, status=200 if res.get("ok") else 400)
+                return
+            if path == "/api/hero-room-fusion":
+                res = self.backend.hero_room_fusion(
+                    str(body.get("glb_url", "")),
+                    room_prompt=str(body.get("room_prompt", "")),
+                    theme=str(body.get("theme", "auto")),
+                    target_zone=str(body.get("target_zone", "floor_bay")),
+                    scale_m=float(body.get("scale_m", 1.2)),
+                    pose_clip=body.get("pose_clip"),
+                    samples=int(body.get("samples", 24)),
+                    res=int(body.get("res", 768)),
+                )
+                self._send_json(res, status=200 if res.get("ok") else 400)
+                return
+            if path == "/api/voice-dialogue":
+                res = self.backend.voice_dialogue_turn(
+                    session_id=body.get("session_id"),
+                    audio_b64=body.get("audio_b64"),
+                    audio_path=body.get("audio_path"),
+                    text_prompt=body.get("text_prompt") or body.get("text"),
+                    filename=str(body.get("filename", "recording.webm")),
+                    language=str(body.get("language", "th")),
+                    asr_provider=body.get("asr_provider"),
+                    tts_provider=body.get("tts_provider"),
+                    active_glb_url=body.get("active_glb_url"),
+                    rig_archetype=str(body.get("rig_archetype", "auto")),
+                    dry_run_3d=bool(body.get("dry_run_3d", True)),
+                    speak_feedback=bool(body.get("speak_feedback", True)),
                 )
                 self._send_json(res, status=200 if res.get("ok") else 400)
                 return

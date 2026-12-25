@@ -347,6 +347,12 @@ function renderFiguresGrid(data) {
   const grid = document.getElementById("figures-grid");
   if (!grid) return;
   const EXTRA_FIGS = {
+    e24_e27_v11_frontier_suite: ["./assets/figures/e24_e27_v11_frontier_suite.png", "E24–E27 Pocket3D v11 Frontier Suite · [0 Colab Units · M4 16 GB · Cycles AgX] 6K Baked Retopo (−89.1%, 0 Defects), Hero Room Fusion (3/3), 200-Run Noise ASR + 3-Turn Voice & Exploded/SLERP Pack"],
+    e24_retopo_and_triposg_pbr_master: ["./assets/figures/e24_retopo_and_triposg_pbr_master.png", "E24 Game-Ready 6K Retopo & TripoSG v11 PBR · [Cycles AgX 32 spp] Dense 55K vs Naive 6K vs E24 Baked 6K (−89.1%, 0 defects) + TripoSG SAM2+E19 PBR (6/6 Gate PASS)"],
+    e25_hero_room_fusion_cycles_agx: ["./assets/figures/e25_hero_room_fusion_cycles_agx.png", "E25 Track A↔B Hero Asset-in-Room Fusion · [Cycles AgX 48 spp · 0 Col.] Garage+Vespa (9.3), Studio+KB/PCB (9.2) & Bedroom+Rig Robot (9.2)"],
+    e26_asr_robustness_curves: ["./assets/figures/e26_asr_robustness_curves.png", "E26 Part A (E21c) Acoustic & Mic ASR Robustness · [200 Inferences × 5 Conditions] OpenThai2.1+E21b (4.17%→17.24%) & PoopeyASR+E21b (4/5 CAD flat across all 5)"],
+    e26_voice_dialogue_3turn_cycles: ["./assets/figures/e26_voice_dialogue_3turn_cycles.png", "E26 Part B Stateful 3-Turn Thai Voice-Edit Vespa · [Cycles AgX] Turn 1 Create Mint → Turn 2 Ferrari Red (0% spillover) → Turn 3 Auto-Rig Steer+Bank (3/3 PASS)"],
+    e27_master_exploded_and_locomotion_cycles_agx: ["./assets/figures/e27_master_exploded_and_locomotion_cycles_agx.png", "E27 Exploded-View PBR Reels & SLERP Engine Pack · [Cycles AgX] 4-Object Technical Disassembly (0 overlaps) & 6-Frame Quaternion-SLERP Transition (minZ=0.000m · 6/6 Gate PASS)"],
     e23_nextgen_3d_cycles_agx_master: ["./assets/figures/e23_nextgen_3d_cycles_agx_master.png", "E23 Next-Gen 3D Backbone Pilot · [0 Colab Units · M4 16 GB · Cycles AgX] TripoSG 1.5B + 2048px UV (PCB 0.931 IoU, Robot 0.889 IoU) vs PartCrafter (Honest F22) vs v10 Baseline"],
     e20_extended_3themes_cycles_agx: ["./assets/figures/e20_extended_3themes_cycles_agx.png", "E20 Track B 7-Theme Bilingual Thai/EN Expansion · [Cycles AgX 48 spp · 0 Col.] Native Thai Prompts: Bedroom v2 (9.1), Cafe v2 (9.2) & Studio v2 (9.1)"],
     e19_e22_v10_multimodal_suite: ["./assets/figures/e19_e22_v10_multimodal_suite.png", "E19–E22 Pocket3D v10 · [0 Colab Units · M4 16 GB] Marigold-IID Delight PBR (−41.9% Glare), Track B Room v2 (3/3 R=1.00), Bilingual ASR Pareto (9.91%→4.17% CER) & Zero-CUDA Auto-Rig (6/6 · minZ=0.000m)"],
@@ -435,6 +441,19 @@ function renderFailures(data) {
   const lblFix = lang === "th" ? "วิธีแก้ & ผลลัพธ์" : "Resolution";
 
   const EXTRA_FAILS = [
+    {
+      id: "F23",
+      phase: "E24 · Honest Retopology Probe (TreeMeshGPT → Cycles Baker)",
+      tone: "teal",
+      title_en: "Autoregressive Mesh Retopo (TreeMeshGPT) Destroys PBR & Parts and Runs 5–14× Slower on M4 MPS (F23)",
+      title_th: "โมเดลเจนเมชแบบ Autoregressive (TreeMeshGPT) ทำลาย PBR/ชิ้นส่วน และช้ากว่า 5–14 เท่าบน M4 MPS (F23)",
+      symptom_en: "Auditing sail-sg/TreeMeshGPT (CVPR 2025, MIT, 420.5M params, 5.05–5.07 GB Google Drive checkpoints) revealed hardcoded `.cuda()`, `@autocast('cuda')`, and open3d/pyvista blockers; our live PyTorch MPS KV-cache microbenchmark measured 32.0 tok/s (1.85 GiB RSS + 3.14 GiB MPS), implying >=171.9s lower bound for 5,500 faces (>=343.8s for 11,000) — while outputting untextured quantized triangles (128³/512³) that erase E16 SAM2 multi-mesh parts and E17/E19 PBR maps.",
+      symptom_th: "จากการตรวจโค้ดและไมโครเบนช์มาร์ก TreeMeshGPT (CVPR 2025, 420.5M พารามิเตอร์, ไฟล์ 5.05–5.07 GB บน Google Drive) พบบล็อกเกอร์ `.cuda()` และรันบน M4 MPS ได้ 32.0 tok/s (>=171.9 วิสำหรับ 5,500 faces) อีกทั้งผลลัพธ์เป็นสามเหลี่ยมไร้สีแบบ Quantized ที่ลบชิ้นส่วน SAM2 และแผนที่ PBR ทิ้งทั้งหมด",
+      root_cause_en: "Point-cloud-conditioned autoregressive triangle generators discard input UV atlases, PBR textures, and multi-mesh part boundaries by design, and sequential per-face token decoding is bottlenecked by memory bandwidth on consumer M4.",
+      root_cause_th: "โมเดลสร้างเมชทีละหน้าจาก Point Cloud ละทิ้ง UV/PBR และขอบเขตชิ้นส่วนเดิมโดยธรรมชาติ รวมถึงต้องถอดรหัสทีละโทเคนซึ่งช้ามากบน M4",
+      fix_en: "SOLVED in E24 (`src/mesh_3d/retopology_engine.py`): built a Zero-CUDA Blender 5.2.5 High→Low Retopology + 2048px Cycles Normal/Albedo/ORM Baker (12.2–37.4s/asset) achieving −89.09% face reduction (55K→6K), 0 topology defects (vs 1,149–1,934 torn wire edges in Naive Decimate), 0.015–0.072% RMS error, 100% SAM2 multi-mesh + PBR preservation, and 6/6 strict `asset_quality_gate.py` PASS!",
+      fix_th: "แก้ขาดใน E24 (`src/mesh_3d/retopology_engine.py`): สร้างระบบลดโพลีกอนระดับเกม 0-CUDA + อบแผนที่ Normal 2048px / Albedo / ORM ด้วย Blender 5.2.5 Cycles (12.2–37.4 วิ/ชิ้น) ลดหน้าได้ −89.09% (55K→6K), 0 บั๊ก (เทียบกับ 1,149–1,934 ขอบขาดใน Naive Decimate), RMS 0.015–0.072%, คงชิ้นส่วน SAM2 + PBR 100% และผ่าน QA Gate 6/6!",
+    },
     {
       id: "F22",
       phase: "E23 · Honest Diagnostic Negative (Next-Gen 3D Pilot)",
