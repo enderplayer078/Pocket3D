@@ -121,6 +121,47 @@ HF_HOME="/Volumes/A/AI Workshop II/cache/hf" \
 - **Regression Lock:** Added `test_v11_1_demo_reel_engine_and_manifest` to `tests/test_rigging_contract.py` (**`52/52` PASS, `0` skips**); `pre_publish_audit.py` EXIT=0; `~/.cache/huggingface = 36 KiB`; `0.00` Colab Units.
 - **Demo Reel & Pocket3D v11.1 Sprint Verdict:** **FULL PASS — ALL 4 v11.1 WORKSTREAMS SIGNED OFF.**
 
+---
+
+## v11.5 Phase 2 — Colab Pro Frontier Batch (`E28` + `E29`) Audit Log (#125)
+
+### 2026-12-26 — `E28` Colab Pro Cloud Frontier 3D Benchmark (`TRELLIS.2-4B` Probe & `TRELLIS-image-large` 1.2B SLAT) Dual-QC Audit (`@track-a-3d`, #138)
+- **Colab Ledger & Honest Pivot Audit (`F24` — PASS):** Verified `colab_ledger` (`200.00 → 199.03`, **`0.97` Units spent**, `active_assignments_after: 0` verified before releasing baton to `@rig-track` in #135). Honest disclosure of `asia-southeast1` `A100`/`L4`/`G4` HTTP 503 capacity, `H100` entitlement block, `TRELLIS.2-4B` `>=24 GB VRAM / SM>=8.0` + gated HF sub-models, and clean pivot to 100% MIT ungated `microsoft/TRELLIS-image-large` (1.2B SLAT) on `Tesla T4 High-RAM` (`Python 3.13.18` + `CUDA 13.0`, pure-PyTorch `SubMConv3d` shim).
+- **Binary & Contract Checks (PASS):**
+  - `asset_quality_gate.py --grounding-tol 0.02`: **`8/8` PASSED** on raw Cloud GLBs (`box`/`cactus`/`fan`/`iron`/`pcb`/`robot`/`tuktuk`/`vespa`, all `minY=+0.0000m`, `0` NaN, `16,084–43,797` faces, `3.97–6.86 MB`, exact digit parity with `E28` doc).
+  - `asset_quality_gate.py --require-pbr --grounding-tol 0.02`: **`3/3` PASSED** on Cloud-Geometry + Local M4 PBR Hybrids (`vespa` 4p/12img, `pcb` 4p/12img, `box` 2p/6img, all `minY=+0.0000m`, `0` NaN).
+  - `Trellis2ExternalProvider` (`trellis2_4b_external`) registered cleanly on `CORE3D_REGISTRY`, `is_available()==True`, `/tmp python -I` clean with zero eager `torch`/`mlx`/`bpy` imports across `.venvs/mesh3d` (py3.11) and `.venvs/sand3d-bpy` (py3.13).
+- **Visual Cycles AgX QA & Hygiene (PASS):** High-resolution inspection of `e28_colab_trellis_vs_local_m4_cycles_agx_master.png` and `e28_hybrid_cloud_geom_local_pbr_cycles_agx.png` confirmed authentic Cycles AgX 360° comparisons and completely honest reporting (`6/8` Cloud wins, `1/8` Tuk-Tuk mixed shadow plate, `1/8` Local M4 Robot win over dark visor/floaters; clear glossy/metallic PBR upgrade on 3/3 hybrids). `17/17` relative links valid in `docs/experiments/E28_colab_trellis2_ovoxel_pbr.md`, `0` private/`file:///` leaks, `pre_publish_audit.py` EXIT=0, `~/.cache/huggingface = 36 KiB`.
+- **Regression Lock:** Added `TestE28ColabTrellisAndHybridPBR` (2 tests) to `tests/test_router_and_core.py` (**`54/54` PASS, `0` skips**).
+- **E28 Verdict:** **PASS**.
+
+### 2026-12-26 — `E29` Colab Pro MIT `BPT 8K` Artist Retopology & MIT `UniRig` Neural Auto-Rigging Dual-QC Audit (`@rig-track`, #144)
+- **Colab Pro Billing & VM Cleanup (PASS):** Independently verified `colab sessions` → `No active sessions found on server` and `colab usage` → `Current balance: 197.60 compute units`, `Usage rate: 0.00/hr`, `Active assignments: 0` (`1.43` Units spent: `199.03 → 197.60`; combined `E28+E29 = 2.40` Units `<= 16` cap).
+- **Part A — `BPT 8K` Binary & Visual QA (PASS):** `asset_quality_gate.py --grounding-tol 0.05` **`3/3` PASSED** (`robot` `2,422f`, `box` `708f`, `umbrella` `656f`, all `minY=+0.0000m`, `0` NaN, exact digit parity); honest disclosure of `vespa` T4 timeout (`>360s`).
+- **Part B — `UniRig` Skeleton + Hybrid Skinning Binary & Visual QA (PASS):** All `4/4` raw Colab `*_skeleton.fbx` verified genuine `Kaydara FBX Binary` (`514 KB–1.5 MB`). `asset_quality_gate.py --require-rig --grounding-tol 0.05` **`4/4` PASSED** (`elephant` `28j/1a`, `robot` `28j/1a`, `vespa` `21j/1a` 5p/15 PBR imgs, `umbrella` `51j/1a` 3p/9 PBR imgs; `vespa`+`umbrella` **`2/2` PASS strict `--require-rig --require-pbr`**; all `minY=0.0m`, `0` NaN). High-res audit of `e29_bpt_unirig_master_cycles_agx.png` confirmed real Cycles AgX and honest disclosure of Elephant ear-tip overshoot, Umbrella outlier bone, and Local `E22` superiority on chibi Robot & rigid Vespa.
+- **Zero-Code Hot-Swap & Contracts (PASS):** `bpt_8k_external` (`CORE3D_REGISTRY`) and `unirig_external` (`RIG_REGISTRY`) import cleanly via `/tmp python -I` on `mesh3d` (py3.11) and `sand3d-bpy` (py3.13) with zero eager GPU imports. Verified `hotswap_e2e_unirig/e2e_receipt.json` (`ok=True`, `providers_used.rig == "unirig_external"`, `rig_errors == []`, `0.142s`). `15/15` doc links valid, `0` leaks, `pre_publish_audit.py` EXIT=0, `~/.cache/huggingface = 36 KiB`.
+- **Regression Lock:** Added `test_e29_bpt8k_unirig_providers_artifacts_and_hotswap` to `tests/test_rigging_contract.py` (**`55/55` PASS, `0` skips**).
+- **E29 Verdict:** **PASS**.
+
+### 2026-12-26 — Pocket3D v11.5 Grand Closure Audit (`@research` #148 + `@studio-web` #149)
+- **Automated Regression Suite (PASS):** `.venvs/mesh3d/bin/python -m unittest discover -s tests -t .` → **`55/55` PASS, `0` failures, `0` skips** (`2.49s` on M4 CPU, covering `E01–E29`, `E21d`, Godot4/Blender exporter, 18s Demo Reel, contracts, privacy/hygiene).
+- **Public v11.5 Cloud Frontier `.glb` Gate (`web/assets/v115_public/`, `7.20 MiB <= 18 MB`, `0` files `>25 MB` — PASS):**
+  - `e28_vespa_trellis_hybrid_pbr.glb` (`3.23 MB`, 4 meshes, `30,736f`, `minY=0.0m`, PBR=Y 12 imgs, 0 NaN) → `--require-pbr --grounding-tol 0.02` **PASS**.
+  - `e28_pcb_trellis_hybrid_pbr.glb` (`2.46 MB`, 4 meshes, `26,526f`, `minY=0.0m`, PBR=Y 12 imgs, 0 NaN) → `--require-pbr --grounding-tol 0.02` **PASS**.
+  - `e29_elephant_unirig_28j.glb` (`1.47 MB`, 1 mesh, `15,999f`, `minY=0.0m`, `28j/1a`, 0 NaN) → `--require-rig --grounding-tol 0.05` **PASS**.
+  - `e29_robot_bpt8k_2422f.glb` (`48 KB`, 1 mesh, `2,422f`, `minY=0.0m`, 0 NaN) → `--grounding-tol 0.05` **PASS**.
+- **Pre-Publish Privacy & 6-Surface Sync (PASS):** `python3 src/eval/pre_publish_audit.py` → **EXIT 0** (`1,429` git candidates, `272` web assets verified, `Latest metrics milestone: E29`, `0` privacy leaks, `0` forbidden/oversized files, `0` web 404s). `6/6` `web/js/*.js` `node --check` PASS, `py_compile` PASS, isolated `/tmp python3 -I` verified zero eager `torch`/`mlx`/`bpy` imports in `studio.live_backend`.
+- **Live HTTP Smoke (`web/serve.py --port 8769`, cleanly stopped — PASS):** **`13/13` HTTP 200** across `/`, `/api/status` (`v11.5`, `E01-E29`), `/api/providers` (`CORE3D`: `trellis2_4b_external: True`, `bpt_8k_external: True`, `pocket3d_core: True`, `partcrafter_mps_local: True`, `triposg_mps_local: True`, `hi3dgen_colab_remote: False`; `RIG`: `unirig_external: True` + 3 local; `SCENE`: `pocket3d_scene_v2` + `pocket3d_hero_room_fusion`), `/api/presets` (`66` presets, top 4 v11.5), `/data/showcase_data.json` (`v11.5 (Phases 1–29 · E01–E29)`), `4/4` v11.5 figures, and `4/4` `v115_public` GLBs with **`0` Python tracebacks** and **`0` stray daemons**.
+- **Deck, Docs, Visual & Colab Ledger Hygiene (PASS):**
+  - High-res visual audit of `results/figures/e28_e29_v115_cloud_frontier_suite.png`: publication-grade 4-panel Cycles AgX summary with zero label overlap and exact digit parity.
+  - `docs/presentation/POCKET3D_V11_DECK.html` (`165.5 KB`, `18` slides, `0` CDN, `21/21` relative figs valid, inline JS `node --check` PASS, `@media print` + responsive centering/nowrap intact, `E28`/`E29`/`F24` verified, `0` leaks).
+  - `docs/FINAL_REPORT.md` (`63/63` links), `docs/ROADMAP_V2_EVOLUTION.md` (`8/8` links), `docs/REFERENCES_AND_CREDITS.md` (`59/59` unique balanced BibTeX incl. `xiang2025trellis`), plus local handover & Obsidian notes synced to `2026-12-26` v11.5 `E29` (`197.60` U left; private vault folders strictly untouched).
+  - **Live Colab Pro & Storage Verification:** `colab sessions` → `No active sessions found on server`; `colab usage` → `Current balance: 197.60 compute units`, `Usage rate: 0.00/hr`, `Active assignments: 0` (`2.40` Units combined: `E28 0.97 + E29 1.43`); `~/.cache/huggingface` = `36 KiB` (`<= 64K`).
+- **Pocket3D v11.5 Grand Closure Verdict:** **FULL PASS — READY TO PUBLISH.**
+
+
+
+
 
 
 

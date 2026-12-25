@@ -4,12 +4,12 @@
 College of Computing, Khon Kaen University · Semester 2, 2026  
 Instructor: Dr. Teerapong Panboonyuen (P'Kao)
 
-[![Live Showcase](https://img.shields.io/badge/Live_3D_Showcase-GitHub_Pages_(v11.0)-0f766e?style=flat-square)](https://enderplayer078.github.io/Pocket3D/) [![Milestones](https://img.shields.io/badge/Experiments-E01%E2%80%93E27_Verified-0369a1?style=flat-square)](results/metrics.json) [![Local AI](https://img.shields.io/badge/Runtime-100%25_Local_Apple_Silicon_M4-111827?style=flat-square)](#live-studio-quickstart-http1270018765) [![Slides](https://img.shields.io/badge/Interactive_Deck-EN%2FTH_16_Slides-4338ca?style=flat-square)](docs/presentation/POCKET3D_V11_DECK.html)
+[![Live Showcase](https://img.shields.io/badge/Live_3D_Showcase-GitHub_Pages_(v11.5)-0f766e?style=flat-square)](https://enderplayer078.github.io/Pocket3D/) [![Milestones](https://img.shields.io/badge/Experiments-E01%E2%80%93E29_Verified-0369a1?style=flat-square)](results/metrics.json) [![Local AI](https://img.shields.io/badge/Runtime-Local_M4_%2B_Cloud_Hybrid_(2.40_U)-111827?style=flat-square)](#live-studio-quickstart-http1270018765) [![Slides](https://img.shields.io/badge/Interactive_Deck-EN%2FTH_18_Slides-4338ca?style=flat-square)](docs/presentation/POCKET3D_V11_DECK.html)
 
 > **Live Interactive 3D Showcase & Research Ledger:** https://enderplayer078.github.io/Pocket3D/  
-> **Interactive Bilingual Presentation Deck (16 Slides, Zero-CDN, EN/TH):** [docs/presentation/POCKET3D_V11_DECK.html](docs/presentation/POCKET3D_V11_DECK.html)  
-> **Vision (`Pocket3D v11`):** A 100% Local-First Modular 4-Track Multimodal AI Creation Studio running on consumer hardware (MacBook Air M4 16 GB · `0.00` Colab Units across `E12–E27`) behind zero-dependency plug-and-play `src/contracts/` registries:  
-> **Track 1 Bilingual Speech (`E21/E21b/E26`: `OpenThai2.1-MLX` `4.17%` Clean / `6.94%` 15 dB Noise / `9.71%` 8 dB Noise & `PoopeyASR` `~30 ms` CPU + 3-Turn Stateful Thai Voice-Edit Dialogue) → Multimodal VLM Planning (`WePM-4B WiSE-FT`) → Track A Core 3D (`Smart 0.6B↔1.1B` + `SAM 2.1` + `E17/E19 Marigold-IID Delight PBR` + `E23/E24` `TripoSG 1.5B` Multi-Mesh PBR + `E24` Zero-CUDA 6K Cycles Normal-Baked Retopology `-89.1%`) ↔ Track B 7-Theme Room v2 & Hero Fusion (`E20/E25`: `3/3` Track A/Rig Assets Placed Inside Cycles Rooms, `0` Collisions) → Track 3 Zero-CUDA Auto-Rigging, Exploded-View PBR Reels & Quaternion-SLERP Multi-Engine Packager (`E22/E27`: `godot_webgl.glb` + `.fbx` + `.bvh`, `100%` QA Gate PASS).**
+> **Interactive Bilingual Presentation Deck (18 Slides, Zero-CDN, EN/TH):** [docs/presentation/POCKET3D_V11_DECK.html](docs/presentation/POCKET3D_V11_DECK.html)  
+> **Vision (`Pocket3D v11.5`):** A Local-First, Cloud-Extensible Modular 4-Track Multimodal AI 3D Creation Studio running on consumer Apple Silicon (MacBook Air M4 16 GB · `0.00` Colab Units across `E12–E27`) + verified plug-and-play Colab Pro Cloud Frontier extensions (`E28–E29` · `2.40` total Units, `197.60` remaining, `0` active VMs) behind zero-dependency `src/contracts/` registries:  
+> **Track 1 Bilingual Speech (`E21/E21b/E26/E21d`: `OpenThai2.1-MLX` `4.17%` Clean / `9.71%` 8 dB Noise & `PoopeyASR` `~30 ms` CPU + 3-Turn Stateful Thai Voice-Edit Dialogue + 1-Click Live-Mic Field-Bench CLI) → Multimodal VLM Planning (`WePM-4B WiSE-FT`) → Track A Core 3D (`Smart 0.6B↔1.1B` + `SAM 2.1` + `E17/E19 Marigold-IID Delight PBR` + `E24` 6K Cycles Normal-Baked Retopo `-89.1%` + `E28` Cloud `TRELLIS 1.2B` Hybrid PBR + `E29` `BPT 8K` Artist Retopo) ↔ Track B 7-Theme Room v2 & Hero Fusion (`E20/E25`: `3/3` Track A/Rig Assets Placed Inside Cycles Rooms, `0` Collisions + Godot 4 `.tscn` / `.blend` Project Exporter) → Track 3 Zero-CUDA Auto-Rigging, Exploded-View PBR Reels, SLERP Multi-Engine Bundle & `E29` `UniRig` Zero-Code Hot-Swap (`E22/E27/E29`).**
 
 ---
 
@@ -35,17 +35,17 @@ Instructor: Dr. Teerapong Panboonyuen (P'Kao)
                      └──► E27 Part B: Quaternion-SLERP showcase_mix (180f · 5 clips) → Certified .glb / .fbx / .bvh Bundle
 ```
 
-- **Interactive Bilingual Slide Deck (`EN/TH`, 16 Slides):** [docs/presentation/POCKET3D_V11_DECK.html](docs/presentation/POCKET3D_V11_DECK.html)
+- **Interactive Bilingual Slide Deck (`EN/TH`, 18 Slides):** [docs/presentation/POCKET3D_V11_DECK.html](docs/presentation/POCKET3D_V11_DECK.html)
 - **Plug-and-Play Contract Registries (`POCKET3D_{ASR,TTS,MESH3D,RIG,SCENE}_PROVIDER`):** [src/contracts/](src/contracts/)
 - **Full Academic Citations & Open-Source Licenses:** [docs/REFERENCES_AND_CREDITS.md](docs/REFERENCES_AND_CREDITS.md)
-- **Single Source of Truth Metrics (`E01–E27`):** [results/metrics.json](results/metrics.json)
+- **Single Source of Truth Metrics (`E01–E29`):** [results/metrics.json](results/metrics.json)
 - **Architecture & Guardrails:** [ARCHITECTURE.md](ARCHITECTURE.md)
 
 ---
 
-## Full Experiment Progression (`E01 → E27`)
+## Full Experiment Progression (`E01 → E29`)
 
-> **Scientific Honesty Principle:** *"A failed run is still a result. Show it."* Every experiment below includes real Blender Cycles renders and honest failure forensics (`F01–F23`), including negative results and real catches in `E09` (`F13`), `E11` (`F15`), `E15` (`F18`), `E19` (`F19` raw IID metallic bias + `Zero123++` `13.71 GiB` limit), `E20` (`F20` Cycles AgX catches), `E21` (`F21` minimal pairs, fixed in `E21b`), `E23` (`F22` `PartCrafter` `512`-tok dominant-slot collapse), and `E24` (`F23` `TreeMeshGPT` `32 tok/s` / `≥172s` autoregressive re-gen destroying PBR & parts).
+> **Scientific Honesty Principle:** *"A failed run is still a result. Show it."* Every experiment below includes real Blender Cycles renders and honest failure forensics (`F01–F24`), including negative results and real catches in `E09` (`F13`), `E11` (`F15`), `E15` (`F18`), `E19` (`F19`), `E20` (`F20`), `E21` (`F21`), `E23` (`F22` `PartCrafter`), `E24` (`F23` `TreeMeshGPT`), and `E28–E29` (`F24` Colab A100/L4 HTTP 503 capacity + `TRELLIS.2-4B` SM>=8.0/24GB & Py3.13/CU13 `spconv` + `BPT` T4 Vespa timeout + `UniRig` `pyrender` skin block & honest Local-vs-Cloud visual scorecard).
 
 | Exp | Milestone | Key Models / Method | Verified Result (Real Visual QA) | Report |
 | :--- | :--- | :--- | :--- | :--- |
@@ -76,10 +76,15 @@ Instructor: Dr. Teerapong Panboonyuen (P'Kao)
 | **E25** | **Track A ↔ Track B Hero Room Fusion** 🏆 | `hero_room_fusion.py` (`pocket3d_hero_room_fusion`) + `Orient-Anything` (`+40.7°`) + Pre-Solve Spatial Injection (`0 U`) | **3/3 Cycles AgX (`48` spp) PASS (`0` col., `45.6–63.0 mm` wall):** Garage+Vespa **`9.3`**, Studio+KB/PCB **`9.2`**, Bedroom+Rig Robot **`9.2`** (`3/3` Gate, `2/2` Strict PBR) | [E25](docs/experiments/E25_hero_asset_room_fusion.md) |
 | **E26** | **Noise ASR (`E21c`) & 3-Turn Voice-Edit** 🏆 | `robustness_bench.py` (`200` runs × 5 acoustic conditions) + `VoiceDialogueSession` (`Create→Recolor→Rig`) (`0 U`) | `OpenThai2.1+E21b`: `4.17%→6.94%` (15 dB) `→9.71%` (8 dB) `→15.34%` (Reverb); `Poopey+E21b` holds `4/5` CAD all 5; **3-Turn Thai Vespa `3/3` PASS (`0%` spillover)** | [E26](docs/experiments/E26_speech_noise_robustness_and_voice_dialogue.md) |
 | **E27** | **Exploded-View Reels & SLERP Engine Pack** 🏆 | `exploded_view_reel.py` (MIT `open-3d-skills`) + `animation_blender_pack.py` (MIT `gait-motion`) (`0 U`) | **`5/5` Exploded PBR GLBs (`0` overlaps, `0.37–2.13s`)** + `180`-frame **`showcase_mix`** (`minZ=0.0000m`) certified `.glb` (`2.03 MB` · 5 clips) / `.fbx` / `.bvh` (**`6/6` Gate PASS**) | [E27](docs/experiments/E27_exploded_view_and_motion_suite.md) |
+| **E28** | **Colab Pro `TRELLIS 1.2B` vs Local M4 + Hybrid PBR** 🏆 | `microsoft/TRELLIS-image-large` (MIT, `0.97 U` on T4 High-RAM · `F24` pivot + Py3.13 `SubMConv3d` shim) + Local `E16/E19` PBR | **`8/8` QA Gate PASS** (`minY=0.0m`, `6/8` Cloud wins, `1` mixed, `1` Local win) + **`3/3` Cloud-Geom+Local-PBR Hybrids PASS `--require-pbr`** (`trellis2_4b_external`) | [E28](docs/experiments/E28_colab_trellis2_ovoxel_pbr.md) |
+| **E29** | **Colab Pro `BPT 8K` + `UniRig` Hot-Swap Proof** 🏆 | MIT `BPT 8K` + SIGGRAPH'25 MIT `UniRig` (`1.43 U` on T4 High-RAM) + Local Hybrid Skin + `multimodal_e2e_cli` swap | **`BPT 8K` `3/4` (`-84.9%` to `-98.8%`**, Robot `2,422f`, Box `708f`, Umbrella `656f`); **`UniRig` `4/4` skel + `4/4` `--require-rig` PASS** (Quadruped Elephant `28j`) + **Zero-Code `unirig_external` E2E swap (`0.14s`)** | [E29](docs/experiments/E29_colab_bpt_and_unirig.md) |
 
 ---
 
-## Visual Proof Highlights (`100%` Local MacBook Air M4 16 GB · `0` Hand-Coded Geometry)
+## Visual Proof Highlights (`Local M4 16 GB` + `2.40`-Unit Colab Pro Cloud Frontier)
+
+### 00. Pocket3D v11.5 Cloud Frontier (`E28–E29`, `2.40` Units): `TRELLIS 1.2B` Hybrid PBR (`8/8` PASS), `BPT 8K` Artist Retopo (`−85%` to `−99%`) & `UniRig` Neural Skeletons (`4/4`)
+![E28-E29 Pocket3D v11.5 Cloud Frontier Suite](results/figures/e28_e29_v115_cloud_frontier_suite.png)
 
 ### 0a. Pocket3D v11 Frontier Suite (`E24–E27`): 6K Baked Retopo (`−89.1%`), Hero Room Fusion (`9.2–9.3/10`), 200-Run Noise ASR + 3-Turn Voice & Exploded/SLERP Pack
 ![E24-E27 Pocket3D v11 Frontier Suite](results/figures/e24_e27_v11_frontier_suite.png)
@@ -114,8 +119,8 @@ export HF_HUB_OFFLINE=1
 python web/serve.py --host 127.0.0.1 --port 8765
 ```
 
-Features included in **Live Studio `v11.0`**:
-- **Modular Provider Registry API (`GET /api/providers`, `GET /api/speech/providers`, `GET /api/rig/providers`):** Lists all registered `ASR`, `TTS`, `CORE3D`, `RIG`, and `SCENE` (including `pocket3d_hero_room_fusion`) providers plus 1-env-var teammate hot-swap keys (`POCKET3D_{ASR,TTS,MESH3D,RIG,SCENE}_PROVIDER`).
+Features included in **Live Studio `v11.5`**:
+- **Modular Provider Registry API (`GET /api/providers`, `GET /api/speech/providers`, `GET /api/rig/providers`):** Lists all registered `ASR`, `TTS`, `CORE3D` (incl. `trellis2_4b_external`, `bpt_8k_external`, `triposg_mps_local`, `partcrafter_mps_local`), `RIG` (incl. `unirig_external`), and `SCENE` (incl. `pocket3d_hero_room_fusion`) providers plus 1-env-var teammate hot-swap keys (`POCKET3D_{ASR,TTS,MESH3D,RIG,SCENE}_PROVIDER`).
 - **v11 Frontier Asset & Scene APIs (`POST /api/retopologize`, `/api/explode-view`, `/api/hero-room-fusion`, `/api/voice-dialogue` · `E24–E27`):** 1-click **6K Game-Ready Cycles Normal-Baked Retopology (`-89.1%`, 0 defects)**, **Interactive Exploded-View PBR Assembly GLB (`explode_assemble`)**, **Track A → Track B Hero Asset-in-Room Fusion (`floor_bay`/`desk_top`/`rug_center`)**, and **Stateful Multi-Turn Voice-Edit Dialogue (`Create→Recolor→Rig`)** directly from the studio!
 - **Offline Bilingual Voice-to-3D & TTS (`POST /api/voice-to-3d`, `POST /api/tts-reply` · `E21/E21b`):** Browser mic recorder (`MediaRecorder`) transcribes offline via `openthaiv21_mlx` (`4.17%` CER w/ `E21b`) or `poopey_asr` (`~30–46 ms` CPU) into an **editable Human-in-the-Loop transcript box (`F21`)** before routing to CAD, Core 3D, Room v2, or Recolor, with optional Thai/EN spoken TTS confirmation.
 - **Smart Auto Mode + Optional `E19` Neural Delight PBR (`POST /api/generate`):** Toggle `delight_mode: off | auto | neural` (`Marigold-IID FP16` + `E16` `F19` dielectric clamping) alongside `v9.8` Smart `2mini↔1.1B` Auto-Router, `SAM 2.1` Multi-Mesh, `True glTF 2.0 PBR`, `0.27s` Direct Voxel, and `<0.57s` CIELAB Recolor.
@@ -126,11 +131,11 @@ Features included in **Live Studio `v11.0`**:
 
 ## Repository Structure
 - `src/contracts/` — Zero-dependency dataclasses, JSON Schemas & `ProviderRegistry` (`speech.py`, `mesh3d.py`, `rigging.py`, `scene.py`, `registry.py`)
-- `src/speech/` — `E21/E21b/E26` Offline Bilingual ASR, TTS, Thai 3D Post-Correction, 5-Condition Noise Bench & Stateful Voice-Edit Dialogue (`asr_providers.py`, `tts_engine.py`, `thai_3d_postprocessor.py`, `robustness_bench.py`, `voice_dialogue_session.py`, `voice_to_3d_bridge.py`, `audio_utils.py`)
-- `src/mesh_3d/` — `text_to_3d_pipeline.py` (`Pocket3DCoreProvider`), `nextgen_backbones.py` (`E23/E24` `TripoSG` v11 PBR / `PartCrafter` / `Hi3DGen`), `retopology_engine.py` (`E24` `TreeMeshGPT` probe + High→Low `2048px` Cycles PBR Baker), `exploded_view_reel.py` & `animation_blender_pack.py` (`E27` Exploded PBR Reels & SLERP Multi-Engine Bundle), `delight_pbr.py` (`E19`), `auto_rig_prop.py` & `auto_rig_humanoid.py` & `gait_motion_bridge.py` (`E22`), `run_mesh_engine.py`, `silhouette_texture.py`, `sam2_lifting.py`, `part_segmenter.py`, `pbr_materials.py`, `mesh_color_editor.py`, `rig_ready_prep.py`
-- `src/scene_3d/` — `E20/E25` 7-Theme Room v2 & Hero Asset-in-Room Fusion (`hero_room_fusion.py`, `open_scene_composer.py`, `room_modules.py`, `cc0_catalog.py`, `orient_canonical.py`, `semantic_reranker.py`, `spatial_verifier.py`, `objaverse_retriever.py`)
+- `src/speech/` — `E21/E21b/E26/E21d` Offline Bilingual ASR, TTS, Thai 3D Post-Correction, 5-Condition Noise Bench, Live-Mic Field Bench CLI & Stateful Voice-Edit Dialogue (`asr_providers.py`, `tts_engine.py`, `thai_3d_postprocessor.py`, `robustness_bench.py`, `field_mic_bench.py`, `voice_dialogue_session.py`, `voice_to_3d_bridge.py`, `audio_utils.py`)
+- `src/mesh_3d/` — `text_to_3d_pipeline.py` (`Pocket3DCoreProvider`), `cloud_trellis2_provider.py` (`E28` `trellis2_4b_external`), `cloud_rig_retopo_providers.py` (`E29` `bpt_8k_external` + `unirig_external`), `nextgen_backbones.py` (`E23/E24` `TripoSG` v11 PBR / `PartCrafter` / `Hi3DGen`), `retopology_engine.py` (`E24`), `exploded_view_reel.py` & `animation_blender_pack.py` (`E27`), `delight_pbr.py` (`E19`), `auto_rig_prop.py` & `auto_rig_humanoid.py` & `gait_motion_bridge.py` (`E22`), `run_mesh_engine.py`, `silhouette_texture.py`, `sam2_lifting.py`, `part_segmenter.py`, `pbr_materials.py`, `mesh_color_editor.py`, `rig_ready_prep.py`
+- `src/scene_3d/` — `E20/E25` 7-Theme Room v2, Hero Asset-in-Room Fusion & Godot 4/Blender Project Exporter (`hero_room_fusion.py`, `engine_project_exporter.py`, `open_scene_composer.py`, `room_modules.py`, `cc0_catalog.py`, `orient_canonical.py`, `semantic_reranker.py`, `spatial_verifier.py`, `objaverse_retriever.py`)
 - `src/studio/` — `live_backend.py`, `live_generate_job.py`, `multimodal_e2e_cli.py`, `hybrid_router.py`, `multipart_architect.py`, `retrieve_edit.py`, `color_audit.py`
-- `src/eval/` — `pre_publish_audit.py` (6-surface privacy/sync gate) & `asset_quality_gate.py` (zero-CUDA binary glTF 2.0 QA CLI)
+- `src/eval/` — `pre_publish_audit.py` (6-surface privacy/sync gate), `asset_quality_gate.py` (zero-CUDA binary glTF 2.0 QA CLI) & `render_demo_reel.py` (18s Cycles AgX 4-chapter demo reel)
 - `src/voxel_3d/`, `src/local_vlm/`, `src/cad_3d/`, `src/rag_3d/`, `src/verifier/` — Torch-free Voxel, WePM MLX client, Lossless BF16 LoRA, 3D RAG & `sand3d` verifier
 - `web/` — Zero-framework Live Multimodal 3D Studio (`serve.py`, `index.html`, `js/live_studio.js`, `js/viewer3d.js`, `js/i18n.js`, `js/app.js`, `data/showcase_data.json`)
-- `docs/` — Interactive Bilingual Deck (`docs/presentation/POCKET3D_V11_DECK.html`), Full Experiment Reports (`E01–E27`), `REFERENCES_AND_CREDITS.md`, `FINAL_REPORT.md`
+- `docs/` — Interactive Bilingual Deck (`docs/presentation/POCKET3D_V11_DECK.html`), Full Experiment Reports (`E01–E29`), `REFERENCES_AND_CREDITS.md`, `FINAL_REPORT.md`

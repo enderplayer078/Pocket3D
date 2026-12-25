@@ -486,5 +486,53 @@ class TestE24RetopoAndTripoSGPBR(unittest.TestCase):
                     self.assertLessEqual(faces, 6000, p.name)
 
 
+class TestE28ColabTrellisAndHybridPBR(unittest.TestCase):
+    """v11.5 E28: Colab Pro TRELLIS-image-large (1.2B SLAT) + Cloud-Geom/Local-PBR hybrid."""
+
+    E28 = RESULTS / "e28_colab_trellis2"
+    ASSETS = ("vespa", "pcb", "robot", "tuktuk", "fan", "box", "iron", "cactus")
+
+    def test_trellis2_external_provider_registered_and_valid(self) -> None:
+        if not (ROOT / "src" / "mesh_3d" / "cloud_trellis2_provider.py").is_file():
+            self.skipTest("src/mesh_3d/cloud_trellis2_provider.py not yet delivered")
+        import mesh_3d.cloud_trellis2_provider  # noqa: F401
+        from contracts.mesh3d import CORE3D_REGISTRY, Core3DProvider
+
+        self.assertIn("trellis2_4b_external", CORE3D_REGISTRY)
+        prov = CORE3D_REGISTRY.get("trellis2_4b_external", require_available=False)
+        self.assertIsInstance(prov, Core3DProvider)
+        if (self.E28 / "outputs").is_dir():
+            self.assertTrue(prov.is_available())
+
+    def test_e28_metrics_eight_cloud_and_three_hybrid_pbr_glbs(self) -> None:
+        m_p = self.E28 / "e28_metrics.json"
+        if not m_p.is_file():
+            self.skipTest("results/e28_colab_trellis2/e28_metrics.json not yet generated")
+        data = json.loads(m_p.read_text(encoding="utf-8"))
+        ledger = data["colab_ledger"]
+        self.assertEqual(ledger["active_assignments_after"], 0)
+        self.assertLessEqual(ledger["spent_units"], 10.0)
+
+        for name in self.ASSETS:
+            p = self.E28 / "outputs" / f"{name}_trellis_slat_2k.glb"
+            with self.subTest(raw=p.name):
+                self.assertTrue(p.is_file(), f"Missing {p}")
+                gltf, _ = read_glb(p)
+                self.assertGreaterEqual(len(gltf.get("meshes", [])), 1)
+                self.assertGreaterEqual(len(gltf.get("images", [])), 1)
+
+        for name, min_parts in (("vespa", 4), ("pcb", 4), ("box", 2)):
+            p = self.E28 / "outputs_pbr" / f"{name}_trellis_multimesh_pbr.glb"
+            with self.subTest(hybrid_pbr=p.name):
+                self.assertTrue(p.is_file(), f"Missing {p}")
+                gltf, _ = read_glb(p)
+                self.assertGreaterEqual(len(gltf.get("meshes", [])), min_parts)
+                for mat in gltf.get("materials", []):
+                    pbr = mat.get("pbrMetallicRoughness", {})
+                    self.assertIn("baseColorTexture", pbr)
+                    self.assertIn("metallicRoughnessTexture", pbr)
+                    self.assertIn("normalTexture", mat)
+
+
 if __name__ == "__main__":
     unittest.main()

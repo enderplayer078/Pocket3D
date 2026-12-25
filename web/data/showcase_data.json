@@ -1,15 +1,15 @@
 {
   "meta": {
     "project": "Pocket3D",
-    "version": "v11.0 (Phases 1–27 · E01–E27)",
-    "subtitle_en": "End-to-End Local Multimodal 3D Research Studio on Apple Silicon (E01–E27): E24 Game-Ready 6K Cycles Normal-Baked Retopo (−89.1%, 0 Defects) & TripoSG v11 PBR, E25 Track A↔B Hero Asset-in-Room Fusion (3/3, 0 Col., 9.2–9.3/10), E26 Acoustic ASR Robustness (200 Runs) & 3-Turn Thai Voice-Edit Dialogue (0% Spillover), and E27 Exploded-View PBR Reels (5/5) & Quaternion-SLERP Multi-Engine Pack (godot_webgl.glb 2.03 MB · 6/6 QA Gate)!",
-    "subtitle_th": "สตูดิโอวิจัยสร้างโมเดล 3D ออฟไลน์แบบ 4 แทร็กบน Apple Silicon (E01–E27): E24 ลดโพลีกอนระดับเกม 6K อบ Normal/PBR (−89.1%, 0 บั๊ก) + TripoSG v11 PBR, E25 ผสาน Track A↔B วางวัตถุ AI ในห้อง 3D (3/3, ชน 0, 9.2–9.3/10), E26 ทดสอบเสียงรบกวน 200 รอบ + สั่งเสียงแก้โมเดลไทย 3 เทิร์นต่อเนื่อง, และ E27 แยกชิ้นประกอบ PBR (5/5) + แพ็กเกจ SLERP พร้อมเกมเอนจิน (2.03 MB · ผ่าน QA 6/6)!",
+    "version": "v11.5 (Phases 1–29 · E01–E29)",
+    "subtitle_en": "End-to-End Local-First + Cloud-Hybrid Multimodal 3D Research Studio (E01–E29): MacBook Air M4 16 GB Local Suite (E01–E27 · 0 U) + Pocket3D v11.5 Colab Pro Frontier Benchmark (2.40 U total): E28 MIT TRELLIS 1.2B (0.97 U · 8/8 PASS · 6/8 Cloud Wins · 3/3 Cloud-Geom+Local-PBR Hybrids) & E29 MIT BPT 8K Artist Retopo (3/4 · −85 to −99%) + MIT UniRig Neural Skeletons (4/4 · Zero-Code Hot-Swap Proof, 1.43 U)!",
+    "subtitle_th": "สตูดิโอวิจัยสร้างโมเดล 3D แบบ Local-First ผสาน Cloud-Hybrid (E01–E29): ชุดรันออฟไลน์บน MacBook Air M4 16 GB (E01–E27 · 0 U) + ชุดทดสอบ Colab Pro Frontier v11.5 (ใช้รวมเพียง 2.40 U): E28 MIT TRELLIS 1.2B (0.97 U · ผ่าน 8/8 · ลูกผสม Cloud+Local PBR 3/3) และ E29 MIT BPT 8K ลดโพลีกอนระดับศิลปิน (3/4 · −85 ถึง −99%) + MIT UniRig โครงกระดูก Neural (4/4 · พิสูจน์สลับโมดูลไร้แก้โค้ด 1.43 U)!",
     "course": "CP412704 — Artificial Intelligence Workshop II",
     "institution": "College of Computing, Khon Kaen University · Semester 2 / 2026",
     "instructor": "Dr. Teerapong Panboonyuen (P'Kao)",
-    "updated": "2026-12-25",
+    "updated": "2026-12-26",
     "local_hardware": "MacBook Air M4 · 16 GB Unified RAM · External SSD",
-    "cloud_hardware": "Google Colab Pro · NVIDIA L4 & A100-SXM4-80GB (431.35 Units Remaining · 0 Active VMs)"
+    "cloud_hardware": "Google Colab Pro · Tesla T4 High-RAM / L4 / A100 (197.60 Units Remaining · 2.40 Units Spent in E28–E29 · 0 Active VMs)"
   },
   "kpis": {
     "simready10_best_glb_pass": 100.0,
@@ -9350,6 +9350,10 @@
     }
   ],
   "figures": {
+    "e28_e29_v115_cloud_frontier_suite": "./assets/figures/e28_e29_v115_cloud_frontier_suite.png",
+    "e28_colab_trellis_vs_local_m4_cycles_agx_master": "./assets/figures/e28_colab_trellis_vs_local_m4_cycles_agx_master.png",
+    "e28_hybrid_cloud_geom_local_pbr_cycles_agx": "./assets/figures/e28_hybrid_cloud_geom_local_pbr_cycles_agx.png",
+    "e29_bpt_unirig_master_cycles_agx": "./assets/figures/e29_bpt_unirig_master_cycles_agx.png",
     "e24_e27_v11_frontier_suite": "./assets/figures/e24_e27_v11_frontier_suite.png",
     "e24_retopo_and_triposg_pbr_master": "./assets/figures/e24_retopo_and_triposg_pbr_master.png",
     "e25_hero_room_fusion_cycles_agx": "./assets/figures/e25_hero_room_fusion_cycles_agx.png",
@@ -11098,6 +11102,276 @@
       "figure": "results/figures/e27_master_exploded_and_locomotion_cycles_agx.png",
       "master_suite_figure": "results/figures/e24_e27_v11_frontier_suite.png",
       "report": "docs/experiments/E27_exploded_view_and_motion_suite.md"
+    }
+  },
+  "v115_e28_e29": {
+    "E28": {
+      "date": "2026-12-26",
+      "hardware": "Tesla T4 High-RAM (14.56 GB VRAM, 51.0 GB RAM, SM 7.5, 1.32 Units/hr)",
+      "colab_units_start": 200.0,
+      "colab_units_end": 199.03,
+      "colab_units_used": 0.97,
+      "active_assignments_after": 0,
+      "backbone_id": "microsoft/TRELLIS-image-large",
+      "license": "MIT",
+      "python_torch_cuda": "3.13.18 / 2.14.1+cu130 / CUDA 13.0",
+      "spconv_strategy": "pure_pytorch_cuda_shim",
+      "elapsed_total_s": 725.8,
+      "raw_cloud_passed": 8,
+      "raw_cloud_total": 8,
+      "hybrid_pbr_passed": 3,
+      "hybrid_pbr_total": 3,
+      "provider_id": "trellis2_4b_external",
+      "module": "src/mesh_3d/cloud_trellis2_provider.py",
+      "objects": {
+        "vespa": {
+          "faces": 30736,
+          "vertices": 24106,
+          "file_mb": 5.518,
+          "total_seconds": 78.02,
+          "peak_vram_gb": 10.14,
+          "min_y_m": 0.0,
+          "qa_passed": true
+        },
+        "pcb": {
+          "faces": 26526,
+          "vertices": 20197,
+          "file_mb": 5.242,
+          "total_seconds": 81.86,
+          "peak_vram_gb": 10.23,
+          "min_y_m": 0.0,
+          "qa_passed": true
+        },
+        "robot": {
+          "faces": 28306,
+          "vertices": 22887,
+          "file_mb": 5.14,
+          "total_seconds": 84.95,
+          "peak_vram_gb": 11.02,
+          "min_y_m": 0.0,
+          "qa_passed": true
+        },
+        "tuktuk": {
+          "faces": 38086,
+          "vertices": 26760,
+          "file_mb": 4.848,
+          "total_seconds": 78.04,
+          "peak_vram_gb": 10.1,
+          "min_y_m": 0.0,
+          "qa_passed": true
+        },
+        "fan": {
+          "faces": 43797,
+          "vertices": 41147,
+          "file_mb": 6.857,
+          "total_seconds": 103.97,
+          "peak_vram_gb": 10.33,
+          "min_y_m": 0.0,
+          "qa_passed": true
+        },
+        "box": {
+          "faces": 28876,
+          "vertices": 17779,
+          "file_mb": 4.488,
+          "total_seconds": 102.36,
+          "peak_vram_gb": 11.14,
+          "min_y_m": 0.0,
+          "qa_passed": true
+        },
+        "iron": {
+          "faces": 16084,
+          "vertices": 12071,
+          "file_mb": 3.972,
+          "total_seconds": 78.48,
+          "peak_vram_gb": 10.08,
+          "min_y_m": 0.0,
+          "qa_passed": true
+        },
+        "cactus": {
+          "faces": 19222,
+          "vertices": 14207,
+          "file_mb": 4.019,
+          "total_seconds": 75.26,
+          "peak_vram_gb": 10.08,
+          "min_y_m": 0.0,
+          "qa_passed": true
+        }
+      },
+      "hybrid_cloud_geom_local_pbr": {
+        "vespa": {
+          "mesh_count": 4,
+          "faces": 30736,
+          "min_y_m": 0.0,
+          "embedded_images": 12,
+          "has_pbr_maps": true,
+          "file_mb": 27.733,
+          "qa_passed": true,
+          "local_upgrade_seconds": 270.96
+        },
+        "pcb": {
+          "mesh_count": 4,
+          "faces": 26526,
+          "min_y_m": 0.0,
+          "embedded_images": 12,
+          "has_pbr_maps": true,
+          "file_mb": 20.949,
+          "qa_passed": true,
+          "local_upgrade_seconds": 84.35
+        },
+        "box": {
+          "mesh_count": 2,
+          "faces": 28876,
+          "min_y_m": 0.0,
+          "embedded_images": 6,
+          "has_pbr_maps": true,
+          "file_mb": 10.105,
+          "qa_passed": true,
+          "local_upgrade_seconds": 77.98
+        }
+      },
+      "cycles_agx_scorecard": {
+        "cloud_strong_wins": 6,
+        "mixed": 1,
+        "local_m4_wins": 1,
+        "total": 8,
+        "summary": "6/8 Cloud wins (Vespa, PCB, Fan, Box, Iron, Cactus), 1/8 mixed (Tuk-Tuk shadow plate), 1/8 Local M4 win (Robot visor & floaters)."
+      },
+      "findings": [
+        "F24_colab_a100_capacity_and_trellis2_vram_py313_spconv"
+      ],
+      "figures": [
+        "results/figures/e28_colab_trellis_vs_local_m4_cycles_agx_master.png",
+        "results/figures/e28_hybrid_cloud_geom_local_pbr_cycles_agx.png"
+      ],
+      "master_suite_figure": "results/figures/e28_e29_v115_cloud_frontier_suite.png",
+      "report": "docs/experiments/E28_colab_trellis2_ovoxel_pbr.md"
+    },
+    "E29": {
+      "date": "2026-12-26",
+      "hardware": "Tesla T4 High-RAM (14.56 GB VRAM)",
+      "colab_units_start": 199.03,
+      "colab_units_end": 197.6,
+      "colab_units_used": 1.43,
+      "active_assignments_after": 0,
+      "module": "src/mesh_3d/cloud_rig_retopo_providers.py",
+      "registered_providers": [
+        "bpt_8k_external",
+        "unirig_external"
+      ],
+      "part_a_bpt_8k": {
+        "model": "Tencent-Hunyuan/bpt (whaohan/bpt, bpt-8-16-500m.pt, MIT License)",
+        "passed_count": 3,
+        "attempted_count": 4,
+        "asset_quality_gate_passed": "3/3",
+        "assets": {
+          "robot": {
+            "status": "ok",
+            "source_faces": 16000,
+            "retopo_faces": 2422,
+            "face_reduction_pct": 84.86,
+            "glb_bytes": 49652,
+            "elapsed_sec": 317.07,
+            "gate_passed": true
+          },
+          "box": {
+            "status": "ok",
+            "source_faces": 55000,
+            "retopo_faces": 708,
+            "face_reduction_pct": 98.71,
+            "glb_bytes": 15236,
+            "elapsed_sec": 104.14,
+            "gate_passed": true
+          },
+          "umbrella": {
+            "status": "ok",
+            "source_faces": 54998,
+            "retopo_faces": 656,
+            "face_reduction_pct": 98.81,
+            "glb_bytes": 14244,
+            "elapsed_sec": 116.49,
+            "gate_passed": true
+          },
+          "vespa": {
+            "status": "timeout",
+            "source_faces": 54998,
+            "elapsed_sec": 360.24,
+            "honest_failure_reason": "Autoregressive 8K-face decoding on complex hollow multi-part scooter geometry exceeded both 420s and 360s caps on Tesla T4 FP16 (requires L4/A100); E24 local Cycles 6K baked retopo completes in ~18s on M4."
+          }
+        }
+      },
+      "part_b_unirig": {
+        "model": "VAST-AI-Research/UniRig (SIGGRAPH 2025, articulation-xl_quantization_256, MIT License)",
+        "cloud_skeleton_passed": "4/4",
+        "cloud_skinning_status": "blocked_upstream_pyrender",
+        "hybrid_local_transfer_passed": "4/4",
+        "asset_quality_gate_require_rig_passed": "4/4",
+        "assets": {
+          "robot": {
+            "skeleton_type": "humanoid",
+            "unirig_joint_count": 28,
+            "e22_local_joint_count": 21,
+            "colab_skeleton_elapsed_sec": 85.79,
+            "nan_weights": 0,
+            "unweighted_vertices": 0,
+            "max_weight_sum_err": 0.0,
+            "min_y_m": 0.0,
+            "pbr_images": 1,
+            "gate_require_rig_passed": true,
+            "visual_verdict": "Local M4 E22 Win - UniRig clustered 28 bones into the oversized chibi helmet/upper torso and missed the short stubby A-Pose limbs, whereas E22 cross-section rigger aligned all 21 anatomical joints cleanly"
+          },
+          "elephant": {
+            "skeleton_type": "quadruped",
+            "unirig_joint_count": 28,
+            "e22_local_joint_count": 0,
+            "colab_skeleton_elapsed_sec": 69.11,
+            "nan_weights": 0,
+            "unweighted_vertices": 0,
+            "max_weight_sum_err": 0.0,
+            "min_y_m": 0.0,
+            "pbr_images": 1,
+            "gate_require_rig_passed": true,
+            "visual_verdict": "Cloud UniRig Capability Win (Mixed Placement) - E22 has no quadruped template, whereas UniRig predicted a 28-bone multi-limb + trunk + ear hierarchy (with minor ear-tip overshoot above the crown)"
+          },
+          "vespa": {
+            "skeleton_type": "prop",
+            "unirig_joint_count": 21,
+            "e22_local_joint_count": 5,
+            "colab_skeleton_elapsed_sec": 69.07,
+            "nan_weights": 0,
+            "unweighted_vertices": 0,
+            "max_weight_sum_err": 0.0,
+            "min_y_m": 0.0,
+            "pbr_images": 15,
+            "gate_require_rig_passed": true,
+            "visual_verdict": "Local M4 E22 Win - UniRig predicted 21 organic/tree bones concentrated near the rear seat with a stray vertical bone, whereas E22 SAM2 part-aware rigging aligns 5 clean rigid joints (chassis, wheels, handlebar, seat) with zero tearing"
+          },
+          "umbrella": {
+            "skeleton_type": "prop",
+            "unirig_joint_count": 51,
+            "e22_local_joint_count": 4,
+            "colab_skeleton_elapsed_sec": 75.24,
+            "nan_weights": 0,
+            "unweighted_vertices": 0,
+            "max_weight_sum_err": 0.0,
+            "min_y_m": 0.0,
+            "pbr_images": 9,
+            "gate_require_rig_passed": true,
+            "visual_verdict": "Mixed - UniRig impressively inferred 51 radial canopy-rib + shaft bones (enabling deformable folding ribs) with one downward outlier bone, while E22 offers 4 rock-solid rigid bones for zero-artifact prop spin/open"
+          }
+        }
+      },
+      "hotswap_e2e_proof": {
+        "command_env": "POCKET3D_RIG_PROVIDER=unirig_external POCKET3D_EXTERNAL_RIG_DIR=results/e29_colab_bpt_unirig/unirig_outputs",
+        "receipt_path": "results/e29_colab_bpt_unirig/hotswap_e2e_unirig/e2e_receipt.json",
+        "ok": true,
+        "rig_provider_used": "unirig_external",
+        "contract_validation_errors": [],
+        "rig_joints_parsed": 28,
+        "elapsed_seconds": 0.142
+      },
+      "figure": "results/figures/e29_bpt_unirig_master_cycles_agx.png",
+      "master_suite_figure": "results/figures/e28_e29_v115_cloud_frontier_suite.png",
+      "report": "docs/experiments/E29_colab_bpt_and_unirig.md"
     }
   }
 }

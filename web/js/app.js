@@ -347,6 +347,10 @@ function renderFiguresGrid(data) {
   const grid = document.getElementById("figures-grid");
   if (!grid) return;
   const EXTRA_FIGS = {
+    e28_e29_v115_cloud_frontier_suite: ["./assets/figures/e28_e29_v115_cloud_frontier_suite.png", "E28–E29 Pocket3D v11.5 Cloud Frontier Suite · [2.40 Total Colab Units · Active=0] TRELLIS 1.2B (8/8 PASS · 3/3 Hybrid PBR), BPT 8K Artist Retopo (3/4 · −85% to −99%) & UniRig Neural Skeletons (4/4 · Zero-Code Hot-Swap)"],
+    e28_hybrid_cloud_geom_local_pbr_cycles_agx: ["./assets/figures/e28_hybrid_cloud_geom_local_pbr_cycles_agx.png", "E28 Hybrid Proof · [0 Extra Colab Units · Cycles AgX] Colab TRELLIS 1.2B 360° Geometry Upgraded Locally via E16 SAM2 + E19 Delight PBR (Vespa 4p/12img, PCB 4p/12img, Box 2p/6img · 3/3 Strict PBR PASS)"],
+    e28_colab_trellis_vs_local_m4_cycles_agx_master: ["./assets/figures/e28_colab_trellis_vs_local_m4_cycles_agx_master.png", "E28 8-Object Head-to-Head · [0.97 Colab Units · Cycles AgX] Local M4 Pocket3D vs Colab T4 MIT TRELLIS-image-large 1.2B (6/8 Cloud wins, 1 mixed, 1 Local M4 win)"],
+    e29_bpt_unirig_master_cycles_agx: ["./assets/figures/e29_bpt_unirig_master_cycles_agx.png", "E29 Master · [1.43 Colab Units · Cycles AgX] Colab MIT BPT 8K Artist Retopology (Robot 2,422f, Box 708f, Umbrella 656f) & MIT UniRig Neural Skeletons (4/4) vs Local M4 E24/E22"],
     e24_e27_v11_frontier_suite: ["./assets/figures/e24_e27_v11_frontier_suite.png", "E24–E27 Pocket3D v11 Frontier Suite · [0 Colab Units · M4 16 GB · Cycles AgX] 6K Baked Retopo (−89.1%, 0 Defects), Hero Room Fusion (3/3), 200-Run Noise ASR + 3-Turn Voice & Exploded/SLERP Pack"],
     e24_retopo_and_triposg_pbr_master: ["./assets/figures/e24_retopo_and_triposg_pbr_master.png", "E24 Game-Ready 6K Retopo & TripoSG v11 PBR · [Cycles AgX 32 spp] Dense 55K vs Naive 6K vs E24 Baked 6K (−89.1%, 0 defects) + TripoSG SAM2+E19 PBR (6/6 Gate PASS)"],
     e25_hero_room_fusion_cycles_agx: ["./assets/figures/e25_hero_room_fusion_cycles_agx.png", "E25 Track A↔B Hero Asset-in-Room Fusion · [Cycles AgX 48 spp · 0 Col.] Garage+Vespa (9.3), Studio+KB/PCB (9.2) & Bedroom+Rig Robot (9.2)"],
@@ -441,6 +445,19 @@ function renderFailures(data) {
   const lblFix = lang === "th" ? "วิธีแก้ & ผลลัพธ์" : "Resolution";
 
   const EXTRA_FAILS = [
+    {
+      id: "F24",
+      phase: "E28–E29 · Honest Cloud Frontier Capacity & Py3.13/CUDA 13.0 Engineering",
+      tone: "warn",
+      title_en: "Colab Pro A100/L4 HTTP 503 Capacity, Py3.13/CU13 spconv Wheel Gap, BPT T4 Timeout & UniRig pyrender Skin Block (F24)",
+      title_th: "Colab Pro A100/L4 คืนค่า HTTP 503, spconv ไร้ wheel บน Py3.13/CU13, BPT หมดเวลาบน T4 และ UniRig ติด pyrender (F24)",
+      symptom_en: "During E28–E29 on Colab Pro (asia-southeast1, Python 3.13.18 + PyTorch 2.14.1+cu130), A100/L4/G4 returned HTTP 503 (H100 entitlement-rejected), blocking TRELLIS.2-4B (>=24 GB VRAM, SM>=8.0, gated RMBG-2.0/DINOv3). On T4 High-RAM (14.56 GB, SM 7.5), spconv/cumm lacked cp313 wheels, BPT 8K hit >420s timeout on hollow 55K-face Vespa, and UniRig generate_skin.sh crashed with ModuleNotFoundError: pyrender.",
+      symptom_th: "ในการทดลอง E28–E29 บน Colab Pro (asia-southeast1 · Python 3.13.18 + CUDA 13.0) การขอ A100/L4/G4 คืนค่า HTTP 503 ทำให้รัน TRELLIS.2-4B (>=24 GB, SM>=8.0) ไม่ได้ ส่วนบน T4 High-RAM พบว่า spconv ไม่มี wheel สำหรับ Py3.13, BPT 8K หมดเวลา (>420 วิ) บนเวสป้ากลวง 55K faces และ UniRig generate_skin.sh ติด ModuleNotFoundError: pyrender",
+      root_cause_en: "Regional cloud GPU scarcity + rapid Colab migration to Python 3.13 / CUDA 13.0 outpaced binary CUDA wheels (spconv, torch_scatter, flash_attn, pyrender), while autoregressive 8K mesh decoding on T4 FP16 scales poorly on complex hollow multi-part scooters.",
+      root_cause_th: "ข้อจำกัดคิว GPU รายภูมิภาคและการอัปเกรด Colab สู่ Python 3.13/CUDA 13.0 เร็วกว่าชุด wheel ไบนารี รวมถึงการถอดรหัสเมช 8K แบบทีละโทเคนบน T4 ช้ามากบนรูปทรงกลวงหลายชิ้นส่วน",
+      fix_en: "SOLVED with zero wasted Units (2.40 total U, 197.60 left, Active=0): (1) Cleanly pivoted E28 to MIT TRELLIS-image-large 1.2B + pure-PyTorch CUDA SubMConv3d shim → 8/8 PASS + 3/3 Cloud-Geom+Local-PBR Hybrids; (2) Shipped pure-PyTorch GPU shims + DeepSpeed unpickle stub for E29 BPT 8K (3/4 PASS: Robot 2,422f, Box 708f, Umbrella 656f) and UniRig (4/4 genuine skeletons bound locally to 4/4 --require-rig PASS + 0.14s zero-code hot-swap) while documenting every cloud vs local tradeoff honestly!",
+      fix_th: "แก้เกมโดยไม่เสีย Compute Units เปล่า (ใช้รวมเพียง 2.40 U จาก 200.00 U): (1) ปรับแผน E28 สู่ MIT TRELLIS 1.2B + pure-PyTorch CUDA SubMConv3d shim → ผ่าน 8/8 + ลูกผสม Cloud+Local PBR 3/3; (2) ทำ GPU shims สำหรับ E29 BPT 8K (ผ่าน 3/4: Robot 2,422f, Box 708f, Umbrella 656f) และ UniRig (โครงกระดูก 4/4 + skin บน M4 ผ่าน --require-rig 4/4 + สลับโมดูลไร้แก้โค้ด 0.14 วิ) พร้อมเทียบจุดแข็ง Local vs Cloud อย่างตรงไปตรงมา!",
+    },
     {
       id: "F23",
       phase: "E24 · Honest Retopology Probe (TreeMeshGPT → Cycles Baker)",

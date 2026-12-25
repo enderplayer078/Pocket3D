@@ -469,8 +469,8 @@ class LiveStudioBackend:
             rag_indexes.append({"id": "wepm2b", "label": "WePM-2B SimReady-120 (85.3% R@5)", "size": 120})
         return {
             "ok": True,
-            "version": "v11.0",
-            "milestones": "E01-E27",
+            "version": "v11.5",
+            "milestones": "E01-E29",
             "live_api": True,
             "hybrid_studio": True,
             "warm_blender_ready": self.builder.is_warm(),
@@ -481,6 +481,7 @@ class LiveStudioBackend:
             "retopo_ready": SAND3D_PYTHON.is_file(),
             "exploded_ready": SAND3D_PYTHON.is_file(),
             "hero_fusion_ready": SAND3D_PYTHON.is_file(),
+            "cloud_frontier_ready": True,
             "models": models,
             "mesh_engines": mesh_engines,
             "delight_modes": ["off", "auto", "neural"],
@@ -547,11 +548,23 @@ class LiveStudioBackend:
                 priority=100,
                 description="Pocket3D v10 Core 3D (Smart 2mini/1.1B + E13 Rescue + E16 SAM2 + E17/E19 Delight PBR)",
             )
-        # Lazily surface E23 Next-Gen 3D Backbone Pilot adapters on CORE3D_REGISTRY (zero heavy ML imports)
+        # Lazily surface E23 Next-Gen 3D Backbone Pilot & E28-E29 Colab Frontier external adapters (zero heavy ML imports)
         try:
             from mesh_3d.nextgen_backbones import register_nextgen_providers
 
             register_nextgen_providers()
+        except Exception:
+            pass
+        try:
+            from mesh_3d.cloud_trellis2_provider import register_cloud_trellis2_provider
+
+            register_cloud_trellis2_provider()
+        except Exception:
+            pass
+        try:
+            from mesh_3d.cloud_rig_retopo_providers import register_cloud_rig_retopo_providers
+
+            register_cloud_rig_retopo_providers()
         except Exception:
             pass
         if "local_auto_rigger" not in RIG_REGISTRY:
@@ -631,28 +644,39 @@ class LiveStudioBackend:
         }
 
     def get_rig_providers(self) -> dict[str, Any]:
-        """GET /api/rig/providers — E22 zero-CUDA prop/humanoid & teammate auto-rig provider discovery."""
+        """GET /api/rig/providers — E22 zero-CUDA prop/humanoid & E29 UniRig external auto-rig provider discovery."""
         regs = self._ensure_v10_registries()
         has_bpy = SAND3D_PYTHON.is_file()
+        has_unirig = (
+            bool(os.environ.get("UNIRIG_REPO_DIR"))
+            or bool(os.environ.get("POCKET3D_EXTERNAL_RIG_DIR"))
+            or ((ROOT / "results" / "e29_colab_bpt_unirig" / "unirig_outputs").is_dir() and any((ROOT / "results" / "e29_colab_bpt_unirig" / "unirig_outputs").glob("*.glb")))
+        )
         rig_list = regs["rig"].describe()
         for item in rig_list:
-            item["available"] = has_bpy if item["provider_id"].startswith("local_") else bool(os.environ.get("POCKET3D_RIG_PROVIDER"))
+            pid = item["provider_id"]
+            if pid.startswith("local_"):
+                item["available"] = has_bpy
+            elif pid == "unirig_external":
+                item["available"] = has_unirig
+            else:
+                item["available"] = bool(os.environ.get("POCKET3D_RIG_PROVIDER"))
         return {
             "ok": True,
             "rig_venv_ready": has_bpy,
             "rig_env_var": regs["rig"].env_var,
             "active_rig_env": os.environ.get(regs["rig"].env_var) or None,
             "default_rig": next((x["provider_id"] for x in rig_list if x.get("default")), "local_auto_rigger"),
-            "supported_skeletons": ["auto", "prop", "humanoid"],
+            "supported_skeletons": ["auto", "prop", "humanoid", "quadruped"],
             "default_clips": {"prop": ["articulate_demo", "idle"], "humanoid": ["idle", "wave", "walk"]},
             "rig_providers": rig_list,
             "teammate_swap_guide": {
-                "unirig_external": "export POCKET3D_RIG_PROVIDER=unirig_external (see Team_Starter_Kit/Update2/03_track3_plug_and_play_rigging/)",
+                "unirig_external": "export POCKET3D_RIG_PROVIDER=unirig_external POCKET3D_EXTERNAL_RIG_DIR=results/e29_colab_bpt_unirig/unirig_outputs",
             },
         }
 
     def get_providers(self) -> dict[str, Any]:
-        """GET /api/providers — Unified Pocket3D v10 modular contract registry discovery (E19-E22)."""
+        """GET /api/providers — Unified Pocket3D v11.5 modular contract registry discovery (E19-E29)."""
         regs = self._ensure_v10_registries()
         speech_info = self.get_speech_providers()
         rig_info = self.get_rig_providers()
@@ -661,12 +685,20 @@ class LiveStudioBackend:
         has_mesh = bool(self.discover_mesh_engines())
         has_pc = (ROOT / "third_party" / "PartCrafter").is_dir() and (MODELS_DIR / "PartCrafter").is_dir()
         has_tsg = (ROOT / "third_party" / "TripoSG").is_dir() and (MODELS_DIR / "TripoSG").is_dir()
+        e28_out = ROOT / "results" / "e28_colab_trellis2" / "outputs"
+        has_trellis = bool(os.environ.get("POCKET3D_TRELLIS2_ENDPOINT")) or (e28_out.is_dir() and any(e28_out.glob("*.glb")))
+        e29_bpt = ROOT / "results" / "e29_colab_bpt_unirig" / "bpt_outputs"
+        has_bpt = bool(os.environ.get("BPT_REPO_DIR")) or (e29_bpt.is_dir() and any(e29_bpt.glob("*.glb")))
         for item in mesh_list:
             pid = item["provider_id"]
             if pid == "partcrafter_mps_local":
                 item["available"] = has_mesh and has_pc
             elif pid == "triposg_mps_local":
                 item["available"] = has_mesh and has_tsg
+            elif pid == "trellis2_4b_external":
+                item["available"] = has_trellis
+            elif pid == "bpt_8k_external":
+                item["available"] = has_bpt
             elif pid == "hi3dgen_colab_remote":
                 item["available"] = bool(os.environ.get("POCKET3D_HI3DGEN_ENDPOINT"))
             else:
@@ -679,7 +711,7 @@ class LiveStudioBackend:
 
         return {
             "ok": True,
-            "version": "v11.0",
+            "version": "v11.5",
             "contract_version": regs["contract_version"],
             "registries": {
                 "ASR": {
@@ -716,7 +748,7 @@ class LiveStudioBackend:
             "teammate_env_overrides": {
                 "ASR": "POCKET3D_ASR_PROVIDER=openthaiv21_mlx|poopey_asr|http_webhook|teammate_plugin",
                 "TTS": "POCKET3D_TTS_PROVIDER=macos_say|mms_tts_tha|f5_tts_thai|http_webhook_tts",
-                "CORE3D": "POCKET3D_MESH3D_PROVIDER=pocket3d_core|triposg_mps_local|partcrafter_mps_local|hi3dgen_colab_remote",
+                "CORE3D": "POCKET3D_MESH3D_PROVIDER=pocket3d_core|triposg_mps_local|partcrafter_mps_local|trellis2_4b_external|bpt_8k_external|hi3dgen_colab_remote",
                 "RIG": "POCKET3D_RIG_PROVIDER=local_auto_rigger|local_prop_articulator|local_humanoid_autorig|unirig_external",
                 "SCENE": "POCKET3D_SCENE_PROVIDER=pocket3d_scene_v2|pocket3d_hero_room_fusion",
             },
@@ -1461,6 +1493,69 @@ print("__VOICE_DIALOGUE__" + json.dumps(out, ensure_ascii=False))
     # ------------------------------------------------------------------ Presets
     def get_presets(self) -> dict[str, Any]:
         presets: list[dict[str, Any]] = []
+
+        # -2.9 Pocket3D v11.5 Colab Pro Cloud Frontier Showcase (E28 TRELLIS Hybrid PBR · E29 BPT 8K & UniRig Quadruped!)
+        v115_dir = WEB_DIR / "assets" / "v115_public"
+        v115_pub_items = [
+            (
+                "pub_e28_vespa_trellis_hybrid",
+                "e28_vespa_trellis_hybrid_pbr.glb",
+                None,
+                "v11.5 Hybrid · TRELLIS 1.2B Vespa + Local E19 PBR (4p · 12 Maps!)",
+                "v11.5 Hybrid · เวสป้า TRELLIS 1.2B + PBR บน M4 (4 เมช · 12 แผนที่!)",
+                "Pocket3D v11.5 · E28 Cloud 360° Geometry + Local M4 SAM2 & E19 PBR",
+                "E28 Best-of-Both-Worlds Hybrid (0.97 U for 8 Colab T4 assets + 0 U local PBR upgrade): true 360° TRELLIS-image-large geometry (taillight, license plate, hollow fork) upgraded locally on M4 into 4 semantic PBR meshes (glossy mint lacquer, chrome, satin leather, matte tires)!",
+                "E28 ลูกผสม Cloud+Local ที่ดีที่สุด: โครง 360° จริงจาก TRELLIS-image-large บน Colab T4 (ไฟท้าย ป้ายทะเบียน ตะเกียบโปร่ง) อัปเกรดบน M4 เป็น 4 เมช PBR แท้ (ตัวถังเคลือบเงา โครเมียม เบาะหนัง ยางด้าน)!",
+            ),
+            (
+                "pub_e28_pcb_trellis_hybrid",
+                "e28_pcb_trellis_hybrid_pbr.glb",
+                None,
+                "v11.5 Hybrid · TRELLIS 1.2B Green PCB + Local SAM2/PBR (4p · 12 Maps)",
+                "v11.5 Hybrid · แผงวงจร TRELLIS 1.2B + SAM2/PBR บน M4 (4 เมช · 12 แผนที่)",
+                "Pocket3D v11.5 · E28 Cloud 360° Geometry + Local M4 SAM2 & E19 PBR",
+                "E28 Hybrid Cloud-Geometry + Local-PBR PCB (3/3 strict --require-pbr PASS): crisp 3D capacitors, mounting holes & connectors from Colab TRELLIS 1.2B, lifted locally via E16 SAM 2.1 + E19 Marigold-IID PBR into 4 separate materials!",
+                "E28 แผงวงจรลูกผสม Cloud+Local (ผ่าน --require-pbr 3/3): โครง 3 มิติพร้อมตัวเก็บประจุและรูยึดจาก TRELLIS 1.2B แยกเมชและสร้าง PBR 12 ภาพบน M4!",
+            ),
+            (
+                "pub_e29_elephant_unirig",
+                "e29_elephant_unirig_28j.glb",
+                None,
+                "v11.5 UniRig · Quadruped Elephant (28 Neural Bones · 0 NaN!)",
+                "v11.5 UniRig · ลูกช้าง 4 ขาใส่กระดูก Neural 28 ชิ้น (0 NaN!)",
+                "Pocket3D v11.5 · E29 Colab MIT UniRig Neural Skeleton + Local Hybrid Skin",
+                "E29 Cloud Capability Win (SIGGRAPH'25 MIT UniRig + Local Blender hybrid skinning, --require-rig PASS, 0 NaN): unlocks 28-joint quadruped skeleton (4 legs + trunk + ears) that local humanoid templates cannot rig!",
+                "E29 พลังเสริมจากคลาวด์ (MIT UniRig SIGGRAPH'25 + Local Skinning, ผ่าน --require-rig 0 NaN): ปลดล็อกโครงกระดูกสัตว์ 4 ขา 28 ข้อต่อ (ขา งวง หู) ที่แม่แบบมนุษย์ในเครื่องทำไม่ได้!",
+            ),
+            (
+                "pub_e29_robot_bpt8k",
+                "e29_robot_bpt8k_2422f.glb",
+                None,
+                "v11.5 BPT 8K · Artist-Topology Robot (2,422 Faces · 49 KB · −84.9%!)",
+                "v11.5 BPT 8K · หุ่นยนต์โพลีกอนระดับศิลปิน (2,422 เฟซ · 49 KB · −84.9%!)",
+                "Pocket3D v11.5 · E29 Colab MIT BPT 8K Autoregressive Artist Retopology",
+                "E29 MIT BPT 8K Artist Retopology (16,000 → 2,422 artist faces, −84.86%, only 49.7 KB, 2.48× lighter than E24 6K!): toggle Wireframe above to inspect the crisp hand-modeled-style edge loops around visor, torso & boots!",
+                "E29 ลดโพลีกอนระดับศิลปินด้วย MIT BPT 8K (16,000 → 2,422 เฟซ, ลด −84.86%, ไฟล์แค่ 49.7 KB เบากว่า E24 6K ถึง 2.48 เท่า!): กดโหมด Wireframe ด้านบนเพื่อดูเส้นลูปสุดคม!",
+            ),
+        ]
+        for pid, sm_name, vx_name, name_en, name_th, fam, desc_en, desc_th in v115_pub_items:
+            sm_p = v115_dir / sm_name
+            if sm_p.is_file():
+                presets.append(
+                    {
+                        "id": pid,
+                        "name_en": name_en,
+                        "name_th": name_th,
+                        "family": fam,
+                        "category": "pocket3d_v9",
+                        "desc_en": desc_en,
+                        "desc_th": desc_th,
+                        "code": "",
+                        "params": [],
+                        "glb_url": f"./{sm_p.relative_to(WEB_DIR).as_posix()}",
+                        "voxel_glb_url": None,
+                    }
+                )
 
         # -2.8 Pocket3D v11 Verified Frontier Showcase (E24 6K Retopo · E25 Hero Fusion · E27 Exploded & SLERP!)
         v11_dir = WEB_DIR / "assets" / "v11_public"

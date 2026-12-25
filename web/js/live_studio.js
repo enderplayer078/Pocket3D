@@ -2104,6 +2104,58 @@ export function initLiveStudio(getLang, openLightbox, onModeChange = null) {
   // ------------------------------------------------------------------ Initial Boot (Live M4 Server OR Static GitHub Pages Mode)
   const STATIC_V95_PRESETS = [
     {
+      id: "pub_e28_vespa_trellis_hybrid",
+      name_en: "v11.5 Hybrid · TRELLIS 1.2B Vespa + Local E19 PBR (4p · 12 Maps!)",
+      name_th: "v11.5 Hybrid · เวสป้า TRELLIS 1.2B + PBR บน M4 (4 เมช · 12 แผนที่!)",
+      family: "Pocket3D v11.5 · E28 Cloud 360° Geometry + Local M4 SAM2 & E19 PBR",
+      category: "pocket3d_v9",
+      desc_en: "E28 Best-of-Both-Worlds Hybrid (0.97 U for 8 Colab T4 assets + 0 U local PBR upgrade): true 360° TRELLIS-image-large geometry (taillight, license plate, hollow fork) upgraded locally on M4 into 4 semantic PBR meshes (glossy mint lacquer, chrome, satin leather, matte tires)!",
+      desc_th: "E28 ลูกผสม Cloud+Local ที่ดีที่สุด: โครง 360° จริงจาก TRELLIS-image-large บน Colab T4 (ไฟท้าย ป้ายทะเบียน ตะเกียบโปร่ง) อัปเกรดบน M4 เป็น 4 เมช PBR แท้ (ตัวถังเคลือบเงา โครเมียม เบาะหนัง ยางด้าน)!",
+      code: "",
+      params: [],
+      glb_url: "./assets/v115_public/e28_vespa_trellis_hybrid_pbr.glb",
+      voxel_glb_url: null,
+    },
+    {
+      id: "pub_e28_pcb_trellis_hybrid",
+      name_en: "v11.5 Hybrid · TRELLIS 1.2B Green PCB + Local SAM2/PBR (4p · 12 Maps)",
+      name_th: "v11.5 Hybrid · แผงวงจร TRELLIS 1.2B + SAM2/PBR บน M4 (4 เมช · 12 แผนที่)",
+      family: "Pocket3D v11.5 · E28 Cloud 360° Geometry + Local M4 SAM2 & E19 PBR",
+      category: "pocket3d_v9",
+      desc_en: "E28 Hybrid Cloud-Geometry + Local-PBR PCB (3/3 strict --require-pbr PASS): crisp 3D capacitors, mounting holes & connectors from Colab TRELLIS 1.2B, lifted locally via E16 SAM 2.1 + E19 Marigold-IID PBR into 4 separate materials!",
+      desc_th: "E28 แผงวงจรลูกผสม Cloud+Local (ผ่าน --require-pbr 3/3): โครง 3 มิติพร้อมตัวเก็บประจุและรูยึดจาก TRELLIS 1.2B แยกเมชและสร้าง PBR 12 ภาพบน M4!",
+      code: "",
+      params: [],
+      glb_url: "./assets/v115_public/e28_pcb_trellis_hybrid_pbr.glb",
+      voxel_glb_url: null,
+    },
+    {
+      id: "pub_e29_elephant_unirig",
+      name_en: "v11.5 UniRig · Quadruped Elephant (28 Neural Bones · 0 NaN!)",
+      name_th: "v11.5 UniRig · ลูกช้าง 4 ขาใส่กระดูก Neural 28 ชิ้น (0 NaN!)",
+      family: "Pocket3D v11.5 · E29 Colab MIT UniRig Neural Skeleton + Local Hybrid Skin",
+      category: "pocket3d_v9",
+      desc_en: "E29 Cloud Capability Win (SIGGRAPH'25 MIT UniRig + Local Blender hybrid skinning, --require-rig PASS, 0 NaN): unlocks 28-joint quadruped skeleton (4 legs + trunk + ears) that local humanoid templates cannot rig!",
+      desc_th: "E29 พลังเสริมจากคลาวด์ (MIT UniRig SIGGRAPH'25 + Local Skinning, ผ่าน --require-rig 0 NaN): ปลดล็อกโครงกระดูกสัตว์ 4 ขา 28 ข้อต่อ (ขา งวง หู) ที่แม่แบบมนุษย์ในเครื่องทำไม่ได้!",
+      code: "",
+      params: [],
+      glb_url: "./assets/v115_public/e29_elephant_unirig_28j.glb",
+      voxel_glb_url: null,
+    },
+    {
+      id: "pub_e29_robot_bpt8k",
+      name_en: "v11.5 BPT 8K · Artist-Topology Robot (2,422 Faces · 49 KB · −84.9%!)",
+      name_th: "v11.5 BPT 8K · หุ่นยนต์โพลีกอนระดับศิลปิน (2,422 เฟซ · 49 KB · −84.9%!)",
+      family: "Pocket3D v11.5 · E29 Colab MIT BPT 8K Autoregressive Artist Retopology",
+      category: "pocket3d_v9",
+      desc_en: "E29 MIT BPT 8K Artist Retopology (16,000 → 2,422 artist faces, −84.86%, only 49.7 KB, 2.48× lighter than E24 6K!): toggle Wireframe above to inspect the crisp hand-modeled-style edge loops around visor, torso & boots!",
+      desc_th: "E29 ลดโพลีกอนระดับศิลปินด้วย MIT BPT 8K (16,000 → 2,422 เฟซ, ลด −84.86%, ไฟล์แค่ 49.7 KB เบากว่า E24 6K ถึง 2.48 เท่า!): กดโหมด Wireframe ด้านบนเพื่อดูเส้นลูปสุดคม!",
+      code: "",
+      params: [],
+      glb_url: "./assets/v115_public/e29_robot_bpt8k_2422f.glb",
+      voxel_glb_url: null,
+    },
+    {
       id: "pub_e27_vespa_exploded",
       name_en: "v11 Exploded · Vespa 5-Part PBR Assembly (Live 90f Explode↔Assemble!)",
       name_th: "v11 Exploded · เวสป้าแยกชิ้น 5 เมช PBR (กดเล่นแอนิเมชันแยก-ประกอบสด!)",
@@ -2451,9 +2503,9 @@ export function initLiveStudio(getLang, openLightbox, onModeChange = null) {
     offlineBanner.style.borderColor = "rgba(15,118,110,0.28)";
     offlineBanner.innerHTML = th
       ? `<span class="tag tag-teal">STATIC SHOWCASE</span>
-        <span>หน้าเว็บสาธารณะ (GitHub Pages) — หมุนชม 26 โมเดล <strong>100% Local AI</strong> จาก <strong>Pocket3D v11 (E01–E27)</strong> รวมเวสป้าแยกชิ้น PBR สด (E27), หุ่นยนต์ SLERP 5 ท่า (E27), โรงรถผสานเวสป้า AI (E25), หุ่นยนต์ 6K อบ Normal (E24) และคลัง E19–E23! รัน <code>python3 web/serve.py</code> บน M4 เพื่อปลดล็อก API ครบทุกปุ่ม</span>`
+        <span>หน้าเว็บสาธารณะ (GitHub Pages) — หมุนชม 30 โมเดลจริงจาก <strong>Pocket3D v11.5 (E01–E29)</strong> รวมผลงานใหม่ E28 เวสป้า/PCB ลูกผสม TRELLIS 1.2B + Local PBR, E29 ลูกช้าง UniRig 28 กระดูก &amp; หุ่นยนต์ BPT 8K 2.4K เฟซ และชุด E24–E27! รัน <code>python3 web/serve.py</code> บน M4 เพื่อปลดล็อก API ครบทุกปุ่ม</span>`
       : `<span class="tag tag-teal">STATIC SHOWCASE</span>
-        <span>Interactive 3D Project Page (GitHub Pages) — Orbit 26 real <strong>100% Local AI</strong> <strong>Pocket3D v11 (E01–E27)</strong> models (incl. live animated E27 Exploded Vespa &amp; 5-Clip SLERP Robot, E25 Garage+Vespa Fusion, E24 6K Normal-Baked Retopo &amp; E19–E23 suite). Run <code>python3 web/serve.py</code> on M4 for full Live Studio v11 APIs.</span>`;
+        <span>Interactive 3D Project Page (GitHub Pages) — Orbit 30 verified <strong>Pocket3D v11.5 (E01–E29)</strong> models (incl. NEW E28 TRELLIS 1.2B + Local M4 PBR Hybrids, E29 28-Joint UniRig Elephant &amp; 2,422-Face BPT 8K Robot, E27 Exploded &amp; SLERP, E25 Fusion &amp; E24 6K Retopo). Run <code>python3 web/serve.py</code> on M4 for full Live Studio v11.5 APIs.</span>`;
   }
 
   async function bootStaticShowcase() {

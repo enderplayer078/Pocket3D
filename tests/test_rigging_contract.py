@@ -296,6 +296,56 @@ class TestRiggingContractsAndGlbIntegrity(unittest.TestCase):
         self.assertTrue(mp4_p.is_file() and mp4_p.stat().st_size == fp["file_bytes"])
         self.assertTrue(sb_p.is_file() and sb_p.stat().st_size > 100_000)
 
+    def test_e29_bpt8k_unirig_providers_artifacts_and_hotswap(self) -> None:
+        if not module_delivered("src/mesh_3d/cloud_rig_retopo_providers.py"):
+            self.skipTest("src/mesh_3d/cloud_rig_retopo_providers.py not yet delivered")
+        import mesh_3d.cloud_rig_retopo_providers  # noqa: F401
+        from contracts.mesh3d import CORE3D_REGISTRY, Core3DProvider
+        from contracts.rigging import RIG_REGISTRY, RigAnimProvider
+
+        self.assertIn("bpt_8k_external", CORE3D_REGISTRY)
+        self.assertIn("unirig_external", RIG_REGISTRY)
+        bp = CORE3D_REGISTRY.get("bpt_8k_external", require_available=False)
+        up = RIG_REGISTRY.get("unirig_external", require_available=False)
+        self.assertIsInstance(bp, Core3DProvider)
+        self.assertIsInstance(up, RigAnimProvider)
+
+        e29 = RESULTS / "e29_colab_bpt_unirig"
+        if not (e29 / "e29_metrics.json").is_file():
+            self.skipTest("results/e29_colab_bpt_unirig/e29_metrics.json not yet generated")
+
+        self.assertTrue(bp.is_available())
+        self.assertTrue(up.is_available())
+
+        for name, expected_faces in (("robot", 2422), ("box", 708), ("umbrella", 656)):
+            p = e29 / "bpt_outputs" / f"{name}_bpt8k.glb"
+            with self.subTest(bpt=p.name):
+                self.assertTrue(p.is_file())
+                gltf, _ = read_glb(p)
+                faces = sum(
+                    gltf["accessors"][prim["indices"]]["count"] // 3
+                    for m in gltf["meshes"]
+                    for prim in m["primitives"]
+                )
+                self.assertEqual(faces, expected_faces)
+
+        for name, expected_joints in (("robot", 28), ("elephant", 28), ("vespa", 21), ("umbrella", 51)):
+            p = e29 / "unirig_outputs" / f"{name}_unirig.glb"
+            fbx = e29 / "unirig_outputs" / f"{name}_skeleton.fbx"
+            with self.subTest(unirig=p.name):
+                self.assertTrue(p.is_file() and fbx.is_file())
+                self.assertIn(b"Kaydara FBX Binary", fbx.read_bytes()[:24])
+                rep = audit_rigged_glb(p)
+                self.assertEqual(rep["n_joints"], expected_joints)
+                self.assertGreaterEqual(rep["n_skins"], 1)
+                self.assertTrue(rep["grounded_ok"])
+
+        rec_p = e29 / "hotswap_e2e_unirig" / "e2e_receipt.json"
+        rec = json.loads(rec_p.read_text(encoding="utf-8"))
+        self.assertTrue(rec.get("ok"))
+        self.assertEqual(rec["providers_used"]["rig"], "unirig_external")
+        self.assertEqual(rec["contract_validations"]["rig_errors"], [])
+
 
 if __name__ == "__main__":
     unittest.main()
