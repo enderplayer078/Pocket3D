@@ -85,9 +85,17 @@ export function initLiveStudio(getLang, openLightbox, onModeChange = null) {
   // AI Gen DOM refs
   const genRouteSelect = document.getElementById("live-gen-route");
   const genMeshEngineSelect = document.getElementById("live-gen-mesh-engine");
+  const genDelightSelect = document.getElementById("live-gen-delight");
   const genVoxelResSelect = document.getElementById("live-gen-voxel-res");
   const voxelResBar = document.getElementById("live-voxel-res-bar");
   const meshStyleBar = document.getElementById("live-mesh-style-bar");
+  const animBar = document.getElementById("live-anim-bar");
+  const animClipsEl = document.getElementById("live-anim-clips");
+  const btnAnimToggle = document.getElementById("live-btn-anim-toggle");
+  const rigControlsEl = document.getElementById("live-rig-controls");
+  const rigModeSelect = document.getElementById("live-rig-mode");
+  const btnAutoRig = document.getElementById("live-btn-autorig");
+  const providersBadge = document.getElementById("live-providers-badge");
   const genModelSelect = document.getElementById("live-gen-model");
   const genItersSelect = document.getElementById("live-gen-iters");
   const genPromptInput = document.getElementById("live-gen-prompt");
@@ -99,8 +107,25 @@ export function initLiveStudio(getLang, openLightbox, onModeChange = null) {
   const genStartBtn = document.getElementById("live-gen-start-btn");
   const genProgressCard = document.getElementById("live-gen-progress");
 
+  // E21 Voice-to-3D DOM refs (HITL transcript confirmation per F21)
+  const voiceCard = document.getElementById("live-voice-card");
+  const voiceAsrSelect = document.getElementById("live-voice-asr-provider");
+  const voiceRecBtn = document.getElementById("live-voice-rec-btn");
+  const voiceTtsBtn = document.getElementById("live-voice-tts-btn");
+  const voiceStatusEl = document.getElementById("live-voice-status");
+  const voiceConfirmBox = document.getElementById("live-voice-confirm-box");
+  const voiceIntentPill = document.getElementById("live-voice-intent-pill");
+  const voiceTranscriptEl = document.getElementById("live-voice-transcript");
+  const voiceApplyBtn = document.getElementById("live-voice-apply-btn");
+  const voiceDismissBtn = document.getElementById("live-voice-dismiss-btn");
+  let mediaRecorder = null;
+  let audioChunks = [];
+  let isRecordingVoice = false;
+  let lastVoiceMeta = null;
+
   // Isometric 3D Room DOM refs
   const roomEngineSelect = document.getElementById("live-room-engine");
+  const roomThemeSelect = document.getElementById("live-room-theme");
   const roomModelSelect = document.getElementById("live-room-model");
   const roomPromptInput = document.getElementById("live-room-prompt");
   const roomQualitySelect = document.getElementById("live-room-quality");
@@ -181,6 +206,43 @@ export function initLiveStudio(getLang, openLightbox, onModeChange = null) {
     });
   }
 
+  function syncAnimationBar() {
+    if (!animBar || !animClipsEl) return;
+    const clips = vp.getAnimations ? vp.getAnimations() : [];
+    if (!clips.length) {
+      animBar.style.display = "none";
+      animClipsEl.innerHTML = "";
+      return;
+    }
+    animBar.style.display = "inline-flex";
+    animClipsEl.innerHTML = clips
+      .map((c) => {
+        const active = vp.activeClipName === c.name ? "active" : "";
+        return `<button class="toggle-chip ${active}" data-anim-clip="${escapeHtml(c.name)}">${escapeHtml(c.name)}</button>`;
+      })
+      .join("");
+    animClipsEl.querySelectorAll("[data-anim-clip]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const nm = btn.getAttribute("data-anim-clip");
+        if (nm) {
+          vp.playAnimation(nm);
+          syncAnimationBar();
+        }
+      });
+    });
+    if (btnAnimToggle) {
+      btnAnimToggle.textContent = vp.animPlaying ? "Pause" : "Play";
+      btnAnimToggle.classList.toggle("active", Boolean(vp.animPlaying));
+    }
+  }
+
+  if (btnAnimToggle) {
+    btnAnimToggle.addEventListener("click", () => {
+      vp.toggleAnimation();
+      syncAnimationBar();
+    });
+  }
+
   function syncMeshStyleUI() {
     if (meshStyleBar) {
       meshStyleBar.style.display = meshSourceGlbUrl ? "inline-flex" : "none";
@@ -190,6 +252,9 @@ export function initLiveStudio(getLang, openLightbox, onModeChange = null) {
     }
     if (btnDownloadFbx) {
       btnDownloadFbx.style.display = (meshSourceGlbUrl && apiOnline) ? "inline-flex" : "none";
+    }
+    if (rigControlsEl) {
+      rigControlsEl.style.display = (meshSourceGlbUrl && apiOnline) ? "inline-flex" : "none";
     }
   }
 
@@ -457,6 +522,7 @@ export function initLiveStudio(getLang, openLightbox, onModeChange = null) {
     btnDownloadGlb.disabled = !glbUrl;
     renderMeshRecolorPanel();
     await vp.loadGLB(glbUrl, { preserveRotation });
+    syncAnimationBar();
     if (!meshPaletteClusters.length && apiOnline) {
       try {
         const r = await fetch("/api/mesh-palette", {
@@ -508,6 +574,7 @@ export function initLiveStudio(getLang, openLightbox, onModeChange = null) {
       if (serverStatus) serverStatus.warm_blender_ready = true;
       updateEnginePill(false);
       await vp.loadGLB(data.glb_url, { preserveRotation });
+      syncAnimationBar();
     } catch (err) {
       if (mySeq !== rebuildSeq) return;
       updateEnginePill(false);
@@ -1238,7 +1305,8 @@ export function initLiveStudio(getLang, openLightbox, onModeChange = null) {
           model_id: genModelSelect.value,
           max_iters: parseInt(genItersSelect.value || "3", 10),
           route_mode: genRouteSelect ? genRouteSelect.value : "auto",
-          mesh_engine: genMeshEngineSelect ? genMeshEngineSelect.value : "aligned_uv",
+          mesh_engine: genMeshEngineSelect ? genMeshEngineSelect.value : "aligned_uv_auto",
+          delight_mode: genDelightSelect ? genDelightSelect.value : "off",
           voxel_res: genVoxelResSelect ? parseInt(genVoxelResSelect.value || "128", 10) : voxelRes,
         }),
       });
@@ -1446,7 +1514,8 @@ export function initLiveStudio(getLang, openLightbox, onModeChange = null) {
         body: JSON.stringify({
           prompt,
           model_id: roomModelSelect ? roomModelSelect.value : null,
-          room_engine: roomEngineSelect ? roomEngineSelect.value : "open_785k",
+          room_engine: roomEngineSelect ? roomEngineSelect.value : "room_v2",
+          theme: roomThemeSelect ? roomThemeSelect.value : "auto",
           max_iters: 2,
           samples: isStudio ? 32 : 16,
           res: isStudio ? 896 : 768,
@@ -1569,6 +1638,195 @@ export function initLiveStudio(getLang, openLightbox, onModeChange = null) {
     a.remove();
   });
 
+  // E22 1-Click Auto-Rig & Animate (Prop Articulation / Humanoid Gait via POST /api/auto-rig)
+  if (btnAutoRig) {
+    btnAutoRig.addEventListener("click", async () => {
+      if (!meshSourceGlbUrl || !apiOnline) return;
+      const th = getLang() === "th";
+      const origTxt = btnAutoRig.textContent;
+      const skelMode = rigModeSelect ? rigModeSelect.value : "auto";
+      btnAutoRig.disabled = true;
+      btnAutoRig.textContent = th ? "กำลังใส่กระดูก & แอนิเมชัน..." : "Auto-Rigging...";
+      setError("");
+      updateEnginePill(true);
+      try {
+        const resp = await fetch("/api/auto-rig", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ glb_url: meshSourceGlbUrl, skeleton_type: skelMode, export_fbx: true }),
+        });
+        const data = await resp.json();
+        btnAutoRig.disabled = false;
+        btnAutoRig.textContent = origTxt;
+        updateEnginePill(false);
+        if (!data.ok || !data.rigged_glb_url) {
+          setError(data.error || "Auto-rigging failed");
+          return;
+        }
+        currentGlbUrl = data.rigged_glb_url;
+        btnDownloadGlb.disabled = false;
+        telBuildMs.textContent = `${data.elapsed_sec}s Rig`;
+        telMeshes.textContent = `${data.joint_count || 0} bones`;
+        await vp.loadGLB(data.rigged_glb_url, { preserveRotation: true });
+        syncAnimationBar();
+        const st = document.getElementById("v9-recolor-status");
+        if (st) {
+          const clipNames = (data.animations || []).map((a) => a.name).join(", ");
+          st.textContent = th
+            ? `E22 Auto-Rig สำเร็จ (${data.provider_id} · ${data.joint_count} กระดูก · คลิป: ${clipNames} · ${data.elapsed_sec} วิ)`
+            : `E22 Auto-Rig Ready (${data.provider_id} · ${data.joint_count} bones · clips: ${clipNames} · ${data.elapsed_sec}s)`;
+        }
+      } catch (err) {
+        btnAutoRig.disabled = false;
+        btnAutoRig.textContent = origTxt;
+        updateEnginePill(false);
+        setError(`Auto-rig error: ${err.message}`);
+      }
+    });
+  }
+
+  // E21 Voice-to-3D Recorder (MediaRecorder -> POST /api/voice-to-3d with F21 HITL transcript box) + TTS Reply
+  async function playTtsFeedback(text, language = "auto") {
+    if (!apiOnline || !text) return;
+    try {
+      const resp = await fetch("/api/tts-reply", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ text, language }),
+      });
+      const data = await resp.json();
+      if (data.ok && data.audio_base64) {
+        const audio = new Audio(`data:${data.mime_type || "audio/wav"};base64,${data.audio_base64}`);
+        audio.play().catch(() => {});
+      }
+    } catch (_e) {}
+  }
+
+  async function submitVoiceBlob(blob) {
+    if (!apiOnline || !blob) return;
+    const th = getLang() === "th";
+    if (voiceStatusEl) {
+      voiceStatusEl.style.display = "block";
+      voiceStatusEl.textContent = th ? "กำลังถอดเสียงด้วย E21 Local ASR..." : "Transcribing offline via E21 Local ASR...";
+    }
+    const reader = new FileReader();
+    reader.onload = async () => {
+      try {
+        const prov = voiceAsrSelect ? voiceAsrSelect.value : null;
+        const resp = await fetch("/api/voice-to-3d", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            audio_b64: reader.result,
+            filename: blob.type && blob.type.includes("mp4") ? "recording.m4a" : "recording.webm",
+            language: "auto",
+            provider_id: prov || null,
+          }),
+        });
+        const data = await resp.json();
+        if (!data.ok) {
+          if (voiceStatusEl) voiceStatusEl.textContent = data.error || "ASR failed";
+          return;
+        }
+        lastVoiceMeta = data;
+        if (voiceStatusEl) {
+          const lat = data.latency_ms != null ? `${Math.round(data.latency_ms)} ms` : "—";
+          voiceStatusEl.textContent = `${data.provider_id} · lang=${data.language} · ${lat} · route=${data.suggested_route || "auto"}`;
+        }
+        if (voiceIntentPill) {
+          const intentName = data.intent?.intent || "create_3d";
+          voiceIntentPill.textContent = `${intentName} → ${data.suggested_route || "auto"}`;
+        }
+        if (voiceTranscriptEl) voiceTranscriptEl.value = data.transcript || data.text || "";
+        if (voiceConfirmBox) voiceConfirmBox.style.display = "flex";
+      } catch (err) {
+        if (voiceStatusEl) voiceStatusEl.textContent = `Voice error: ${err.message}`;
+      }
+    };
+    reader.readAsDataURL(blob);
+  }
+
+  if (voiceRecBtn) {
+    voiceRecBtn.addEventListener("click", async () => {
+      if (!apiOnline) return;
+      const th = getLang() === "th";
+      if (isRecordingVoice && mediaRecorder) {
+        isRecordingVoice = false;
+        voiceRecBtn.textContent = th ? "🎙 อัดเสียง (ไทย / EN / อีสาน)" : "🎙 Record Voice (TH / EN / Isan)";
+        mediaRecorder.stop();
+        return;
+      }
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        setError(th ? "เบราว์เซอร์ไม่รองรับไมโครโฟน MediaRecorder" : "Browser MediaRecorder API unavailable.");
+        return;
+      }
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        audioChunks = [];
+        mediaRecorder = new MediaRecorder(stream);
+        mediaRecorder.ondataavailable = (ev) => {
+          if (ev.data && ev.data.size > 0) audioChunks.push(ev.data);
+        };
+        mediaRecorder.onstop = () => {
+          stream.getTracks().forEach((t) => t.stop());
+          const blob = new Blob(audioChunks, { type: mediaRecorder.mimeType || "audio/webm" });
+          submitVoiceBlob(blob);
+        };
+        mediaRecorder.start();
+        isRecordingVoice = true;
+        voiceRecBtn.textContent = th ? "⏹ หยุดอัดและถอดเสียง" : "⏹ Stop & Transcribe";
+        if (voiceStatusEl) {
+          voiceStatusEl.style.display = "block";
+          voiceStatusEl.textContent = th ? "กำลังฟังเสียงพูด... กดหยุดเมื่อพูดจบ" : "Listening... click Stop when finished speaking.";
+        }
+      } catch (err) {
+        setError(`Mic error: ${err.message}`);
+      }
+    });
+  }
+
+  if (voiceApplyBtn) {
+    voiceApplyBtn.addEventListener("click", () => {
+      const confirmed = (voiceTranscriptEl?.value || "").trim();
+      if (!confirmed) return;
+      const intent = lastVoiceMeta?.intent?.intent || "create_3d";
+      if (intent === "scene_room" && roomPromptInput) {
+        roomPromptInput.value = confirmed;
+        setBenchTab("room");
+      } else if (intent === "recolor_edit") {
+        const rc = document.getElementById("v9-recolor-input");
+        if (rc) {
+          rc.value = confirmed;
+          setBenchTab("tune");
+        } else if (genPromptInput) {
+          genPromptInput.value = confirmed;
+        }
+      } else if (genPromptInput) {
+        genPromptInput.value = confirmed;
+      }
+      if (voiceConfirmBox) voiceConfirmBox.style.display = "none";
+      const th = getLang() === "th";
+      playTtsFeedback(
+        th ? `พ็อกเก็ตสามดียืนยันคำสั่งแล้วครับ ${confirmed.slice(0, 80)}` : `Pocket3D confirmed prompt: ${confirmed.slice(0, 80)}`,
+        lastVoiceMeta?.language || (th ? "th" : "en")
+      );
+    });
+  }
+
+  if (voiceDismissBtn) {
+    voiceDismissBtn.addEventListener("click", () => {
+      if (voiceConfirmBox) voiceConfirmBox.style.display = "none";
+    });
+  }
+
+  if (voiceTtsBtn) {
+    voiceTtsBtn.addEventListener("click", () => {
+      const th = getLang() === "th";
+      const txt = (genPromptInput?.value || "").trim() || (th ? "พ็อกเก็ตสามดีเวอร์ชันสิบพร้อมใช้งานออฟไลน์บนแอปเปิลซิลิคอนแล้วครับ" : "Pocket3D version ten offline speech and 3D studio is ready on Apple Silicon.");
+      playTtsFeedback(txt, th ? "th" : "en");
+    });
+  }
+
   if (btnDownloadFbx) {
     btnDownloadFbx.addEventListener("click", async () => {
       if (!meshSourceGlbUrl || !apiOnline) return;
@@ -1678,6 +1936,10 @@ export function initLiveStudio(getLang, openLightbox, onModeChange = null) {
         roomPromptInput.value = chip.getAttribute("data-room-chip") || "";
         roomPromptInput.focus();
       }
+      const themeHint = chip.getAttribute("data-room-theme");
+      if (roomThemeSelect && themeHint) {
+        roomThemeSelect.value = themeHint;
+      }
     });
   });
 
@@ -1688,6 +1950,58 @@ export function initLiveStudio(getLang, openLightbox, onModeChange = null) {
 
   // ------------------------------------------------------------------ Initial Boot (Live M4 Server OR Static GitHub Pages Mode)
   const STATIC_V95_PRESETS = [
+    {
+      id: "pub_e22_robot_rigged",
+      name_en: "v10 Auto-Rig · Robot Hero (21 Bones · Live Walk/Wave/Idle!)",
+      name_th: "v10 Auto-Rig · หุ่นยนต์ฮีโร่ 21 กระดูก (ขยับ Walk/Wave/Idle สด!)",
+      family: "Pocket3D v10 · E22 Zero-CUDA Humanoid Auto-Rig + gait-motion IK",
+      category: "pocket3d_v9",
+      desc_en: "E22 Zero-CUDA Humanoid Auto-Rig (Blender 5.2.5 bpy, 2.76s, 0 Colab Units): 21-bone anatomical skeleton, 100% Bone Heat coverage, 0 NaN, eval minZ=0.0000m across idle/wave/walk — toggle clips live in the ANIM bar above!",
+      desc_th: "E22 ใส่กระดูกและแอนิเมชัน 0-CUDA (Blender 5.2.5 bpy · 2.76 วิ): โครงกระดูก 21 ชิ้น, Bone Heat 100%, 0 NaN, เท้าแตะพื้น 0.0000m ทุกเฟรม — กดสลับคลิป idle/wave/walk ด้านบนได้เลย!",
+      code: "",
+      params: [],
+      glb_url: "./assets/v10_public/e22_robot_hero_rigged.glb",
+      voxel_glb_url: null,
+    },
+    {
+      id: "pub_e20_library_v2",
+      name_en: "v10 Room v2 · Classic Library (18 Objs · 0 Col · 9.1/10)",
+      name_th: "v10 Room v2 · ห้องสมุดคลาสสิก (18 ชิ้น · ชน 0 · 9.1/10)",
+      family: "Pocket3D v10 · E20 Track B Room v2 (CC0 + Orient-Anything + SigLIP)",
+      category: "pocket3d_v9",
+      desc_en: "E20 Track B Isometric Room v2 (Cycles AgX 9.1/10, 0 Colab Units): bespoke wainscoting shell, 2 freestanding bookcase aisles, 4-seat reading cluster + 5 flat tabletop props, R_spatial=1.000, 0 collisions, 51mm wall clearance!",
+      desc_th: "E20 จัดฉากห้อง Isometric v2 (Cycles AgX 9.1/10): ผนังไม้คิ้วบัวเฉพาะธีม, ชั้นหนังสือ 2 ด้าน, โต๊ะอ่านหนังสือ 4 ที่นั่ง + ของตั้งโต๊ะ 5 ชิ้น ชน 0 (R=1.000, ผนังห่าง 51mm)!",
+      code: "",
+      params: [],
+      glb_url: "./assets/v10_public/e20_library_v2.glb",
+      voxel_glb_url: null,
+    },
+    {
+      id: "pub_e20_classroom_v2",
+      name_en: "v10 Room v2 · Isometric Classroom (23 Objs · 2×3 Grid · 9.0/10)",
+      name_th: "v10 Room v2 · ห้องเรียนไอโซเมตริก (23 ชิ้น · ตาราง 2×3 · 9.0/10)",
+      family: "Pocket3D v10 · E20 Track B Room v2 (LayoutVLM 2×3 Grid · 0 Col)",
+      category: "pocket3d_v9",
+      desc_en: "E20 Track B Room v2 Classroom (Cycles AgX 9.0/10): green chalkboard shell, 2×3 forward-facing student desks+chairs, teacher podium & 6 tabletop props — 0 collisions & SigLIP 5/5 adversarial trap proof!",
+      desc_th: "E20 ห้องเรียนไอโซเมตริก v2 (Cycles AgX 9.0/10): กระดานดำเขียว, โต๊ะนักเรียนกริด 2×3 หันหน้าถูกทิศ + โต๊ะครู + ของตั้งโต๊ะ 6 ชิ้น ชน 0 และผ่านด่าน SigLIP 5/5!",
+      code: "",
+      params: [],
+      glb_url: "./assets/v10_public/e20_classroom_v2.glb",
+      voxel_glb_url: null,
+    },
+    {
+      id: "pub_e19_umbrella_delight",
+      name_en: "v10 E19 Delight · Umbrella Marigold-IID + E16 Clamped PBR",
+      name_th: "v10 E19 Delight · ร่ม PBR ลบเงาสะท้อน (Marigold-IID + E16)",
+      family: "Pocket3D v10 · E19 Neural Intrinsic Delighting PBR (F19 Mitigated)",
+      category: "pocket3d_v9",
+      desc_en: "E19 Controlled Delighting PBR (Marigold-IID FP16 + E16 dielectric clamp, 0 regressions): blocks raw IID OOD metallic bias (F19: 0.599→0.000 on nylon canopy) while preserving matte fabric vs gunmetal shaft (ΔE=0.00)!",
+      desc_th: "E19 ลบเงาสะท้อนด้วย Marigold-IID FP16 + ล็อกค่าไดอิเล็กทริกจาก E16 (แก้บั๊ก F19 0.599→0.000 บนผ้าร่มไนลอน) ไร้การเพี้ยนสี (ΔE=0.00)!",
+      code: "",
+      params: [],
+      glb_url: "./assets/v10_public/e19_umbrella_candB.glb",
+      voxel_glb_url: null,
+    },
     {
       id: "pub_e17_vespa_pbr",
       name_en: "v9.8 PBR · Mint Vespa 5-Mesh (Cycles AgX 9.2/10 · +1.8)",
@@ -1932,9 +2246,9 @@ export function initLiveStudio(getLang, openLightbox, onModeChange = null) {
     offlineBanner.style.borderColor = "rgba(15,118,110,0.28)";
     offlineBanner.innerHTML = th
       ? `<span class="tag tag-teal">STATIC SHOWCASE</span>
-        <span>หน้าเว็บสาธารณะ (GitHub Pages) — หมุนชม 18 โมเดล <strong>100% Local AI</strong> จาก <strong>Pocket3D v9.8</strong> (รวม E16–E17 SAM 2.1 Multi-Mesh + True glTF 2.0 PBR, E13–E14 Rescue/1.1B, E11–E12 WiSE-FT/Multi-Mesh · สลับ Smooth PBR ↔ Voxel 96³) และผลวิจัยครบ <strong>E01–E18</strong> ด้านล่าง (รัน <code>python3 web/serve.py</code> บน M4 เพื่อเปิดโหมดปั้นสด)</span>`
+        <span>หน้าเว็บสาธารณะ (GitHub Pages) — หมุนชม 22 โมเดล <strong>100% Local AI</strong> จาก <strong>Pocket3D v10 (E01–E23)</strong> รวมหุ่นยนต์ใส่กระดูก 21 ชิ้นขยับสด (E22), ห้อง 7 ธีม Room v2 (E20), ร่มลบเงา Delight PBR (E19) และรายงาน E23 TripoSG/PartCrafter! รัน <code>python3 web/serve.py</code> บน M4 เพื่อเปิดไมค์สั่งเสียง E21+E21b และ Auto-Rig สด</span>`
       : `<span class="tag tag-teal">STATIC SHOWCASE</span>
-        <span>Interactive 3D Project Page (GitHub Pages) — Orbit 18 real <strong>100% Local AI</strong> <strong>Pocket3D v9.8</strong> models (incl. E16–E17 SAM 2.1 Multi-Mesh &amp; True glTF 2.0 PBR, E13–E14 Rescue/1.1B, E11–E12 WiSE-FT/Multi-Mesh · Smooth PBR ↔ Voxel 96³) &amp; browse full <strong>E01–E18</strong> timeline below. Run <code>python3 web/serve.py</code> on M4 for live AI generation.</span>`;
+        <span>Interactive 3D Project Page (GitHub Pages) — Orbit 22 real <strong>100% Local AI</strong> <strong>Pocket3D v10 (E01–E23)</strong> models (incl. live animated E22 21-bone Auto-Rigged Robot, E20 7-Theme Room v2, E19 Delight PBR &amp; E23 TripoSG/PartCrafter pilot). Run <code>python3 web/serve.py</code> on M4 for live Voice-to-3D (E21+E21b) &amp; 1-Click Auto-Rig (E22).</span>`;
   }
 
   async function bootStaticShowcase() {
@@ -1947,6 +2261,8 @@ export function initLiveStudio(getLang, openLightbox, onModeChange = null) {
     // Hide server-only tabs & controls so public visitors never hit broken API calls
     document.querySelectorAll('.bench-tab-btn:not([data-bench-tab="tune"])').forEach((b) => { b.style.display = "none"; });
     if (presetFilterBar) presetFilterBar.style.display = "none";
+    if (voiceCard) voiceCard.style.display = "none";
+    if (rigControlsEl) rigControlsEl.style.display = "none";
     const btnCode = document.getElementById("live-btn-toggle-code");
     const btnRstP = document.getElementById("live-btn-reset-params");
     if (btnCode) btnCode.style.display = "none";
@@ -1979,6 +2295,27 @@ export function initLiveStudio(getLang, openLightbox, onModeChange = null) {
       offlineBanner.style.display = "none";
       updateEnginePill(false);
       renderModelsDropdown();
+
+      // Hydrate v10 modular provider registry badge + ASR selector cleanly
+      fetch("/api/providers")
+        .then((r) => r.json())
+        .then((pd) => {
+          if (!pd || !pd.ok || !pd.registries) return;
+          const regs = pd.registries;
+          if (providersBadge) {
+            providersBadge.textContent = `ASR:${regs.ASR?.default || "openthaiv21_mlx"} · 3D:${regs.CORE3D?.default || "pocket3d_core"} · RIG:${regs.RIG?.default || "local_auto_rigger"} · SCENE:${regs.SCENE?.default || "pocket3d_scene_v2"}`;
+          }
+          if (voiceAsrSelect && Array.isArray(regs.ASR?.providers)) {
+            voiceAsrSelect.innerHTML = regs.ASR.providers
+              .map((p) => {
+                const availTag = p.available ? "" : " (env/off)";
+                const sel = p.default ? "selected" : "";
+                return `<option value="${escapeHtml(p.provider_id)}" ${sel}>${escapeHtml(p.provider_id + availTag)}</option>`;
+              })
+              .join("");
+          }
+        })
+        .catch(() => {});
 
       const preResp = await fetch("/api/presets");
       const preData = await preResp.json();

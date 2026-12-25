@@ -129,6 +129,7 @@ def cmd_generate(args: argparse.Namespace) -> None:
     img_path = Path(args.image) if args.image else None
     route_mode = args.route_mode or "pocketvoxel_v7"
     mesh_engine = args.mesh_engine or "aligned_uv_auto"
+    delight_mode = getattr(args, "delight_mode", "off") or "off"
     voxel_res = int(getattr(args, "voxel_res", 128) or 128)
     t0 = time.monotonic()
 
@@ -379,6 +380,7 @@ def cmd_generate(args: argparse.Namespace) -> None:
             input_image_path=img_path,
             img_size=640,
             steps=8,
+            delight_mode=delight_mode,
             progress_cb=_p1_cb,
         )
         if not t3d.get("ok"):
@@ -439,6 +441,7 @@ def cmd_generate(args: argparse.Namespace) -> None:
             "rig_obj_path": t3d.get("rig_obj_path"),
             "asset_type": t3d.get("asset_type"),
             "rest_pose": t3d.get("rest_pose"),
+            "delight_mode": delight_mode,
             "rig_ready_meta": t3d.get("rig_ready_meta") or {},
             "voxel_stats": t3d.get("voxel_stats") or {},
             "palette_clusters": t3d.get("palette_clusters") or [],
@@ -549,6 +552,8 @@ def cmd_generate(args: argparse.Namespace) -> None:
                         "2048",
                         "--target-faces",
                         "55000",
+                        "--delight-mode",
+                        str(delight_mode),
                         "--save-tex",
                         str(tex_png),
                     ],
@@ -921,12 +926,17 @@ def cmd_generate_room(args: argparse.Namespace) -> None:
     out_dir.mkdir(parents=True, exist_ok=True)
     t0 = time.monotonic()
 
-    if getattr(args, "room_engine", "open_785k") == "open_785k":
+    if getattr(args, "room_engine", "open_785k") in ("room_v2", "open_785k"):
         from scene_3d.open_scene_composer import compose_open_scene
+
+        room_theme = getattr(args, "theme", "auto") or "auto"
+        layout_strategy = getattr(args, "layout_strategy", "hybrid") or "hybrid"
+        use_orient = not bool(getattr(args, "no_orient", False))
 
         def _p2_cb(payload: dict[str, Any]) -> None:
             payload["route"] = "isometric_room"
-            payload["room_engine"] = "open_785k"
+            payload["room_engine"] = getattr(args, "room_engine", "open_785k")
+            payload["theme"] = room_theme
             payload["model"] = model_dir.name
             _write_progress(prog_path, payload)
 
@@ -937,6 +947,9 @@ def cmd_generate_room(args: argparse.Namespace) -> None:
             model_dir=model_dir,
             samples=max(12, min(48, int(args.samples))),
             res=max(512, min(1024, int(args.res))),
+            theme=room_theme,
+            layout_strategy=layout_strategy,
+            use_orient_canonical=use_orient,
             progress_cb=_p2_cb,
         )
         if not res.get("ok"):
@@ -985,11 +998,15 @@ def cmd_generate_room(args: argparse.Namespace) -> None:
             "total_steps": 4,
             "prompt": args.prompt,
             "created_at": time.strftime("%Y-%m-%d %H:%M:%S"),
-            "engine_used": "open_785k_scene_composer",
-            "room_engine": "open_785k",
+            "engine_used": "e20_room_v2_scene_composer",
+            "room_engine": getattr(args, "room_engine", "open_785k"),
+            "theme": res.get("theme") or room_theme,
             "route": "isometric_room",
-            "model": f"{model_dir.name} + Objaverse 785K",
+            "model": f"{res.get('model') or model_dir.name} + E20 CC0/SigLIP/Orient-Anything",
             "mood": res.get("mood"),
+            "cc0_count": int(res.get("cc0_count") or 0),
+            "objaverse_count": int(res.get("objaverse_count") or 0),
+            "world_clearance": res.get("world_clearance"),
             "peak_memory_gib": round(max(float(res.get("peak_memory_gib") or 0.0), critic_peak), 3),
             "total_seconds": round(time.monotonic() - t0, 2),
             "render_seconds": float(res.get("render_seconds") or 0.0),
@@ -1299,7 +1316,12 @@ def main() -> None:
         choices=["pocketvoxel_v7", "auto", "multipart_v5", "parametric_cad", "realistic_mesh", "text_to_mesh"],
         default="pocketvoxel_v7",
     )
-    p_gen.add_argument("--mesh-engine", choices=["aligned_uv", "aligned_uv_v2", "hybrid_color", "triposr", "hunyuan3d"], default="aligned_uv")
+    p_gen.add_argument(
+        "--mesh-engine",
+        choices=["aligned_uv_auto", "aligned_uv", "aligned_uv_v2", "aligned_uv_mv", "hybrid_color", "triposr", "hunyuan3d"],
+        default="aligned_uv_auto",
+    )
+    p_gen.add_argument("--delight-mode", choices=["off", "auto", "neural"], default="off")
     p_gen.add_argument("--voxel-res", type=int, default=128)
 
     p_room = sub.add_parser("room")
@@ -1308,7 +1330,10 @@ def main() -> None:
     p_room.add_argument("--prompt", required=True)
     p_room.add_argument("--out-dir", required=True)
     p_room.add_argument("--progress-file", default=None)
-    p_room.add_argument("--room-engine", choices=["open_785k", "parametric_14"], default="open_785k")
+    p_room.add_argument("--room-engine", choices=["room_v2", "open_785k", "parametric_14"], default="open_785k")
+    p_room.add_argument("--theme", choices=["auto", "library", "classroom", "garage", "bedroom", "cafe", "studio", "default"], default="auto")
+    p_room.add_argument("--layout-strategy", choices=["hybrid", "template", "llm"], default="hybrid")
+    p_room.add_argument("--no-orient", action="store_true")
     p_room.add_argument("--max-iters", type=int, default=2)
     p_room.add_argument("--samples", type=int, default=24)
     p_room.add_argument("--res", type=int, default=768)

@@ -6,6 +6,7 @@ import * as THREE from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
+import * as SkeletonUtils from "three/addons/utils/SkeletonUtils.js";
 
 const loader = new GLTFLoader();
 const glbCache = new Map();
@@ -74,6 +75,11 @@ export class StudioViewport {
     this.mode = "pbr";
     this.autoSpin = true;
     this._loadSeq = 0;
+    this.mixer = null;
+    this.clips = [];
+    this.activeAction = null;
+    this.activeClipName = null;
+    this.animPlaying = false;
     this.wireHiMat = new THREE.MeshBasicMaterial({
       color: 0x0f766e,
       wireframe: true,
@@ -170,10 +176,50 @@ export class StudioViewport {
     this._dirty = true;
   }
 
+  getAnimations() {
+    return (this.clips || []).map((c) => ({ name: c.name || "clip", duration: Number(c.duration || 0) }));
+  }
+
+  playAnimation(clipName = null) {
+    if (!this.mixer || !this.clips.length) return false;
+    const clip =
+      (clipName ? this.clips.find((c) => c.name === clipName) : null) ||
+      this.clips.find((c) => /walk|wave|articulate/i.test(c.name || "")) ||
+      this.clips[0];
+    if (!clip) return false;
+    if (this.activeAction) {
+      this.activeAction.stop();
+    }
+    this.activeAction = this.mixer.clipAction(clip);
+    this.activeAction.reset().play();
+    this.activeClipName = clip.name || "clip";
+    this.animPlaying = true;
+    this._dirty = true;
+    return true;
+  }
+
+  toggleAnimation() {
+    if (!this.mixer || !this.clips.length) return false;
+    this.animPlaying = !this.animPlaying;
+    if (this.animPlaying && !this.activeAction) {
+      this.playAnimation(this.activeClipName);
+    }
+    this._dirty = true;
+    return this.animPlaying;
+  }
+
   async loadGLB(url, { preserveRotation = false } = {}) {
     const seq = ++this._loadSeq;
     const prevRotY = preserveRotation ? this.modelRoot.rotation.y : 0;
-    // Clear previous model cleanly
+    // Clear previous model & animation mixer cleanly
+    if (this.mixer) {
+      this.mixer.stopAllAction();
+      this.mixer = null;
+    }
+    this.clips = [];
+    this.activeAction = null;
+    this.activeClipName = null;
+    this.animPlaying = false;
     while (this.modelRoot.children.length > 0) {
       this.modelRoot.remove(this.modelRoot.children[0]);
     }
@@ -182,7 +228,7 @@ export class StudioViewport {
     if (!url) {
       this.statusEl.textContent = "No .glb file for this variant";
       this.statusEl.style.display = "flex";
-      return { meshes: 0, faces: 0 };
+      return { meshes: 0, faces: 0, animations: [] };
     }
 
     if (!preserveRotation) {
@@ -202,9 +248,12 @@ export class StudioViewport {
         }
         glbCache.set(url, cached);
       }
-      if (seq !== this._loadSeq) return { meshes: 0, faces: 0 };
+      if (seq !== this._loadSeq) return { meshes: 0, faces: 0, animations: [] };
 
-      const clone = cached.scene.clone(true);
+      const hasAnims = Array.isArray(cached.animations) && cached.animations.length > 0;
+      let hasSkinned = false;
+      cached.scene.traverse((o) => { if (o.isSkinnedMesh) hasSkinned = true; });
+      const clone = (hasAnims || hasSkinned) ? SkeletonUtils.clone(cached.scene) : cached.scene.clone(true);
       let meshCount = 0;
       let faceCount = 0;
 
@@ -257,16 +306,21 @@ export class StudioViewport {
 
       this.modelRoot.rotation.set(0, prevRotY, 0);
       this.modelRoot.add(clone);
+      if (hasAnims) {
+        this.clips = cached.animations;
+        this.mixer = new THREE.AnimationMixer(clone);
+        this.playAnimation();
+      }
       this.setMode(this.mode);
       this.statusEl.style.display = "none";
       this._dirty = true;
-      return { meshes: meshCount, faces: faceCount };
+      return { meshes: meshCount, faces: faceCount, animations: this.getAnimations() };
     } catch (err) {
       console.error("GLB load failed:", url, err);
       this.statusEl.textContent = "Failed to load .glb mesh";
       this.statusEl.style.display = "flex";
       this._dirty = true;
-      return { meshes: 0, faces: 0 };
+      return { meshes: 0, faces: 0, animations: [] };
     }
   }
 
@@ -275,7 +329,11 @@ export class StudioViewport {
     if (!this.isVisible || document.hidden) return;
 
     const hasModel = this.modelRoot.children.length > 0;
-    const isActiveMotion = this._interacting || this._dampingFrames > 0 || this._dirty;
+    const isAnimActive = Boolean(this.mixer && this.animPlaying && hasModel);
+    if (isAnimActive) {
+      this.mixer.update(dt);
+    }
+    const isActiveMotion = this._interacting || this._dampingFrames > 0 || this._dirty || isAnimActive;
 
     if (!isActiveMotion) {
       if (!this.autoSpin || !hasModel) return;

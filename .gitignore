@@ -1,7 +1,9 @@
-# Personal local AI-assistant workspace rules, handover notes & personal lab notebooks (never published to public team repo)
+# Personal local AI-assistant workspace rules, handover notes & personal lab notebooks/notes (never published to public team repo)
 GEMINI.md
 HANDOVER_GUIDE.md
 labs/**/*.ipynb
+labs/week04_paper_reading/
+labs/week05_qwen4/
 *STUDENT*.ipynb
 
 # Virtual environments, weights & caches (kept on external SSD, never committed)
@@ -14,6 +16,7 @@ Team_Starter_Kit/
 
 # Heavy local datasets & archives
 data/raw/
+data/cc0_assets/
 data/rag_index/
 data/brickgpt_stable/
 data/objaverse_index/

@@ -36,6 +36,7 @@ class Pocket3DHandler(http.server.SimpleHTTPRequestHandler):
         ".glb": "model/gltf-binary",
         ".svg": "image/svg+xml",
         ".png": "image/png",
+        ".wav": "audio/wav",
     }
 
     def __init__(self, *args, backend: LiveStudioBackend, **kwargs) -> None:
@@ -70,6 +71,15 @@ class Pocket3DHandler(http.server.SimpleHTTPRequestHandler):
         if path == "/api/status":
             self._send_json(self.backend.get_status())
             return
+        if path == "/api/providers":
+            self._send_json(self.backend.get_providers())
+            return
+        if path == "/api/speech/providers":
+            self._send_json(self.backend.get_speech_providers())
+            return
+        if path == "/api/rig/providers":
+            self._send_json(self.backend.get_rig_providers())
+            return
         if path == "/api/presets":
             self._send_json(self.backend.get_presets())
             return
@@ -86,6 +96,23 @@ class Pocket3DHandler(http.server.SimpleHTTPRequestHandler):
     def do_POST(self) -> None:
         parsed = urlparse(self.path)
         path = parsed.path
+
+        # Support raw binary audio uploads directly on /api/voice-to-3d as well as JSON payloads
+        ctype = (self.headers.get("Content-Type") or "").lower()
+        if path == "/api/voice-to-3d" and (ctype.startswith("audio/") or ctype == "application/octet-stream"):
+            try:
+                length = int(self.headers.get("Content-Length", "0"))
+                if length <= 0 or length > 20 * 1024 * 1024:
+                    raise ValueError("Audio payload must be 1 byte to 20 MB")
+                raw_audio = self.rfile.read(length)
+                fname = self.headers.get("X-Audio-Filename") or "recording.webm"
+                lang = self.headers.get("X-Audio-Language") or "auto"
+                prov = self.headers.get("X-ASR-Provider") or None
+                res = self.backend.voice_to_3d(audio_bytes=raw_audio, filename=fname, language=lang, provider_id=prov)
+                self._send_json(res, status=200 if res.get("ok") else 400)
+            except Exception as exc:
+                self._send_json({"ok": False, "error": str(exc)}, status=400)
+            return
 
         try:
             body = self._read_json_body()
@@ -141,6 +168,37 @@ class Pocket3DHandler(http.server.SimpleHTTPRequestHandler):
                 )
                 self._send_json(res, status=200 if res.get("ok") else 400)
                 return
+            if path == "/api/voice-to-3d":
+                res = self.backend.voice_to_3d(
+                    audio_b64=body.get("audio_b64"),
+                    audio_path=body.get("audio_path"),
+                    filename=str(body.get("filename", "recording.webm")),
+                    language=str(body.get("language", "auto")),
+                    provider_id=body.get("provider_id"),
+                )
+                self._send_json(res, status=200 if res.get("ok") else 400)
+                return
+            if path == "/api/tts-reply":
+                res = self.backend.tts_reply(
+                    text=str(body.get("text", "")),
+                    language=str(body.get("language", "th")),
+                    voice=body.get("voice"),
+                    provider_id=body.get("provider_id"),
+                )
+                self._send_json(res, status=200 if res.get("ok") else 400)
+                return
+            if path == "/api/auto-rig":
+                res = self.backend.auto_rig_mesh(
+                    str(body.get("glb_url", "")),
+                    skeleton_type=str(body.get("skeleton_type", "auto")),
+                    provider_id=body.get("provider_id"),
+                    animations=body.get("animations"),
+                    archetype=str(body.get("archetype", "auto")),
+                    export_fbx=bool(body.get("export_fbx", True)),
+                    ground_feet=bool(body.get("ground_feet", True)),
+                )
+                self._send_json(res, status=200 if res.get("ok") else 400)
+                return
             if path == "/api/generate":
                 res = self.backend.start_generate_job(
                     prompt=str(body.get("prompt", "")),
@@ -148,8 +206,9 @@ class Pocket3DHandler(http.server.SimpleHTTPRequestHandler):
                     model_id=body.get("model_id"),
                     max_iters=int(body.get("max_iters", 3)),
                     route_mode=str(body.get("route_mode", "auto")),
-                    mesh_engine=str(body.get("mesh_engine", "aligned_uv")),
+                    mesh_engine=str(body.get("mesh_engine", "aligned_uv_auto")),
                     voxel_res=int(body.get("voxel_res", 128)),
+                    delight_mode=str(body.get("delight_mode", "off")),
                 )
                 self._send_json(res, status=200 if res.get("ok") else 400)
                 return
@@ -158,6 +217,9 @@ class Pocket3DHandler(http.server.SimpleHTTPRequestHandler):
                     prompt=str(body.get("prompt", "")),
                     model_id=body.get("model_id"),
                     room_engine=str(body.get("room_engine", "open_785k")),
+                    theme=str(body.get("theme", "auto")),
+                    layout_strategy=str(body.get("layout_strategy", "hybrid")),
+                    use_orient_canonical=bool(body.get("use_orient_canonical", True)),
                     max_iters=int(body.get("max_iters", 2)),
                     samples=int(body.get("samples", 24)),
                     res=int(body.get("res", 768)),

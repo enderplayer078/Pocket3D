@@ -33,6 +33,7 @@ RAG_RICH_DIR = INDEX_DIR / "rag_rich"
 SAND3D_PYTHON = ROOT / ".venvs" / "sand3d-bpy" / "bin" / "python"
 MLX_PYTHON = ROOT / ".venvs" / "wepm-mlx" / "bin" / "python"
 MESH_PYTHON = ROOT / ".venvs" / "mesh3d" / "bin" / "python"
+SPEECH_PYTHON = ROOT / ".venvs" / "speech-mlx" / "bin" / "python"
 WORKER_SCRIPT = ROOT / "src" / "studio" / "sand3d_worker.py"
 GEN_JOB_SCRIPT = ROOT / "src" / "studio" / "live_generate_job.py"
 
@@ -468,22 +469,612 @@ class LiveStudioBackend:
             rag_indexes.append({"id": "wepm2b", "label": "WePM-2B SimReady-120 (85.3% R@5)", "size": 120})
         return {
             "ok": True,
+            "version": "v10.0",
+            "milestones": "E01-E23",
             "live_api": True,
             "hybrid_studio": True,
             "warm_blender_ready": self.builder.is_warm(),
             "mlx_ready": MLX_PYTHON.is_file(),
             "mesh_ready": bool(mesh_engines),
+            "speech_ready": SPEECH_PYTHON.is_file(),
+            "rig_ready": SAND3D_PYTHON.is_file(),
             "models": models,
             "mesh_engines": mesh_engines,
+            "delight_modes": ["off", "auto", "neural"],
+            "room_v2_themes": ["auto", "library", "classroom", "garage", "bedroom", "cafe", "studio"],
             "rag_count": len(self._rag_meta),
             "rag_index_tag": self._rag_index_tag,
             "rag_indexes": rag_indexes,
             "has_4b_v2": any(m["id"] == "WePM-4B-MLX-Pocket3D-v2" for m in models),
         }
 
+    # ------------------------------------------------------------------ Pocket3D v10 Modular Provider Registries (E19-E22)
+    def _ssd_env(self) -> dict[str, str]:
+        env = dict(os.environ)
+        env["HF_HOME"] = str(ROOT / "cache" / "hf")
+        env["TMPDIR"] = str(ROOT / "cache" / "tmp")
+        env["PIP_CACHE_DIR"] = str(ROOT / "cache" / "pip")
+        env["TORCH_HOME"] = str(ROOT / "cache" / "torch")
+        env["U2NET_HOME"] = str(ROOT / "cache" / "u2net")
+        env["HY3DGEN_MODELS"] = str(ROOT / "models")
+        env["PYTHONPATH"] = str(ROOT / "src") + (":" + env["PYTHONPATH"] if env.get("PYTHONPATH") else "")
+        return env
+
+    def _speech_availability_map(self) -> tuple[dict[str, bool], dict[str, bool]]:
+        """Fast filesystem/env availability probe for ASR & TTS providers (zero heavy ML imports)."""
+        has_venv = SPEECH_PYTHON.is_file()
+        sm = MODELS_DIR / "speech"
+        asr_avail = {
+            "openthaiv21_mlx": has_venv and (sm / "OpenThai2.1-ASR-Offline-MLX").is_dir(),
+            "openthaiv21_offline": has_venv and (sm / "OpenThai2.1-ASR-Offline-20261212").is_dir(),
+            "poopey_asr": has_venv and (sm / "poopeyasr-50m-onnx").is_dir(),
+            "mlx_whisper_turbo": has_venv,
+            "thonburian_whisper": has_venv and (sm / "whisper-th-medium-combined").is_dir(),
+            "http_webhook": bool(os.environ.get("POCKET3D_ASR_WEBHOOK_URL")),
+            "teammate_plugin": bool(os.environ.get("POCKET3D_ASR_PLUGIN_SPEC") or os.environ.get("POCKET3D_ASR_PLUGIN_CMD")),
+        }
+        tts_avail = {
+            "macos_say": sys.platform == "darwin" and shutil.which("say") is not None,
+            "mms_tts_tha": has_venv and (sm / "mms-tts-tha").is_dir(),
+            "f5_tts_thai": has_venv and (sm / "F5-TTS-THAI").is_dir(),
+            "http_webhook_tts": bool(os.environ.get("POCKET3D_TTS_WEBHOOK_URL")),
+            "teammate_plugin_tts": bool(os.environ.get("POCKET3D_TTS_PLUGIN_SPEC")),
+        }
+        return asr_avail, tts_avail
+
+    def _ensure_v10_registries(self) -> dict[str, Any]:
+        """Lazily register all Pocket3D v10 contract providers without importing torch/mlx/bpy."""
+        from contracts import (
+            ASR_REGISTRY,
+            CONTRACT_VERSION,
+            CORE3D_REGISTRY,
+            RIG_REGISTRY,
+            SCENE_REGISTRY,
+            TTS_REGISTRY,
+        )
+        from speech import register_default_providers
+
+        register_default_providers()
+        if "pocket3d_core" not in CORE3D_REGISTRY:
+            CORE3D_REGISTRY.register(
+                "pocket3d_core",
+                "mesh_3d.text_to_3d_pipeline:Pocket3DCoreProvider",
+                default=True,
+                priority=100,
+                description="Pocket3D v10 Core 3D (Smart 2mini/1.1B + E13 Rescue + E16 SAM2 + E17/E19 Delight PBR)",
+            )
+        # Lazily surface E23 Next-Gen 3D Backbone Pilot adapters on CORE3D_REGISTRY (zero heavy ML imports)
+        try:
+            from mesh_3d.nextgen_backbones import register_nextgen_providers
+
+            register_nextgen_providers()
+        except Exception:
+            pass
+        if "local_auto_rigger" not in RIG_REGISTRY:
+            RIG_REGISTRY.register(
+                "local_auto_rigger",
+                "mesh_3d.auto_rig_humanoid:LocalAutoRiggerProvider",
+                default=True,
+                priority=50,
+                description="Pocket3D v10 default unified auto-rigger (routes SAM2 multi-mesh props & A-Pose humanoids)",
+            )
+        if "local_humanoid_autorig" not in RIG_REGISTRY:
+            RIG_REGISTRY.register(
+                "local_humanoid_autorig",
+                "mesh_3d.auto_rig_humanoid:LocalHumanoidAutoRigProvider",
+                priority=30,
+                description="Zero-CUDA Blender bpy A-Pose Humanoid Auto-Rigger (21-bone heat+fallback + gait-motion IK)",
+            )
+        if "local_prop_articulator" not in RIG_REGISTRY:
+            RIG_REGISTRY.register(
+                "local_prop_articulator",
+                "mesh_3d.auto_rig_prop:LocalPropArticulatorProvider",
+                priority=20,
+                description="Zero-CUDA Blender bpy SAM2 Multi-Mesh articulated prop rigger (rigid 1.0 weights, exact pivots)",
+            )
+        if "pocket3d_scene_v2" not in SCENE_REGISTRY:
+            SCENE_REGISTRY.register(
+                "pocket3d_scene_v2",
+                "scene_3d.open_scene_composer:Pocket3DSceneComposerV2",
+                default=True,
+                priority=100,
+                description="Pocket3D Track B v2 Theme-Adaptive CC0 + SigLIP + Orient-Anything Isometric Room Composer",
+            )
+        return {
+            "contract_version": CONTRACT_VERSION,
+            "asr": ASR_REGISTRY,
+            "tts": TTS_REGISTRY,
+            "mesh3d": CORE3D_REGISTRY,
+            "rig": RIG_REGISTRY,
+            "scene": SCENE_REGISTRY,
+        }
+
+    def get_speech_providers(self) -> dict[str, Any]:
+        """GET /api/speech/providers — E21 modular bilingual ASR & offline TTS provider discovery."""
+        regs = self._ensure_v10_registries()
+        asr_avail, tts_avail = self._speech_availability_map()
+        asr_list = regs["asr"].describe()
+        tts_list = regs["tts"].describe()
+        for item in asr_list:
+            item["available"] = bool(asr_avail.get(item["provider_id"], False))
+        for item in tts_list:
+            item["available"] = bool(tts_avail.get(item["provider_id"], False))
+        return {
+            "ok": True,
+            "speech_venv_ready": SPEECH_PYTHON.is_file(),
+            "asr_env_var": regs["asr"].env_var,
+            "tts_env_var": regs["tts"].env_var,
+            "active_asr_env": os.environ.get(regs["asr"].env_var) or None,
+            "active_tts_env": os.environ.get(regs["tts"].env_var) or None,
+            "default_asr": next((x["provider_id"] for x in asr_list if x.get("default")), "openthaiv21_mlx"),
+            "default_tts": next((x["provider_id"] for x in tts_list if x.get("default")), "macos_say"),
+            "asr_providers": asr_list,
+            "tts_providers": tts_list,
+            "teammate_swap_guide": {
+                "asr_webhook": "export POCKET3D_ASR_PROVIDER=http_webhook POCKET3D_ASR_WEBHOOK_URL=http://127.0.0.1:8001/transcribe",
+                "asr_python_plugin": "export POCKET3D_ASR_PROVIDER=teammate_plugin POCKET3D_ASR_PLUGIN_SPEC=my_pkg.asr:CustomWhisperLoRA",
+                "asr_cli_plugin": "export POCKET3D_ASR_PROVIDER=teammate_plugin POCKET3D_ASR_PLUGIN_CMD='/path/to/python infer.py {audio_path}'",
+                "tts_webhook": "export POCKET3D_TTS_PROVIDER=http_webhook_tts POCKET3D_TTS_WEBHOOK_URL=http://127.0.0.1:8002/synthesize",
+            },
+        }
+
+    def get_rig_providers(self) -> dict[str, Any]:
+        """GET /api/rig/providers — E22 zero-CUDA prop/humanoid & teammate auto-rig provider discovery."""
+        regs = self._ensure_v10_registries()
+        has_bpy = SAND3D_PYTHON.is_file()
+        rig_list = regs["rig"].describe()
+        for item in rig_list:
+            item["available"] = has_bpy if item["provider_id"].startswith("local_") else bool(os.environ.get("POCKET3D_RIG_PROVIDER"))
+        return {
+            "ok": True,
+            "rig_venv_ready": has_bpy,
+            "rig_env_var": regs["rig"].env_var,
+            "active_rig_env": os.environ.get(regs["rig"].env_var) or None,
+            "default_rig": next((x["provider_id"] for x in rig_list if x.get("default")), "local_auto_rigger"),
+            "supported_skeletons": ["auto", "prop", "humanoid"],
+            "default_clips": {"prop": ["articulate_demo", "idle"], "humanoid": ["idle", "wave", "walk"]},
+            "rig_providers": rig_list,
+            "teammate_swap_guide": {
+                "unirig_external": "export POCKET3D_RIG_PROVIDER=unirig_external (see Team_Starter_Kit/Update2/03_track3_plug_and_play_rigging/)",
+            },
+        }
+
+    def get_providers(self) -> dict[str, Any]:
+        """GET /api/providers — Unified Pocket3D v10 modular contract registry discovery (E19-E22)."""
+        regs = self._ensure_v10_registries()
+        speech_info = self.get_speech_providers()
+        rig_info = self.get_rig_providers()
+
+        mesh_list = regs["mesh3d"].describe()
+        has_mesh = bool(self.discover_mesh_engines())
+        has_pc = (ROOT / "third_party" / "PartCrafter").is_dir() and (MODELS_DIR / "PartCrafter").is_dir()
+        has_tsg = (ROOT / "third_party" / "TripoSG").is_dir() and (MODELS_DIR / "TripoSG").is_dir()
+        for item in mesh_list:
+            pid = item["provider_id"]
+            if pid == "partcrafter_mps_local":
+                item["available"] = has_mesh and has_pc
+            elif pid == "triposg_mps_local":
+                item["available"] = has_mesh and has_tsg
+            elif pid == "hi3dgen_colab_remote":
+                item["available"] = bool(os.environ.get("POCKET3D_HI3DGEN_ENDPOINT"))
+            else:
+                item["available"] = has_mesh
+
+        scene_list = regs["scene"].describe()
+        has_bpy = SAND3D_PYTHON.is_file()
+        for item in scene_list:
+            item["available"] = has_bpy
+
+        return {
+            "ok": True,
+            "version": "v10.0",
+            "contract_version": regs["contract_version"],
+            "registries": {
+                "ASR": {
+                    "env_var": speech_info["asr_env_var"],
+                    "active_env": speech_info["active_asr_env"],
+                    "default": speech_info["default_asr"],
+                    "providers": speech_info["asr_providers"],
+                },
+                "TTS": {
+                    "env_var": speech_info["tts_env_var"],
+                    "active_env": speech_info["active_tts_env"],
+                    "default": speech_info["default_tts"],
+                    "providers": speech_info["tts_providers"],
+                },
+                "CORE3D": {
+                    "env_var": regs["mesh3d"].env_var,
+                    "active_env": os.environ.get(regs["mesh3d"].env_var) or None,
+                    "default": next((x["provider_id"] for x in mesh_list if x.get("default")), "pocket3d_core"),
+                    "providers": mesh_list,
+                },
+                "RIG": {
+                    "env_var": rig_info["rig_env_var"],
+                    "active_env": rig_info["active_rig_env"],
+                    "default": rig_info["default_rig"],
+                    "providers": rig_info["rig_providers"],
+                },
+                "SCENE": {
+                    "env_var": regs["scene"].env_var,
+                    "active_env": os.environ.get(regs["scene"].env_var) or None,
+                    "default": next((x["provider_id"] for x in scene_list if x.get("default")), "pocket3d_scene_v2"),
+                    "providers": scene_list,
+                },
+            },
+            "teammate_env_overrides": {
+                "ASR": "POCKET3D_ASR_PROVIDER=openthaiv21_mlx|poopey_asr|http_webhook|teammate_plugin",
+                "TTS": "POCKET3D_TTS_PROVIDER=macos_say|mms_tts_tha|f5_tts_thai|http_webhook_tts",
+                "CORE3D": "POCKET3D_MESH3D_PROVIDER=pocket3d_core|triposg_mps_local|partcrafter_mps_local|hi3dgen_colab_remote",
+                "RIG": "POCKET3D_RIG_PROVIDER=local_auto_rigger|local_prop_articulator|local_humanoid_autorig|unirig_external",
+                "SCENE": "POCKET3D_SCENE_PROVIDER=pocket3d_scene_v2",
+            },
+        }
+
+    def voice_to_3d(
+        self,
+        *,
+        audio_b64: str | None = None,
+        audio_bytes: bytes | None = None,
+        audio_path: str | None = None,
+        filename: str = "recording.webm",
+        language: str = "auto",
+        provider_id: str | None = None,
+    ) -> dict[str, Any]:
+        """POST /api/voice-to-3d — E21 Bilingual ASR + Intent + Route for HITL confirmation (F21)."""
+        raw_bytes: bytes | None = audio_bytes
+        src_path: Path | None = None
+
+        if raw_bytes is None and audio_b64:
+            try:
+                clean_b64 = audio_b64.split(",", 1)[-1]
+                raw_bytes = base64.b64decode(clean_b64)
+            except Exception as exc:
+                return {"ok": False, "error": f"Invalid audio_b64 payload: {exc}"}
+
+        if raw_bytes is None and audio_path:
+            cand = Path(audio_path)
+            if not cand.is_absolute():
+                cand = (ROOT / cand).resolve()
+            else:
+                cand = cand.resolve()
+            try:
+                cand.relative_to(ROOT.resolve())
+            except ValueError:
+                return {"ok": False, "error": "audio_path must reside inside the Pocket3D workspace"}
+            if not cand.is_file():
+                return {"ok": False, "error": f"audio_path not found: {audio_path}"}
+            src_path = cand
+            filename = cand.name
+
+        if raw_bytes is None and src_path is None:
+            return {"ok": False, "error": "Provide audio_b64, raw audio bytes, or audio_path."}
+
+        tmp_dir = ROOT / "cache" / "tmp"
+        tmp_dir.mkdir(parents=True, exist_ok=True)
+        cleanup_file: Path | None = None
+        if src_path is None:
+            suffix = Path(filename or "recording.webm").suffix or ".webm"
+            if len(suffix) > 8 or not re.fullmatch(r"\.[a-zA-Z0-9]+", suffix):
+                suffix = ".webm"
+            cleanup_file = tmp_dir / f"studio_voice_{uuid.uuid4().hex[:10]}{suffix}"
+            cleanup_file.write_bytes(raw_bytes or b"")
+            target_audio = cleanup_file
+        else:
+            target_audio = src_path
+
+        py_exe = str(SPEECH_PYTHON) if SPEECH_PYTHON.is_file() else sys.executable
+        runner = r"""
+import json, sys
+from pathlib import Path
+ROOT = Path("/Volumes/A/AI Workshop II")
+sys.path.insert(0, str(ROOT / "src"))
+from speech import ASR_REGISTRY, classify_voice_intent, register_default_providers
+from studio.hybrid_router import decide_hybrid_route
+
+payload = json.loads(sys.stdin.read())
+register_default_providers()
+provider_id = payload.get("provider_id") or None
+language = payload.get("language") or "auto"
+audio_path = Path(payload["audio_path"])
+
+try:
+    prov = ASR_REGISTRY.get(provider_id)
+    res = prov.transcribe(audio_path, language=language)
+    out = res.to_dict()
+    out["ok"] = res.status == "ok"
+    if out["ok"]:
+        text = (res.text or "").strip()
+        intent_info = classify_voice_intent(text)
+        out["transcript"] = text
+        out["intent"] = intent_info
+        if intent_info["intent"] == "create_3d":
+            dec = decide_hybrid_route(None, prompt=text, requested_mode="auto")
+            out["suggested_route"] = dec.route
+            out["router_decision"] = dec.to_dict()
+        else:
+            out["suggested_route"] = intent_info["intent"]
+            out["router_decision"] = {"route": intent_info["intent"], "reason_en": intent_info["reason"]}
+        out["routed_prompt"] = text
+        out["confirm_required"] = True
+        out["f21_notice_en"] = "Review/edit the transcript before generating (F21 human-in-the-loop safeguard against acoustic minimal pairs)."
+        out["f21_notice_th"] = "กรุณาตรวจสอบหรือแก้ไขข้อความก่อนกดปั้น 3D (มาตรการ F21 ป้องกันคำพ้องเสียง เช่น โต๊ะไม้โอ๊ค↔ต้นไม้โอ๊ก)"
+    print("__VOICE_ASR__" + json.dumps(out, ensure_ascii=False))
+except Exception as exc:
+    print("__VOICE_ASR__" + json.dumps({"ok": False, "status": "failed", "error": f"{type(exc).__name__}: {exc}"}, ensure_ascii=False))
+"""
+        try:
+            proc = subprocess.run(
+                [py_exe, "-c", runner],
+                input=json.dumps(
+                    {
+                        "audio_path": str(target_audio),
+                        "language": language if language in ("auto", "th", "en") else "auto",
+                        "provider_id": provider_id or None,
+                    },
+                    ensure_ascii=False,
+                ),
+                capture_output=True,
+                text=True,
+                timeout=120,
+                env=self._ssd_env(),
+            )
+            for ln in reversed(proc.stdout.splitlines()):
+                if ln.startswith("__VOICE_ASR__"):
+                    return json.loads(ln[len("__VOICE_ASR__") :])
+            return {"ok": False, "error": (proc.stderr or proc.stdout).strip()[-320:] or "Speech transcription failed"}
+        except Exception as exc:
+            return {"ok": False, "error": str(exc)}
+        finally:
+            if cleanup_file is not None:
+                cleanup_file.unlink(missing_ok=True)
+
+    def tts_reply(
+        self,
+        *,
+        text: str,
+        language: str = "th",
+        voice: str | None = None,
+        provider_id: str | None = None,
+    ) -> dict[str, Any]:
+        """POST /api/tts-reply — E21 Offline Thai/EN spoken status feedback via synthesize_status_wav."""
+        clean_text = (text or "").strip()
+        if not clean_text:
+            return {"ok": False, "error": "text is required for TTS synthesis."}
+        if len(clean_text) > 600:
+            clean_text = clean_text[:600]
+        clean_lang = language if language in ("auto", "th", "en") else "th"
+
+        # macos_say uses zero ML deps; run in-process when selected, otherwise dispatch to speech-mlx venv
+        active_tts = provider_id or os.environ.get("POCKET3D_TTS_PROVIDER") or "macos_say"
+        if active_tts == "macos_say":
+            try:
+                from speech import synthesize_status_wav
+
+                res = synthesize_status_wav(clean_text, language=clean_lang, voice=voice, provider_id="macos_say", include_base64=True)
+                res["mime_type"] = "audio/wav"
+                return res
+            except Exception as exc:
+                return {"ok": False, "error": str(exc)}
+
+        py_exe = str(SPEECH_PYTHON) if SPEECH_PYTHON.is_file() else sys.executable
+        runner = r"""
+import json, sys
+from pathlib import Path
+ROOT = Path("/Volumes/A/AI Workshop II")
+sys.path.insert(0, str(ROOT / "src"))
+from speech import synthesize_status_wav
+
+payload = json.loads(sys.stdin.read())
+res = synthesize_status_wav(
+    payload["text"],
+    language=payload.get("language", "th"),
+    voice=payload.get("voice"),
+    provider_id=payload.get("provider_id"),
+    include_base64=True,
+)
+res["mime_type"] = "audio/wav"
+print("__VOICE_TTS__" + json.dumps(res, ensure_ascii=False))
+"""
+        try:
+            proc = subprocess.run(
+                [py_exe, "-c", runner],
+                input=json.dumps({"text": clean_text, "language": clean_lang, "voice": voice, "provider_id": provider_id}, ensure_ascii=False),
+                capture_output=True,
+                text=True,
+                timeout=90,
+                env=self._ssd_env(),
+            )
+            for ln in reversed(proc.stdout.splitlines()):
+                if ln.startswith("__VOICE_TTS__"):
+                    return json.loads(ln[len("__VOICE_TTS__") :])
+            return {"ok": False, "error": (proc.stderr or proc.stdout).strip()[-320:] or "TTS synthesis failed"}
+        except Exception as exc:
+            return {"ok": False, "error": str(exc)}
+
+    def auto_rig_mesh(
+        self,
+        glb_url: str,
+        *,
+        skeleton_type: str = "auto",
+        provider_id: str | None = None,
+        animations: list[str] | None = None,
+        archetype: str = "auto",
+        export_fbx: bool = True,
+        ground_feet: bool = True,
+    ) -> dict[str, Any]:
+        """POST /api/auto-rig — E22 Zero-CUDA Prop Articulation & Humanoid Auto-Rigging via RIG_REGISTRY."""
+        glb_path = self._resolve_web_asset_path(glb_url)
+        if glb_path is None:
+            return {"ok": False, "error": "Source GLB not found inside web assets"}
+        if not SAND3D_PYTHON.is_file():
+            return {"ok": False, "error": "Blender sand3d-bpy venv not found"}
+
+        clean_skel = skeleton_type if skeleton_type in ("auto", "prop", "humanoid", "rigid") else "auto"
+        clean_arch = archetype if archetype in ("auto", "umbrella", "vehicle", "hinged_box", "keyboard", "generic_multipart") else "auto"
+        stem = re.sub(r"[^a-zA-Z0-9_-]", "_", re.sub(r"_(smooth|best|voxel\d+|rigged)$", "", glb_path.stem))[:36] or "asset"
+        out_dir = LIVE_DIR / "auto_rig" / f"{stem}_{clean_skel}_{uuid.uuid4().hex[:6]}"
+        out_dir.mkdir(parents=True, exist_ok=True)
+
+        if animations and isinstance(animations, list):
+            clips = [str(c).strip() for c in animations if str(c).strip()][:5]
+        elif clean_skel == "humanoid":
+            clips = ["idle", "wave", "walk"]
+        elif clean_skel in ("prop", "rigid"):
+            clips = ["articulate_demo", "idle"]
+        else:
+            name_low = stem.lower()
+            is_hum = any(k in name_low for k in ("robot", "hero", "human", "char", "astronaut", "avatar", "apose", "a_pose"))
+            clips = ["idle", "wave", "walk"] if is_hum else ["articulate_demo", "idle"]
+
+        runner = r"""
+import json, sys, time
+from pathlib import Path
+ROOT = Path("/Volumes/A/AI Workshop II")
+sys.path.insert(0, str(ROOT / "src"))
+import mesh_3d.auto_rig_prop  # noqa: F401 - registers local_prop_articulator
+import mesh_3d.auto_rig_humanoid  # noqa: F401 - registers local_humanoid_autorig & local_auto_rigger
+from contracts.rigging import RIG_REGISTRY, RigRequest
+
+payload = json.loads(sys.stdin.read())
+t0 = time.monotonic()
+req = RigRequest(
+    input_glb=payload["input_glb"],
+    out_dir=payload["out_dir"],
+    item_id=payload["item_id"],
+    skeleton_type=payload["skeleton_type"],
+    animations=payload["animations"],
+    export_fbx=bool(payload.get("export_fbx", True)),
+    ground_feet=bool(payload.get("ground_feet", True)),
+    provider_id=payload.get("provider_id") or None,
+    extra={"archetype": payload.get("archetype", "auto")},
+)
+prov = RIG_REGISTRY.get(req.provider_id)
+art = prov.rig_and_animate(req)
+out = art.to_dict()
+out["ok"] = art.status == "ok"
+out["elapsed_sec"] = round(time.monotonic() - t0, 2)
+print("__AUTO_RIG_JSON__" + json.dumps(out, ensure_ascii=False))
+"""
+        t0 = time.monotonic()
+        try:
+            proc = subprocess.run(
+                [str(SAND3D_PYTHON), "-u", "-c", runner],
+                input=json.dumps(
+                    {
+                        "input_glb": str(glb_path),
+                        "out_dir": str(out_dir),
+                        "item_id": stem,
+                        "skeleton_type": clean_skel,
+                        "animations": clips,
+                        "export_fbx": bool(export_fbx),
+                        "ground_feet": bool(ground_feet),
+                        "provider_id": provider_id or None,
+                        "archetype": clean_arch,
+                    },
+                    ensure_ascii=False,
+                ),
+                capture_output=True,
+                text=True,
+                timeout=180,
+                env=self._ssd_env(),
+            )
+            parsed = None
+            for ln in reversed(proc.stdout.splitlines()):
+                if ln.startswith("__AUTO_RIG_JSON__"):
+                    parsed = json.loads(ln[len("__AUTO_RIG_JSON__") :])
+                    break
+            if not parsed or not parsed.get("ok"):
+                err = (parsed or {}).get("error") or (proc.stderr or proc.stdout).strip()[-300:] or "Auto-rigging failed"
+                return {"ok": False, "error": err}
+
+            ts = int(time.time() * 1000)
+            rig_glb_p = Path(parsed["rigged_glb"]) if parsed.get("rigged_glb") else None
+            rig_fbx_p = Path(parsed["rigged_fbx"]) if parsed.get("rigged_fbx") else None
+            rig_glb_url = f"./{rig_glb_p.relative_to(WEB_DIR).as_posix()}?t={ts}" if (rig_glb_p and rig_glb_p.is_file()) else None
+            rig_fbx_url = f"./{rig_fbx_p.relative_to(WEB_DIR).as_posix()}?t={ts}" if (rig_fbx_p and rig_fbx_p.is_file()) else None
+            joints = parsed.get("joints") or []
+            anims = parsed.get("animations") or []
+            return {
+                "ok": True,
+                "rigged_glb_url": rig_glb_url,
+                "rigged_fbx_url": rig_fbx_url,
+                "skeleton_type": parsed.get("skeleton_type", clean_skel),
+                "provider_id": parsed.get("provider_id", provider_id or "local_auto_rigger"),
+                "joint_count": len(joints),
+                "joints": joints,
+                "animations": anims,
+                "qa_metrics": parsed.get("qa_metrics") or {},
+                "elapsed_sec": round(time.monotonic() - t0, 2),
+            }
+        except Exception as exc:
+            return {"ok": False, "error": str(exc)}
+
     # ------------------------------------------------------------------ Presets
     def get_presets(self) -> dict[str, Any]:
         presets: list[dict[str, Any]] = []
+
+        # -2.5 Pocket3D v10 Verified Multimodal Showcase (E19 Delight PBR · E20 Room v2 · E22 Live Animated Auto-Rig!)
+        v10_dir = WEB_DIR / "assets" / "v10_public"
+        v10_pub_items = [
+            (
+                "pub_e22_robot_rigged",
+                "e22_robot_hero_rigged.glb",
+                None,
+                "v10 Auto-Rig · Robot Hero (21 Bones · Live Walk/Wave/Idle!)",
+                "v10 Auto-Rig · หุ่นยนต์ฮีโร่ 21 กระดูก (ขยับ Walk/Wave/Idle สด!)",
+                "Pocket3D v10 · E22 Zero-CUDA Humanoid Auto-Rig + gait-motion IK",
+                "E22 Zero-CUDA Humanoid Auto-Rig (Blender 5.2.5 bpy, 2.76s, 0 Colab Units): 21-bone anatomical rig, 100% Bone Heat coverage, 0 NaN weights, eval_mesh_minZ=0.0000m across idle/wave/walk — use the Animation Clip bar above to play live!",
+                "E22 ระบบใส่กระดูกและแอนิเมชันออฟไลน์ 0-CUDA (Blender 5.2.5 bpy · 2.76 วิ): โครงกระดูก 21 ชิ้น, Bone Heat 100%, น้ำหนัก 0 NaN, เท้าแตะพื้น 0.0000m ทุกเฟรม — กดสลับท่า idle/wave/walk ด้านบนได้เลย!",
+            ),
+            (
+                "pub_e20_library_v2",
+                "e20_library_v2.glb",
+                None,
+                "v10 Room v2 · Classic Library (18 Objs · 0 Col · 9.1/10)",
+                "v10 Room v2 · ห้องสมุดคลาสสิก (18 ชิ้น · ชน 0 · 9.1/10)",
+                "Pocket3D v10 · E20 Track B Room v2 (CC0 + Orient-Anything + SigLIP)",
+                "E20 Track B Room v2 (Cycles AgX 9.1/10, 0 Colab Units): bespoke wainscoting shell, 2 freestanding double-sided bookcase aisles, 4-seat reading table cluster + 5 flat tabletop props, R_spatial=1.000, 0 collisions, 51mm wall clearance!",
+                "E20 ระบบจัดฉากห้อง Isometric v2 (Cycles AgX 9.1/10): ผนังไม้คิ้วบัวเฉพาะธีม, ชั้นหนังสือ 2 ด้านเป็นทางเดิน, โต๊ะอ่านหนังสือ 4 ที่นั่ง + ของตั้งโต๊ะ 5 ชิ้น ไม่ชนกันเลย (R=1.000, ห่างผนัง 51mm)!",
+            ),
+            (
+                "pub_e20_classroom_v2",
+                "e20_classroom_v2.glb",
+                None,
+                "v10 Room v2 · Isometric Classroom (23 Objs · 2×3 Grid · 9.0/10)",
+                "v10 Room v2 · ห้องเรียนไอโซเมตริก (23 ชิ้น · ตาราง 2×3 · 9.0/10)",
+                "Pocket3D v10 · E20 Track B Room v2 (LayoutVLM 2×3 Grid · 0 Col)",
+                "E20 Track B Room v2 Classroom (Cycles AgX 9.0/10): green chalkboard shell, 2×3 forward-facing student desks+chairs, teacher podium & 6 tabletop props — 0 collisions & SigLIP 5/5 adversarial trap proof!",
+                "E20 ห้องเรียนไอโซเมตริก v2 (Cycles AgX 9.0/10): กระดานดำเขียว, โต๊ะนักเรียนหันหน้าเข้ากระดานแบบกริด 2×3 + โต๊ะครู + ของตั้งโต๊ะ 6 ชิ้น ชน=0 และผ่านด่าน SigLIP 5/5!",
+            ),
+            (
+                "pub_e19_umbrella_delight",
+                "e19_umbrella_candB.glb",
+                None,
+                "v10 E19 Delight · Umbrella Marigold-IID + E16 Clamped PBR",
+                "v10 E19 Delight · ร่ม PBR ลบเงาแสงสะท้อน (Marigold-IID + E16)",
+                "Pocket3D v10 · E19 Neural Intrinsic Delighting PBR (F19 Mitigated)",
+                "E19 Controlled Delighting PBR (Marigold-IID FP16 + E16 dielectric clamp, 0 regressions): fixes raw IID OOD metallicity bias (F19: 0.599→0.000 on nylon canopy) while preserving matte fabric vs gunmetal shaft (ΔE=0.00)!",
+                "E19 ระบบลบเงาสะท้อนด้วย Marigold-IID FP16 + ล็อกค่าไดอิเล็กทริกจาก E16 (แก้บั๊ก F19 0.599→0.000 บนผ้าร่มไนลอน) ไร้การเพี้ยนสี (ΔE=0.00)!",
+            ),
+        ]
+        for pid, sm_name, vx_name, name_en, name_th, fam, desc_en, desc_th in v10_pub_items:
+            sm_p = v10_dir / sm_name
+            if sm_p.is_file():
+                presets.append(
+                    {
+                        "id": pid,
+                        "name_en": name_en,
+                        "name_th": name_th,
+                        "family": fam,
+                        "category": "pocket3d_v9",
+                        "desc_en": desc_en,
+                        "desc_th": desc_th,
+                        "code": "",
+                        "params": [],
+                        "glb_url": f"./{sm_p.relative_to(WEB_DIR).as_posix()}",
+                        "voxel_glb_url": None,
+                    }
+                )
 
         # -2. Pocket3D v9.8 Verified Public Showcase (E16–E17 True glTF 2.0 PBR + E11–E14 Highlights!)
         pub_dir = WEB_DIR / "assets" / "v95_public"
@@ -1247,8 +1838,9 @@ class LiveStudioBackend:
         model_id: str | None = None,
         max_iters: int = 3,
         route_mode: str = "auto",
-        mesh_engine: str = "aligned_uv",
+        mesh_engine: str = "aligned_uv_auto",
         voxel_res: int = 128,
+        delight_mode: str = "off",
     ) -> dict[str, Any]:
         if not MLX_PYTHON.is_file():
             return {"ok": False, "error": "Local MLX Python venv not found."}
@@ -1261,7 +1853,12 @@ class LiveStudioBackend:
             if route_mode in ("auto", "text_to_mesh", "pocketvoxel_v7", "multipart_v5", "parametric_cad", "realistic_mesh")
             else "auto"
         )
-        clean_mesh = mesh_engine if mesh_engine in ("aligned_uv", "aligned_uv_v2", "hybrid_color", "triposr", "hunyuan3d") else "aligned_uv"
+        clean_mesh = (
+            mesh_engine
+            if mesh_engine in ("aligned_uv_auto", "aligned_uv", "aligned_uv_v2", "aligned_uv_mv", "hybrid_color", "triposr", "hunyuan3d")
+            else "aligned_uv_auto"
+        )
+        clean_delight = delight_mode if delight_mode in ("off", "auto", "neural") else "off"
         clean_vres = int(voxel_res) if int(voxel_res) in (32, 64, 128, 256) else 128
 
         chosen = next((m["id"] for m in models if m["id"] == model_id), None)
@@ -1306,6 +1903,7 @@ class LiveStudioBackend:
             "model": chosen,
             "route_mode": clean_route,
             "mesh_engine": clean_mesh,
+            "delight_mode": clean_delight,
         }
         prog_file.write_text(json.dumps(init_state, ensure_ascii=False), encoding="utf-8")
         with self._jobs_lock:
@@ -1333,6 +1931,8 @@ class LiveStudioBackend:
                 clean_route,
                 "--mesh-engine",
                 clean_mesh,
+                "--delight-mode",
+                clean_delight,
                 "--voxel-res",
                 str(clean_vres),
             ]
@@ -1402,6 +2002,9 @@ class LiveStudioBackend:
         prompt: str,
         model_id: str | None = None,
         room_engine: str = "open_785k",
+        theme: str = "auto",
+        layout_strategy: str = "hybrid",
+        use_orient_canonical: bool = True,
         max_iters: int = 2,
         samples: int = 24,
         res: int = 768,
@@ -1418,7 +2021,9 @@ class LiveStudioBackend:
         chosen = next((m["id"] for m in models if m["id"] == model_id), None)
         if chosen is None:
             chosen = next((m["id"] for m in models if m["id"] == "Qwen2.5-Coder-7B-Instruct-4bit"), models[0]["id"])
-        clean_engine = room_engine if room_engine in ("open_785k", "parametric_14") else "open_785k"
+        clean_engine = room_engine if room_engine in ("room_v2", "open_785k", "parametric_14") else "open_785k"
+        clean_theme = theme if theme in ("auto", "library", "classroom", "garage", "bedroom", "cafe", "studio", "default") else "auto"
+        clean_strategy = layout_strategy if layout_strategy in ("hybrid", "template", "llm") else "hybrid"
 
         job_id = f"room_{uuid.uuid4().hex[:8]}"
         job_dir = LIVE_DIR / job_id
@@ -1432,10 +2037,11 @@ class LiveStudioBackend:
             "status": "queued",
             "route": "isometric_room",
             "room_engine": clean_engine,
+            "theme": clean_theme,
             "step": 1,
             "total_steps": 4,
-            "stage_en": f"Starting Isometric 3D Room Composer ({clean_engine} · {chosen})...",
-            "stage_th": f"กำลังเปิด Local AI ({clean_engine} · {chosen}) เพื่อออกแบบห้อง Isometric 3D...",
+            "stage_en": f"Starting E20 Room v2 Composer ({clean_theme} · {clean_engine} · {chosen})...",
+            "stage_th": f"กำลังเปิด E20 Room v2 ({clean_theme} · {clean_engine} · {chosen}) เพื่อออกแบบห้อง Isometric 3D...",
             "model": chosen,
         }
         prog_file.write_text(json.dumps(init_state, ensure_ascii=False), encoding="utf-8")
@@ -1460,6 +2066,10 @@ class LiveStudioBackend:
                 str(prog_file),
                 "--room-engine",
                 clean_engine,
+                "--theme",
+                clean_theme,
+                "--layout-strategy",
+                clean_strategy,
                 "--max-iters",
                 str(max(1, min(3, int(max_iters)))),
                 "--samples",
@@ -1467,6 +2077,8 @@ class LiveStudioBackend:
                 "--res",
                 str(max(512, min(1024, int(res)))),
             ]
+            if not use_orient_canonical:
+                cmd.append("--no-orient")
             if with_critic:
                 cmd.append("--with-critic")
             try:

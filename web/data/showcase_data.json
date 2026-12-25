@@ -1,13 +1,13 @@
 {
   "meta": {
     "project": "Pocket3D",
-    "version": "v9.8 (Phases 1–18 · E01–E18)",
-    "subtitle_en": "End-to-End Local Multimodal 3D Research Studio on Apple Silicon (E01–E18): E16–E18 SAM 2.1 Calibrated Multi-Mesh (9.7 Umbrella / 9.2 Keyboard / 8.9 PCB), True glTF 2.0 PBR (+1.38 Cycles AgX → 8.93/10), Smart 0.6B/1.1B Auto-Router (8/8) & 2.11× UV Cache, plus honest E15 2mv Ablation (F18)",
-    "subtitle_th": "สตูดิโอวิจัยสร้างโมเดล 3D ออฟไลน์บน Apple Silicon (E01–E18): E16–E18 SAM 2.1 แยกเมชสีเดียว (ร่ม 9.7 / คีย์บอร์ด 9.2 / PCB 8.9), แผนที่ PBR แท้ (+1.38 Cycles AgX → 8.93/10), Smart Auto-Router 0.6B/1.1B (8/8) & แคช UV เร็วขึ้น 2.11× พร้อมผลวิจัย E15 2mv (F18)",
+    "version": "v10.0 (Phases 1–23 · E01–E23)",
+    "subtitle_en": "End-to-End Local Multimodal 3D Research Studio on Apple Silicon (E01–E23): E19 Marigold-IID Delight PBR (−41.9% Glare), E20 7-Theme Room v2 (0 Col., 9.0–9.2/10), E21+E21b TH/EN/Isan Speech-to-3D (4.17% CER / 100% Asset-Type), E22 Zero-CUDA Auto-Rig (6/6, 13/13 QA Gate) & E23 Next-Gen 3D Pilot (TripoSG 1.5B PCB 0.931 IoU · Honest PartCrafter F22)",
+    "subtitle_th": "สตูดิโอวิจัยสร้างโมเดล 3D ออฟไลน์แบบ 4 แทร็กบน Apple Silicon (E01–E23): E19 ลบเงา Marigold-IID (−41.9%), E20 ห้อง 7 ธีม v2 (ชน 0, 9.0–9.2/10), E21+E21b เสียงไทย/EN/อีสาน→3D (CER 4.17% / Asset-Type 100%), E22 ใส่กระดูก 0-CUDA (6/6, ผ่าน QA Gate 13/13) และ E23 Pilot โมเดลรุ่นใหม่ (TripoSG 1.5B PCB IoU 0.931 · ผลลบ PartCrafter F22)",
     "course": "CP412704 — Artificial Intelligence Workshop II",
     "institution": "College of Computing, Khon Kaen University · Semester 2 / 2026",
     "instructor": "Dr. Teerapong Panboonyuen (P'Kao)",
-    "updated": "2026-12-21",
+    "updated": "2026-12-25",
     "local_hardware": "MacBook Air M4 · 16 GB Unified RAM · External SSD",
     "cloud_hardware": "Google Colab Pro · NVIDIA L4 & A100-SXM4-80GB (431.35 Units Remaining · 0 Active VMs)"
   },
@@ -5200,6 +5200,218 @@
   ],
   "gallery": [
     {
+      "id": "e22-robot-rigged",
+      "slug": "e22_robot_rigged",
+      "category": "pocket3d_v95",
+      "name": "Robot Hero A-Pose · E22 21-Bone Auto-Rigged (Live Animated) vs Static",
+      "name_th": "หุ่นยนต์ฮีโร่ A-Pose · E22 ใส่กระดูก 21 ชิ้น (ขยับสด) เทียบเมชเดิม",
+      "family": "E22 · Zero-CUDA Humanoid Auto-Rig + gait-motion IK (v10)",
+      "target_image": "./assets/figures/e22_rigging_master_cycles_agx.png",
+      "default_pair": [
+        "e22_rigged",
+        "e10_static"
+      ],
+      "variants": [
+        {
+          "key": "e22_rigged",
+          "phase": "v10 · E22 Auto-Rig",
+          "label": "E22 21-Bone Rigged & Animated (Walk/Wave/Idle · minZ=0.000m)",
+          "label_th": "E22 ใส่กระดูก 21 ชิ้นพร้อมท่าเดิน/โบกมือ (minZ=0.000m)",
+          "glb": "./assets/v10_public/e22_robot_hero_rigged.glb",
+          "render_4view": "./assets/figures/e22_rigging_master_cycles_agx.png",
+          "badge": "E22 · 21 Bones Live",
+          "badge_tone": "emerald",
+          "reward": 1.0,
+          "composite": 0.96,
+          "meshes": 1,
+          "faces": 16000,
+          "vis_sim": 0.95,
+          "note_en": "Zero-CUDA Blender 5.2.5 bpy auto-rig (2.76s): 100% Bone Heat coverage, 0 NaN, 0.0 weight error, evaluated minZ=0.0000m across idle/wave/walk.",
+          "note_th": "ใส่กระดูก 0-CUDA ด้วย Blender 5.2.5 bpy (2.76 วิ): Bone Heat 100%, 0 NaN, น้ำหนักแม่น 0.0 error, เท้าแตะพื้น 0.0000m ทุกคลิป",
+          "code": "",
+          "editable": false
+        },
+        {
+          "key": "e10_static",
+          "phase": "v9.5 · Static A-Pose",
+          "label": "v9.5 Static Rig-Ready A-Pose (Pre-Rig)",
+          "label_th": "v9.5 ท่า A-Pose นิ่งก่อนใส่กระดูก",
+          "glb": "./assets/v95_public/robot_apose_smooth.glb",
+          "render_4view": "./assets/figures/e10_v95_robot_apose_rig_ready.png",
+          "badge": "Static Pre-Rig",
+          "badge_tone": "neutral",
+          "reward": 1.0,
+          "composite": 0.9,
+          "meshes": 1,
+          "faces": 16000,
+          "vis_sim": 0.88,
+          "note_en": "Original unrigged 16K manifold A-Pose character generated from pure Thai prompt in v9.5.",
+          "note_th": "โมเดล A-Pose ต้นฉบับ 16K faces จากพรอมป์ไทยล้วนก่อนส่งเข้า E22 Auto-Rig",
+          "code": "",
+          "editable": false
+        }
+      ]
+    },
+    {
+      "id": "e20-library-v2",
+      "slug": "e20_library_v2",
+      "category": "pocket3d_v95",
+      "name": "Track B Room v2 · Classic Library (9.1/10) vs Isometric Classroom (9.0/10)",
+      "name_th": "Track B Room v2 · ห้องสมุดคลาสสิก (9.1/10) เทียบห้องเรียน (9.0/10)",
+      "family": "E20 · Track B Isometric Room v2 (60 CC0 + Orient-Anything + SigLIP)",
+      "target_image": "./assets/figures/e20_before_vs_after_contact_sheet.png",
+      "default_pair": [
+        "library_v2",
+        "classroom_v2"
+      ],
+      "variants": [
+        {
+          "key": "library_v2",
+          "phase": "v10 · E20 Library",
+          "label": "E20 Library v2 (18 Objs · 0 Col · 51mm Wall · 9.1/10)",
+          "label_th": "E20 ห้องสมุด v2 (18 ชิ้น · ชน 0 · ผนัง 51mm · 9.1/10)",
+          "glb": "./assets/v10_public/e20_library_v2.glb",
+          "render_4view": "./assets/figures/e20_before_vs_after_contact_sheet.png",
+          "badge": "E20 · 9.1/10",
+          "badge_tone": "emerald",
+          "reward": 1.0,
+          "composite": 0.91,
+          "meshes": 503,
+          "faces": 57296,
+          "vis_sim": 0.91,
+          "note_en": "Wainscoting shell + 2 freestanding bookcase aisles + 4-seat reading cluster + 5 flat tabletop props (0 collisions, R=1.000).",
+          "note_th": "ผนังไม้คิ้วบัว + ชั้นหนังสือ 2 ด้าน + โต๊ะอ่านหนังสือ 4 ที่นั่ง + ของตั้งโต๊ะ 5 ชิ้น (ชน 0, R=1.000)",
+          "code": "",
+          "editable": false
+        },
+        {
+          "key": "classroom_v2",
+          "phase": "v10 · E20 Classroom",
+          "label": "E20 Classroom v2 (23 Objs · 2×3 Grid · 0 Col · 9.0/10)",
+          "label_th": "E20 ห้องเรียน v2 (23 ชิ้น · กริด 2×3 · ชน 0 · 9.0/10)",
+          "glb": "./assets/v10_public/e20_classroom_v2.glb",
+          "render_4view": "./assets/figures/e20_before_vs_after_contact_sheet.png",
+          "badge": "E20 · 9.0/10",
+          "badge_tone": "teal",
+          "reward": 1.0,
+          "composite": 0.9,
+          "meshes": 285,
+          "faces": 61332,
+          "vis_sim": 0.9,
+          "note_en": "Bespoke classroom shell with green chalkboard, 2×3 student desks facing board, teacher desk & 6 tabletop props (SigLIP 5/5 adversarial pass).",
+          "note_th": "ห้องเรียนกระดานดำเขียว โต๊ะนักเรียนกริด 2×3 หันหน้าถูกทิศ โต๊ะครูและของตั้งโต๊ะ 6 ชิ้น (ผ่าน SigLIP 5/5)",
+          "code": "",
+          "editable": false
+        }
+      ]
+    },
+    {
+      "id": "e19-umbrella-delight",
+      "slug": "e19_umbrella_delight",
+      "category": "pocket3d_v95",
+      "name": "Black Umbrella · E19 Marigold-IID Clamped PBR vs E17 Baseline",
+      "name_th": "ร่มสีดำ · E19 ลบเงา Marigold-IID + ล็อกไดอิเล็กทริก เทียบ E17 เดิม",
+      "family": "E19 · Neural Intrinsic Delighting PBR (F19 Mitigated · ΔE=0.00)",
+      "target_image": "./assets/figures/e19_4obj_cycles_agx_master.png",
+      "default_pair": [
+        "e19_candB",
+        "e17_base"
+      ],
+      "variants": [
+        {
+          "key": "e19_candB",
+          "phase": "v10 · E19 Cand B",
+          "label": "E19 Marigold-IID + E16 Clamped PBR (Canopy m=0.000, ΔE=0.00)",
+          "label_th": "E19 Marigold-IID + ล็อกไดอิเล็กทริก E16 (ผ้าใบ m=0.000, ΔE=0.00)",
+          "glb": "./assets/v10_public/e19_umbrella_candB.glb",
+          "render_4view": "./assets/figures/e19_4obj_cycles_agx_master.png",
+          "badge": "E19 · F19 Clamped",
+          "badge_tone": "emerald",
+          "reward": 1.0,
+          "composite": 0.92,
+          "meshes": 3,
+          "faces": 54998,
+          "vis_sim": 0.92,
+          "note_en": "Blocks Marigold-IID raw F19 metallic bias (0.599→0.000 on nylon canopy) while preserving matte canopy vs gunmetal shaft (0 regressions).",
+          "note_th": "กันบั๊ก F19 ที่ Marigold-IID ทายโลหะ 0.599 บนผ้าร่มให้เป็น m=0.000 ตามฟิสิกส์จริง (0 Regression)",
+          "code": "",
+          "editable": false
+        },
+        {
+          "key": "e17_base",
+          "phase": "v9.8 · E17 Base",
+          "label": "E17 True glTF 2.0 PBR Baseline (8.6/10)",
+          "label_th": "E17 PBR พื้นฐาน (8.6/10)",
+          "glb": "./assets/v95_public/e16_umbrella_pbr.glb",
+          "render_4view": "./assets/figures/e16_umbrella_sam2_debug.png",
+          "badge": "E17 Baseline",
+          "badge_tone": "neutral",
+          "reward": 1.0,
+          "composite": 0.86,
+          "meshes": 3,
+          "faces": 54998,
+          "vis_sim": 0.86,
+          "note_en": "Identical E16 3-mesh geometry with E17 analytical PBR maps prior to E19 intrinsic decomposition.",
+          "note_th": "เมช 3 ชิ้นเดียวกันจาก E16 กับแผนที่ PBR จาก E17 ก่อนเข้ากระบวนการ E19",
+          "code": "",
+          "editable": false
+        }
+      ]
+    },
+    {
+      "id": "e22-cute-robot-rigged",
+      "slug": "e22_cute_robot_rigged",
+      "category": "pocket3d_v95",
+      "name": "Voxel Robot · E22 21-Bone Auto-Rigged (Honest Non-A-Pose Limitation)",
+      "name_th": "หุ่นยนต์ Voxel · E22 ใส่กระดูก 21 ชิ้น (ข้อจำกัด Non-A-Pose)",
+      "family": "E22 · Zero-CUDA Humanoid Auto-Rig (Voxel Mesh Honest Audit)",
+      "target_image": "./assets/figures/e22_rigging_master_cycles_agx.png",
+      "default_pair": [
+        "e22_voxel_rig",
+        "e22_hero_rig"
+      ],
+      "variants": [
+        {
+          "key": "e22_voxel_rig",
+          "phase": "v10 · E22 Voxel",
+          "label": "E22 Cute Robot 128³ Rigged (21 Bones · 100% Heat · 0 NaN)",
+          "label_th": "E22 หุ่นยนต์ Voxel ใส่กระดูก 21 ชิ้น (100% Heat · 0 NaN)",
+          "glb": "./assets/v10_public/e22_cute_robot_rigged.glb",
+          "render_4view": "./assets/figures/e22_rigging_master_cycles_agx.png",
+          "badge": "E22 · Voxel 21b",
+          "badge_tone": "indigo",
+          "reward": 1.0,
+          "composite": 0.88,
+          "meshes": 1,
+          "faces": 6392,
+          "vis_sim": 0.85,
+          "note_en": "Passes all numerical skinning/grounding QA (21 bones, 0 NaN, 1.46s), while boxy welded shoulders confirm why canonical A-Pose (right) is superior.",
+          "note_th": "ผ่านเกณฑ์ตัวเลขทุกข้อ (21 กระดูก, 0 NaN, 1.46 วิ) แต่ไหล่เหลี่ยมที่เชื่อมติดหน้าอกพิสูจน์ว่าท่า A-Pose (ขวา) ให้ผิวที่เนียนกว่าชัดเจน",
+          "code": "",
+          "editable": false
+        },
+        {
+          "key": "e22_hero_rig",
+          "phase": "v10 · E22 A-Pose",
+          "label": "E22 Robot Hero A-Pose Rigged (Clean Arm Separation)",
+          "label_th": "E22 หุ่นยนต์ฮีโร่ A-Pose (แขนแยกจากลำตัวสะอาด)",
+          "glb": "./assets/v10_public/e22_robot_hero_rigged.glb",
+          "render_4view": "./assets/figures/e22_rigging_master_cycles_agx.png",
+          "badge": "E22 · A-Pose Clean",
+          "badge_tone": "emerald",
+          "reward": 1.0,
+          "composite": 0.96,
+          "meshes": 1,
+          "faces": 16000,
+          "vis_sim": 0.95,
+          "note_en": "Canonical A-Pose separation produces tear-free arm wave (85.2° lift) and grounded bipedal walk (eval minZ=0.0000m).",
+          "note_th": "ท่า A-Pose แขนแยกจากลำตัวทำให้โบกมือ (ยกแขน 85.2°) และเดินได้เนียนไร้รอยยับ พร้อมเท้าแตะพื้น 0.0000m",
+          "code": "",
+          "editable": false
+        }
+      ]
+    },
+    {
       "id": "e17-vespa-pbr",
       "name": "Mint Vespa · True glTF 2.0 PBR (E17 · 9.2/10 Cycles AgX)",
       "name_th": "เวสป้ามินต์ · แผนที่ PBR แท้ (E17 · 9.2/10 Cycles AgX)",
@@ -9157,7 +9369,14 @@
     "phase7_cross_paradigm_visual_matrix": "./assets/figures/phase7_cross_paradigm_visual_matrix.png",
     "e07_matched5_grid": "./assets/figures/e07_matched5_grid.png",
     "e07_unseen_ood5_grid": "./assets/figures/e07_unseen_ood5_grid.png",
-    "archetype_geometry_audit_grid": "./assets/figures/archetype_geometry_audit_grid.png"
+    "archetype_geometry_audit_grid": "./assets/figures/archetype_geometry_audit_grid.png",
+    "e19_e22_v10_multimodal_suite": "./assets/figures/e19_e22_v10_multimodal_suite.png",
+    "e19_4obj_cycles_agx_master": "./assets/figures/e19_4obj_cycles_agx_master.png",
+    "e19_mv_zero123plus_feasibility": "./assets/figures/e19_mv_zero123plus_feasibility.png",
+    "e20_before_vs_after_contact_sheet": "./assets/figures/e20_before_vs_after_contact_sheet.png",
+    "e22_rigging_master_cycles_agx": "./assets/figures/e22_rigging_master_cycles_agx.png",
+    "e23_nextgen_3d_cycles_agx_master": "./assets/figures/e23_nextgen_3d_cycles_agx_master.png",
+    "e20_extended_3themes_cycles_agx": "./assets/figures/e20_extended_3themes_cycles_agx.png"
   },
   "honest_failures": [
     {
@@ -9316,5 +9535,883 @@
       "fix_en": "Logged transparently as Failed Run; adopted rsLoRA (loss 0.4485, 11.3m) across Phases 2, 3, 6 & Track A v5.",
       "fix_th": "รายงานผลพังตรงไปตรงมา เลือก rsLoRA (Loss 0.4485 เร็วสุด) เป็นแกนหลักตลอด Phase 2, 3, 6 และ Track A v5"
     }
-  ]
+  ],
+  "v10_e19_e23": {
+    "E19": {
+      "date": "2026-12-25",
+      "hardware": "MacBook Air M4 16 GB (100% Local MPS FP16 · 0 Colab Units)",
+      "colab_units_used": 0.0,
+      "colab_units_remaining": 431.35,
+      "contracts_module": "src/contracts/",
+      "delight_model": "prs-eth/marigold-iid-appearance-v1-1",
+      "delight_weights_gb": 2.58,
+      "marigold_load_seconds": 4.79,
+      "delight_peak_ram_gib": 5.658,
+      "delight_single_ref_2d_seconds": 6.63,
+      "delight_mean_6view_iid_seconds": 46.44,
+      "cycles_engine": "CYCLES",
+      "cycles_view_transform": "AgX",
+      "zero_regressions_v2": true,
+      "key_specular_reductions": {
+        "vespa_brown_seat_L_std": {
+          "before": 17.21,
+          "after": 10.0,
+          "pct": -41.9,
+          "L_p95_before": 55.69,
+          "L_p95_after": 46.27,
+          "delta_e": 2.94
+        },
+        "vespa_mint_body_L_std": {
+          "before": 15.57,
+          "after": 14.18,
+          "pct": -8.9,
+          "L_p95_before": 80.78,
+          "L_p95_after": 77.25,
+          "delta_e": 2.56
+        },
+        "pcb_black_components_L_p95": {
+          "before": 92.55,
+          "after": 64.71,
+          "pct": -30.1,
+          "L_std_before": 27.83,
+          "L_std_after": 21.54,
+          "delta_e": 2.04
+        },
+        "pcb_green_board_L_std": {
+          "before": 9.52,
+          "after": 7.42,
+          "pct": -22.1,
+          "delta_e": 1.27
+        },
+        "keyboard_keycaps_L_std": {
+          "before": 5.98,
+          "after": 4.61,
+          "pct": -22.9,
+          "L_p95_before": 20.78,
+          "L_p95_after": 16.86,
+          "delta_e": 0.0
+        },
+        "umbrella_canopy_preserved": {
+          "before": 2.56,
+          "after": 2.62,
+          "delight_need": 0.0,
+          "delta_e": 0.0
+        }
+      },
+      "v1_bugs_caught_and_fixed_in_v2": {
+        "vespa_chrome_headlight": {
+          "v1_class": "satin_pbr",
+          "v1_delta_e": 7.73,
+          "v2_class": "chrome_metal",
+          "v2_delta_e": 0.78
+        },
+        "umbrella_thin_shaft": {
+          "v1_delta_e": 13.73,
+          "v2_delta_e": 1.54
+        },
+        "pcb_black_components_color_drift": {
+          "v1_delta_e": 10.58,
+          "v2_delta_e": 2.04
+        }
+      },
+      "raw_marigold_ood_metallicity_bias": {
+        "vespa_black_tires_raw_m": 0.798,
+        "vespa_brown_seat_raw_m": 0.714,
+        "keyboard_keycaps_raw_m": 0.848,
+        "umbrella_canopy_raw_m": 0.599,
+        "pcb_solder_mask_raw_m": 0.669,
+        "e16_fused_keyboard_keycaps_m": 0.0,
+        "e16_fused_vespa_seat_m": 0.001,
+        "e16_fused_vespa_tires_m": 0.02
+      },
+      "mv_zero123plus_summary": {
+        "model_id": "sudo-ai/zero123plus-v1.2",
+        "load_seconds": 12.85,
+        "peak_unified_ram_gib": 13.707,
+        "infer_seconds_by_object": {
+          "vespa": 239.57,
+          "pcb": 295.7,
+          "tuktuk": 334.72
+        },
+        "cross_view_delta_e_by_object": {
+          "vespa": 7.9,
+          "pcb": 14.07,
+          "tuktuk": 3.63
+        },
+        "f18_verdict": "Consistent 6-view synthesis solves E15 thin-pillar conflict visually (Tuk-Tuk dE=3.63), but exceeds M4 16GB interactive budget (13.71 GiB unified RAM, 240-335s/obj + +20/-10 deg pose mismatch with 2mv-turbo); keep aligned_uv_auto default on 16GB M4 and target >=24-32GB/Colab L4 for v11 MV."
+      },
+      "findings": [
+        "F19_indoor_iid_metallicity_ood_bias"
+      ],
+      "figure": "results/figures/e19_e22_v10_multimodal_suite.png",
+      "report": "docs/experiments/E19_v10_delight_pbr_and_mv.md"
+    },
+    "E20": {
+      "date": "2026-12-25",
+      "hardware": "MacBook Air M4 16 GB (0 Colab Units)",
+      "colab_units_used": 0.0,
+      "colab_units_remaining": 431.35,
+      "renderer": "Blender 5.2.5 LTS Cycles AgX (48 samples, 960x960)",
+      "cc0_catalog": {
+        "total_assets": 60,
+        "parametric_cc0_count": 36,
+        "quaternius_cc0_count": 24
+      },
+      "orient_anything_calibration": {
+        "model": "Viglong/Orient-Anything (cropbaseEx03 DINOv2-Base, 350.7 MB, CC-BY-4.0)",
+        "exact_match_count": 4,
+        "evaluated_with_gt": 4
+      },
+      "semantic_reranker": {
+        "model": "google/siglip-base-patch16-224 + negative-keyword disambiguation",
+        "objaverse_15q_clean": 15,
+        "objaverse_15q_total": 15,
+        "adversarial_disambiguation_pass": 5,
+        "adversarial_disambiguation_total": 5
+      },
+      "scenes": {
+        "library_v2": {
+          "theme": "library",
+          "room_size_m": [
+            4.6,
+            4.4,
+            2.55
+          ],
+          "n_objects": 18,
+          "n_floor": 13,
+          "n_tabletop": 5,
+          "cc0_count": 18,
+          "objaverse_count": 0,
+          "spatial_reward": 1.0,
+          "collision_count": 0,
+          "tabletop_collision_count": 0,
+          "min_wall_margin_mm": 51.0,
+          "world_clearance_passed": true,
+          "contract_valid": true,
+          "faces": 57296,
+          "glb_bytes": 1335096,
+          "render_seconds": 12.8,
+          "visual_qa_10": 9.1
+        },
+        "classroom_v2": {
+          "theme": "classroom",
+          "room_size_m": [
+            4.5,
+            4.4,
+            2.55
+          ],
+          "n_objects": 23,
+          "n_floor": 17,
+          "n_tabletop": 6,
+          "cc0_count": 23,
+          "objaverse_count": 0,
+          "spatial_reward": 1.0,
+          "collision_count": 0,
+          "tabletop_collision_count": 0,
+          "min_wall_margin_mm": 51.0,
+          "world_clearance_passed": true,
+          "contract_valid": true,
+          "faces": 61332,
+          "glb_bytes": 1221136,
+          "render_seconds": 11.45,
+          "visual_qa_10": 9.0
+        },
+        "garage_v2": {
+          "theme": "garage",
+          "room_size_m": [
+            4.6,
+            4.4,
+            2.55
+          ],
+          "n_objects": 12,
+          "n_floor": 9,
+          "n_tabletop": 3,
+          "cc0_count": 11,
+          "objaverse_count": 1,
+          "spatial_reward": 1.0,
+          "collision_count": 0,
+          "tabletop_collision_count": 0,
+          "min_wall_margin_mm": 63.0,
+          "world_clearance_passed": true,
+          "contract_valid": true,
+          "faces": 58945,
+          "glb_bytes": 5244500,
+          "render_seconds": 10.38,
+          "visual_qa_10": 9.2
+        }
+      },
+      "findings": [
+        "F20_2d_spatial_proxy_blindness_cycles_qa_catches"
+      ],
+      "resolves": [
+        "F08_track_b_wild_asset_traps"
+      ],
+      "figure": "results/figures/e19_e22_v10_multimodal_suite.png",
+      "report": "docs/experiments/E20_track_b_isometric_room_v2.md",
+      "seven_theme_audit": {
+        "bilingual_routing_passed": 18,
+        "bilingual_routing_total": 18,
+        "themes_verified": [
+          "classroom",
+          "garage",
+          "library",
+          "bedroom",
+          "cafe",
+          "studio",
+          "default"
+        ],
+        "all_7_reward_1_0": true,
+        "min_wall_margin_mm_range": [
+          54.6,
+          80.0
+        ]
+      },
+      "extended_scenes": {
+        "bedroom_v2": {
+          "theme": "bedroom",
+          "prompt_lang": "th",
+          "room_size_m": [
+            4.4,
+            4.2,
+            2.5
+          ],
+          "n_objects": 14,
+          "n_floor": 10,
+          "n_tabletop": 4,
+          "cc0_count": 14,
+          "spatial_reward": 1.0,
+          "collision_count": 0,
+          "tabletop_collision_count": 0,
+          "min_wall_margin_mm": 45.6,
+          "world_clearance_passed": true,
+          "contract_valid": true,
+          "faces": 52376,
+          "glb_bytes": 989224,
+          "render_seconds": 14.18,
+          "visual_qa_10": 9.1
+        },
+        "cafe_v2": {
+          "theme": "cafe",
+          "prompt_lang": "th",
+          "room_size_m": [
+            4.4,
+            4.2,
+            2.5
+          ],
+          "n_objects": 19,
+          "n_floor": 14,
+          "n_tabletop": 5,
+          "cc0_count": 19,
+          "spatial_reward": 1.0,
+          "collision_count": 0,
+          "tabletop_collision_count": 0,
+          "min_wall_margin_mm": 71.0,
+          "world_clearance_passed": true,
+          "contract_valid": true,
+          "faces": 54964,
+          "glb_bytes": 1058952,
+          "render_seconds": 14.5,
+          "visual_qa_10": 9.2
+        },
+        "studio_v2": {
+          "theme": "studio",
+          "prompt_lang": "th",
+          "room_size_m": [
+            4.4,
+            4.2,
+            2.5
+          ],
+          "n_objects": 15,
+          "n_floor": 11,
+          "n_tabletop": 4,
+          "cc0_count": 15,
+          "spatial_reward": 1.0,
+          "collision_count": 0,
+          "tabletop_collision_count": 0,
+          "min_wall_margin_mm": 61.0,
+          "world_clearance_passed": true,
+          "contract_valid": true,
+          "faces": 58292,
+          "glb_bytes": 1095320,
+          "render_seconds": 14.35,
+          "visual_qa_10": 9.1
+        }
+      },
+      "extended_figure": "results/figures/e20_extended_3themes_cycles_agx.png"
+    },
+    "E21": {
+      "date": "2026-12-25",
+      "hardware": "MacBook Air M4 16 GB Unified Memory (External SSD /Volumes/A)",
+      "colab_units_used": 0.0,
+      "colab_units_remaining": 431.35,
+      "best_local_asr": "openthaiv21_mlx",
+      "asr_benchmark_20utt": {
+        "openthaiv21_mlx": {
+          "provider_id": "openthaiv21_mlx",
+          "ok_count": 20,
+          "total_clips": 20,
+          "mean_cer_nospace": 0.0991,
+          "mean_wer": 0.1842,
+          "keyword_exact_match_pct": 77.27,
+          "keyword_num_aware_pct": 78.79,
+          "mean_latency_s": 5.4515,
+          "rtf": 1.3776,
+          "x_realtime": 0.73,
+          "peak_rss_gib": 1.5069,
+          "peak_metal_gib": 1.9924,
+          "by_lang_cer": {
+            "en": 0.0039,
+            "isan": 0.1396,
+            "mixed": 0.1955,
+            "th": 0.0789
+          }
+        },
+        "openthaiv21_offline_beam1": {
+          "provider_id": "openthaiv21_offline",
+          "ok_count": 20,
+          "total_clips": 20,
+          "mean_cer_nospace": 0.1064,
+          "mean_wer": 0.1913,
+          "keyword_exact_match_pct": 75.76,
+          "keyword_num_aware_pct": 77.27,
+          "mean_latency_s": 5.1441,
+          "rtf": 1.2999,
+          "x_realtime": 0.77,
+          "peak_rss_gib": 3.6073,
+          "peak_metal_gib": null,
+          "by_lang_cer": {
+            "en": 0.0039,
+            "isan": 0.1396,
+            "mixed": 0.1955,
+            "th": 0.0951
+          }
+        },
+        "openthaiv21_offline_beam5": {
+          "provider_id": "openthaiv21_offline",
+          "ok_count": 20,
+          "total_clips": 20,
+          "mean_cer_nospace": 0.0999,
+          "mean_wer": 0.188,
+          "keyword_exact_match_pct": 77.27,
+          "keyword_num_aware_pct": 78.79,
+          "mean_latency_s": 6.3031,
+          "rtf": 1.5927,
+          "x_realtime": 0.63,
+          "peak_rss_gib": 3.5768,
+          "peak_metal_gib": null,
+          "by_lang_cer": {
+            "en": 0.0079,
+            "isan": 0.1396,
+            "mixed": 0.1955,
+            "th": 0.0789
+          }
+        },
+        "poopey_asr": {
+          "provider_id": "poopey_asr",
+          "ok_count": 20,
+          "total_clips": 20,
+          "mean_cer_nospace": 0.1766,
+          "mean_wer": 0.3523,
+          "keyword_exact_match_pct": 65.15,
+          "keyword_num_aware_pct": 71.21,
+          "mean_latency_s": 0.0458,
+          "rtf": 0.0116,
+          "x_realtime": 86.46,
+          "peak_rss_gib": 0.4599,
+          "peak_metal_gib": null,
+          "by_lang_cer": {
+            "en": 0.1084,
+            "isan": 0.0814,
+            "mixed": 0.2459,
+            "th": 0.1894
+          }
+        },
+        "mlx_whisper_turbo": {
+          "provider_id": "mlx_whisper_turbo",
+          "ok_count": 20,
+          "total_clips": 20,
+          "mean_cer_nospace": 0.1724,
+          "mean_wer": 0.4415,
+          "keyword_exact_match_pct": 56.06,
+          "keyword_num_aware_pct": 56.06,
+          "mean_latency_s": 5.1756,
+          "rtf": 1.3078,
+          "x_realtime": 0.76,
+          "peak_rss_gib": 1.9064,
+          "peak_metal_gib": 1.9926,
+          "by_lang_cer": {
+            "en": 0.0189,
+            "isan": 0.1878,
+            "mixed": 0.2918,
+            "th": 0.171
+          }
+        },
+        "thonburian_whisper_beam1": {
+          "provider_id": "thonburian_whisper",
+          "ok_count": 20,
+          "total_clips": 20,
+          "mean_cer_nospace": 0.6919,
+          "mean_wer": 1.0319,
+          "keyword_exact_match_pct": 51.52,
+          "keyword_num_aware_pct": 54.55,
+          "mean_latency_s": 3.8737,
+          "rtf": 0.9788,
+          "x_realtime": 1.02,
+          "peak_rss_gib": 0.634,
+          "peak_metal_gib": null,
+          "by_lang_cer": {
+            "en": 2.7258,
+            "isan": 0.0465,
+            "mixed": 0.2851,
+            "th": 0.1573
+          }
+        }
+      },
+      "tts_benchmark": {
+        "macos_say": {
+          "available": true,
+          "ok_count": 4,
+          "mean_latency_ms": 1579.63,
+          "mean_rtf": 0.2777,
+          "mean_roundtrip_cer": 0.1505
+        },
+        "mms_tts_tha": {
+          "available": true,
+          "ok_count": 3,
+          "mean_latency_ms": 769.8,
+          "mean_rtf": 0.1277,
+          "mean_roundtrip_cer": 0.246
+        },
+        "f5_tts_thai": {
+          "available": false,
+          "ok_count": null,
+          "mean_latency_ms": null,
+          "mean_rtf": null,
+          "mean_roundtrip_cer": null
+        }
+      },
+      "voice_to_3d_bridge": {
+        "asr_provider_used": "openthaiv21_mlx",
+        "architect_model": "models/WePM-4B-v9-WiSE25-MLX (4-bit MLX, zero-glossary)",
+        "wepm_peak_metal_gib": 3.947,
+        "all20_intent_accuracy_pct": 100.0,
+        "all20_intent_hits": "20/20",
+        "bridge10_route_accuracy_pct": 100.0,
+        "bridge10_asset_type_accuracy_pct": 90.0,
+        "bridge10_rest_pose_accuracy_pct": 100.0,
+        "bridge10_json_valid_pct": 100.0,
+        "bridge10_mean_e2e_s": 17.809
+      },
+      "teammate_hotswap_verified": {
+        "http_webhook_swap_ok": true,
+        "teammate_cli_plugin_ok": true
+      },
+      "findings": [
+        "F21_thai_asr_minimal_pair_error_propagation"
+      ],
+      "figure": "results/figures/e19_e22_v10_multimodal_suite.png",
+      "report": "docs/experiments/E21_thai_en_speech_to_3d.md",
+      "e21b_postcorrection_ablation": {
+        "module": "src/speech/thai_3d_postprocessor.py",
+        "engines": {
+          "openthaiv21_mlx": {
+            "n_clips": 20,
+            "clips_modified": 10,
+            "pure_postprocess_ms_per_clip": 0.0369,
+            "before": {
+              "mean_cer_nospace": 0.0991,
+              "mean_wer": 0.1842,
+              "keyword_exact_match_pct": 77.27,
+              "keyword_hits": "51/66",
+              "cad_dim_extract_hits": "4/5",
+              "cad_dim_extract_pct": 80.0,
+              "cad_route_hits": "5/5",
+              "intent_hits": "20/20"
+            },
+            "after": {
+              "mean_cer_nospace": 0.0417,
+              "mean_wer": 0.0536,
+              "keyword_exact_match_pct": 95.45,
+              "keyword_hits": "63/66",
+              "cad_dim_extract_hits": "5/5",
+              "cad_dim_extract_pct": 100.0,
+              "cad_route_hits": "5/5",
+              "intent_hits": "20/20"
+            },
+            "delta": {
+              "cer_nospace_pp": -5.74,
+              "wer_pp": -13.05,
+              "keyword_exact_pp": 18.18,
+              "cad_dim_extract_pp": 20.0
+            }
+          },
+          "poopey_asr": {
+            "n_clips": 20,
+            "clips_modified": 12,
+            "pure_postprocess_ms_per_clip": 0.0172,
+            "before": {
+              "mean_cer_nospace": 0.1766,
+              "mean_wer": 0.3523,
+              "keyword_exact_match_pct": 65.15,
+              "keyword_hits": "43/66",
+              "cad_dim_extract_hits": "0/5",
+              "cad_dim_extract_pct": 0.0,
+              "cad_route_hits": "2/5",
+              "intent_hits": "20/20"
+            },
+            "after": {
+              "mean_cer_nospace": 0.0704,
+              "mean_wer": 0.1706,
+              "keyword_exact_match_pct": 87.88,
+              "keyword_hits": "58/66",
+              "cad_dim_extract_hits": "4/5",
+              "cad_dim_extract_pct": 80.0,
+              "cad_route_hits": "5/5",
+              "intent_hits": "20/20"
+            },
+            "delta": {
+              "cer_nospace_pp": -10.61,
+              "wer_pp": -18.17,
+              "keyword_exact_pp": 22.73,
+              "cad_dim_extract_pp": 80.0
+            }
+          }
+        },
+        "anti_regression_plants": {
+          "n_cases": 12,
+          "false_rewrites": 0,
+          "pass_rate_pct": 100.0
+        },
+        "bridge10_wepm4b_after": {
+          "asr_provider_used": "openthaiv21_mlx + thai_3d_postprocessor",
+          "wepm_peak_metal_gib": 3.947,
+          "bridge10_route_accuracy_pct": 100.0,
+          "bridge10_asset_type_accuracy_pct": 100.0,
+          "bridge10_rest_pose_accuracy_pct": 100.0,
+          "bridge10_json_valid_pct": 100.0,
+          "before_asset_type_accuracy_pct": 90.0,
+          "delta_asset_type_pp": 10.0
+        }
+      }
+    },
+    "E22": {
+      "date": "2026-12-25",
+      "hardware": "MacBook Air M4 16 GB (0 CUDA, 0 Colab Units)",
+      "colab_units_used": 0.0,
+      "colab_units_remaining": 431.35,
+      "blender_version": "5.2.5 LTS (sand3d-bpy)",
+      "registered_providers": [
+        "local_auto_rigger",
+        "local_humanoid_autorig",
+        "local_prop_articulator",
+        "unirig_external"
+      ],
+      "gait_motion_citation": "na-bey/gait-motion (MIT License, Copyright (c) 2026 Gait Motion contributors)",
+      "summary": {
+        "total_assets_rigged": 6,
+        "props_passed": 4,
+        "humanoids_passed": 2,
+        "zero_nan_weights_all": true,
+        "zero_unweighted_all": true,
+        "all_glb_have_skins_and_animations": true,
+        "all_fbx_exported": true,
+        "all_humanoids_grounded": true
+      },
+      "props": {
+        "box": {
+          "archetype": "hinged_box",
+          "bone_count": 3,
+          "mesh_faces": 55775,
+          "nan_weights": 0,
+          "unweighted_vertices": 0,
+          "max_weight_sum_err": 0.0,
+          "glb_animations": [
+            "articulate_demo",
+            "idle"
+          ],
+          "fbx_exported": true,
+          "elapsed_sec": 4.84
+        },
+        "keyboard": {
+          "archetype": "keyboard",
+          "bone_count": 4,
+          "mesh_faces": 54995,
+          "nan_weights": 0,
+          "unweighted_vertices": 0,
+          "max_weight_sum_err": 0.0,
+          "glb_animations": [
+            "articulate_demo",
+            "idle"
+          ],
+          "fbx_exported": true,
+          "elapsed_sec": 1.07
+        },
+        "umbrella": {
+          "archetype": "umbrella",
+          "bone_count": 4,
+          "mesh_faces": 54998,
+          "nan_weights": 0,
+          "unweighted_vertices": 0,
+          "max_weight_sum_err": 0.0,
+          "glb_animations": [
+            "articulate_demo",
+            "idle"
+          ],
+          "fbx_exported": true,
+          "elapsed_sec": 2.95
+        },
+        "vespa": {
+          "archetype": "vehicle",
+          "bone_count": 5,
+          "mesh_faces": 54998,
+          "nan_weights": 0,
+          "unweighted_vertices": 0,
+          "max_weight_sum_err": 0.0,
+          "glb_animations": [
+            "articulate_demo",
+            "idle"
+          ],
+          "fbx_exported": true,
+          "elapsed_sec": 2.11
+        }
+      },
+      "humanoids": {
+        "cute_robot_128": {
+          "bone_count": 21,
+          "mesh_faces": 6392,
+          "height_m": 0.3309,
+          "f_crotch": 0.527,
+          "f_neck": 0.628,
+          "heat_raw_coverage": 1.0,
+          "nan_weights": 0,
+          "max_weight_sum_err": 0.0,
+          "all_clips_grounded": true,
+          "glb_animations": [
+            "idle",
+            "wave",
+            "walk"
+          ],
+          "fbx_exported": true,
+          "bvh_count": 3,
+          "elapsed_sec": 1.46
+        },
+        "v95_robot_hero_th": {
+          "bone_count": 21,
+          "mesh_faces": 16000,
+          "height_m": 1.7,
+          "f_crotch": 0.198,
+          "f_neck": 0.53,
+          "heat_raw_coverage": 1.0,
+          "nan_weights": 0,
+          "max_weight_sum_err": 0.0,
+          "all_clips_grounded": true,
+          "glb_animations": [
+            "idle",
+            "wave",
+            "walk"
+          ],
+          "fbx_exported": true,
+          "bvh_count": 3,
+          "elapsed_sec": 2.76
+        }
+      },
+      "starter_kit_update2": {
+        "dir": "Team_Starter_Kit/Update2/",
+        "contract_doc": "Team_Starter_Kit/Update2/TEAM_IO_CONTRACT_V3.md",
+        "colab_t4_notebook": "Team_Starter_Kit/Update2/01_colab_free_t4/03_Colab_Free_T4_UniRig_MagicArticulate_Template.ipynb",
+        "external_provider": "Team_Starter_Kit/Update2/03_track3_plug_and_play_rigging/unirig_external_provider.py",
+        "sample_inputs_pbr_multimesh": 5,
+        "sample_inputs_apose_character": 1,
+        "baseline_e22_rigged_pairs": 4
+      },
+      "figure": "results/figures/e19_e22_v10_multimodal_suite.png",
+      "report": "docs/experiments/E22_auto_rig_articulation.md",
+      "asset_quality_gate": {
+        "cli_path": "src/eval/asset_quality_gate.py",
+        "report_path": "results/e22_rigging/asset_quality_gate_v10_report.json",
+        "summary": {
+          "total": 13,
+          "passed": 13,
+          "failed": 0,
+          "all_passed": true,
+          "rigged_count": 10,
+          "animated_count": 10,
+          "pbr_textured_count": 4
+        },
+        "note": "All 13 audited v10_public + E22 + E23->E22 bridge GLBs passed (0 NaN weights, 0 unweighted vertices; room dioramas have deliberate -0.2212m architectural plinth base; all 8/8 standalone rigged E22 + bridge GLBs strictly grounded at min_y_m = 0.0000m within ±0.01m)."
+      },
+      "e23_partcrafter_to_e22_bridge": {
+        "source_glb": "results/e23_nextgen_3d/vespa/vespa_partcrafter_4p.glb",
+        "zero_code_changes": true,
+        "native_multipart_mst": {
+          "status": "ok",
+          "archetype": "generic_multipart",
+          "bone_count": 5,
+          "mesh_faces": 207422,
+          "split_seam_edges": 0,
+          "nan_weights": 0,
+          "unweighted_vertices": 0,
+          "max_weight_sum_err": 0.0,
+          "glb_animations": [
+            "articulate_demo",
+            "idle"
+          ],
+          "skinned_primitives": 4,
+          "total_primitives": 4,
+          "fbx_exported": true,
+          "elapsed_sec": 4.81
+        },
+        "vehicle_auto_mode": {
+          "status": "ok",
+          "archetype": "vehicle",
+          "bone_count": 5,
+          "mesh_faces": 207422,
+          "split_seam_edges": 984,
+          "nan_weights": 0,
+          "unweighted_vertices": 0,
+          "max_weight_sum_err": 0.0,
+          "glb_animations": [
+            "articulate_demo",
+            "idle"
+          ],
+          "skinned_primitives": 4,
+          "total_primitives": 4,
+          "fbx_exported": true,
+          "elapsed_sec": 8.72
+        }
+      }
+    },
+    "E23": {
+      "date": "2026-12-25",
+      "hardware": "MacBook Air M4 16 GB Unified RAM (Apple Silicon MPS FP16, 0 Colab Units)",
+      "colab_units_used": 0.0,
+      "colab_units_remaining": 431.35,
+      "module": "src/mesh_3d/nextgen_backbones.py",
+      "registered_providers": [
+        "partcrafter_mps_local",
+        "triposg_mps_local",
+        "hi3dgen_colab_remote"
+      ],
+      "available_providers_macos": [
+        "partcrafter_mps_local",
+        "triposg_mps_local"
+      ],
+      "hi3dgen_macos_available": false,
+      "cycles_engine": "CYCLES",
+      "cycles_view_transform": "AgX",
+      "cycles_samples": 32,
+      "partcrafter": {
+        "backbone_id": "wgsxm/PartCrafter",
+        "weights_gb": 3.97,
+        "license": "MIT",
+        "peak_memory_gib_range": [
+          7.527,
+          7.912
+        ],
+        "total_seconds_by_obj": {
+          "vespa": 549.19,
+          "robot": 494.72,
+          "pcb": 374.43
+        },
+        "valid_parts_by_obj": {
+          "vespa": 4,
+          "robot": 3,
+          "pcb": 2
+        },
+        "dominant_part_face_share_pct": {
+          "vespa": 98.7,
+          "robot": 98.0,
+          "pcb": 98.4
+        },
+        "verdict": "Honest Diagnostic Negative at 512-tok MPS budget (F22): runs cleanly under 7.91 GiB RAM via our MPS SDF + DiT-offload fixes, but exhibits dominant-slot collapse (98.0-98.7% faces in 1 part on Vespa/Robot) and OOD board collapse on flat PCB (18K shredded faces), while running 3.5-5x slower than Hunyuan3D-2mini + E16 SAM2."
+      },
+      "triposg": {
+        "backbone_id": "VAST-AI/TripoSG",
+        "weights_gb": 7.95,
+        "license": "MIT (using our MIT rembg + skimage marching cubes, zero RMBG-1.4 / diso)",
+        "peak_memory_gib_range": [
+          7.843,
+          7.948
+        ],
+        "total_seconds_by_obj": {
+          "vespa": 398.55,
+          "robot": 352.78,
+          "pcb": 298.0
+        },
+        "uv_silhouette_iou_by_obj": {
+          "vespa": 0.8433,
+          "robot": 0.8891,
+          "pcb": 0.9308
+        },
+        "verdict": "Strong Local M4 Geometry Contender: plugs zero-change into Pocket3D's 2048px Aligned-UV baker at 7.84-7.95 GiB RAM! Beats or rivals E14 1.1B on rigid flat PCB (0.9308 IoU, crisp beveled PCB + 4 corner mounting holes + distinct capacitor row), cleanly sculpts chibi Robot (watertight, 0.8891 IoU), and shows mild rear-cowl SDF rippling on Vespa (0.8433 IoU). Tradeoff: 30-step Rectified Flow takes 298-399s on M4 MPS (~3.5-5x slower than 5-step Hunyuan3D-2mini-turbo), so ship as opt-in high-precision CORE3D_REGISTRY provider while keeping aligned_uv_auto default."
+      },
+      "objects": {
+        "vespa": {
+          "partcrafter": {
+            "requested_parts": 4,
+            "valid_parts": 4,
+            "watertight_parts": 3,
+            "total_faces": 207424,
+            "peak_memory_gib": 7.527,
+            "total_seconds": 549.19,
+            "dominant_part_face_share_pct": 98.7
+          },
+          "triposg": {
+            "raw_faces": 290460,
+            "watertight": false,
+            "peak_memory_gib": 7.948,
+            "total_seconds": 398.55,
+            "uv_bake_ok": true,
+            "uv_silhouette_iou": 0.8433,
+            "uv_bake_seconds": 21.7
+          }
+        },
+        "robot": {
+          "partcrafter": {
+            "requested_parts": 4,
+            "valid_parts": 3,
+            "watertight_parts": 2,
+            "total_faces": 363306,
+            "peak_memory_gib": 7.562,
+            "total_seconds": 494.72,
+            "dominant_part_face_share_pct": 98.0
+          },
+          "triposg": {
+            "raw_faces": 271686,
+            "watertight": true,
+            "peak_memory_gib": 7.843,
+            "total_seconds": 352.78,
+            "uv_bake_ok": true,
+            "uv_silhouette_iou": 0.8891,
+            "uv_bake_seconds": 14.77
+          }
+        },
+        "pcb": {
+          "partcrafter": {
+            "requested_parts": 3,
+            "valid_parts": 2,
+            "watertight_parts": 2,
+            "total_faces": 18174,
+            "peak_memory_gib": 7.912,
+            "total_seconds": 374.43,
+            "dominant_part_face_share_pct": 98.4
+          },
+          "triposg": {
+            "raw_faces": 306278,
+            "watertight": true,
+            "peak_memory_gib": 7.912,
+            "total_seconds": 298.0,
+            "uv_bake_ok": true,
+            "uv_silhouette_iou": 0.9308,
+            "uv_bake_seconds": 25.81
+          }
+        }
+      },
+      "findings": [
+        "F22_partcrafter_512tok_dominant_slot_collapse"
+      ],
+      "figure": "results/figures/e23_nextgen_3d_cycles_agx_master.png",
+      "report": "docs/experiments/E23_nextgen_3d_backbone_pilot.md"
+    }
+  }
 }

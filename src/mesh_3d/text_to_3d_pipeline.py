@@ -375,6 +375,7 @@ def run_text_to_3d(
     seed: int = 42,
     multiview_paint: bool = True,
     use_glossary: bool = True,
+    delight_mode: str = "off",
     progress_cb=None,
 ) -> dict[str, Any]:
     """Full Local Text(+Optional 2D Image) -> Z-Image-Turbo 4-bit MLX -> Hybrid Hunyuan3D+Color / TripoSR / Hunyuan3D."""
@@ -557,6 +558,8 @@ def run_text_to_3d(
             "55000",
             "--save-tex",
             str(tex_png),
+            "--delight-mode",
+            str(delight_mode),
         ]
         if multiview_paint:
             uv_cmd_p1.extend(["--render-views-dir", str(views_dir), "--uv-cache", str(uv_cache_p)])
@@ -673,6 +676,8 @@ def run_text_to_3d(
                         str(ev_json),
                         "--uv-cache",
                         str(uv_cache_p),
+                        "--delight-mode",
+                        str(delight_mode),
                     ],
                     capture_output=True,
                     text=True,
@@ -880,19 +885,120 @@ def run_text_to_3d(
         "voxel_stats": vox_stats,
         "palette_clusters": palette_clusters,
         "best_render_path": str(out_4v) if r_ok else None,
+        "delight_mode": delight_mode,
         "mesh_stats": mesh_res,
     }
+
+
+class Pocket3DCoreProvider:
+    """Plug-and-play `Core3DProvider` adapter wrapping Pocket3D v10 (`aligned_uv_auto` + E19 Delight)."""
+
+    provider_id: str = "pocket3d_v10_local"
+    backbone_id: str = "hunyuan3d-2mini-2.0-auto"
+
+    def is_available(self) -> bool:
+        return MESH_PYTHON.is_file() and MESH_RUNNER.is_file() and ALIGNED_UV_SCRIPT.is_file()
+
+    def generate(self, request: Any) -> Any:
+        from contracts.mesh3d import CanonicalPose, Mesh3DArtifact, PartManifestEntry, PBRMapSet
+
+        out_dir = Path(request.out_dir) if request.out_dir else (ROOT / "results" / "core3d_runs" / request.item_id)
+        res = run_text_to_3d(
+            prompt=request.prompt,
+            out_dir=out_dir,
+            item_id=request.item_id,
+            engine=request.engine or "aligned_uv_auto",
+            input_image_path=Path(request.input_image_path) if request.input_image_path else None,
+            img_size=int(request.img_size),
+            steps=int(request.steps),
+            seed=int(request.seed),
+            multiview_paint=bool(request.multiview_paint),
+            delight_mode=str(request.delight_mode or "off"),
+        )
+        if not res.get("ok"):
+            return Mesh3DArtifact(
+                item_id=request.item_id,
+                backbone_id=self.backbone_id,
+                prompt=request.prompt,
+                engine=request.engine,
+                status="failed",
+                error=str(res.get("error") or "Core 3D generation failed"),
+            )
+
+        m_stats = res.get("mesh_stats") or {}
+        parts = [
+            PartManifestEntry(
+                part_id=f"part_{p.get('part_id', i)}",
+                label=str(p.get("name") or f"part_{i}"),
+                material_class=str((p.get("pbr") or {}).get("material_class", "satin_pbr")),
+                face_count=int(p.get("faces") or 0),
+                mean_metallic=(p.get("pbr") or {}).get("mean_metallic"),
+                mean_roughness=(p.get("pbr") or {}).get("mean_roughness"),
+            )
+            for i, p in enumerate(m_stats.get("parts") or [])
+        ]
+        mat_classes = sorted({p.material_class for p in parts})
+        return Mesh3DArtifact(
+            item_id=request.item_id,
+            backbone_id=str(m_stats.get("backbone_used") or self.backbone_id),
+            glb_path=res.get("best_glb_path"),
+            fbx_path=res.get("rig_fbx_path"),
+            obj_path=res.get("rig_obj_path"),
+            ref_image_path=res.get("ref_image_path"),
+            render_sheet_path=res.get("best_render_path"),
+            parts_manifest=parts,
+            parts_manifest_path=str(out_dir / f"{request.item_id}_parts.json")
+            if (out_dir / f"{request.item_id}_parts.json").is_file()
+            else None,
+            pbr_maps=PBRMapSet(
+                albedo_path=m_stats.get("texture_png"),
+                delight_mode=str(request.delight_mode or "off"),
+                material_classes=mat_classes,
+            ),
+            canonical_pose=CanonicalPose(up_axis="+Y", front_axis="+Z", unit="meter", grounded=True),
+            metrics={
+                "total_seconds": res.get("total_seconds"),
+                "mesh_seconds": res.get("mesh_seconds"),
+                "peak_memory_gib": res.get("peak_memory_gib"),
+                "faces": m_stats.get("faces"),
+                "mesh_count": m_stats.get("mesh_count", 1),
+                "used_uv_cache": m_stats.get("used_uv_cache"),
+            },
+            prompt=request.prompt,
+            engine=request.engine,
+            status="ok",
+        )
+
+
+try:
+    from contracts.mesh3d import CORE3D_REGISTRY as _CORE3D_REGISTRY
+
+    if "pocket3d_v10_local" not in _CORE3D_REGISTRY:
+        _CORE3D_REGISTRY.register(
+            "pocket3d_v10_local",
+            Pocket3DCoreProvider,
+            default=True,
+            priority=10,
+            description="Pocket3D v10 local M4 MPS (Hunyuan3D Auto-Router + 2048px UV + SAM2 + E17/E19 PBR)",
+        )
+except Exception:
+    pass
 
 
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--prompt", required=True)
     ap.add_argument("--item-id", default="text2mesh")
-    ap.add_argument("--engine", choices=["aligned_uv", "aligned_uv_v2", "hybrid_color", "triposr", "hunyuan3d"], default="aligned_uv")
+    ap.add_argument(
+        "--engine",
+        choices=["aligned_uv_auto", "aligned_uv", "aligned_uv_v2", "aligned_uv_mv", "hybrid_color", "triposr", "hunyuan3d"],
+        default="aligned_uv_auto",
+    )
     ap.add_argument("--image", type=Path, default=None)
     ap.add_argument("--out-dir", type=Path, default=ROOT / "results" / "phase8_text_to_3d_proto")
     ap.add_argument("--img-size", type=int, default=640)
     ap.add_argument("--steps", type=int, default=8)
+    ap.add_argument("--delight-mode", choices=["off", "auto", "neural"], default="off")
     args = ap.parse_args()
 
     res = run_text_to_3d(
@@ -903,6 +1009,7 @@ def main() -> None:
         input_image_path=args.image,
         img_size=args.img_size,
         steps=args.steps,
+        delight_mode=args.delight_mode,
     )
     print("\n=== PATH 1 TEXT->IMAGE->3D RESULT ===")
     print(json.dumps(res, indent=2, ensure_ascii=False))

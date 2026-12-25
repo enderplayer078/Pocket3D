@@ -1,15 +1,18 @@
-"""Open-Vocabulary 785,506+ Real Artist-Made 3D Asset Retriever (Objaverse + Cap3D + LVIS).
+"""Open-Vocabulary 785,506+ Real Artist-Made 3D Asset Retriever (Objaverse + Cap3D + LVIS + SigLIP Reranker).
 
-100% free, zero API keys, cached strictly on External SSD `/Volumes/A/AI Workshop II/`.
-- Indexes 785K Objaverse .glb models with GPT-4 Cap3D captions + 1,156 LVIS categories in SQLite FTS5 (<15ms).
-- Strict single-object filtering (blocks nested rooms/dioramas/scenes & incompatible LVIS mismatches like
-  table-tennis tables in a library, oil lamps for modern lamps, or folding chairs for reading armchairs).
+E20 Track B v2 Upgrade (fixes Root Cause #3):
+  - Replaces pure FTS5 top-1 selection with `FTS5 top-25 -> SigLIP semantic + negative-keyword reranking`
+    via `src/scene_3d/semantic_reranker.py` (`google/siglip-base-patch16-224` on external SSD).
+  - Guarantees `"whiteboard"` NEVER matches `"basketball backboard"`, `"oil barrel"` NEVER matches
+    `"drum (musical instrument)"`, and `"tool chest"` NEVER matches `"treasure chest"`.
+  - 100% free, zero API keys, cached strictly on External SSD `/Volumes/A/AI Workshop II/`.
 """
 from __future__ import annotations
 
 import csv
 import gzip
 import json
+import os
 import re
 import sqlite3
 import time
@@ -19,22 +22,18 @@ from pathlib import Path
 from typing import Any
 
 ROOT = Path("/Volumes/A/AI Workshop II")
+os.environ.setdefault("HF_HOME", str(ROOT / "cache" / "hf"))
+os.environ.setdefault("PIP_CACHE_DIR", str(ROOT / "cache" / "pip"))
+
 INDEX_DIR = ROOT / "data" / "objaverse_index"
 CACHE_GLB_DIR = ROOT / "cache" / "objaverse" / "glbs"
 DB_PATH = INDEX_DIR / "objaverse_660k.sqlite"
 HF_BASE_URL = "https://huggingface.co/datasets/allenai/objaverse/resolve/main/"
 
-# Strongly penalize whole rooms/scenes/packs/scans when retrieving a SINGLE standalone 3D prop
-SCENE_PENALTY_TERMS = (
-    "room", "interior", "building", "house", "street", "city", "landscape", "terrain",
-    "island", "mountain", "forest", "map", "dungeon", "arena", "stage", "pack",
-    "collection", "bundle", "assortment", "pile", "heap", "group of", "multiple",
-    "photogrammetry", "scan", "point cloud", "screenshot", "logo", "text", "signboard",
-    "banner", "poster", "flat", "2d", "sprite", "wall", "floor", "ceiling",
-    "library", "office", "classroom", "kitchen", "bedroom", "garage", "workshop",
-    "featuring", "scene", "diorama", "furnished", "warehouse", "hall", "shop", "store",
-    "cafe", "restaurant", "set of", "surrounded by", "layout", "architecture",
-    "pixel", "voxel", "minecraft", "blocky", "low-poly pack",
+from scene_3d.semantic_reranker import (  # noqa: E402
+    SCENE_NOISE_TERMS,
+    check_negative_mismatch,
+    rerank_candidates,
 )
 
 # Leading room-context words that poison FTS5 queries (e.g. "library table" -> "table")
@@ -42,45 +41,6 @@ ROOM_PREFIX_WORDS = {
     "library", "garage", "bedroom", "kitchen", "office", "classroom",
     "cafe", "restaurant", "living", "modern", "minimalist", "cozy", "vintage",
 }
-
-# Hard negative filters: (query_keyword, forbidden_candidate_terms, allowed_if_query_contains)
-INCOMPATIBLE_RULES: list[tuple[tuple[str, ...], tuple[str, ...], tuple[str, ...]]] = [
-    (
-        ("table", "desk"),
-        ("table-tennis", "ping pong", "ping-pong", "pool table", "billiard", "foosball", "air hockey", "operating table", "picnic", "sawhorse", "conveyor"),
-        ("ping", "pong", "tennis", "pool", "billiard", "foosball", "hockey", "picnic"),
-    ),
-    (
-        ("bookshelf", "bookcase", "shelf", "shelving"),
-        ("library featuring", "bookshop", "bookstore", "classroom", "office", "rug", "carpet", "sofa", "bed"),
-        ("scene", "room"),
-    ),
-    (
-        ("lamp",),
-        ("oil lamp", "kerosene", "street lamp", "streetlight", "lamppost", "traffic", "lantern", "genie"),
-        ("oil", "lantern", "street", "genie"),
-    ),
-    (
-        ("chair", "armchair", "stool"),
-        ("folding", "wheelchair", "dentist", "dental", "barber", "electric chair", "toilet", "highchair", "car seat", "stadium"),
-        ("folding", "wheel", "dentist", "barber", "toilet"),
-    ),
-    (
-        ("workbench",),
-        ("conveyor", "ladder", "factory", "sawhorse", "sewing machine"),
-        ("conveyor", "ladder", "sawhorse", "sewing"),
-    ),
-    (
-        ("oil drum", "barrel", "fuel drum"),
-        ("musical instrument", "drum set", "drum kit", "cymbal", "snare", "bongo"),
-        ("musical", "kit", "cymbal"),
-    ),
-    (
-        ("cabinet", "tool chest", "toolbox"),
-        ("checkered", "checkerboard"),
-        ("checkered",),
-    ),
-]
 
 
 @dataclass
@@ -91,6 +51,8 @@ class ObjaverseHit:
     caption: str
     score: float
     local_glb_path: Path | None = None
+    semantic_score: float = 0.0
+    rerank_backend: str = "fts5"
 
     def to_dict(self) -> dict[str, Any]:
         return {
@@ -99,6 +61,8 @@ class ObjaverseHit:
             "lvis": self.lvis,
             "caption": self.caption,
             "score": round(self.score, 4),
+            "semantic_score": round(self.semantic_score, 4),
+            "rerank_backend": self.rerank_backend,
             "local_glb_path": str(self.local_glb_path) if self.local_glb_path else None,
         }
 
@@ -182,29 +146,20 @@ def build_sqlite_index(force: bool = False) -> Path:
 def _sanitize_query(text: str) -> tuple[str, list[str]]:
     stop = {"a", "an", "the", "of", "with", "and", "in", "on", "for", "style", "3d", "model", "realistic", "small", "large", "big", "tall"}
     raw_toks = [t for t in re.findall(r"[a-z0-9]+", (text or "").lower()) if len(t) >= 2 and t not in stop]
-    # Strip room-context prefix words when other concrete object words remain (e.g. "library table" -> "table")
     stripped = [t for t in raw_toks if t not in ROOM_PREFIX_WORDS]
     toks = list(dict.fromkeys(stripped if stripped else raw_toks))
     return " ".join(toks), toks
 
 
-def _is_hard_mismatch(q_lower: str, lvis: str, cap_l: str) -> bool:
-    hay = f"{lvis} {cap_l}"
-    for q_triggers, bad_terms, allow_terms in INCOMPATIBLE_RULES:
-        if any(t in q_lower for t in q_triggers) and not any(a in q_lower for a in allow_terms):
-            if any(b in hay for b in bad_terms):
-                return True
-    return False
-
-
-def search_assets(
+def search_assets_fts_raw(
     query: str,
     *,
     lvis_hint: str | None = None,
-    top_k: int = 16,
+    pool_size: int = 25,
     exclude_uids: set[str] | None = None,
+    apply_negative_filter: bool = False,
 ) -> list[ObjaverseHit]:
-    """Sub-15ms Open-Vocabulary search across 785K+ Objaverse artist-made .glb assets with strict quality filtering."""
+    """Raw SQLite FTS5 top-N candidate retrieval (stage 1 before SigLIP reranking, or baseline ablation)."""
     if not DB_PATH.is_file():
         build_sqlite_index()
 
@@ -230,15 +185,14 @@ def search_assets(
             JOIN objects o ON o.uid = objects_fts.uid
             WHERE objects_fts MATCH ?
             ORDER BY rank
-            LIMIT 220
+            LIMIT 250
             """,
             (and_expr,),
         ).fetchall()
     except Exception:
         cand_rows = []
 
-    # Fallback: try last noun (head noun in English phrases, e.g. "wooden reading table" -> "table") + lvis_hint
-    if len(cand_rows) < top_k * 2:
+    if len(cand_rows) < pool_size * 2:
         head_noun = tokens[-1]
         fb_terms = list(dict.fromkeys([head_noun] + ([lvis_clean.split()[-1]] if lvis_clean else [])))
         or_expr = " OR ".join(f'"{t}"' for t in fb_terms if len(t) >= 2)
@@ -251,7 +205,7 @@ def search_assets(
                     JOIN objects o ON o.uid = objects_fts.uid
                     WHERE objects_fts MATCH ?
                     ORDER BY rank
-                    LIMIT 220
+                    LIMIT 250
                     """,
                     (or_expr,),
                 ).fetchall()
@@ -271,10 +225,9 @@ def search_assets(
         lv = (r["lvis"] or "").strip().lower()
         cap_l = cap.lower()
 
-        if _is_hard_mismatch(q_lower, lv, cap_l):
+        if apply_negative_filter and check_negative_mismatch(q_lower, lv, cap_l) is not None:
             continue
 
-        # Require the core head noun (or lvis_hint) to actually appear!
         head_match = (head_noun in cap_l) or (head_noun in lv) or (lvis_clean and lvis_clean in lv)
         if not head_match:
             continue
@@ -290,21 +243,19 @@ def search_assets(
             elif head_noun == lv or head_noun in lv:
                 score += 0.18
 
-        # Prefer clean, concise single-object captions (e.g. "A wooden bookcase filled with books.")
         if 15 <= len(cap) <= 125:
             score += 0.08
         elif len(cap) > 210:
             score -= 0.12
 
-        # Penalize captions mentioning multiple different furniture pieces ("and a ...", "with a table and chairs")
         if " and a " in cap_l and " and " not in q_lower:
             score -= 0.18
 
-        for bad in SCENE_PENALTY_TERMS:
+        for bad in SCENE_NOISE_TERMS:
             if bad in cap_l and bad not in q_lower:
-                score -= 0.32
+                score -= 0.30
 
-        if score < 0.25:
+        if score < 0.20:
             continue
 
         scored.append(
@@ -314,11 +265,68 @@ def search_assets(
                 lvis=lv,
                 caption=cap,
                 score=score,
+                rerank_backend="fts5_raw",
             )
         )
 
     scored.sort(key=lambda h: h.score, reverse=True)
-    return scored[:top_k]
+    return scored[:pool_size]
+
+
+def search_assets(
+    query: str,
+    *,
+    lvis_hint: str | None = None,
+    top_k: int = 16,
+    exclude_uids: set[str] | None = None,
+    use_semantic_rerank: bool = True,
+    rerank_backend: str = "auto",
+    rerank_pool: int = 25,
+) -> list[ObjaverseHit]:
+    """Two-stage Open-Vocabulary retrieval: FTS5 top-25 -> SigLIP semantic + negative-keyword reranking."""
+    pool_n = max(rerank_pool, top_k)
+    stage1 = search_assets_fts_raw(
+        query,
+        lvis_hint=lvis_hint,
+        pool_size=pool_n * 2,  # Pull extra so even after hard-negative drops we have >=25 valid candidates
+        exclude_uids=exclude_uids,
+        apply_negative_filter=use_semantic_rerank,
+    )
+    if not stage1:
+        return []
+    if not use_semantic_rerank:
+        return stage1[:top_k]
+
+    pool = stage1[:pool_n]
+    reranked = rerank_candidates(
+        query=query,
+        candidates=[
+            {
+                "uid": h.uid,
+                "glb_rel_path": h.glb_rel_path,
+                "lvis": h.lvis,
+                "caption": h.caption,
+                "score": h.score,
+            }
+            for h in pool
+        ],
+        lvis_hint=lvis_hint,
+        top_k=top_k,
+        backend=rerank_backend,
+    )
+    return [
+        ObjaverseHit(
+            uid=r.uid,
+            glb_rel_path=r.glb_rel_path,
+            lvis=r.lvis,
+            caption=r.caption,
+            score=r.final_score,
+            semantic_score=r.semantic_score,
+            rerank_backend=r.backend,
+        )
+        for r in reranked
+        if r.rejected_reason is None
+    ]
 
 
 def download_glb(hit: ObjaverseHit, *, max_file_mb: float = 10.0, timeout: int = 30) -> Path | None:
@@ -356,10 +364,10 @@ if __name__ == "__main__":
     if len(sys.argv) > 1 and sys.argv[1] == "--build-index":
         build_sqlite_index(force="--force" in sys.argv)
     else:
-        q = " ".join(sys.argv[1:]) or "library table"
+        q = " ".join(sys.argv[1:]) or "whiteboard"
         build_sqlite_index()
         t0 = time.monotonic()
-        res = search_assets(q, top_k=6)
-        print(f"Query: '{q}' ({(time.monotonic()-t0)*1000:.1f}ms)")
+        res = search_assets(q, top_k=5)
+        print(f"Query: '{q}' ({(time.monotonic()-t0)*1000:.1f}ms, backend={res[0].rerank_backend if res else 'none'})")
         for h in res:
-            print(f"  [{h.score:.3f}] {h.uid} (lvis={h.lvis or '-'}) :: {h.caption[:110]}")
+            print(f"  [{h.score:.3f} | sem={h.semantic_score:.3f}] {h.uid} (lvis={h.lvis or '-'}) :: {h.caption[:110]}")

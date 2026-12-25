@@ -1,4 +1,4 @@
-// Main orchestrator for Pocket3D Showcase v9.8 (Phases 1–18 · E01–E18)
+// Main orchestrator for Pocket3D Showcase v10 (Phases 1–23 · E01–E23)
 
 import { applyLanguage } from "./i18n.js";
 import { initLiveStudio } from "./live_studio.js";
@@ -347,6 +347,13 @@ function renderFiguresGrid(data) {
   const grid = document.getElementById("figures-grid");
   if (!grid) return;
   const EXTRA_FIGS = {
+    e23_nextgen_3d_cycles_agx_master: ["./assets/figures/e23_nextgen_3d_cycles_agx_master.png", "E23 Next-Gen 3D Backbone Pilot · [0 Colab Units · M4 16 GB · Cycles AgX] TripoSG 1.5B + 2048px UV (PCB 0.931 IoU, Robot 0.889 IoU) vs PartCrafter (Honest F22) vs v10 Baseline"],
+    e20_extended_3themes_cycles_agx: ["./assets/figures/e20_extended_3themes_cycles_agx.png", "E20 Track B 7-Theme Bilingual Thai/EN Expansion · [Cycles AgX 48 spp · 0 Col.] Native Thai Prompts: Bedroom v2 (9.1), Cafe v2 (9.2) & Studio v2 (9.1)"],
+    e19_e22_v10_multimodal_suite: ["./assets/figures/e19_e22_v10_multimodal_suite.png", "E19–E22 Pocket3D v10 · [0 Colab Units · M4 16 GB] Marigold-IID Delight PBR (−41.9% Glare), Track B Room v2 (3/3 R=1.00), Bilingual ASR Pareto (9.91%→4.17% CER) & Zero-CUDA Auto-Rig (6/6 · minZ=0.000m)"],
+    e19_4obj_cycles_agx_master: ["./assets/figures/e19_4obj_cycles_agx_master.png", "E19 Intrinsic Delighting PBR · [Marigold-IID FP16 · Cycles AgX] Baseline E17 vs Cand A (Delight+E17) vs Cand B (IID R/M Clamped Fusion) across 4 Objects (0 Regressions)"],
+    e19_mv_zero123plus_feasibility: ["./assets/figures/e19_mv_zero123plus_feasibility.png", "E19 Bounded MV Feasibility · [Zero123++ v1.2 · 13.71 GiB · 240–335s] Coherent 6-View Tuk-Tuk (ΔE=3.63), honest M4 16 GB budget boundary"],
+    e20_before_vs_after_contact_sheet: ["./assets/figures/e20_before_vs_after_contact_sheet.png", "E20 Track B Room v2 · [Cycles AgX 48 spp · 60 CC0 + Orient-Anything 4/4 + SigLIP 15/15] Before Phase 8 vs After v2 Library (9.1), Classroom (9.0) & Garage (9.2)"],
+    e22_rigging_master_cycles_agx: ["./assets/figures/e22_rigging_master_cycles_agx.png", "E22 Zero-CUDA Auto-Rigging · [Blender 5.2.5 bpy · 0 NaN · minZ=0.000m] Multi-Frame Cycles AgX Strips for Umbrella, Wooden Box, Vespa & 21-Bone Robot Hero (Wave + Walk + Bones)"],
     e15_e18_v98_quality_suite: ["./assets/figures/e15_e18_v98_quality_suite.png", "E15–E18 Pocket3D v9.8 · [0 Colab Units · M4 16 GB] 2mv Ablation (F18), SAM 2.1 Multi-Mesh (9.7/9.2/8.9), True glTF 2.0 PBR Cycles AgX (7.55→8.93) & 2.11× UV Cache"],
     e17_vespa_pbr_ab: ["./assets/figures/e17_vespa_pbr_ab.png", "E17 True glTF 2.0 PBR · [Real Cycles AgX A/B] Vespa Mint Lacquer + Chrome + Satin Leather (7.4→9.2/10 · +1.8)"],
     e17_pcb_pbr_ab: ["./assets/figures/e17_pcb_pbr_ab.png", "E17 True glTF 2.0 PBR · [Real Cycles AgX A/B] PCB 3D Copper-Trace Normal Relief + Metallic Caps (7.6→9.1/10 · +1.5)"],
@@ -428,6 +435,58 @@ function renderFailures(data) {
   const lblFix = lang === "th" ? "วิธีแก้ & ผลลัพธ์" : "Resolution";
 
   const EXTRA_FAILS = [
+    {
+      id: "F22",
+      phase: "E23 · Honest Diagnostic Negative (Next-Gen 3D Pilot)",
+      tone: "warn",
+      title_en: "PartCrafter 512-Token Dominant-Slot Collapse (98.0–98.7% Faces in 1 Slot) & Flat PCB OOD Shredding on M4 (F22)",
+      title_th: "PartCrafter 512 โทเคนยุบชิ้นส่วนลงสล็อตเดียว 98.0–98.7% และแผ่น PCB แตกกระจายบน M4 (F22)",
+      symptom_en: "After solving 4 real Apple Silicon MPS porting bugs (diffusers 0.43 LayerNorm, zero-CUDA torch_cluster stub, exact narrow-band SDF zero-crossing, DiT CPU offload keeping peak RAM <=7.91 GiB), PartCrafter (wgsxm/PartCrafter, NeurIPS 2025, MIT) ran cleanly on Vespa, Robot & PCB (374–549s) — yet collapsed 98.0–98.7% of faces into a single dominant part on Vespa/Robot and shredded flat PCB geometry (18,174 faces).",
+      symptom_th: "หลังแก้ 4 บั๊กสำคัญในการรันบน Apple Silicon MPS (diffusers 0.43, torch_cluster, SDF zero-crossing, DiT CPU offload คุม RAM <=7.91 GiB) โมเดล PartCrafter รันผ่านครบ Vespa/Robot/PCB (374–549 วิ) แต่ 98.0–98.7% ของเมชไปกองอยู่ในสล็อตเดียว และแผ่น PCB แบนแตกเหลือ 18,174 faces",
+      root_cause_en: "PartCrafter's compositional part-attention was trained primarily on multi-object indoor furniture at 1024–2048 tokens/part; constrained to 512 tokens/part on single vehicles/characters/flat PCBs on 16 GB M4, non-primary slots collapse into tiny satellite fragments.",
+      root_cause_th: "PartCrafter ถูกเทรนหลักบนฉากเฟอร์นิเจอร์หลายชิ้นที่ความละเอียด 1024–2048 โทเคน/ชิ้น เมื่อบีบเหลือ 512 โทเคนบนรถ/หุ่นยนต์/แผงวงจรแผ่นแบน สล็อตรองจึงยุบเป็นเศษชิ้นเล็ก ๆ",
+      fix_en: "Documented honestly as F22: even though PartCrafter's native multi-part Vespa GLB plugged zero-change into E22 local_prop_articulator (5 bones, 0 NaN), we keep E16 SAM 2.1 + aligned_uv_auto as M4 default, ship TripoSG 1.5B (PCB 0.931 IoU, Robot 0.889 IoU) as an opt-in CORE3D_REGISTRY precision provider, and defer 1024–2048 tok PartCrafter / Hi3DGen to Colab Pro A100/L4 in v11.",
+      fix_th: "รายงานผลลบตรงไปตรงมาเป็น F22: แม้ Vespa 4 ชิ้นจาก PartCrafter จะเสียบเข้า E22 local_prop_articulator ได้โดยไม่แก้โค้ดเลย (5 กระดูก, 0 NaN) แต่เราคง E16 SAM 2.1 + aligned_uv_auto เป็นค่าหลักบน M4 และเปิด TripoSG 1.5B (PCB 0.931 IoU) เป็นตัวเลือกเสริมความละเอียดสูงใน CORE3D_REGISTRY ส่วน PartCrafter 1024–2048 tok และ Hi3DGen ส่งต่อให้ Colab Pro A100/L4 ใน v11",
+    },
+    {
+      id: "F21",
+      phase: "E21 → E21b · Solved via HITL + Thai 3D Post-Correction",
+      tone: "teal",
+      title_en: "Thai Phonetic Minimal-Pair Error Propagation ('โต๊ะไม้โอ๊ค' → 'ต้นไม้โอ๊ก') & Thonburian EN Collapse (F21)",
+      title_th: "เสียงคำพ้องไทยเพี้ยนลามเข้าโมเดล 3D ('โต๊ะไม้โอ๊ค' → 'ต้นไม้โอ๊ก') & Thonburian วนลูปภาษาอังกฤษ (F21)",
+      symptom_en: "In 20-utterance bilingual ASR + E2E Voice→3D testing (OpenThai2.1 MLX 9.91% CER; 20/20 Intent, 10/10 Route, 10/10 Pose & JSON), EVERY Thai ASR misheard 'โต๊ะไม้โอ๊ค' (oak table) as 'ต้นไม้โอ๊ก' (oak tree), dropping asset-type accuracy to 9/10 (90%). Meanwhile, monolingual Thonburian Whisper suffered catastrophic Thai repetition loops on English prompts under bilingual auto (EN CER 272.58%).",
+      symptom_th: "ในการทดสอบเสียง 20 ประโยค ไทย/อังกฤษ/อีสาน (OpenThai2.1 MLX CER 9.91%; Intent 20/20, Route 10/10, JSON 10/10) โมเดล ASR ไทยทุกตัวฟังคำว่า 'โต๊ะไม้โอ๊ค' เพี้ยนเป็น 'ต้นไม้โอ๊ก' จน WePM-4B ออกแบบต้นไม้แทนโต๊ะ (Asset-Type 9/10) และ Thonburian Whisper วนลูปคำไทยบนประโยคอังกฤษ (EN CER 272.58%)",
+      root_cause_en: "Single coda minimal-pair confusion ([toʔ-máj] vs [tôn-máj]) in fast Thai speech cannot be recovered downstream once handed blindly to 3D generation; monolingual Thai-only Whisper decoders lose English alignment under auto-language decoding.",
+      root_cause_th: "เสียงพยัญชนะสะกดที่ใกล้เคียงกันมากในภาษาไทยพูดเร็ว ('โต๊ะไม้' vs 'ต้นไม้') เมื่อส่งตรงเข้า Pipeline 3D โดยไม่ตรวจทานจะเปลี่ยนชนิดวัตถุทั้งชิ้น ส่วน Thonburian ถูกเทรนเฉพาะภาษาไทยจึงเสียสมดุลในโหมดสองภาษา",
+      fix_en: "SOLVED via two layers: (1) Mandatory HITL editable transcript box in Live Studio (`POST /api/voice-to-3d`); (2) Pure-stdlib `E21b` Thai 3D Post-Correction (`thai_3d_postprocessor.py`, <0.04 ms/clip, 0 GPU): cut OpenThai2.1 CER `9.91% → 4.17%`, PoopeyASR CER `17.66% → 7.04%` & CAD dims `0% → 80%`, lifted live WePM-4B Asset-Type `90% → 100%` (`10/10`), with `12/12` (100%) anti-regression pass on genuine plant/tree prompts!",
+      fix_th: "แก้ขาด 2 ชั้น: (1) กล่องยืนยัน/แก้ไขข้อความก่อนปั้นใน Live Studio (`POST /api/voice-to-3d`) และ (2) ตัวแก้คำศัพท์ 3D ไทย `E21b` (`thai_3d_postprocessor.py`, <0.04 ms, 0 GPU): ลด CER ของ OpenThai2.1 จาก `9.91% → 4.17%`, PoopeyASR จาก `17.66% → 7.04%`, ดัน WePM-4B Asset-Type เป็น `100%` (`10/10`) โดยไม่แก้ทับคำว่าต้นไม้/กระบองเพชรจริง (`12/12` PASS)!",
+    },
+    {
+      id: "F20",
+      phase: "E20 & E22 · Solved via Cycles AgX Visual Audit",
+      tone: "teal",
+      title_en: "2D Spatial Proxy Blindness (R=1.000 Hiding Z-Fighting & Reversed Laptops) & Fused-Shell Wheel Tearing (F20)",
+      title_th: "ตัวเลข 2D Spatial R=1.000 มองไม่เห็นผนังซ้อน/แล็ปท็อปหันหลัง & ล้อเชื่อมติดฉีกขาดตอนหมุน (F20)",
+      symptom_en: "In E20 v1, rooms passing R_spatial=1.000 with 0 collisions still exhibited coplanar library baseboard z-fighting, offset compressor tanks, and reversed classroom student laptops under Cycles AgX; in E22 v1, spinning fused single-shell Hunyuan3D Vespa wheels (414 split seam edges, 83.3% rear cowling occlusion) exposed hollow shell cuts.",
+      symptom_th: "ใน E20 v1 ห้องที่ได้คะแนน R_spatial=1.000 และชน 0 ชิ้นยังพบอาการบัวผนังห้องสมุดซ้อนดำ ถังปั๊มลมเยื้องแกน และแล็ปท็อปนักเรียนหันหลังเมื่อเรนเดอร์ Cycles AgX จริง ส่วนใน E22 v1 การหมุนล้อเวสป้าที่เชื่อมติดตัวถัง (414 ขอบตัด) ทำให้เห็นรูกลวงใต้บังโคลน",
+      root_cause_en: "Pure 2D bounding-box / numeric QA proxies cannot observe coplanar shading artifacts, child-prop facing semantics, or fused single-shell topology behind solid wheel cowlings.",
+      root_cause_th: "ตัวตรวจเชิงตัวเลข 2D/AABB ไม่สามารถเห็นการซ้อนทับของระนาบแสงเงา ทิศทางหน้าจอของพร็อพบนโต๊ะ หรือโครงเมชเปลือกเดียวที่ล้อเชื่อมติดบังโคลนได้",
+      fix_en: "SOLVED via mandatory real Cycles AgX inspection: E20 v2 fixed all 5 defects (Library 9.1, Classroom 9.0, Garage 9.2/10, 51–63 mm world-AABB wall margins); E22 v3 added automatic fused-shell seam detection (`split_seam_edges>120`) switching fused scooters to tear-free handlebar steer (±28°) + cornering bank (±7°) with minZ=0.000m.",
+      fix_th: "แก้ขาดด้วยการตรวจภาพ Blender Cycles AgX ทุกชิ้น: E20 v2 แก้ครบทั้ง 5 จุด (Library 9.1, Classroom 9.0, Garage 9.2/10, ห่างผนังจริง 51–63 mm) และ E22 v3 เพิ่มตัวตรวจเมชล้อเชื่อมติด (`split_seam_edges>120`) สลับเป็นท่าเลี้ยวแฮนด์ ±28° + เอียงโค้ง ±7° ไร้รอยฉีกและแตะพื้น minZ=0.000m",
+    },
+    {
+      id: "F19",
+      phase: "E19 · Solved via E16 Semantic Dielectric Clamping",
+      tone: "teal",
+      title_en: "Indoor-Trained Marigold-IID Over-Predicts Metallicity (0.60–0.85) on Isolated Studio Dielectrics (F19)",
+      title_th: "Marigold-IID ที่เทรนจากภาพห้องในร่มทายค่าโลหะเกินจริง (0.60–0.85) บนผิวด้านของวัตถุ 3D (F19)",
+      symptom_en: "Applying raw `prs-eth/marigold-iid-appearance-v1-1` (FP16, 2.58 GB) to isolated studio 3D assets predicted extreme metallicity on pure dielectrics: black PBT keycaps m=0.848, Vespa rubber tires m=0.798, brown leather seat m=0.714, PCB fiberglass mask m=0.669, and matte nylon umbrella canopy m=0.599 — plus v1 re-classification drifted the chrome headlight (ΔE=7.73).",
+      symptom_th: "เมื่อนำ `prs-eth/marigold-iid-appearance-v1-1` มาแยกแผนที่ PBR ตรง ๆ บนวัตถุ 3D โมเดลทายค่าโลหะสูงผิดปกติบนผิวด้านทุกชิ้น: ปุ่มคีย์บอร์ด PBT m=0.848, ล้อยาง m=0.798, เบาะหนัง m=0.714, แผง PCB m=0.669 และผ้าร่มไนลอน m=0.599",
+      root_cause_en: "Marigold-IID was trained on InteriorVerse indoor room scenes where dark studio reflections mimic bare metal; studio-isolated dark polymers/rubber sit out-of-distribution (OOD) for unconstrained metallic heads.",
+      root_cause_th: "Marigold-IID ถูกเทรนจากชุดข้อมูลห้องภายใน InteriorVerse จึงตีความพื้นผิวสีเข้มที่มีไฮไลต์สตูดิโอว่าเป็นโลหะมันวาว (OOD Domain Shift)",
+      fix_en: "SOLVED in E19 v2 (`fuse_intrinsic_pbr_maps`): froze E16 pre-delight semantic classes and clamped learned R/M strictly inside physical dielectric/metallic envelopes (keycaps m=0.000, seat m=0.001, tires m=0.020, chrome headlight ΔE 7.73→0.78) → 0 regressions across 4/4 objects with −41.9% Vespa seat glare & −30.1% PCB IC glare!",
+      fix_th: "แก้ขาดใน E19 v2 (`fuse_intrinsic_pbr_maps`): ล็อกหมวดวัสดุจาก E16 ก่อนลบเงาและบีบค่า Metallic/Roughness ให้อยู่ในกรอบฟิสิกส์จริง (ปุ่มคีย์บอร์ด m=0.000, เบาะ m=0.001, ยาง m=0.020, ไฟหน้าโครเมียม ΔE 7.73→0.78) → 0 Regression ทั้ง 4 ชิ้น พร้อมลดเงาสะท้อนเบาะเวสป้า −41.9% และชิป PCB −30.1%!",
+    },
     {
       id: "F18",
       phase: "E15 · Honest Diagnostic Negative",

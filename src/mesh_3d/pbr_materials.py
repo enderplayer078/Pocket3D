@@ -193,8 +193,20 @@ def build_pbr_material(
     part_name: str = "",
     map_size: int = 1024,
     enable_pbr_maps: bool = True,
+    delight_mode: str = "off",
+    iid_roughness: np.ndarray | None = None,
+    iid_metallic: np.ndarray | None = None,
+    iid_valid_mask: np.ndarray | None = None,
+    iid_weight: float = 0.55,
 ) -> tuple[Any, dict[str, Any]]:
-    """Construct a glTF 2.0 `trimesh.visual.material.PBRMaterial` with synthesized True PBR maps."""
+    """Construct a glTF 2.0 `trimesh.visual.material.PBRMaterial` with synthesized True PBR maps.
+
+    Backward compatible with E17 callers (`delight_mode="off"`, `iid_roughness=None`).
+    E19 upgrades:
+      - `delight_mode="auto"|"neural"`: applies specular delighting to `base_color_pil` while
+        preserving original `part_lab` for physical material classification (prevents chrome drift!).
+      - `iid_roughness`/`iid_metallic`: fuses learned Marigold-IID maps inside E16 semantic envelopes.
+    """
     import trimesh
 
     if not enable_pbr_maps:
@@ -207,16 +219,60 @@ def build_pbr_material(
         )
         return mat, {"material_class": "flat_legacy", "metallic": 0.02, "roughness": 0.72}
 
-    mr_pil, norm_pil, meta = synthesize_pbr_maps(
-        base_color_pil,
-        part_lab=part_lab,
-        prompt_hint=prompt_hint,
-        part_name=part_name,
-        map_size=map_size,
-    )
+    albedo_pil = base_color_pil
+    delight_meta: dict[str, Any] = {"delight_mode": delight_mode}
+    if delight_mode in ("auto", "neural"):
+        try:
+            from .delight_pbr import delight_albedo_analytical, delight_image_2d
+        except ImportError:
+            from delight_pbr import delight_albedo_analytical, delight_image_2d
+
+        if delight_mode == "neural":
+            d_u8, pred, d_info = delight_image_2d(base_color_pil, mode="neural")
+            albedo_pil = Image.fromarray(d_u8, mode="RGB")
+            delight_meta = d_info
+            if pred is not None and iid_roughness is None:
+                iid_roughness = pred.roughness
+            if pred is not None and iid_metallic is None:
+                iid_metallic = pred.metallicity
+        else:
+            # Fast CPU analytical specular delighter safe for per-part UV textures (zero OOD chart drift!)
+            d_u8, d_info = delight_albedo_analytical(np.asarray(base_color_pil.convert("RGB"), dtype=np.uint8))
+            albedo_pil = Image.fromarray(d_u8, mode="RGB")
+            delight_meta = {"delight_mode": "auto", **d_info}
+
+    if iid_roughness is not None or iid_metallic is not None:
+        try:
+            from .delight_pbr import fuse_intrinsic_pbr_maps
+        except ImportError:
+            from delight_pbr import fuse_intrinsic_pbr_maps
+
+        mr_pil, norm_pil, meta = fuse_intrinsic_pbr_maps(
+            albedo_pil,
+            iid_roughness=iid_roughness,
+            iid_metallic=iid_metallic,
+            iid_valid_mask=iid_valid_mask,
+            part_lab=part_lab,
+            prompt_hint=prompt_hint,
+            part_name=part_name,
+            map_size=map_size,
+            iid_weight=iid_weight,
+        )
+    else:
+        mr_pil, norm_pil, meta = synthesize_pbr_maps(
+            albedo_pil,
+            part_lab=part_lab,
+            prompt_hint=prompt_hint,
+            part_name=part_name,
+            map_size=map_size,
+        )
+
+    if delight_mode != "off":
+        meta = {**meta, "delight": delight_meta}
+
     mat = trimesh.visual.material.PBRMaterial(
         name=name,
-        baseColorTexture=base_color_pil,
+        baseColorTexture=albedo_pil,
         baseColorFactor=[255, 255, 255, 255],
         metallicRoughnessTexture=mr_pil,
         normalTexture=norm_pil,

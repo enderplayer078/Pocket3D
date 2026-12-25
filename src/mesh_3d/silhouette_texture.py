@@ -127,7 +127,12 @@ def _calibrate_pbr_albedo(rgb_f: np.ndarray, *, gamma: float = 1.34, sat_boost: 
     return cv2.cvtColor(np.clip(np.rint(hsv), 0, 255).astype(np.uint8), cv2.COLOR_HSV2RGB).astype(np.float32) / 255.0
 
 
-def _prepare_clean_image_and_mask(image_path: Path, *, max_dim: int = 1024) -> dict[str, Any]:
+def _prepare_clean_image_and_mask(
+    image_path: Path,
+    *,
+    max_dim: int = 1024,
+    delight_mode: str = "off",
+) -> dict[str, Any]:
     im_orig = Image.open(image_path)
     w0, h0 = im_orig.size
     if max(w0, h0) > max_dim:
@@ -280,7 +285,21 @@ def _prepare_clean_image_and_mask(image_path: Path, *, max_dim: int = 1024) -> d
     if int(fg_core.sum()) < 50:
         fg_core = fg_raw.copy()
 
-    rgb_cal = _calibrate_pbr_albedo(rgb.astype(np.float32) / 255.0, gamma=1.34, sat_boost=1.15)
+    # E19 Optional 2D Studio Reference Delighting (in-distribution coherent 2D image BEFORE UV baking!)
+    rgb_for_albedo = rgb
+    delight_meta: dict[str, Any] = {"delight_mode": delight_mode, "used_neural": False}
+    cal_gamma = 1.34
+    if delight_mode in ("auto", "neural"):
+        try:
+            from .delight_pbr import delight_image_2d
+        except ImportError:
+            from delight_pbr import delight_image_2d
+
+        rgb_for_albedo, _, delight_meta = delight_image_2d(rgb, mode=delight_mode, fg_mask=fg_raw)
+        if delight_meta.get("used_neural"):
+            cal_gamma = 1.14  # Neural delighted albedo already removes studio over-exposure
+
+    rgb_cal = _calibrate_pbr_albedo(rgb_for_albedo.astype(np.float32) / 255.0, gamma=cal_gamma, sat_boost=1.15)
     _, nearest_idx = distance_transform_edt(~fg_core, return_indices=True)
     rgb_extrap = rgb_cal[nearest_idx[0], nearest_idx[1]]
 
@@ -302,6 +321,7 @@ def _prepare_clean_image_and_mask(image_path: Path, *, max_dim: int = 1024) -> d
         "fg_h": fg_h,
         "H": rgb.shape[0],
         "W": rgb.shape[1],
+        "delight_meta": delight_meta,
     }
 
 
@@ -1068,10 +1088,11 @@ def bake_aligned_uv_texture(
     render_views_dir: Path | None = None,
     extra_views: list[dict[str, Any]] | None = None,
     uv_cache_path: Path | None = None,
+    delight_mode: str = "off",
 ) -> dict[str, Any]:
     """Bake a crisp silhouette-aligned UV texture with Leak-Proof Mask, Overlap-Harmonized Multi-View Fusion & Pass-1 Cache."""
     t0 = time.monotonic()
-    img_info = _prepare_clean_image_and_mask(image_path, max_dim=max(1024, tex_size))
+    img_info = _prepare_clean_image_and_mask(image_path, max_dim=max(1024, tex_size), delight_mode=delight_mode)
 
     used_uv_cache = False
     if uv_cache_path is not None and uv_cache_path.is_file() and extra_views:
@@ -1422,12 +1443,13 @@ def bake_aligned_uv_texture(
         "uv_unwrap_seconds": uv_s,
         "bake_seconds": bake_s,
         "used_uv_cache": used_uv_cache,
+        "delight": img_info.get("delight_meta", {"delight_mode": delight_mode}),
         "total_texture_seconds": round(time.monotonic() - t0, 2),
     }
 
 
 def main() -> None:
-    ap = argparse.ArgumentParser(description="Pocket3D v9.8 Silhouette-Aligned UV + Harmonic Laplacian Baker")
+    ap = argparse.ArgumentParser(description="Pocket3D v10 Silhouette-Aligned UV + Harmonic Laplacian Baker")
     ap.add_argument("--mesh-glb", type=Path, required=True)
     ap.add_argument("--image", type=Path, required=True)
     ap.add_argument("--out-glb", type=Path, required=True)
@@ -1438,6 +1460,7 @@ def main() -> None:
     ap.add_argument("--render-views-dir", type=Path, default=None)
     ap.add_argument("--extra-views-json", type=Path, default=None)
     ap.add_argument("--uv-cache", type=Path, default=None)
+    ap.add_argument("--delight-mode", choices=["off", "auto", "neural"], default="off")
     args = ap.parse_args()
 
     extra_v = None
@@ -1455,6 +1478,7 @@ def main() -> None:
         render_views_dir=args.render_views_dir,
         extra_views=extra_v,
         uv_cache_path=args.uv_cache,
+        delight_mode=args.delight_mode,
     )
     print("__ALIGNED_UV__" + json.dumps(res, ensure_ascii=False), flush=True)
 
