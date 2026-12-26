@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Pocket3D v11.5 (E01–E29) — CP412704 AI Workshop II Presentation Deck</title>
+<title>Pocket3D v12 (E01–E32) — CP412704 AI Workshop II Presentation Deck</title>
 <style>
   :root {
     --bg-canvas: #161513;
@@ -713,29 +713,29 @@
     <!-- ================================================================ -->
     <section class="slide slide-title active" data-title-en="Pocket3D: Local-First Bilingual 3D Studio" data-title-th="Pocket3D: สตูดิโอ 3D สองภาษาบนเครื่อง Mac M4">
       <div class="notes-src" hidden>
-        <span class="en">Welcome everyone and Advisor Dr. Teerapong. Today we present Pocket3D v11.5 (E01–E29): a complete local-first Thai/English voice-to-3D, Multi-Mesh PBR, 6K normal-baked retopology, hero-in-room fusion, exploded-view, and auto-rigging studio on a 16 GB MacBook Air M4 — now benchmarked head-to-head against MIT Colab Pro cloud frontier models (TRELLIS, BPT 8K, UniRig) for just 2.40 Compute Units total, with 55/55 passing tests and 197.60 Units remaining.</span>
-        <span class="th">สวัสดีอาจารย์ที่ปรึกษา ดร.ธีระพงษ์ และเพื่อนร่วมคลาสครับ วันนี้ขอนำเสนอ Pocket3D v11.5 (E01–E29) สตูดิโอสร้างโมเดล 3D สองภาษาบน MacBook Air M4 16 GB ครบทั้งเสียงไทย PBR รีโทโป 6K ผสานห้อง 3D ระเบิดชิ้นส่วน และใส่กระดูก พร้อมผลเทียบตรงกับโมเดล Cloud Frontier ลิขสิทธิ์ MIT บน Colab Pro (TRELLIS, BPT 8K, UniRig) ที่ใช้จริงเพียง 2.40 หน่วย ผ่าน Unit Test 55/55 และเหลือ 197.60 หน่วยครับ</span>
+        <span class="en">Welcome everyone and Advisor Dr. Teerapong. Today we present Pocket3D v12 (E01–E32): a complete local-first Thai/English voice-to-3D, Multi-Mesh PBR, 6K normal-baked retopology, hero-in-room fusion, exploded-view, and auto-rigging studio on a 16 GB MacBook Air M4 — benchmarked head-to-head against MIT Colab Pro cloud frontier models (TRELLIS, BPT 8K, UniRig for just 2.40 Compute Units) and NVIDIA NIM 30B–120B frontier models (0.00 extra Colab Units, 8/8 blind A/B alignment, local 4B beating cloud 30B overall and cloud 120B on CIELAB recoloring), with 197.60 Units remaining.</span>
+        <span class="th">สวัสดีอาจารย์ที่ปรึกษา ดร.ธีระพงษ์ และเพื่อนร่วมคลาสครับ วันนี้ขอนำเสนอ Pocket3D v12 (E01–E32) สตูดิโอสร้างโมเดล 3D สองภาษาบน MacBook Air M4 16 GB ครบทั้งเสียงไทย PBR รีโทโป 6K ผสานห้อง 3D ระเบิดชิ้นส่วน และใส่กระดูก พร้อมผลเทียบตรงกับโมเดล Cloud Frontier ลิขสิทธิ์ MIT บน Colab Pro (ใช้จริงแค่ 2.40 หน่วย) และ NVIDIA NIM 30B–120B (0.00 หน่วย Colab เพิ่มเติม, Blind A/B ตรง 8/8, และ 4B บนเครื่องชนะ Cloud 30B รวมและชนะ Cloud 120B ด้านเปลี่ยนสี CIELAB) โดยเหลือ 197.60 หน่วยครับ</span>
       </div>
 
       <div>
         <div class="kicker">
           <span>CP412704 • ARTIFICIAL INTELLIGENCE WORKSHOP II • KKU 2026s2</span>
-          <span class="pill-mini">POCKET3D v11.5 VERIFIED • E01–E29</span>
+          <span class="pill-mini">POCKET3D v12 VERIFIED • E01–E32</span>
         </div>
         <h1 class="hero-title">
           <span class="en">Pocket3D: <span class="hl">Local-First</span> Bilingual Thai/EN<br>Multimodal 3D Creation Studio</span>
           <span class="th">Pocket3D: สตูดิโอสร้างโมเดล 3D สองภาษา<br><span class="hl">แบบรันบนเครื่องจริง</span> บน Apple Silicon M4</span>
         </h1>
         <p class="hero-sub">
-          <span class="en">From 0% Code-to-3D to plug-and-play Speech-to-3D, Multi-Mesh PBR &amp; 6K Retopo, Hero-in-Room Fusion, Auto-Rigging, and MIT Cloud Frontier Hot-Swap (<code>TRELLIS</code> / <code>BPT 8K</code> / <code>UniRig</code>) — engineered honestly on a 16 GB MacBook Air M4.</span>
-          <span class="th">เส้นทางวิจัยจาก Code-to-3D 0% สู่ระบบ 4 สายแบบ Plug-and-Play: เสียงไทย/อังกฤษ → โมเดล 3D PBR &amp; Retopo 6K → ผสานลงห้อง → ระเบิดชิ้นส่วน &amp; ใส่กระดูก พร้อมปลั๊กอิน Cloud Frontier (<code>TRELLIS</code> / <code>BPT 8K</code> / <code>UniRig</code>) ครบทุกความล้มเหลว (F01–F24)</span>
+          <span class="en">From 0% Code-to-3D to plug-and-play Speech-to-3D, Multi-Mesh PBR &amp; 6K Retopo, Hero-in-Room Fusion, Auto-Rigging, MIT Cloud Frontier (<code>TRELLIS</code> / <code>BPT 8K</code> / <code>UniRig</code>), and Opt-In NVIDIA NIM <code>120B/30B/Omni</code> Eval — engineered honestly on a 16 GB MacBook Air M4.</span>
+          <span class="th">เส้นทางวิจัยจาก Code-to-3D 0% สู่ระบบ 4 สายแบบ Plug-and-Play: เสียงไทย/อังกฤษ → โมเดล 3D PBR &amp; Retopo 6K → ผสานลงห้อง → ระเบิดชิ้นส่วน &amp; ใส่กระดูก พร้อมปลั๊กอิน Colab Pro และเทียบ NVIDIA NIM <code>120B/30B/Omni</code> ครบทุกความล้มเหลว (F01–F26)</span>
         </p>
 
         <div class="meta-bar">
           <span><strong><span class="en">Course:</span><span class="th">รายวิชา:</span></strong> CP412704 AI Workshop II (Khon Kaen University)</span>
           <span><strong><span class="en">Advisor:</span><span class="th">อาจารย์ที่ปรึกษา:</span></strong> Dr. Teerapong Panboonyuen (P'Kao)</span>
-          <span><strong><span class="en">Hardware:</span><span class="th">เครื่องทดลอง:</span></strong> MacBook Air M4 16 GB + External SSD (+ Colab T4)</span>
-          <span><strong><span class="en">Evidence:</span><span class="th">หลักฐานวิจัย:</span></strong> 29 Experiments (E01–E29) • F01–F24</span>
+          <span><strong><span class="en">Hardware:</span><span class="th">เครื่องทดลอง:</span></strong> MacBook Air M4 16 GB + External SSD (+ Opt-In Cloud)</span>
+          <span><strong><span class="en">Evidence:</span><span class="th">หลักฐานวิจัย:</span></strong> 32 Experiments (E01–E32) • F01–F26</span>
         </div>
       </div>
 
@@ -743,31 +743,31 @@
         <div class="kpi-row">
           <div class="kpi">
             <div class="val green">2.40 Units</div>
-            <div class="lbl"><span class="en">0.00 U across E12–E27 + only 2.40 U for E28–E29 (197.60 left)</span><span class="th">ใช้ 0.00 U ตลอด E12–E27 + แค่ 2.40 U สำหรับ E28–E29 (เหลือ 197.60)</span></div>
+            <div class="lbl"><span class="en">0.00 U on E12–E27 &amp; E30–E32 + 2.40 U on E28–E29 (197.60 left)</span><span class="th">ใช้ 0.00 U ตลอด E12–E27 &amp; E30–E32 + 2.40 U ใน E28–E29 (เหลือ 197.60)</span></div>
           </div>
           <div class="kpi">
-            <div class="val accent">1.4 → 8.94</div>
-            <div class="lbl"><span class="en">Visual QA leap, PBR 8.93, -89.1% 6K Retopo &amp; 8/8 TRELLIS</span><span class="th">คุณภาพพุ่ง 1.4 → 8.94/10, PBR 8.93, Retopo -89.1% &amp; TRELLIS 8/8</span></div>
+            <div class="val accent">8/8 (100%)</div>
+            <div class="lbl"><span class="en">120B Blind A/B + Local 4B beats Cloud 30B &amp; Task B 120B</span><span class="th">Blind A/B 120B ตรง 8/8 + 4B ชนะ Cloud 30B &amp; ชนะ Task B 120B</span></div>
           </div>
           <div class="kpi">
             <div class="val teal">4.17% CER</div>
-            <div class="lbl"><span class="en">Thai 3D ASR + 200-run noise bench &amp; 3-turn dialogue</span><span class="th">CER ไทย 4.17% + ทดสอบเสียงรบกวน 200 ครั้ง &amp; คุยแก้ 3 รอบ</span></div>
+            <div class="lbl"><span class="en">Thai 3D ASR (25.6K× faster than Cloud 30B; F25 Omni fail)</span><span class="th">CER ไทย 4.17% (เร็วกว่า Cloud 30B 25.6K×; F25 Omni ไทยล่ม)</span></div>
           </div>
           <div class="kpi">
             <div class="val">9.2–9.3/10</div>
-            <div class="lbl"><span class="en">Hero-in-Room Cycles AgX + Godot 4 &amp; 18s Demo Reel</span><span class="th">ผสานฮีโร่ลงห้อง Cycles AgX + ส่งออก Godot 4 &amp; เดโม 18s</span></div>
+            <div class="lbl"><span class="en">Hero-in-Room Cycles AgX, -89.1% 6K Retopo &amp; 8/8 TRELLIS</span><span class="th">ผสานห้อง Cycles AgX, Retopo -89.1% &amp; TRELLIS 8/8</span></div>
           </div>
           <div class="kpi">
-            <div class="val green">55/55 PASS</div>
-            <div class="lbl"><span class="en">Zero-dep contracts, UniRig hot-swap, 59 verified BibTeX</span><span class="th">ผ่าน Unit Test 55/55, สลับ UniRig ไร้แก้โค้ด, BibTeX 59 รายการ</span></div>
+            <div class="val green">62 BibTeX</div>
+            <div class="lbl"><span class="en">Zero-dep contracts, UniRig + NIM hot-swap, 0 privacy leaks</span><span class="th">สัญญา 0-dep, สลับ UniRig + NIM ได้ทันที, 0 การรั่วไหล</span></div>
           </div>
         </div>
       </div>
 
       <div class="slide-foot">
-        <span>Pocket3D v11.5 • CP412704 AI Workshop II</span>
+        <span>Pocket3D v12 • CP412704 AI Workshop II</span>
         <span>Press ←/→ Navigate • L EN/TH • N Notes • G Grid • F Fullscreen</span>
-        <span>01 / 18</span>
+        <span>01 / 19</span>
       </div>
     </section>
 
@@ -832,7 +832,7 @@
       <div class="slide-foot">
         <span>Pocket3D • Motivation &amp; Engineering Invariants</span>
         <span>Internal HF Cache: 36 KiB • Production Peak RAM: &lt;8.0 GiB</span>
-        <span>02 / 18</span>
+        <span>02 / 19</span>
       </div>
     </section>
 
@@ -961,7 +961,7 @@
       <div class="slide-foot">
         <span>Pocket3D • Modular Contracts (TEAM_IO_CONTRACT_V3.md)</span>
         <span>Forward-Compatible extra{} Fields • Pure Python Stdlib</span>
-        <span>03 / 18</span>
+        <span>03 / 19</span>
       </div>
     </section>
 
@@ -1039,7 +1039,7 @@
       <div class="slide-foot">
         <span>Pocket3D • Code-to-3D &amp; Quantization Engineering</span>
         <span>Mode J Hybrid Router: 14/14 • Lossless BF16 MLX LoRA: 0.0% Drift</span>
-        <span>04 / 18</span>
+        <span>04 / 19</span>
       </div>
     </section>
 
@@ -1104,7 +1104,7 @@
       <div class="slide-foot">
         <span>Pocket3D • Scientific Pivot Driven by Blind-Label QA</span>
         <span>Smooth UV: 8.94/10 • Direct Voxel: 8.66/10 (0.27s) • Recolor: &lt;0.57s</span>
-        <span>05 / 18</span>
+        <span>05 / 19</span>
       </div>
     </section>
 
@@ -1169,7 +1169,7 @@
       <div class="slide-foot">
         <span>Pocket3D • E11 WiSE-FT Bilingual Architect</span>
         <span>Wortsman et al. (CVPR'22) • Zero-Cost Local Weight Interpolation</span>
-        <span>06 / 18</span>
+        <span>06 / 19</span>
       </div>
     </section>
 
@@ -1235,7 +1235,7 @@
       <div class="slide-foot">
         <span>Pocket3D • v9.8 Asset Quality Engineering</span>
         <span>SAM 2.1: 8.90/10 • Cycles AgX PBR: 8.93/10 • UV Cache: 2.11×</span>
-        <span>07 / 18</span>
+        <span>07 / 19</span>
       </div>
     </section>
 
@@ -1303,7 +1303,7 @@
       <div class="slide-foot">
         <span>Pocket3D • v10 Track A Neural Delighting &amp; PBR Hygiene</span>
         <span>Marigold-IID: 5.28–5.66 GiB • F19 Semantic Clamped • Zero123++ ΔE=3.63</span>
-        <span>08 / 18</span>
+        <span>08 / 19</span>
       </div>
     </section>
 
@@ -1368,7 +1368,7 @@
       <div class="slide-foot">
         <span>Pocket3D • v10 Track B Room Composer v2</span>
         <span>LayoutVLM-Inspired Constraint Solving • 100% Local on M4</span>
-        <span>09 / 18</span>
+        <span>09 / 19</span>
       </div>
     </section>
 
@@ -1467,7 +1467,7 @@
       <div class="slide-foot">
         <span>Pocket3D • v10 Track 1 Bilingual Speech-to-3D</span>
         <span>OpenThai2.1-MLX (4.17% CER) • PoopeyASR (45.8 ms) • WePM-4B E2E 100%</span>
-        <span>10 / 18</span>
+        <span>10 / 19</span>
       </div>
     </section>
 
@@ -1530,7 +1530,7 @@
       <div class="slide-foot">
         <span>Pocket3D • v10 Track 3 Auto-Rigging &amp; Multimodal E2E</span>
         <span>Blender 5.2.5 + MIT gait-motion • asset_quality_gate 13/13 PASS</span>
-        <span>11 / 18</span>
+        <span>11 / 19</span>
       </div>
     </section>
 
@@ -1598,25 +1598,25 @@
       <div class="slide-foot">
         <span>Pocket3D • E23 Next-Gen 3D Backbone Pilot</span>
         <span>TripoSG 1.5B Promoted to E24 • PartCrafter F22 Documented Honestly</span>
-        <span>12 / 18</span>
+        <span>12 / 19</span>
       </div>
     </section>
 
     <!-- ================================================================ -->
-    <!-- SLIDE 13: COMPLETE HONEST FAILURE TAXONOMY (F01-F24) -->
+    <!-- SLIDE 13: COMPLETE HONEST FAILURE TAXONOMY (F01-F26) -->
     <!-- ================================================================ -->
-    <section class="slide" data-title-en="Honest Failure Taxonomy (F01–F24)" data-title-th="อนุกรมวิธานความล้มเหลวอย่างซื่อสัตย์ (F01–F24)">
+    <section class="slide" data-title-en="Honest Failure Taxonomy (F01–F26)" data-title-th="อนุกรมวิธานความล้มเหลวอย่างซื่อสัตย์ (F01–F26)">
       <div class="notes-src" hidden>
-        <span class="en">Every great engineering system is defined by the bugs it refuses to hide. Across E01 to E29 we logged 24 explicit failure modes (F01–F24), clustered into 4 scientific lessons: Optimization & Quantization, Proxy vs Human Perception, 3D Geometry & Retopology (F22 PartCrafter, F23 TreeMeshGPT), and Multilingual/Cloud Hardware Boundaries (F21 Thai homophones, F24 Colab regional A100/L4 HTTP 503 & Py3.13/CU13 wheel drift). Every single breakthrough came directly from fixing one of these documented failures.</span>
-        <span class="th">จุดแข็งทางวิชาการของ Pocket3D คือเราไม่ซ่อนความล้มเหลวครับ ตลอด E01–E29 เราบันทึกความล้มเหลวไว้ครบ 24 กรณี (F01–F24) รวมทั้ง F22 PartCrafter, F23 TreeMeshGPT และ F24 Colab Pro 503 + Py3.13/CU13 แบ่งเป็น 4 บทเรียนหลัก และทุกความสำเร็จใหญ่ของระบบล้วนเกิดจากการไล่แก้ปัญหาเหล่านี้อย่างเป็นระบบครับ</span>
+        <span class="en">Every great engineering system is defined by the bugs it refuses to hide. Across E01 to E32 we logged 26 explicit failure modes (F01–F26), clustered into 4 scientific lessons: Optimization & Quantization, Proxy vs Human Perception, 3D Geometry & Retopology (F22 PartCrafter, F23 TreeMeshGPT), and Multilingual/Cloud Hardware & API Boundaries (F21 Thai homophones, F24 Colab 503 + Py3.13/CU13, F25 Nemotron-3 Omni Thai phonetic collapse, and F26 NIM 120B hosted image_url HTTP 503 outage). Every single breakthrough came directly from fixing one of these documented failures.</span>
+        <span class="th">จุดแข็งทางวิชาการของ Pocket3D คือเราไม่ซ่อนความล้มเหลวครับ ตลอด E01–E32 เราบันทึกความล้มเหลวไว้ครบ 26 กรณี (F01–F26) รวม F22 PartCrafter, F23 TreeMeshGPT, F24 Colab 503, F25 Omni-30B ฟังไทยเพี้ยนเป็นอังกฤษ และ F26 NIM 120B image_url คืน HTTP 503 แบ่งเป็น 4 บทเรียนหลัก และทุกความสำเร็จใหญ่ของระบบล้วนเกิดจากการไล่แก้ปัญหาเหล่านี้อย่างเป็นระบบครับ</span>
       </div>
 
       <div class="slide-head">
         <div>
-          <div class="kicker"><span>12 • SCIENTIFIC RIGOR</span><span class="pill-mini">24 DOCUMENTED FAILURES</span></div>
+          <div class="kicker"><span>12 • SCIENTIFIC RIGOR</span><span class="pill-mini">26 DOCUMENTED FAILURES</span></div>
           <h2>
-            <span class="en">Complete Honest Failure Taxonomy (<code>F01–F24</code>): Every Bug Drove a Breakthrough</span>
-            <span class="th">สรุปบทเรียนความล้มเหลวครบ <code>F01–F24</code>: ทุกปัญหาที่บันทึกนำไปสู่การแก้ที่ตรงจุด</span>
+            <span class="en">Complete Honest Failure Taxonomy (<code>F01–F26</code>): Every Bug Drove a Breakthrough</span>
+            <span class="th">สรุปบทเรียนความล้มเหลวครบ <code>F01–F26</code>: ทุกปัญหาที่บันทึกนำไปสู่การแก้ที่ตรงจุด</span>
           </h2>
         </div>
         <div class="slide-badge">Zero Cherry-Picking Policy</div>
@@ -1665,22 +1665,23 @@
 
           <div class="card slate-top">
             <h3>
-              <span class="en">4. Thai Speech &amp; Cloud Hardware (<code>F21, F24</code>)</span>
-              <span class="th">4. เสียงไทยและข้อจำกัด Cloud GPU (<code>F21, F24</code>)</span>
+              <span class="en">4. Thai Speech, Cloud GPU &amp; API Boundaries (<code>F21, F24–F26</code>)</span>
+              <span class="th">4. เสียงไทย, Cloud GPU และขอบเขต API (<code>F21, F24–F26</code>)</span>
               <span class="tag pass">MITIGATED</span>
             </h3>
-            <ul class="clean">
-              <li><span class="en"><strong><code>F21</code> Thai 3D ASR Homophones:</strong> Cured via <code>E21b</code> + <code>E26</code> (<code>90% → 100%</code> E2E, <code>poopey_asr</code> flat <code>80%</code> CAD across all 5 noise tiers).</span><span class="th"><strong><code>F21</code> คำพ้องเสียง 3D ไทย:</strong> แก้ด้วย <code>E21b</code> + <code>E26</code> (E2E <code>100%</code> และ <code>poopey_asr</code> คง CAD <code>80%</code> ทุกสภาพเสียง)</span></li>
-              <li><span class="en"><strong><code>F24</code> Colab 503 &amp; Py3.13/CU13 Drift (<code>E28–E29</code>):</strong> A100/L4 HTTP 503 + gated DINOv3 + missing <code>cp313 spconv</code> → zero-waste T4 pivot + pure-PyTorch CUDA shims (<strong><code>2.40</code> Units total</strong>!).</span><span class="th"><strong><code>F24</code> Colab 503 &amp; Py3.13/CU13 (<code>E28–E29</code>):</strong> A100/L4 ล่ม 503 + ขาดล้อ <code>spconv</code> → Pivot สู่ T4 + Pure-PyTorch shim (<strong>ใช้จริงแค่ <code>2.40</code> U</strong>)</span></li>
+            <ul class="clean" style="font-size: 12.2px; gap: 4px;">
+              <li><span class="en"><strong><code>F21 / F24</code>:</strong> Cured Thai 3D homophones (<code>E21b/E26</code>, <code>100%</code> E2E) &amp; Colab A100/L4 503 + Py3.13 drift via T4 pure-PyTorch shims (<code>2.40</code> U).</span><span class="th"><strong><code>F21 / F24</code>:</strong> แก้คำพ้องเสียงไทย (<code>100%</code> E2E) และ Colab 503 ด้วย T4 pure-PyTorch shims (<code>2.40</code> U)</span></li>
+              <li><span class="en"><strong><code>F25</code> Omni-30B Thai Fail (<code>E31</code>):</strong> <code>0.0%</code> EN CER, yet mishears Thai as English &amp; exhausts <code>1,536</code> reasoning toks → local M4 ASR mandatory.</span><span class="th"><strong><code>F25</code> Omni-30B ไทยล่ม (<code>E31</code>):</strong> อังกฤษ <code>0%</code> CER แต่ฟังไทยเป็นอังกฤษจน reasoning เต็ม <code>1,536</code> → ต้องใช้ ASR บนเครื่อง</span></li>
+              <li><span class="en"><strong><code>F26</code> NIM <code>image_url</code> 503 (<code>E30/E32</code>):</strong> Hosted VL safety outage → mitigated via 3-tier local telemetry + live <code>120B</code> text rubric fallback.</span><span class="th"><strong><code>F26</code> NIM <code>image_url</code> 503 (<code>E30/E32</code>):</strong> ระบบคัดกรองภาพคลาวด์ล่ม → ใช้ telemetry บนเครื่อง + <code>120B</code> rubric สำรอง</span></li>
             </ul>
           </div>
         </div>
       </div>
 
       <div class="slide-foot">
-        <span>Pocket3D • Honest Failure Ledger (F01–F24)</span>
+        <span>Pocket3D • Honest Failure Ledger (F01–F26)</span>
         <span>Every Negative Result Has Reproducible Artifacts in results/</span>
-        <span>13 / 18</span>
+        <span>13 / 19</span>
       </div>
     </section>
 
@@ -1797,7 +1798,7 @@
       <div class="slide-foot">
         <span>Pocket3D v11 • Verified E24–E27 Local M4 Deliverables</span>
         <span>All 4 Tracks Independently Audited PASS • Zero Colab Units Burned</span>
-        <span>14 / 18</span>
+        <span>14 / 19</span>
       </div>
     </section>
 
@@ -1855,7 +1856,7 @@
       <div class="slide-foot">
         <span>Pocket3D v11 • Full Cycles AgX Evidence (Zero Cherry-Picking)</span>
         <span>Live Studio v11 Endpoints: /api/retopologize • /api/explode-view • /api/hero-room-fusion • /api/voice-dialogue</span>
-        <span>15 / 18</span>
+        <span>15 / 19</span>
       </div>
     </section>
 
@@ -1928,28 +1929,100 @@
       <div class="slide-foot">
         <span>Pocket3D v11.5 • Colab Pro Cloud Frontier (E28–E29)</span>
         <span>Providers Live: trellis2_4b_external • bpt_8k_external • unirig_external</span>
-        <span>16 / 18</span>
+        <span>16 / 19</span>
       </div>
     </section>
 
     <!-- ================================================================ -->
-    <!-- SLIDE 17: CP412704 COURSE ALIGNMENT & TEAM HANDOFF -->
+    <!-- SLIDE 17: POCKET3D v12 NVIDIA NIM FRONTIER EVAL & OPT-IN STUDIO (E30-E32) -->
     <!-- ================================================================ -->
-    <section class="slide" data-title-en="CP412704 Course Alignment & Team Handoff" data-title-th="ความสอดคล้องกับรายวิชาและการส่งมอบทีม">
+    <section class="slide" data-title-en="NVIDIA NIM Frontier Eval & Opt-In Studio (E30–E32)" data-title-th="ประเมินเทียบ NVIDIA NIM 120B/30B/Omni และปลั๊กอินสตูดิโอ (E30–E32)">
       <div class="notes-src" hidden>
-        <span class="en">Pocket3D directly embodies every core module taught in CP412704 AI Workshop II — from RAG, rsLoRA, GRPO, and Course Menu #5 post-correction to our Week 04 top-venue paper analyses (LayoutVLM CVPR'25 & UniRig SIGGRAPH'25) and Week 05 Qwen4 held-out GRPO validation parallel. We also completed our v11.1 local engineering toolkit — 18s Cycles AgX demo reel, Godot 4 .tscn and packed .blend studio exporter, and E21d Thai/Isan live-mic field-bench CLI — alongside Team_Starter_Kit/Update2/.</span>
-        <span class="th">Pocket3D เชื่อมโยงเนื้อหาวิชา CP412704 ครบทุกสัปดาห์ ทั้ง RAG, rsLoRA, GRPO, เมนูข้อ 5 Post-Correction, งานวิจัยสัปดาห์ที่ 4 (LayoutVLM &amp; UniRig) และแล็บ Qwen4 สัปดาห์ที่ 5 พร้อมชุดเครื่องมือ v11.1 (วิดีโอเดโม 18s, ตัวส่งออก Godot 4 / Blender, และ CLI ไมค์จริง E21d) และชุด Team_Starter_Kit/Update2/ สำหรับเพื่อนร่วมทีมครับ</span>
+        <span class="en">Slide 17 presents Pocket3D v12 (E30–E32) — our zero-Colab-Unit frontier evaluation against NVIDIA NIM 30B–120B models. In E30, an independent 3-tier blind-judge stack plus live Nemotron-3.5-120B rubric auditing matched 8/8 (100%) randomized A/B preferences (independently confirming our local M4 Robot win over Cloud TRELLIS at 0.88 vs 0.62), showed strong frozen SigLIP rank correlation (Spearman 0.7724), transparently documented -0.914 single-render strictness bias, and logged F26 (hosted image_url HTTP 503 outage). In E31 across 156 paced NIM calls, our offline 4B WePM-4B-WiSE25 (0.8757) beat 7.5x larger zero-shot Cloud 30B (0.8364), WiSE45 Task B (0.9542) beat 30x larger Cloud 120B (0.9299), our <0.04ms E21b post-corrector beat Cloud 30B while running 25,600x to 54,200x faster, and F25 proved Cloud Omni-30B fails Thai despite 0.0% English CER. In E32, zero-dependency src/providers/nvidia_nim.py wires opt-in /api/vlm-critique into Live Studio with F26 fallback and zero static-page 404s.</span>
+        <span class="th">สไลด์ที่ 17 แสดงผลวิจัย Pocket3D v12 (E30–E32) ประเมินเทียบโมเดล Frontier ของ NVIDIA NIM 30B–120B โดยใช้ 0.00 หน่วย Colab: E30 ตรวจปิดตา 3 ชั้น + ไลฟ์ 120B ตรง A/B 8/8 (100%) ยืนยัน M4 ชนะหุ่นยนต์ 0.88 vs 0.62 พร้อม SigLIP rho 0.7724 และบันทึก F26 (image_url คืน HTTP 503); E31 พิสูจน์ 4B ออฟไลน์ WiSE25 (0.8757) ชนะ Cloud 30B (0.8364), WiSE45 Task B (0.9542) ชนะ Cloud 120B (0.9299), E21b เร็วกว่า 30B 25,600–54,200 เท่า และ F25 พิสูจน์ Omni-30B ฟังไทยล่ม; และ E32 เชื่อมปลั๊กอิน stdlib nvidia_nim.py เข้า Live Studio แบบ Opt-In ไร้ 404 ครับ</span>
       </div>
 
       <div class="slide-head">
         <div>
-          <div class="kicker"><span>16 • COURSE ALIGNMENT &amp; COLLABORATION</span><span class="pill-mini">WEEKS 01–09 • v11.1 TOOLKIT + STARTER KIT</span></div>
+          <div class="kicker"><span>16 • v12 NVIDIA NIM FRONTIER (E30–E32)</span><span class="pill-mini">0.00 COLAB UNITS • LOCAL-FIRST PROOF</span></div>
           <h2>
-            <span class="en">CP412704 Curriculum Synergy, v11.1 Studio Toolkit &amp; Team Handoff</span>
-            <span class="th">ความสอดคล้องหลักสูตร CP412704 ชุดเครื่องมือ v11.1 และการส่งมอบทีม</span>
+            <span class="en">NVIDIA NIM Frontier Eval: <code>120B</code> Blind Judge, <code>4B</code> vs <code>30B/120B/Omni</code> &amp; Opt-In Studio</span>
+            <span class="th">ประเมินเทียบ NVIDIA NIM: กรรมการปิดตา <code>120B</code>, <code>4B</code> vs <code>30B/120B/Omni</code> และสตูดิโอ Opt-In</span>
           </h2>
         </div>
-        <div class="slide-badge">59 Verified BibTeX • MIT/Apache</div>
+        <div class="slide-badge">8/8 A/B • 4B Beats 30B</div>
+      </div>
+
+      <div class="slide-body">
+        <div class="grid-2-fig" style="grid-template-columns: 0.96fr 1.04fr;">
+          <div style="display: flex; flex-direction: column; gap: 10px; min-height: 0;">
+            <div class="card accent-top" style="padding: 12px 14px;">
+              <h3>
+                <span><code>E30</code> • <code>120B</code> Blind-Judge Audit (<code>27</code> NIM Calls)</span>
+                <span class="tag pass">8/8 A/B • F26</span>
+              </h3>
+              <ul class="clean" style="font-size: 12.0px; gap: 4px;">
+                <li><span class="en"><strong>Randomized A/B Agreement:</strong> <strong><code>8/8 (100%)</code></strong> — independently confirms Local M4 Robot win over Cloud TRELLIS (<code>0.88 vs 0.62</code>)!</span><span class="th"><strong>ผลสุ่ม A/B ตรง <code>8/8 (100%)</code>:</strong> ยืนยันอิสระว่า M4 ชนะ Cloud TRELLIS บนหุ่นยนต์ (<code>0.88 vs 0.62</code>)</span></li>
+                <li><span class="en"><strong>Calibrated Honesty:</strong> Frozen SigLIP rank <strong><code>ρ = 0.7724</code></strong>; candid <code>-0.914</code> single-render strictness bias across <code>9</code> disagreements.</span><span class="th"><strong>ประเมินโปร่งใส:</strong> SigLIP <strong><code>ρ = 0.7724</code></strong>; วิเคราะห์ bias <code>-0.914</code> ของกรรมการ 120B อย่างซื่อสัตย์</span></li>
+                <li><span class="en"><strong>Logged <code>F26</code>:</strong> Hosted NIM <code>image_url</code> deterministic <code>HTTP 503</code> → solved with 3-tier local telemetry + live <code>120B</code> text auditor.</span><span class="th"><strong>บันทึก <code>F26</code>:</strong> <code>image_url</code> คลาวด์ติด <code>503</code> → แก้ด้วย telemetry บนเครื่อง + <code>120B</code> rubric</span></li>
+              </ul>
+            </div>
+
+            <div class="card teal-top" style="padding: 12px 14px;">
+              <h3>
+                <span><code>E31–E32</code> • Pareto (<code>156</code> Calls) &amp; Opt-In Studio</span>
+                <span class="tag teal">0.00 U • F25</span>
+              </h3>
+              <ul class="clean" style="font-size: 12.0px; gap: 4px;">
+                <li><span class="en"><strong>Local <code>4B</code> Beats Cloud <code>30B</code> &amp; Task B <code>120B</code>:</strong> <code>WiSE25</code> (<code>0.8757</code>) &gt; Cloud <code>30B</code> (<code>0.8364</code>); <code>WiSE45</code> Task B (<code>0.9542</code>, <code>2%</code> leak) &gt; Cloud <code>120B</code> (<code>0.9299</code>, <code>6.3%</code> leak)!</span><span class="th"><strong><code>4B</code> ออฟไลน์ชนะ Cloud <code>30B</code> &amp; Task B <code>120B</code>:</strong> <code>WiSE25</code> <code>0.8757</code> &gt; <code>30B</code> <code>0.8364</code>; <code>WiSE45</code> <code>0.9542</code> &gt; <code>120B</code> <code>0.9299</code></span></li>
+                <li><span class="en"><strong>Thai Speech Victory &amp; <code>F25</code>:</strong> Local <code>E21b</code> beats Cloud <code>30B</code> (<code>4.17% vs 9.29%</code> CER, <strong><code>25.6K–54.2K×</code> faster</strong>); <code>Omni-30B</code> gets <code>0%</code> EN CER but fails Thai!</span><span class="th"><strong>ชนะเสียงไทย &amp; <code>F25</code>:</strong> <code>E21b</code> ชนะ Cloud <code>30B</code> (<code>4.17% vs 9.29%</code>, เร็วกว่า <code>25.6K–54.2K×</code>); <code>Omni-30B</code> ไทยล่ม</span></li>
+                <li><span class="en"><strong><code>E32</code> Opt-In Studio:</strong> Stdlib <code>nvidia_nim.py</code> + path-guarded <code>/api/vlm-critique</code> (<code>F26</code> fallback, <code>.env 600</code>, <code>0</code> Pages 404s).</span><span class="th"><strong><code>E32</code> ปลั๊กอินสตูดิโอ:</strong> <code>nvidia_nim.py</code> ไร้ dep + <code>/api/vlm-critique</code> กัน path escape &amp; ไร้ 404</span></li>
+              </ul>
+            </div>
+
+            <div class="grid-2" style="gap: 8px; flex: 0 0 112px;">
+              <div class="v11-thumb" style="height: 112px;"><img src="../../results/figures/e30_blind_judge_correlation.png" alt="E30 120B Blind-Judge Correlation and A/B Audit"></div>
+              <div class="v11-thumb" style="height: 112px;"><img src="../../results/figures/e31_local_vs_cloud_pareto.png" alt="E31 Local M4 vs Cloud 30B/120B/Omni Pareto"></div>
+            </div>
+          </div>
+
+          <div class="fig-card">
+            <div class="fig-img-wrap">
+              <img src="../../results/figures/e30_e32_v12_nvidia_nim_suite.png" alt="Pocket3D v12 NVIDIA NIM Frontier Master Suite (E30-E32)">
+            </div>
+            <div class="fig-cap">
+              <span><strong>v12 NVIDIA NIM Proof:</strong> <span class="en">E30 120B Blind-Judge A/B (8/8), E31 4B vs 30B/120B/Omni Pareto &amp; E32 Opt-In Studio</span><span class="th">ภาพหลัก v12: E30 กรรมการปิดตา 120B (8/8), E31 พาเรโต M4 vs Cloud และ E32 สตูดิโอ Opt-In</span></span>
+              <span><code>0.00 Colab Units</code></span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-foot">
+        <span>Pocket3D v12 • NVIDIA NIM Frontier Eval &amp; Opt-In Studio (E30–E32)</span>
+        <span>Zero-Dep src/providers/nvidia_nim.py • Local-First Resilience Verified</span>
+        <span>17 / 19</span>
+      </div>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- SLIDE 18: CP412704 COURSE ALIGNMENT & TEAM HANDOFF -->
+    <!-- ================================================================ -->
+    <section class="slide" data-title-en="CP412704 Course Alignment & Team Handoff" data-title-th="ความสอดคล้องกับรายวิชาและการส่งมอบทีม">
+      <div class="notes-src" hidden>
+        <span class="en">Pocket3D directly embodies every core module taught in CP412704 AI Workshop II — from RAG, rsLoRA, GRPO, and Course Menu #5 post-correction to our Week 04 top-venue paper analyses (LayoutVLM CVPR'25 & UniRig SIGGRAPH'25) and Week 05 Qwen4 held-out GRPO validation parallel. We also completed our v11.1 local engineering toolkit — 18s Cycles AgX demo reel, Godot 4 .tscn and packed .blend studio exporter, and E21d Thai/Isan live-mic field-bench CLI — alongside Team_Starter_Kit/Update2/ and 62 verified primary-source BibTeX citations.</span>
+        <span class="th">Pocket3D เชื่อมโยงเนื้อหาวิชา CP412704 ครบทุกสัปดาห์ ทั้ง RAG, rsLoRA, GRPO, เมนูข้อ 5 Post-Correction, งานวิจัยสัปดาห์ที่ 4 (LayoutVLM &amp; UniRig) และแล็บ Qwen4 สัปดาห์ที่ 5 พร้อมชุดเครื่องมือ v11.1 (วิดีโอเดโม 18s, ตัวส่งออก Godot 4 / Blender, และ CLI ไมค์จริง E21d), Team_Starter_Kit/Update2/ และ BibTeX 62 รายการครับ</span>
+      </div>
+
+      <div class="slide-head">
+        <div>
+          <div class="kicker"><span>17 • COURSE ALIGNMENT &amp; COLLABORATION</span><span class="pill-mini">WEEKS 01–09 • v11.1 TOOLKIT + STARTER KIT</span></div>
+          <h2>
+            <span class="en">CP412704 Curriculum Synergy, Studio Toolkit &amp; Team Handoff</span>
+            <span class="th">ความสอดคล้องหลักสูตร CP412704 ชุดเครื่องมือสตูดิโอและการส่งมอบทีม</span>
+          </h2>
+        </div>
+        <div class="slide-badge">62 Verified BibTeX • MIT/Apache</div>
       </div>
 
       <div class="slide-body">
@@ -1967,55 +2040,55 @@
                 <tr><td><strong>RAG &amp; Retrieval</strong></td><td><code>E01</code> Code RAG (+8pp), <code>E20</code> FTS5→SigLIP (<code>20/20</code>)</td></tr>
                 <tr><td><strong>LoRA / rsLoRA &amp; RL</strong></td><td><code>E02–E05</code> rsLoRA + GRPO → <code>100%</code> Closed-Loop</td></tr>
                 <tr><td><strong>Week 04 Paper Reading</strong></td><td><strong>LayoutVLM</strong> (CVPR'25) → <code>E20/E25</code>; <strong>UniRig</strong> (SIGGRAPH'25) → <code>E22/E29</code></td></tr>
-                <tr><td><strong>Week 05 Qwen4 Lab</strong></td><td>Held-out GRPO checkpoint lesson ↔ <code>E05 F06</code> &amp; <code>E11</code> WiSE-FT</td></tr>
-                <tr><td><strong>Course Menu #5</strong></td><td><code>E21b/E26/E21d</code> <code>thai_3d_postprocessor.py</code> → <code>90% → 100%</code> E2E</td></tr>
-                <tr><td><strong>Open-Source Ethics</strong></td><td><code>59</code> brace-balanced BibTeX, CC0 rooms, <code>pre_publish_audit</code> EXIT=0</td></tr>
+                <tr><td><strong>Week 05 Qwen4 Lab</strong></td><td>Held-out GRPO checkpoint lesson ↔ <code>E05 F06</code> &amp; <code>E11/E31</code> WiSE-FT</td></tr>
+                <tr><td><strong>Course Menu #5</strong></td><td><code>E21b/E26/E31</code> <code>thai_3d_postprocessor.py</code> → <code>100%</code> E2E, beats <code>30B</code></td></tr>
+                <tr><td><strong>Open-Source Ethics</strong></td><td><code>62</code> brace-balanced BibTeX, CC0 rooms, <code>pre_publish_audit</code> EXIT=0</td></tr>
               </tbody>
             </table>
           </div>
 
           <div class="card accent-top">
             <h3>
-              <span class="en">v11.1 Studio Toolkit &amp; Team Starter Kit (Update 2)</span>
-              <span class="th">ชุดเครื่องมือสตูดิโอ v11.1 และ Starter Kit ทีม</span>
+              <span class="en">Studio Toolkit, Cloud Plug-Ins &amp; Team Starter Kit (Update 2)</span>
+              <span class="th">ชุดเครื่องมือสตูดิโอ ปลั๊กอินคลาวด์ และ Starter Kit ทีม</span>
               <span class="tag pass">197.60 U LEFT</span>
             </h3>
             <ul class="clean">
               <li><span class="en"><strong>Auto Demo Reel (<code>render_demo_reel.py</code>):</strong> <code>18.0s</code> <code>1280×720</code> Cycles AgX MP4 (<code>2.05 MiB</code>, H.264 + Thai <code>Kanya</code> AAC) across 4 hero chapters.</span><span class="th"><strong>วิดีโอเดโมอัตโนมัติ:</strong> <code>18.0s</code> Cycles AgX MP4 (<code>2.05 MiB</code>) พร้อมเสียงไทย <code>Kanya</code> ครบ 4 บท</span></li>
               <li><span class="en"><strong>Godot 4 &amp; Blender Exporter (<code>engine_project_exporter.py</code>):</strong> Validated <code>.tscn</code> + WASD/clip GDScript + packed Cycles <code>.blend</code> (<code>2/2</code> PASS).</span><span class="th"><strong>ส่งออก Godot 4 &amp; Blender:</strong> <code>.tscn</code> + GDScript + <code>.blend</code> แพ็ก PBR ครบ <code>2/2</code></span></li>
               <li><span class="en"><strong>Live-Mic Field CLI (<code>field_mic_bench.py</code>):</strong> <code>12</code> Thai/Isan/EN prompts + AVFoundation capture + <code>audio_preflight_check()</code> (<code>12/12</code> replay PASS).</span><span class="th"><strong>CLI ไมค์จริง <code>E21d</code>:</strong> 12 ประโยคไทย/อีสาน/EN + ตรวจสัญญาณเสียงก่อนถอดคำ</span></li>
-              <li><span class="en"><strong>Cloud Plug-Ins Verified:</strong> <code>Team_Starter_Kit/Update2/</code> + live <code>E28–E29</code> recipes (<code>2.40</code> Units total; future A100 <code>TRELLIS.2-4B</code> script pre-wired).</span><span class="th"><strong>ปลั๊กอินคลาวด์พร้อมใช้:</strong> ผ่านการรันจริง <code>E28–E29</code> (<code>2.40</code> U) + สคริปต์ A100 <code>TRELLIS.2</code> พร้อมรันต่อ</span></li>
+              <li><span class="en"><strong>Cloud &amp; NIM Plug-Ins:</strong> <code>E28–E29</code> Colab MIT batch (<code>2.40</code> U) + <code>E32</code> opt-in <code>nvidia_nim.py</code> (<code>0.00</code> U, <code>.env 600</code> guarded).</span><span class="th"><strong>ปลั๊กอินคลาวด์ &amp; NIM:</strong> รันจริง <code>E28–E29</code> (<code>2.40</code> U) + <code>E32</code> <code>nvidia_nim.py</code> (<code>0.00</code> U, กันรั่ว <code>.env</code>)</span></li>
             </ul>
             <div class="callout amber" style="margin-top: auto;">
               <strong><span class="en">Locations:</span><span class="th">ตำแหน่งไฟล์:</span></strong>
-              <code>results/v11_demo_reel/</code> • <code>results/v11_engine_exports/</code> • <code>Team_Starter_Kit/Update2/</code>
+              <code>results/v11_demo_reel/</code> • <code>results/v11_engine_exports/</code> • <code>src/providers/nvidia_nim.py</code>
             </div>
           </div>
         </div>
       </div>
 
       <div class="slide-foot">
-        <span>Pocket3D v11.5 • Course Alignment &amp; Teammate Enablement</span>
-        <span>55/55 Unit Tests PASS • 0 Active Cloud VMs • 197.60 Colab Units Preserved</span>
-        <span>17 / 18</span>
+        <span>Pocket3D v12 • Course Alignment &amp; Teammate Enablement</span>
+        <span>0 Active Cloud VMs • 197.60 Colab Units Preserved • 62 Verified BibTeX</span>
+        <span>18 / 19</span>
       </div>
     </section>
 
     <!-- ================================================================ -->
-    <!-- SLIDE 18: LIVE DEMO SCRIPT & v12 ROADMAP -->
+    <!-- SLIDE 19: LIVE DEMO SCRIPT & v12.5 ROADMAP -->
     <!-- ================================================================ -->
-    <section class="slide" data-title-en="Live Demo Script & v12 Frontier Roadmap" data-title-th="สคริปต์เดโมสดและโรดแมป v12">
+    <section class="slide" data-title-en="Live Demo Script & v12.5 Frontier Roadmap" data-title-th="สคริปต์เดโมสดและโรดแมป v12.5">
       <div class="notes-src" hidden>
-        <span class="en">To close, here is our 3-minute live classroom demo script running entirely locally on this MacBook Air M4 — play the 18-second Cycles AgX demo reel, run 3-turn Thai voice creation/recolor/rig, inspect 6K normal-baked retopology and E28/E29 cloud-hybrid assets, and inspect the E25 Hero-in-Room scene plus Godot 4 project export — followed by our v12 roadmap (native A100 TRELLIS.2-4B when capacity clears and Qwen4-35B-A3B local planner). Thank you, and we welcome your questions!</span>
-        <span class="th">ปิดท้ายด้วยสคริปต์เดโมสด 3 นาทีบน MacBook Air M4 เครื่องนี้ครับ: เปิดวิดีโอเดโม 18 วินาที → สั่งเสียงไทย 3 รอบสร้าง/เปลี่ยนสี/ใส่กระดูก → ดู Retopo 6K, ระเบิดชิ้นส่วน และผล Cloud-Hybrid E28/E29 → ชมฉากผสานฮีโร่ลงห้อง E25 พร้อมเปิดโปรเจกต์ Godot 4 และโรดแมป v12 ขอบคุณอาจารย์และเพื่อนๆ ทุกท่าน เชิญซักถามได้เลยครับ!</span>
+        <span class="en">To close, here is our 3-minute live classroom demo script running entirely locally on this MacBook Air M4 — play the 18-second Cycles AgX demo reel, run 3-turn Thai voice creation/recolor/rig, inspect 6K normal-baked retopology and E28/E29 cloud-hybrid assets, and inspect the E25 Hero-in-Room scene plus optional 120B NIM AI Critique and Godot 4 project export — followed by our v12.5 horizon (native A100 TRELLIS.2-4B when capacity clears and Qwen4-35B-A3B local planner). Thank you, and we welcome your questions!</span>
+        <span class="th">ปิดท้ายด้วยสคริปต์เดโมสด 3 นาทีบน MacBook Air M4 เครื่องนี้ครับ: เปิดวิดีโอเดโม 18 วินาที → สั่งเสียงไทย 3 รอบสร้าง/เปลี่ยนสี/ใส่กระดูก → ดู Retopo 6K, ระเบิดชิ้นส่วน และผล Cloud-Hybrid E28/E29 → ชมฉากผสานฮีโร่ลงห้อง E25 พร้อมกดปุ่ม 120B AI Critique (NIM) แบบ Opt-In และเปิดโปรเจกต์ Godot 4 ขอบคุณอาจารย์และเพื่อนๆ ทุกท่าน เชิญซักถามได้เลยครับ!</span>
       </div>
 
       <div class="slide-head">
         <div>
-          <div class="kicker"><span>17 • LIVE DEMO &amp; FUTURE HORIZON</span><span class="pill-mini">100% OFFLINE CAPABLE</span></div>
+          <div class="kicker"><span>18 • LIVE DEMO &amp; FUTURE HORIZON</span><span class="pill-mini">100% OFFLINE CAPABLE + OPT-IN NIM</span></div>
           <h2>
-            <span class="en">3-Minute Live Classroom Demo &amp; Pocket3D v12 Horizon</span>
-            <span class="th">สคริปต์เดโมสด 3 นาทีในห้องเรียน และโรดแมป Pocket3D v12</span>
+            <span class="en">3-Minute Live Classroom Demo &amp; Pocket3D v12.5 Horizon</span>
+            <span class="th">สคริปต์เดโมสด 3 นาทีในห้องเรียน และโรดแมป Pocket3D v12.5</span>
           </h2>
         </div>
         <div class="slide-badge">Thank You • Q&amp;A</div>
@@ -2049,10 +2122,10 @@
           </div>
           <div class="card slate-top">
             <h3><span>Step 4</span><span class="tag slate">2:15–3:00</span></h3>
-            <div style="font-weight:750; font-size:14px;"><span class="en">Hero Room, Godot 4 &amp; QA</span><span class="th">ห้องฮีโร่, Godot 4 &amp; QA 55/55</span></div>
+            <div style="font-weight:750; font-size:14px;"><span class="en">Hero Room, NIM &amp; Godot 4</span><span class="th">ห้องฮีโร่, NIM &amp; Godot 4</span></div>
             <p style="font-size:12.4px; color:var(--ink-soft); line-height:1.4;">
-              <span class="en">Inspect <code>E25</code> Garage+Vespa (<code>9.3/10</code>, <code>0</code> col), open Godot 4 <code>.tscn</code> export, &amp; run <code>55/55</code> unit tests!</span>
-              <span class="th">โชว์ <code>E25</code> โรงรถ+เวสป้า (<code>9.3</code>, <code>0</code> ชน), เปิดโปรเจกต์ Godot 4 และรัน Unit Test <code>55/55</code></span>
+              <span class="en">Inspect <code>E25</code> Garage+Vespa (<code>9.3/10</code>, <code>0</code> col), trigger opt-in <code>120B AI Critique</code> (<code>E32</code>), &amp; open Godot 4 <code>.tscn</code>!</span>
+              <span class="th">โชว์ <code>E25</code> โรงรถ+เวสป้า (<code>9.3</code>, <code>0</code> ชน), กดปุ่ม <code>120B AI Critique</code> (<code>E32</code>) และเปิด Godot 4</span>
             </p>
           </div>
         </div>
@@ -2060,18 +2133,18 @@
         <div class="grid-2">
           <div class="card">
             <h3>
-              <span class="en">Verified v11.5 Cloud Frontier &amp; v12 Horizon</span>
-              <span class="th">สรุปผล Cloud Frontier v11.5 และโรดแมป v12</span>
+              <span class="en">Verified v11.5–v12 Frontier &amp; v12.5 Horizon</span>
+              <span class="th">สรุปผล v11.5–v12 Frontier และโรดแมป v12.5</span>
             </h3>
             <table class="data">
               <thead>
-                <tr><th>Track</th><th>Frontier Backbone (MIT / Apache)</th><th>Verified Status</th></tr>
+                <tr><th>Track</th><th>Frontier Backbone (MIT / Open Model)</th><th>Verified Status</th></tr>
               </thead>
               <tbody>
-                <tr class="hl"><td><strong>Cloud 3D + Hybrid</strong></td><td><code>TRELLIS-image-large</code> + Local PBR (<code>E28</code>)</td><td><strong>Done (<code>0.97</code> U, <code>8/8</code>)</strong></td></tr>
-                <tr class="hl"><td><strong>Artist Retopo + Rig</strong></td><td><code>whaohan/BPT</code> 8K + <code>VAST-AI/UniRig</code> (<code>E29</code>)</td><td><strong>Done (<code>1.43</code> U, Hot-Swap)</strong></td></tr>
+                <tr class="hl"><td><strong>Cloud 3D + Rig</strong></td><td><code>TRELLIS</code> + <code>BPT 8K</code> + <code>UniRig</code> (<code>E28–E29</code>)</td><td><strong>Done (<code>2.40</code> U, Hot-Swap)</strong></td></tr>
+                <tr class="hl"><td><strong>NIM Frontier Eval</strong></td><td><code>Nemotron-3.5 120B/30B</code> + <code>Omni</code> (<code>E30–E32</code>)</td><td><strong>Done (<code>0.00</code> U, <code>8/8</code> A/B)</strong></td></tr>
                 <tr><td><strong>O-Voxel PBR (Opt)</strong></td><td><code>microsoft/TRELLIS.2-4B</code> (pre-wired A100)</td><td>Ready when A100 clears 503</td></tr>
-                <tr><td><strong>Unified v12 Brain</strong></td><td><code>Qwen4-35B-A3B</code> MoE (1M ctx, MLX)</td><td>v12 Local Planner Horizon</td></tr>
+                <tr><td><strong>Unified v12.5 Brain</strong></td><td><code>Qwen4-35B-A3B</code> MoE (1M ctx, MLX)</td><td>v12.5 Local Planner Horizon</td></tr>
               </tbody>
             </table>
           </div>
@@ -2083,8 +2156,8 @@
                 <span class="th">ข้อคิดสำคัญจากงานวิจัย Pocket3D</span>
               </h3>
               <p style="font-size: 14px; line-height: 1.52; color: var(--ink-soft); margin-top: 8px;">
-                <span class="en"><strong>Clean contracts + honest blind-label evaluation beat brute-force GPU spend.</strong> By auditing every failure (<code>F01–F24</code>) and decoupling 4 specialist tracks, a single 16 GB laptop delivers a reproducible, bilingual 3D studio — and seamlessly absorbs MIT cloud frontier models for just <code>2.40</code> Units!</span>
-                <span class="th"><strong>สัญญา I/O ที่สะอาด + การประเมินอย่างซื่อสัตย์ ชนะการเผา GPU แบบดื้อๆ</strong> การบันทึกความล้มเหลวครบ <code>F01–F24</code> และแยก 4 สายงานอิสระ ทำให้แล็ปท็อป 16 GB สร้างสตูดิโอ 3D สองภาษาที่ผสานโมเดลคลาวด์ยุคใหม่ได้ในบรรทัดเดียวด้วยงบเพียง <code>2.40</code> หน่วย</span>
+                <span class="en"><strong>Clean contracts + domain-adapted local models + honest evaluation beat brute-force cloud scale.</strong> Auditing all <code>F01–F26</code> proved a <code>16 GB</code> laptop beats a <code>7.5×</code> Cloud <code>30B</code> model overall, beats a <code>30×</code> Cloud <code>120B</code> model on CIELAB recoloring, and absorbs MIT/NIM cloud plug-ins seamlessly!</span>
+                <span class="th"><strong>สัญญาที่สะอาด + โมเดลเฉพาะทางบนเครื่อง + การประเมินอย่างซื่อสัตย์ ชนะขนาดคลาวด์ล้วนๆ</strong> การบันทึก <code>F01–F26</code> พิสูจน์ว่าแล็ปท็อป <code>16 GB</code> ชนะ Cloud <code>30B</code> รวม, ชนะ Cloud <code>120B</code> ด้านเปลี่ยนสี CIELAB และเสียบปลั๊กอินคลาวด์ได้ทันที!</span>
               </p>
             </div>
             <div style="display:flex; justify-content:space-between; align-items:center; padding-top:10px; border-top:1px solid var(--border); font-family:var(--font-mono); font-size:11.5px; color:var(--ink-muted);">
@@ -2096,9 +2169,9 @@
       </div>
 
       <div class="slide-foot">
-        <span>Pocket3D v11.5 • CP412704 AI Workshop II (KKU 2026s2)</span>
+        <span>Pocket3D v12 • CP412704 AI Workshop II (KKU 2026s2)</span>
         <span>Zero External Dependencies • Print-Ready PDF (Cmd+P)</span>
-        <span>18 / 18</span>
+        <span>19 / 19</span>
       </div>
     </section>
 
@@ -2130,7 +2203,7 @@
 <nav class="dock" aria-label="Presentation Controls">
   <div class="dock-group">
     <button type="button" id="btnPrev" title="Previous Slide (←)">← Prev</button>
-    <span class="slide-counter" id="slideCounter">01 / 18</span>
+    <span class="slide-counter" id="slideCounter">01 / 19</span>
     <button type="button" id="btnNext" title="Next Slide (→ / Space)">Next →</button>
   </div>
 

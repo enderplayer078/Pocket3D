@@ -96,6 +96,11 @@ export function initLiveStudio(getLang, openLightbox, onModeChange = null) {
   const btnRetopo = document.getElementById("live-btn-retopo");
   const btnExplode = document.getElementById("live-btn-explode");
   const btnPlaceRoom = document.getElementById("live-btn-place-room");
+  const nimBadgeEl = document.getElementById("live-nim-badge");
+  const btnNimCritique = document.getElementById("live-btn-nim-critique");
+  const nimCritiqueBox = document.getElementById("live-nim-critique-box");
+  let nimAvailable = false;
+  let nimModelName = "";
   const rigControlsEl = document.getElementById("live-rig-controls");
   const rigModeSelect = document.getElementById("live-rig-mode");
   const btnAutoRig = document.getElementById("live-btn-autorig");
@@ -263,6 +268,42 @@ export function initLiveStudio(getLang, openLightbox, onModeChange = null) {
     if (v11ActionsEl) {
       v11ActionsEl.style.display = (meshSourceGlbUrl && apiOnline) ? "inline-flex" : "none";
     }
+    syncNimCritiqueUI();
+  }
+
+  function syncNimCritiqueUI() {
+    const th = getLang() === "th";
+    if (btnNimCritique) {
+      btnNimCritique.style.display = (apiOnline && nimAvailable) ? "inline-flex" : "none";
+      btnNimCritique.textContent = th ? "ตรวจคุณภาพ 120B (NIM)" : "120B AI Critique (NIM)";
+    }
+    if (nimBadgeEl) {
+      if (apiOnline && nimAvailable) {
+        nimBadgeEl.className = "tag tag-indigo";
+        nimBadgeEl.textContent = th ? "NIM 120B พร้อม (เสริม)" : "NIM 120B Ready (Opt-In)";
+      } else if (apiOnline) {
+        nimBadgeEl.className = "tag tag-neutral";
+        nimBadgeEl.textContent = th ? "ออฟไลน์ 100% · ไม่มี NIM Key" : "100% Offline Core · No NIM Key";
+      } else {
+        nimBadgeEl.className = "tag tag-neutral";
+        nimBadgeEl.textContent = th ? "ออฟไลน์ 100% · NIM เสริม" : "100% Offline Core · NIM Optional";
+      }
+    }
+  }
+
+  function resolveCritiqueImageRelPath() {
+    const cand = activePreset?.render_url || meshRefImageUrl || "";
+    if (cand && /\.(png|jpe?g|webp)(\?.*)?$/i.test(cand)) {
+      return cand.replace(/^\.\//, "").split("?")[0];
+    }
+    const pid = (activePreset?.id || "").toLowerCase();
+    if (pid.includes("pcb")) return "results/e16_e17_sam2_pbr/pcb_v3_after.png";
+    if (pid.includes("keyboard")) return "results/e16_e17_sam2_pbr/keyboard_v3_after.png";
+    if (pid.includes("umbrella")) return "results/e16_e17_sam2_pbr/umbrella_v3_after.png";
+    if (pid.includes("robot")) return "web/assets/figures/e29_bpt_unirig_master_cycles_agx.png";
+    if (pid.includes("elephant")) return "web/assets/figures/e29_bpt_unirig_master_cycles_agx.png";
+    if (pid.includes("garage") || pid.includes("room")) return "web/assets/figures/e25_hero_room_fusion_cycles_agx.png";
+    return "results/e16_e17_sam2_pbr/vespa_v3_after.png";
   }
 
   function clearMeshWorkbench() {
@@ -1980,6 +2021,69 @@ export function initLiveStudio(getLang, openLightbox, onModeChange = null) {
     });
   }
 
+  if (btnNimCritique) {
+    btnNimCritique.addEventListener("click", async () => {
+      if (!apiOnline || !nimAvailable) return;
+      const th = getLang() === "th";
+      const origTxt = btnNimCritique.textContent;
+      btnNimCritique.disabled = true;
+      btnNimCritique.textContent = th ? "กำลังตรวจด้วย NIM 120B..." : "Auditing via NIM 120B...";
+      setError("");
+      if (nimCritiqueBox) {
+        nimCritiqueBox.style.display = "block";
+        nimCritiqueBox.innerHTML = `<span class="mono" style="color:var(--ink-muted)">${th ? "กำลังส่งข้อมูลให้ NVIDIA Nemotron-3.5-120B ตรวจประเมิน 5 มิติ..." : "Running opt-in NVIDIA Nemotron-3.5-120B 5-axis quality critique..."}</span>`;
+      }
+      try {
+        const imgRel = resolveCritiqueImageRelPath();
+        const promptDesc = (activePreset?.name_en || activePreset?.id || "3D studio render").trim();
+        const resp = await fetch("/api/vlm-critique", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ image_rel_path: imgRel, prompt: promptDesc }),
+        });
+        const data = await resp.json();
+        btnNimCritique.disabled = false;
+        btnNimCritique.textContent = origTxt;
+        if (!data.ok) {
+          if (nimCritiqueBox) {
+            nimCritiqueBox.innerHTML = `<span class="tag tag-warn">${data.offline_safe ? "OFFLINE SAFE" : "ERROR"}</span> ${escapeHtml(data.error || "NIM critique unavailable")}`;
+          }
+          return;
+        }
+        const sc = data.scores || {};
+        const scorePills = Object.entries(sc)
+          .map(([k, v]) => `<span class="tag tag-neutral">${escapeHtml(k.replace(/_/g, " "))}: <strong>${Number(v).toFixed(1)}/10</strong></span>`)
+          .join(" ");
+        const flags = Array.isArray(data.failure_flags) && data.failure_flags.length
+          ? `<div style="margin-top:4px;font-size:11.5px;color:#b45309"><strong>Flags:</strong> ${escapeHtml(data.failure_flags.join(", "))}</div>`
+          : "";
+        const fbNote = data.f26_fallback_used
+          ? `<span class="tag tag-warn" title="${escapeHtml(data.f26_vision_error || "F26 HTTP 503 fallback")}">F26 Fallback: Local Telemetry + 120B Rubric</span>`
+          : `<span class="tag tag-emerald">Live 120B Vision</span>`;
+        if (nimCritiqueBox) {
+          nimCritiqueBox.innerHTML = `
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;margin-bottom:6px">
+              <strong>E32 NVIDIA NIM 120B Critique</strong>
+              <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
+                ${fbNote}
+                <span class="mono" style="font-size:11px;color:var(--ink-muted)">${escapeHtml(String(data.latency_ms ?? "—"))} ms</span>
+              </div>
+            </div>
+            <div style="display:flex;gap:5px;flex-wrap:wrap;margin-bottom:6px">${scorePills}</div>
+            <div style="color:var(--ink-primary)">${escapeHtml(data.critique || "No critique returned.")}</div>
+            ${flags}
+            <div class="mono" style="margin-top:4px;font-size:10.5px;color:var(--ink-muted)">Target: ${escapeHtml(data.image_rel_path || imgRel)} · Model: ${escapeHtml(data.model || nimModelName)}</div>`;
+        }
+      } catch (err) {
+        btnNimCritique.disabled = false;
+        btnNimCritique.textContent = origTxt;
+        if (nimCritiqueBox) {
+          nimCritiqueBox.innerHTML = `<span class="tag tag-warn">OFFLINE SAFE</span> ${escapeHtml(err.message)}`;
+        }
+      }
+    });
+  }
+
   if (btnDownloadFbx) {
     btnDownloadFbx.addEventListener("click", async () => {
       if (!meshSourceGlbUrl || !apiOnline) return;
@@ -2503,14 +2607,17 @@ export function initLiveStudio(getLang, openLightbox, onModeChange = null) {
     offlineBanner.style.borderColor = "rgba(15,118,110,0.28)";
     offlineBanner.innerHTML = th
       ? `<span class="tag tag-teal">STATIC SHOWCASE</span>
-        <span>หน้าเว็บสาธารณะ (GitHub Pages) — หมุนชม 30 โมเดลจริงจาก <strong>Pocket3D v11.5 (E01–E29)</strong> รวมผลงานใหม่ E28 เวสป้า/PCB ลูกผสม TRELLIS 1.2B + Local PBR, E29 ลูกช้าง UniRig 28 กระดูก &amp; หุ่นยนต์ BPT 8K 2.4K เฟซ และชุด E24–E27! รัน <code>python3 web/serve.py</code> บน M4 เพื่อปลดล็อก API ครบทุกปุ่ม</span>`
+        <span>หน้าเว็บสาธารณะ (GitHub Pages · ออฟไลน์ 100%) — หมุนชม 30 โมเดลจริงจาก <strong>Pocket3D v12 (E01–E32)</strong> รวมผลงาน E28–E29 Cloud Frontier และผลเทียบ E30–E32 NVIDIA NIM (0.00 U)! รัน <code>python3 web/serve.py</code> บน M4 เพื่อปลดล็อก Live Studio v12 &amp; ปุ่ม 120B Critique (เสริม)</span>`
       : `<span class="tag tag-teal">STATIC SHOWCASE</span>
-        <span>Interactive 3D Project Page (GitHub Pages) — Orbit 30 verified <strong>Pocket3D v11.5 (E01–E29)</strong> models (incl. NEW E28 TRELLIS 1.2B + Local M4 PBR Hybrids, E29 28-Joint UniRig Elephant &amp; 2,422-Face BPT 8K Robot, E27 Exploded &amp; SLERP, E25 Fusion &amp; E24 6K Retopo). Run <code>python3 web/serve.py</code> on M4 for full Live Studio v11.5 APIs.</span>`;
+        <span>Interactive 3D Project Page (GitHub Pages · 100% Offline-Safe) — Orbit 30 verified <strong>Pocket3D v12 (E01–E32)</strong> models (incl. E28–E29 Cloud Frontier &amp; E30–E32 NVIDIA NIM Frontier results at 0.00 Colab U). Run <code>python3 web/serve.py</code> on M4 for Live Studio v12 &amp; opt-in 120B AI Critique.</span>`;
   }
 
   async function bootStaticShowcase() {
     apiOnline = false;
+    nimAvailable = false;
     renderStaticBanner();
+    syncNimCritiqueUI();
+    if (nimCritiqueBox) nimCritiqueBox.style.display = "none";
     if (enginePill) {
       enginePill.className = "tag tag-teal";
       enginePill.textContent = getLang() === "th" ? "โชว์เคส 3D ออฟไลน์ (Three.js)" : "Static 3D Showcase (Three.js)";
@@ -2572,17 +2679,26 @@ export function initLiveStudio(getLang, openLightbox, onModeChange = null) {
         return;
       }
       offlineBanner.style.display = "none";
+      nimAvailable = Boolean(serverStatus && serverStatus.nvidia_nim && serverStatus.nvidia_nim.available);
+      nimModelName = (serverStatus && serverStatus.nvidia_nim && serverStatus.nvidia_nim.vl_judge_model) || "";
+      syncNimCritiqueUI();
       updateEnginePill(false);
       renderModelsDropdown();
 
-      // Hydrate v10 modular provider registry badge + ASR selector cleanly
+      // Hydrate v12 modular provider registry badge + ASR selector + opt-in NIM status cleanly
       fetch("/api/providers")
         .then((r) => r.json())
         .then((pd) => {
           if (!pd || !pd.ok || !pd.registries) return;
+          if (pd.nvidia_nim) {
+            nimAvailable = Boolean(pd.nvidia_nim.available);
+            nimModelName = pd.nvidia_nim.vl_judge_model || nimModelName;
+            syncNimCritiqueUI();
+          }
           const regs = pd.registries;
           if (providersBadge) {
-            providersBadge.textContent = `ASR:${regs.ASR?.default || "openthaiv21_mlx"} · 3D:${regs.CORE3D?.default || "pocket3d_core"} · RIG:${regs.RIG?.default || "local_auto_rigger"} · SCENE:${regs.SCENE?.default || "pocket3d_scene_v2"}`;
+            const nimTag = nimAvailable ? " · NIM:120B(opt-in)" : " · OfflineCore";
+            providersBadge.textContent = `ASR:${regs.ASR?.default || "openthaiv21_mlx"} · 3D:${regs.CORE3D?.default || "pocket3d_core"} · RIG:${regs.RIG?.default || "local_auto_rigger"} · SCENE:${regs.SCENE?.default || "pocket3d_scene_v2"}${nimTag}`;
           }
           if (voiceAsrSelect && Array.isArray(regs.ASR?.providers)) {
             voiceAsrSelect.innerHTML = regs.ASR.providers
@@ -2637,6 +2753,7 @@ export function initLiveStudio(getLang, openLightbox, onModeChange = null) {
       } else {
         updateEnginePill(false);
       }
+      syncNimCritiqueUI();
       syncGenRouteVisibility();
       renderPresets();
       if (meshSourceGlbUrl) {

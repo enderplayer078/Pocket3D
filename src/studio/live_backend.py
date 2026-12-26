@@ -455,6 +455,35 @@ class LiveStudioBackend:
             )
         return engines
 
+    def _nvidia_nim_status(self) -> dict[str, Any]:
+        """Probe opt-in NVIDIA NIM availability without ever exposing any API key characters."""
+        try:
+            from providers.nvidia_nim import (
+                DEFAULT_ARCHITECT_MODEL,
+                DEFAULT_OMNI_MODEL,
+                DEFAULT_VL_JUDGE_MODEL,
+                is_available,
+            )
+
+            avail = bool(is_available())
+            return {
+                "available": avail,
+                "vl_judge_model": DEFAULT_VL_JUDGE_MODEL,
+                "architect_model": DEFAULT_ARCHITECT_MODEL,
+                "omni_model": DEFAULT_OMNI_MODEL,
+                "key_source": ".env/env" if avail else "none",
+                "f26_vision_fallback": True,
+            }
+        except Exception:
+            return {
+                "available": False,
+                "vl_judge_model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+                "architect_model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+                "omni_model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+                "key_source": "none",
+                "f26_vision_fallback": True,
+            }
+
     def get_status(self) -> dict[str, Any]:
         models = self.discover_models()
         mesh_engines = self.discover_mesh_engines()
@@ -467,10 +496,11 @@ class LiveStudioBackend:
             rag_indexes.append({"id": "wepm4b", "label": "WePM-4B SimReady-120 (91.2% R@5)", "size": 120})
         if (INDEX_DIR / "simready_wepm2b.npz").is_file():
             rag_indexes.append({"id": "wepm2b", "label": "WePM-2B SimReady-120 (85.3% R@5)", "size": 120})
+        nim_status = self._nvidia_nim_status()
         return {
             "ok": True,
-            "version": "v11.5",
-            "milestones": "E01-E29",
+            "version": "v12.0",
+            "milestones": "E01-E32",
             "live_api": True,
             "hybrid_studio": True,
             "warm_blender_ready": self.builder.is_warm(),
@@ -482,6 +512,7 @@ class LiveStudioBackend:
             "exploded_ready": SAND3D_PYTHON.is_file(),
             "hero_fusion_ready": SAND3D_PYTHON.is_file(),
             "cloud_frontier_ready": True,
+            "nvidia_nim": nim_status,
             "models": models,
             "mesh_engines": mesh_engines,
             "delight_modes": ["off", "auto", "neural"],
@@ -509,12 +540,14 @@ class LiveStudioBackend:
         """Fast filesystem/env availability probe for ASR & TTS providers (zero heavy ML imports)."""
         has_venv = SPEECH_PYTHON.is_file()
         sm = MODELS_DIR / "speech"
+        nim_avail = bool(self._nvidia_nim_status().get("available"))
         asr_avail = {
             "openthaiv21_mlx": has_venv and (sm / "OpenThai2.1-ASR-Offline-MLX").is_dir(),
             "openthaiv21_offline": has_venv and (sm / "OpenThai2.1-ASR-Offline-20261212").is_dir(),
             "poopey_asr": has_venv and (sm / "poopeyasr-50m-onnx").is_dir(),
             "mlx_whisper_turbo": has_venv,
             "thonburian_whisper": has_venv and (sm / "whisper-th-medium-combined").is_dir(),
+            "nvidia_omni_30b": nim_avail,
             "http_webhook": bool(os.environ.get("POCKET3D_ASR_WEBHOOK_URL")),
             "teammate_plugin": bool(os.environ.get("POCKET3D_ASR_PLUGIN_SPEC") or os.environ.get("POCKET3D_ASR_PLUGIN_CMD")),
         }
@@ -565,6 +598,12 @@ class LiveStudioBackend:
             from mesh_3d.cloud_rig_retopo_providers import register_cloud_rig_retopo_providers
 
             register_cloud_rig_retopo_providers()
+        except Exception:
+            pass
+        try:
+            from providers.nvidia_nim import register_nvidia_providers
+
+            register_nvidia_providers()
         except Exception:
             pass
         if "local_auto_rigger" not in RIG_REGISTRY:
@@ -709,10 +748,13 @@ class LiveStudioBackend:
         for item in scene_list:
             item["available"] = has_bpy
 
+        nim_status = self._nvidia_nim_status()
         return {
             "ok": True,
-            "version": "v11.5",
+            "version": "v12.0",
+            "milestones": "E01-E32",
             "contract_version": regs["contract_version"],
+            "nvidia_nim": nim_status,
             "registries": {
                 "ASR": {
                     "env_var": speech_info["asr_env_var"],
@@ -746,7 +788,7 @@ class LiveStudioBackend:
                 },
             },
             "teammate_env_overrides": {
-                "ASR": "POCKET3D_ASR_PROVIDER=openthaiv21_mlx|poopey_asr|http_webhook|teammate_plugin",
+                "ASR": "POCKET3D_ASR_PROVIDER=openthaiv21_mlx|poopey_asr|nvidia_omni_30b|http_webhook|teammate_plugin",
                 "TTS": "POCKET3D_TTS_PROVIDER=macos_say|mms_tts_tha|f5_tts_thai|http_webhook_tts",
                 "CORE3D": "POCKET3D_MESH3D_PROVIDER=pocket3d_core|triposg_mps_local|partcrafter_mps_local|trellis2_4b_external|bpt_8k_external|hi3dgen_colab_remote",
                 "RIG": "POCKET3D_RIG_PROVIDER=local_auto_rigger|local_prop_articulator|local_humanoid_autorig|unirig_external",
@@ -2829,3 +2871,228 @@ print("__VOICE_DIALOGUE__" + json.dumps(out, ensure_ascii=False))
         with self._jobs_lock:
             self._jobs.pop(job_id, None)
         return {"ok": True, "deleted": job_id}
+
+    # ------------------------------------------------------------------ E32 Opt-In NVIDIA NIM 120B Render Critique
+    def _resolve_critique_image_path(self, image_rel_path: str) -> tuple[Path | None, str | None, str | None]:
+        """Strictly confine critique target images to repo `results/` or `web/assets/`."""
+        raw = (image_rel_path or "").strip()
+        if not raw or "\x00" in raw:
+            return None, None, "image_rel_path is required"
+        raw = raw.split("?", 1)[0].split("#", 1)[0]
+        if raw.startswith("/") or raw.startswith("~") or "\\" in raw or re.match(r"^[A-Za-z]:", raw):
+            return None, None, "Absolute or non-POSIX paths are forbidden"
+        clean = raw[2:] if raw.startswith("./") else raw
+        parts = Path(clean).parts
+        if not parts or any(p in ("..", "") for p in parts):
+            return None, None, "Path traversal ('..') is forbidden"
+
+        allowed_roots = ((ROOT / "results").resolve(), (WEB_DIR / "assets").resolve())
+        cand = (WEB_DIR / clean).resolve() if parts[0] == "assets" else (ROOT / clean).resolve()
+        if not any(cand == base or base in cand.parents for base in allowed_roots):
+            return None, None, "image_rel_path must stay inside results/ or web/assets/"
+        if cand.suffix.lower() not in (".png", ".jpg", ".jpeg", ".webp"):
+            return None, None, "image_rel_path must point to a .png, .jpg, .jpeg, or .webp image"
+        if not cand.is_file():
+            return None, None, f"Image file not found: {clean}"
+        return cand, cand.relative_to(ROOT.resolve()).as_posix(), None
+
+    @staticmethod
+    def _lightweight_image_telemetry(image_path: Path) -> dict[str, Any]:
+        """Fast local image stats for F26 fallback without importing torch/mlx/bpy."""
+        info: dict[str, Any] = {"file_kb": round(image_path.stat().st_size / 1024.0, 1)}
+        try:
+            import numpy as np
+            from PIL import Image
+
+            with Image.open(image_path) as im:
+                rgb = im.convert("RGB")
+                info["width"], info["height"] = rgb.size
+                if max(rgb.size) > 512:
+                    rgb.thumbnail((512, 512))
+                arr = np.asarray(rgb, dtype=np.float32)
+            gray = 0.299 * arr[..., 0] + 0.587 * arr[..., 1] + 0.114 * arr[..., 2]
+            cmax = arr.max(axis=-1)
+            cmin = arr.min(axis=-1)
+            sat = np.where(cmax > 1.0, (cmax - cmin) / np.maximum(cmax, 1.0), 0.0)
+            # Foreground mask excludes uniform near-white/gray studio backdrop corners
+            bg_ref = np.median(np.concatenate([arr[0, :, :], arr[-1, :, :]], axis=0), axis=0)
+            fg = np.linalg.norm(arr - bg_ref, axis=-1) > 18.0
+            if int(fg.sum()) < 64:
+                fg = np.ones(gray.shape, dtype=bool)
+            fg_g = gray[fg]
+            gx = np.abs(np.diff(gray, axis=1, prepend=gray[:, :1]))
+            gy = np.abs(np.diff(gray, axis=0, prepend=gray[:1, :]))
+            grad = np.hypot(gx, gy)[fg]
+            info.update(
+                {
+                    "fg_coverage_pct": round(float(fg.mean()) * 100.0, 2),
+                    "fg_contrast_std": round(float(fg_g.std()), 2),
+                    "fg_dynamic_range_p98_p02": round(float(np.percentile(fg_g, 98) - np.percentile(fg_g, 2)), 1),
+                    "fg_mean_saturation": round(float(sat[fg].mean()), 3),
+                    "fg_edge_sharpness_p90": round(float(np.percentile(grad, 90)), 1),
+                    "fg_dark_crack_pct": round(float((fg_g < 18.0).mean()) * 100.0, 2),
+                    "fg_specular_highlight_pct": round(float((fg_g > 242.0).mean()) * 100.0, 2),
+                }
+            )
+        except Exception:
+            pass
+        return info
+
+    def vlm_critique(self, *, image_rel_path: str, prompt: str = "") -> tuple[dict[str, Any], int]:
+        """POST /api/vlm-critique — E32 Opt-In NVIDIA NIM 120B render critique with F26 fallback."""
+        resolved, rel_norm, path_err = self._resolve_critique_image_path(image_rel_path)
+        if path_err or resolved is None or rel_norm is None:
+            return {"ok": False, "error": path_err or "Invalid image_rel_path"}, 400
+
+        from providers.nvidia_nim import (
+            DEFAULT_VL_JUDGE_MODEL,
+            NvidiaNIMClient,
+            NvidiaNemotronVLJudge,
+            extract_json,
+            is_available,
+        )
+
+        if not is_available():
+            return (
+                {
+                    "ok": False,
+                    "offline_safe": True,
+                    "error": "NVIDIA_API_KEY not configured (Pocket3D runs 100% offline-safe)",
+                },
+                503,
+            )
+
+        desc = (prompt or resolved.stem.replace("_", " ")).strip()[:300]
+        client = NvidiaNIMClient(min_interval_sec=1.65, max_retries=1)
+        judge = NvidiaNemotronVLJudge(client=client, model=DEFAULT_VL_JUDGE_MODEL)
+        res = judge.score_single_render(resolved, object_description=desc)
+        if res.get("ok") and isinstance(res.get("parsed"), dict):
+            parsed_live = res["parsed"]
+            live_scores = {}
+            for k in (
+                "geometry_silhouette",
+                "material_pbr_realism",
+                "artifact_cleanliness",
+                "prompt_object_fidelity",
+                "overall_quality",
+            ):
+                if k in parsed_live:
+                    try:
+                        live_scores[k] = round(max(0.0, min(10.0, float(parsed_live[k]))), 2)
+                    except Exception:
+                        pass
+            live_flags = parsed_live.get("failure_flags") if isinstance(parsed_live.get("failure_flags"), list) else []
+            return (
+                {
+                    "ok": True,
+                    "model": res.get("model") or judge.model,
+                    "mode": "live_nim_120b_vision",
+                    "f26_fallback_used": False,
+                    "image_rel_path": rel_norm,
+                    "scores": live_scores,
+                    "critique": str(parsed_live.get("critique") or "").strip(),
+                    "failure_flags": [str(x) for x in live_flags[:6]],
+                    "latency_ms": res.get("latency_ms"),
+                },
+                200,
+            )
+
+        err_msg = str(res.get("error") or "")
+        is_f26 = res.get("http_status") == 503 or "503" in err_msg or "safety" in err_msg.lower()
+        if not is_f26:
+            return (
+                {
+                    "ok": False,
+                    "offline_safe": True,
+                    "model": judge.model,
+                    "error": err_msg or "NVIDIA NIM vision critique failed",
+                },
+                503,
+            )
+
+        # F26 automatic fallback: local pixel telemetry + live NIM 120B text rubric auditor
+        telemetry = self._lightweight_image_telemetry(resolved)
+        sys_msg = (
+            "You are a strict 3D asset quality auditor. Given objective foreground pixel telemetry "
+            "for a 3D render, score 5 axes (0.0-10.0) conservatively and return ONLY compact JSON: "
+            '{"scores":{"geometry_silhouette":0.0,"material_pbr_realism":0.0,'
+            '"artifact_cleanliness":0.0,"prompt_object_fidelity":0.0,"overall_quality":0.0},'
+            '"critique":"1-2 concise sentences","failure_flags":[]}.'
+        )
+        usr_msg = json.dumps(
+            {
+                "asset_description": desc,
+                "image_rel_path": rel_norm,
+                "local_pixel_telemetry": telemetry,
+                "note": "Hosted NIM image_url screening returned HTTP 503 (F26); audit strictly from telemetry.",
+            },
+            ensure_ascii=False,
+        )
+        fb = client.chat_completions(
+            DEFAULT_VL_JUDGE_MODEL,
+            [{"role": "system", "content": sys_msg}, {"role": "user", "content": usr_msg}],
+            temperature=0.1,
+            max_tokens=1024,
+            timeout=45.0,
+            extra_body={"chat_template_kwargs": {"enable_thinking": False}},
+        )
+        if not fb.get("ok"):
+            return (
+                {
+                    "ok": False,
+                    "offline_safe": True,
+                    "f26_fallback_used": True,
+                    "model": DEFAULT_VL_JUDGE_MODEL,
+                    "error": str(fb.get("error") or err_msg),
+                },
+                503,
+            )
+
+        raw_fb_text = str(fb.get("content") or fb.get("reasoning_content") or "").strip()
+        try:
+            parsed = extract_json(raw_fb_text) if raw_fb_text else {}
+        except Exception:
+            parsed = {}
+        if not isinstance(parsed, dict) or not parsed:
+            return (
+                {
+                    "ok": False,
+                    "offline_safe": True,
+                    "f26_fallback_used": True,
+                    "model": DEFAULT_VL_JUDGE_MODEL,
+                    "error": "NIM 120B fallback returned unparseable JSON",
+                },
+                503,
+            )
+        raw_scores = parsed.get("scores") if isinstance(parsed.get("scores"), dict) else parsed
+        scores = {}
+        for k in (
+            "geometry_silhouette",
+            "material_pbr_realism",
+            "artifact_cleanliness",
+            "prompt_object_fidelity",
+            "overall_quality",
+        ):
+            if k in raw_scores:
+                try:
+                    scores[k] = round(max(0.0, min(10.0, float(raw_scores[k]))), 2)
+                except Exception:
+                    pass
+        flags = parsed.get("failure_flags") if isinstance(parsed.get("failure_flags"), list) else []
+        total_ms = round(float(res.get("latency_ms") or 0.0) + float(fb.get("latency_ms") or 0.0), 1)
+        return (
+            {
+                "ok": True,
+                "model": DEFAULT_VL_JUDGE_MODEL,
+                "mode": "f26_local_telemetry_plus_nim120b_rubric",
+                "f26_fallback_used": True,
+                "f26_vision_error": err_msg,
+                "image_rel_path": rel_norm,
+                "telemetry": telemetry,
+                "scores": scores,
+                "critique": str(parsed.get("critique") or "").strip(),
+                "failure_flags": [str(x) for x in flags[:6]],
+                "latency_ms": total_ms,
+            },
+            200,
+        )

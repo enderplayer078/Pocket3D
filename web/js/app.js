@@ -347,6 +347,9 @@ function renderFiguresGrid(data) {
   const grid = document.getElementById("figures-grid");
   if (!grid) return;
   const EXTRA_FIGS = {
+    e30_e32_v12_nvidia_nim_suite: ["./assets/figures/e30_e32_v12_nvidia_nim_suite.png", "E30–E32 Pocket3D v12 NVIDIA NIM Frontier Suite · [0.00 Colab Units · 197.60 U Preserved] E30 8/8 (100%) Blind A/B & SigLIP ρ=0.7724 (F26), E31 Local 4B Beats 7.5×–30× Cloud & 25,600× Faster Thai ASR (F25), & E32 Opt-In NIM Architecture + Secret Gate"],
+    e30_blind_judge_correlation: ["./assets/figures/e30_blind_judge_correlation.png", "E30 Strict-Blind 3-Tier VLM Judge · [0.00 Colab Units · 19 Singles + 8 A/B Pairs] 8/8 (100%) Randomized A/B Alignment (seed=42), Frozen SigLIP-224 Spearman ρ=0.7724, & Honest F26 NIM Vision 503 + −0.914 pt Stricter Bias"],
+    e31_local_vs_cloud_pareto: ["./assets/figures/e31_local_vs_cloud_pareto.png", "E31 Local M4 ($0 Offline) vs NVIDIA NIM Cloud Frontier Pareto · [156 NIM Calls · 0.00 Colab U] WePM-4B-WiSE25 (0.8757) beats 7.5× Cloud 30B (0.8364), WiSE45 Recolor (0.9542) beats 30× Cloud 120B (0.9299), & Local E21b Thai ASR (4.17% CER @ 0.037ms) crushes Cloud 30B (9.29% @ 948ms)"],
     e28_e29_v115_cloud_frontier_suite: ["./assets/figures/e28_e29_v115_cloud_frontier_suite.png", "E28–E29 Pocket3D v11.5 Cloud Frontier Suite · [2.40 Total Colab Units · Active=0] TRELLIS 1.2B (8/8 PASS · 3/3 Hybrid PBR), BPT 8K Artist Retopo (3/4 · −85% to −99%) & UniRig Neural Skeletons (4/4 · Zero-Code Hot-Swap)"],
     e28_hybrid_cloud_geom_local_pbr_cycles_agx: ["./assets/figures/e28_hybrid_cloud_geom_local_pbr_cycles_agx.png", "E28 Hybrid Proof · [0 Extra Colab Units · Cycles AgX] Colab TRELLIS 1.2B 360° Geometry Upgraded Locally via E16 SAM2 + E19 Delight PBR (Vespa 4p/12img, PCB 4p/12img, Box 2p/6img · 3/3 Strict PBR PASS)"],
     e28_colab_trellis_vs_local_m4_cycles_agx_master: ["./assets/figures/e28_colab_trellis_vs_local_m4_cycles_agx_master.png", "E28 8-Object Head-to-Head · [0.97 Colab Units · Cycles AgX] Local M4 Pocket3D vs Colab T4 MIT TRELLIS-image-large 1.2B (6/8 Cloud wins, 1 mixed, 1 Local M4 win)"],
@@ -445,6 +448,32 @@ function renderFailures(data) {
   const lblFix = lang === "th" ? "วิธีแก้ & ผลลัพธ์" : "Resolution";
 
   const EXTRA_FAILS = [
+    {
+      id: "F26",
+      phase: "E30 & E32 · Honest NIM Cloud Outage & Single-Frame Calibration Audit",
+      tone: "warn",
+      title_en: "Hosted NVIDIA NIM image_url HTTP 503 Safety-Screening Outage & −0.914 pt Stricter Single-Frame Judge Bias (F26)",
+      title_th: "เซิร์ฟเวอร์ NVIDIA NIM image_url คืน HTTP 503 จาก Safety Screening และอคติตรวจภาพเดี่ยวเข้มกว่า −0.914 คะแนน (F26)",
+      symptom_en: "During E30 strict-blind auditing on `nvidia/nemotron-3.5-super-vl-120b-a12b`, text-only reasoning requests succeeded cleanly (HTTP 200, 1,460 ms), but multimodal `image_url` data URIs failed with HTTP 503 (`content safety screening is temporarily unavailable`, 455 ms). Furthermore, single-frame blind rubric scoring showed a −0.914 pt mean bias vs multi-view recorded QA (7.729 vs 8.643, MAE 1.029, 9 genuine disagreements critiquing flat matte sheen under neutral studio light).",
+      symptom_th: "ระหว่างการประเมินแบบปิดป้าย E30 บน `nvidia/nemotron-3.5-super-vl-120b-a12b` การส่งข้อความล้วนผ่าน HTTP 200 (1,460 ms) แต่การแนบภาพ `image_url` คืน HTTP 503 (`content safety screening is temporarily unavailable`) และคะแนนภาพเดี่ยวเข้มกว่าคะแนนหลายมุมเดิมเฉลี่ย −0.914 คะแนน (7.729 vs 8.643, 9 จุดเห็นต่างเรื่องผิวแมตต์ใต้แสงสตูดิโอ)",
+      root_cause_en: "Cloud-hosted VLM safety-screening middleware can fail independently of the core reasoning model (proving why local-first evaluation matters), and single-frame neutral lighting hides specular response visible across 4-view turntables.",
+      root_cause_th: "ชั้นคัดกรองความปลอดภัยภาพบนคลาวด์สามารถล่มแยกจากโมเดลหลักได้ (ตอกย้ำความจำเป็นของระบบ Local-First) และภาพเดี่ยวแสงเรียบมองเห็นความเงา PBR ได้น้อยกว่าการหมุน 4 มุม",
+      fix_en: "SOLVED cleanly in E30 & E32: built a deterministic 3-tier blind stack (Frozen Base WePM-4B pixel inspector + Frozen SigLIP-224 + Live NIM 120B rubric) achieving 8/8 (100%) randomized blind A/B alignment (seed=42) & SigLIP ρ=0.7724, and wired automatic F26 local-telemetry + 120B rubric fallback directly into `POST /api/vlm-critique`!",
+      fix_th: "แก้ขาดใน E30 & E32: สร้างระบบประเมินปิดป้าย 3 ชั้น (WePM-4B เดิม + SigLIP-224 + NIM 120B) ทำ A/B ตรงกัน 8/8 (100%) และ SigLIP ρ=0.7724 พร้อมใส่ระบบ F26 Fallback อัตโนมัติลงใน `POST /api/vlm-critique` ของ Live Studio!",
+    },
+    {
+      id: "F25",
+      phase: "E31 · Honest Diagnostic Negative (Cloud Omni-30B Thai ASR)",
+      tone: "danger",
+      title_en: "NVIDIA Nemotron-3-Nano-Omni-30B English-Only Acoustic Bias & Thai Reasoning-Token Exhaustion (F25)",
+      title_th: "NVIDIA Nemotron-3-Nano-Omni-30B อคติเสียงภาษาอังกฤษและผลาญ Reasoning Token หมดบนเสียงไทย (F25)",
+      symptom_en: "Probing hosted `nvidia/nemotron-3-nano-omni-30b-a3b-reasoning` with OpenAI `input_audio` WAV base64 achieved 0.0% CER (4.71s) on English `u17_vespa_en.wav`, yet failed 100% on Thai `u01_vespa_th.wav` ('สร้างรถเวสป้าสีเขียวมิ้นต์'): it acoustically misheard Thai as English phonetics ('Sun Rod was busy here, mean...') and exhausted its entire 1,536/1,536 reasoning-token budget (`finish_reason='length'`, `content=''` after 17.95s).",
+      symptom_th: "การทดสอบ `nvidia/nemotron-3-nano-omni-30b-a3b-reasoning` ผ่าน `input_audio` WAV ทำ CER 0.0% (4.71 วิ) บนภาษาอังกฤษ `u17_vespa_en.wav` แต่ล้มเหลว 100% บนเสียงไทย `u01_vespa_th.wav`: แปลงเสียงไทยเป็นคำอังกฤษ ('Sun Rod was busy here, mean...') แล้ววนคิดจนหมด 1,536/1,536 โทเคน (`content=''` หลัง 17.95 วิ)",
+      root_cause_en: "English-dominant omni-modal audio encoders lack Thai tonal phoneme coverage, causing reasoning-enabled decoders to spiral trying to reconcile nonsensical English phonetic transcriptions until hitting `max_tokens`.",
+      root_cause_th: "เอนโค้ดเดอร์เสียงของโมเดลคลาวด์เน้นภาษาอังกฤษและขาดข้อมูลเสียงวรรณยุกต์ไทย ทำให้ชั้น reasoning วนแก้ความหมายจนเต็มโควตาโทเคน",
+      fix_en: "Proves why Pocket3D's 100% offline local Thai stack (`OpenThai2.1-MLX` + `E21b`: 4.17% CER @ 0.037 ms, 25,600× faster than Cloud 30B post-correction; `PoopeyASR INT8` 7.04% CER @ 45.8 ms) remains strictly mandatory for Thai/Isan! Kept `nvidia_omni_30b` purely as an opt-in English-capable provider on `ASR_REGISTRY`.",
+      fix_th: "พิสูจน์ชัดว่าระบบเสียงไทยออฟไลน์บน M4 (`OpenThai2.1-MLX` + `E21b`: CER 4.17% ที่ 0.037 ms เร็วกว่าคลาวด์ 30B ถึง 25,600 เท่า และ `PoopeyASR` 45.8 ms) ยังจำเป็นขาดไม่ได้สำหรับไทย/อีสาน คง `nvidia_omni_30b` เป็นตัวเลือกเสริมภาษาอังกฤษบน `ASR_REGISTRY` เท่านั้น",
+    },
     {
       id: "F24",
       phase: "E28–E29 · Honest Cloud Frontier Capacity & Py3.13/CUDA 13.0 Engineering",

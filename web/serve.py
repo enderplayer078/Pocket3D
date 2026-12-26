@@ -294,6 +294,13 @@ class Pocket3DHandler(http.server.SimpleHTTPRequestHandler):
                 res = self.backend.delete_history(str(body.get("job_id", "")))
                 self._send_json(res, status=200 if res.get("ok") else 404)
                 return
+            if path == "/api/vlm-critique":
+                res, status = self.backend.vlm_critique(
+                    image_rel_path=str(body.get("image_rel_path", "")),
+                    prompt=str(body.get("prompt", "")),
+                )
+                self._send_json(res, status=status)
+                return
 
             self._send_json({"ok": False, "error": f"Unknown API endpoint: {path}"}, status=404)
         except Exception as exc:

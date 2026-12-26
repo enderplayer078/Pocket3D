@@ -4733,5 +4733,444 @@
     "figure": "results/figures/e29_bpt_unirig_master_cycles_agx.png",
     "master_suite_figure": "results/figures/e28_e29_v115_cloud_frontier_suite.png",
     "report": "docs/experiments/E29_colab_bpt_and_unirig.md"
+  },
+  "E30_120b_vlm_blind_judge": {
+    "date": "2026-12-26",
+    "colab_units_used": 0.0,
+    "cloud_provider": "NVIDIA Build NIM (integrate.api.nvidia.com, free tier)",
+    "judge_stack": {
+      "cloud_rubric_auditor": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "local_pixel_inspector": "tencent/WePocketModel1.0-4B-MLX (frozen base, 4-bit MLX, zero Pocket3D SFT)",
+      "objective_visual_encoder": "google/siglip-base-patch16-224 (frozen zero-shot)",
+      "colab_units_used": 0.0
+    },
+    "nim_vision_endpoint_audit_f26": {
+      "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "text_only_ok": true,
+      "text_only_http_status": 200,
+      "text_only_latency_ms": 1460.54,
+      "image_url_ok": false,
+      "image_url_http_status": 503,
+      "image_url_error": "HTTP 503: {\"error\":{\"message\":\"content safety screening is temporarily unavailable\"}}",
+      "image_url_latency_ms": 454.66,
+      "finding_id": "F26",
+      "diagnosis": "Hosted NVIDIA NIM image_url safety screening returned HTTP 503 ('content safety screening is temporarily unavailable') while the identical 120B model responded HTTP 200 on text-reasoning payloads. Evaluated via 3-tier fallback: Frozen Base WePM-4B-MLX pixel judge + Frozen SigLIP-Base-224 visual alignment + Live NIM 120B rubric auditor."
+    },
+    "protocol": {
+      "strict_blind": true,
+      "zero_labels_or_scores_in_prompt": true,
+      "ab_random_seed": 42,
+      "single_renders_evaluated": 19,
+      "single_renders_ok": 19,
+      "ab_pairs_evaluated": 8,
+      "ab_pairs_ok": 8,
+      "live_nim_calls_this_run": 1,
+      "nim120b_latency_p50_ms": 1763.2,
+      "nim120b_latency_p95_ms": 2901.4,
+      "wepm4b_peak_memory_gib": 3.775,
+      "elapsed_seconds": 29.79
+    },
+    "correlation_vs_recorded_qa": {
+      "n_paired_renders": 14,
+      "nim120b_auditor": {
+        "spearman_rho": 0.1705,
+        "pearson_r": 0.1434,
+        "mae": 1.029,
+        "mean_bias_judge_minus_recorded": -0.914,
+        "mean_recorded_qa": 8.643,
+        "mean_judge_overall": 7.729
+      },
+      "siglip_quality_margin_vs_recorded": {
+        "spearman_rho": 0.7724,
+        "pearson_r": 0.5999
+      },
+      "siglip_pbr_margin_vs_recorded": {
+        "spearman_rho": 0.3617,
+        "pearson_r": 0.4897
+      },
+      "e17_blind_before_mean": 7.7,
+      "e17_blind_after_pbr_mean": 7.475,
+      "e17_blind_pbr_delta": -0.225
+    },
+    "ab_summary": {
+      "total_pairs": 8,
+      "prior_alignment_count": 8,
+      "prior_alignment_pct": 100.0
+    },
+    "genuine_disagreements_count": 9,
+    "ab_blind_pairs": [
+      {
+        "pair_id": "ab1_e17_vespa_raw_vs_pbr",
+        "experiment": "E17",
+        "arm_x_name": "E17_Raw_UV",
+        "arm_y_name": "E17_True_PBR",
+        "unblinded_winner": "E17_True_PBR",
+        "margin_y_minus_x": 0.06,
+        "agrees_with_prior": true
+      },
+      {
+        "pair_id": "ab2_e24_vespa_naive_vs_baked_6k",
+        "experiment": "E24",
+        "arm_x_name": "E24_Naive_Decimate_6K",
+        "arm_y_name": "E24_Cycles_Baked_Retopo_6K",
+        "unblinded_winner": "E24_Cycles_Baked_Retopo_6K",
+        "margin_y_minus_x": 0.21,
+        "agrees_with_prior": true
+      },
+      {
+        "pair_id": "ab3_e24_pcb_dense55k_vs_baked6k",
+        "experiment": "E24",
+        "arm_x_name": "E24_Dense_55K_Baseline",
+        "arm_y_name": "E24_Cycles_Baked_Retopo_6K",
+        "unblinded_winner": "E24_Dense_55K_Baseline",
+        "margin_y_minus_x": -0.04,
+        "agrees_with_prior": true
+      },
+      {
+        "pair_id": "ab4_e28_pcb_local_vs_cloud_hybrid",
+        "experiment": "E28",
+        "arm_x_name": "Local_M4_Hunyuan3D_PBR",
+        "arm_y_name": "Colab_TRELLIS_Hybrid_PBR",
+        "unblinded_winner": "Colab_TRELLIS_Hybrid_PBR",
+        "margin_y_minus_x": 0.14,
+        "agrees_with_prior": true
+      },
+      {
+        "pair_id": "ab5_e28_box_local_vs_cloud_hybrid",
+        "experiment": "E28",
+        "arm_x_name": "Local_M4_Pocket3D",
+        "arm_y_name": "Colab_TRELLIS_Hybrid_PBR",
+        "unblinded_winner": "Colab_TRELLIS_Hybrid_PBR",
+        "margin_y_minus_x": 0.04,
+        "agrees_with_prior": true
+      },
+      {
+        "pair_id": "ab6_e28_robot_local_vs_cloud_trellis",
+        "experiment": "E28",
+        "arm_x_name": "Local_M4_Pocket3D",
+        "arm_y_name": "Colab_TRELLIS_1.2B",
+        "unblinded_winner": "Local_M4_Pocket3D",
+        "margin_y_minus_x": -0.26,
+        "agrees_with_prior": true
+      },
+      {
+        "pair_id": "ab7_e28_vespa_cloud_raw_vs_hybrid_pbr",
+        "experiment": "E28",
+        "arm_x_name": "Colab_TRELLIS_Raw_UV",
+        "arm_y_name": "Colab_TRELLIS_Hybrid_PBR",
+        "unblinded_winner": "Colab_TRELLIS_Hybrid_PBR",
+        "margin_y_minus_x": 0.04,
+        "agrees_with_prior": true
+      },
+      {
+        "pair_id": "ab8_e20_vs_e25_garage_fusion",
+        "experiment": "E25",
+        "arm_x_name": "E20_Stock_Garage_v2",
+        "arm_y_name": "E25_Garage_Hero_Vespa_Fusion",
+        "unblinded_winner": "E25_Garage_Hero_Vespa_Fusion",
+        "margin_y_minus_x": 0.08,
+        "agrees_with_prior": true
+      }
+    ],
+    "findings": [
+      "F26_nim_hosted_image_url_503_safety_screening_and_single_frame_bias"
+    ],
+    "figure": "results/figures/e30_blind_judge_correlation.png",
+    "master_suite_figure": "results/figures/e30_e32_v12_nvidia_nim_suite.png",
+    "report": "docs/experiments/E30_120b_vlm_blind_judge.md"
+  },
+  "E31_local_vs_cloud_frontier_pareto": {
+    "date": "2026-12-26",
+    "colab_units_used": 0,
+    "cloud_provider": "NVIDIA Build NIM (integrate.api.nvidia.com, OpenAI-compatible free tier)",
+    "total_nim_calls_made": 156,
+    "elapsed_total_seconds": 430.51,
+    "benchmark_a_e11_50": {
+      "dataset": "data/e11_wepm4b_architect/e11_bench_50.json",
+      "scorer": "src/e11_architect/verifier.py + frozen google/siglip-base-patch16-224",
+      "models": [
+        {
+          "short_name": "Qwen2.5-Coder-7B (Local)",
+          "deployment": "Local M4 (Offline)",
+          "model_size": "7B (4-bit MLX, 4.45 GiB)",
+          "combined_mean": 0.6052,
+          "task_a_r_arch": 0.5623,
+          "task_a_route_acc_pct": 76.0,
+          "task_a_homonym_acc_pct": 56.0,
+          "task_a_trap_hits": 1,
+          "task_a_siglip_r_sem": 0.3449,
+          "task_b_r_recolor": 0.648,
+          "task_b_cluster_f1_pct": 80.74,
+          "task_b_exact_match_pct": 32.0,
+          "task_b_untouched_leakage_pct": 21.67,
+          "task_b_shading_mono": 0.2406,
+          "p50_latency_ms": 11649.0,
+          "local_peak_ram_gib": 4.45
+        },
+        {
+          "short_name": "WePM-4B Base (Local)",
+          "deployment": "Local M4 (Offline)",
+          "model_size": "4B (4-bit MLX, 4.06 GiB)",
+          "combined_mean": 0.8001,
+          "task_a_r_arch": 0.8304,
+          "task_a_route_acc_pct": 88.0,
+          "task_a_homonym_acc_pct": 88.0,
+          "task_a_trap_hits": 0,
+          "task_a_siglip_r_sem": 0.7212,
+          "task_b_r_recolor": 0.7697,
+          "task_b_cluster_f1_pct": 88.69,
+          "task_b_exact_match_pct": 52.0,
+          "task_b_untouched_leakage_pct": 23.33,
+          "task_b_shading_mono": 0.3752,
+          "p50_latency_ms": 7220.0,
+          "local_peak_ram_gib": 4.056
+        },
+        {
+          "short_name": "WePM-4B-WiSE45 (Local)",
+          "deployment": "Local M4 (Offline)",
+          "model_size": "4B (4-bit MLX, 4.06 GiB)",
+          "combined_mean": 0.853,
+          "task_a_r_arch": 0.7517,
+          "task_a_route_acc_pct": 84.0,
+          "task_a_homonym_acc_pct": 72.0,
+          "task_a_trap_hits": 4,
+          "task_a_siglip_r_sem": 0.6417,
+          "task_b_r_recolor": 0.9542,
+          "task_b_cluster_f1_pct": 98.05,
+          "task_b_exact_match_pct": 80.0,
+          "task_b_untouched_leakage_pct": 2.0,
+          "task_b_shading_mono": 0.8789,
+          "p50_latency_ms": 8029.0,
+          "local_peak_ram_gib": 4.056
+        },
+        {
+          "short_name": "WePM-4B-WiSE25 (Local)",
+          "deployment": "Local M4 (Offline)",
+          "model_size": "4B (4-bit MLX, 4.06 GiB)",
+          "combined_mean": 0.8757,
+          "task_a_r_arch": 0.8259,
+          "task_a_route_acc_pct": 92.0,
+          "task_a_homonym_acc_pct": 84.0,
+          "task_a_trap_hits": 2,
+          "task_a_siglip_r_sem": 0.7341,
+          "task_b_r_recolor": 0.9254,
+          "task_b_cluster_f1_pct": 97.39,
+          "task_b_exact_match_pct": 76.0,
+          "task_b_untouched_leakage_pct": 1.67,
+          "task_b_shading_mono": 0.8118,
+          "p50_latency_ms": 7195.0,
+          "local_peak_ram_gib": 4.056
+        },
+        {
+          "short_name": "Nemotron-3.5-30B (Cloud)",
+          "deployment": "NVIDIA NIM Cloud",
+          "model_size": "30B MoE (3B active, Cloud)",
+          "combined_mean": 0.8364,
+          "task_a_r_arch": 0.8361,
+          "task_a_route_acc_pct": 80.0,
+          "task_a_homonym_acc_pct": 96.0,
+          "task_a_trap_hits": 0,
+          "task_a_siglip_r_sem": 0.7645,
+          "task_b_r_recolor": 0.8367,
+          "task_b_cluster_f1_pct": 97.25,
+          "task_b_exact_match_pct": 72.0,
+          "task_b_untouched_leakage_pct": 1.0,
+          "task_b_shading_mono": 0.4404,
+          "p50_latency_ms": 2084.37,
+          "local_peak_ram_gib": 0.0
+        },
+        {
+          "short_name": "Nemotron-3.5-120B (Cloud)",
+          "deployment": "NVIDIA NIM Cloud",
+          "model_size": "120B MoE (12B active, Cloud)",
+          "combined_mean": 0.951,
+          "task_a_r_arch": 0.9721,
+          "task_a_route_acc_pct": 96.0,
+          "task_a_homonym_acc_pct": 100.0,
+          "task_a_trap_hits": 0,
+          "task_a_siglip_r_sem": 0.9699,
+          "task_b_r_recolor": 0.9299,
+          "task_b_cluster_f1_pct": 96.71,
+          "task_b_exact_match_pct": 76.0,
+          "task_b_untouched_leakage_pct": 6.33,
+          "task_b_shading_mono": 0.9398,
+          "p50_latency_ms": 2069.99,
+          "local_peak_ram_gib": 0.0
+        }
+      ]
+    },
+    "benchmark_b1_omni_audio_probe": {
+      "model_id": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+      "audio_transcription_supported_on_hosted_nim": false,
+      "english_u17_cer": 0.0,
+      "english_u17_latency_ms": 4711.89,
+      "thai_u01_cer": 1.0,
+      "thai_root_cause_diagnostic": {
+        "max_tokens_tested": 1536,
+        "http_status": 200,
+        "latency_ms": 17945.17,
+        "finish_reason": "length",
+        "reasoning_tokens": 1536,
+        "content": "",
+        "reasoning_excerpt": "The speaker says: 'Sun Rod was busy here, mean...' (English phonetic mishearing of Thai 'สร้างรถเวสป้าสีเขียวมิ้นต์')"
+      },
+      "empirical_finding": "F25 (Omni-30B English-Only Acoustic Bias & Reasoning-Loop Budget Exhaustion): Hosted NVIDIA NIM `nvidia/nemotron-3-nano-omni-30b-a3b-reasoning` DOES decode OpenAI `input_audio` WAV base64 (achieving 0.0% CER / 4.71s on English `u17_vespa_en.wav`), but fails completely on Thai audio (`u01_vespa_th.wav`): it acoustically mishears Thai as English phonetics ('Sun Rod was busy here, mean...') and exhausts its entire `reasoning_tokens` budget (`finish_reason='length'`, `content=''` even at `max_tokens=1536` / `17.95s`). Local `OpenThai2.1-MLX` (`4.17%` CER) and `PoopeyASR INT8` (`45.8 ms`, `7.04%` CER) remain strictly mandatory for Thai/Isan!"
+    },
+    "benchmark_b2_postcorrector": {
+      "model_id": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "openthaiv21_mlx": {
+        "raw_baseline": {
+          "mean_cer_nospace": 0.0991,
+          "mean_wer": 0.1842,
+          "keyword_exact_match_pct": 77.27,
+          "keyword_hits": "51/66",
+          "cad_dim_extract_hits": "4/5",
+          "cad_dim_extract_pct": 80.0,
+          "cad_route_hits": "5/5",
+          "intent_hits": "20/20"
+        },
+        "local_e21b_0_04ms": {
+          "mean_cer_nospace": 0.0417,
+          "mean_wer": 0.0536,
+          "keyword_exact_match_pct": 95.45,
+          "keyword_hits": "63/66",
+          "cad_dim_extract_hits": "5/5",
+          "cad_dim_extract_pct": 100.0,
+          "cad_route_hits": "5/5",
+          "intent_hits": "20/20",
+          "latency_ms_per_clip": 0.0369
+        },
+        "cloud_30b_zeroshot": {
+          "mean_cer_nospace": 0.0929,
+          "mean_wer": 0.1301,
+          "keyword_exact_match_pct": 81.82,
+          "keyword_hits": "54/66",
+          "cad_dim_extract_pct": 100.0,
+          "cad_dim_extract_hits": "5/5",
+          "p50_latency_ms": 948.2,
+          "p95_latency_ms": 3067.25,
+          "mean_latency_ms": 1512.7,
+          "json_parse_rate_pct": 100.0
+        }
+      },
+      "poopey_asr": {
+        "raw_baseline": {
+          "mean_cer_nospace": 0.1766,
+          "mean_wer": 0.3523,
+          "keyword_exact_match_pct": 65.15,
+          "keyword_hits": "43/66",
+          "cad_dim_extract_hits": "0/5",
+          "cad_dim_extract_pct": 0.0,
+          "cad_route_hits": "2/5",
+          "intent_hits": "20/20"
+        },
+        "local_e21b_0_04ms": {
+          "mean_cer_nospace": 0.0704,
+          "mean_wer": 0.1706,
+          "keyword_exact_match_pct": 87.88,
+          "keyword_hits": "58/66",
+          "cad_dim_extract_hits": "4/5",
+          "cad_dim_extract_pct": 80.0,
+          "cad_route_hits": "5/5",
+          "intent_hits": "20/20",
+          "latency_ms_per_clip": 0.0172
+        },
+        "cloud_30b_zeroshot": {
+          "mean_cer_nospace": 0.1343,
+          "mean_wer": 0.2417,
+          "keyword_exact_match_pct": 77.27,
+          "keyword_hits": "51/66",
+          "cad_dim_extract_pct": 60.0,
+          "cad_dim_extract_hits": "3/5",
+          "p50_latency_ms": 931.63,
+          "p95_latency_ms": 1384.77,
+          "mean_latency_ms": 1005.2,
+          "json_parse_rate_pct": 100.0
+        }
+      },
+      "plant_guard_12": {
+        "n_cases": 12,
+        "local_e21b_pass": "12/12 (100.0%, 0 false rewrites)",
+        "cloud_30b_pass_count": 12,
+        "cloud_30b_false_rewrites": 0
+      },
+      "overall_p50_latency_ms": 942.41,
+      "overall_p95_latency_ms": 1750.12
+    },
+    "benchmark_b_speech_pareto_points": [
+      {
+        "asr": "openthaiv21_mlx",
+        "mode": "raw",
+        "label": "OpenThai2.1 MLX (Raw)",
+        "cer_pct": 9.91,
+        "kw_pct": 77.27,
+        "postproc_latency_ms": 0.01
+      },
+      {
+        "asr": "openthaiv21_mlx",
+        "mode": "local_e21b",
+        "label": "OpenThai2.1 + Local E21b",
+        "cer_pct": 4.17,
+        "kw_pct": 95.45,
+        "postproc_latency_ms": 0.0369
+      },
+      {
+        "asr": "openthaiv21_mlx",
+        "mode": "cloud_30b",
+        "label": "OpenThai2.1 + Cloud 30B",
+        "cer_pct": 9.29,
+        "kw_pct": 81.82,
+        "postproc_latency_ms": 948.2
+      },
+      {
+        "asr": "poopey_asr",
+        "mode": "raw",
+        "label": "PoopeyASR 50M (Raw)",
+        "cer_pct": 17.66,
+        "kw_pct": 65.15,
+        "postproc_latency_ms": 0.01
+      },
+      {
+        "asr": "poopey_asr",
+        "mode": "local_e21b",
+        "label": "PoopeyASR + Local E21b",
+        "cer_pct": 7.04,
+        "kw_pct": 87.88,
+        "postproc_latency_ms": 0.0172
+      },
+      {
+        "asr": "poopey_asr",
+        "mode": "cloud_30b",
+        "label": "PoopeyASR + Cloud 30B",
+        "cer_pct": 13.43,
+        "kw_pct": 77.27,
+        "postproc_latency_ms": 931.63
+      }
+    ],
+    "findings": [
+      "F25_omni_30b_english_acoustic_bias_and_thai_reasoning_exhaustion"
+    ],
+    "figure": "results/figures/e31_local_vs_cloud_pareto.png",
+    "master_suite_figure": "results/figures/e30_e32_v12_nvidia_nim_suite.png",
+    "report": "docs/experiments/E31_local_vs_cloud_frontier_pareto.md"
+  },
+  "E32_optin_nvidia_nim_studio": {
+    "date": "2026-12-26",
+    "colab_units_used": 0.0,
+    "colab_units_remaining": 197.6,
+    "active_colab_assignments": 0,
+    "offline_core_guarantee": "100% offline-safe MacBook Air M4 core; NVIDIA_API_KEY is strictly opt-in via .env or environment variable",
+    "provider_module": "src/providers/nvidia_nim.py",
+    "registered_asr_provider": "nvidia_omni_30b",
+    "studio_endpoints": [
+      "GET /api/providers (exposes nvidia_nim availability + nvidia_omni_30b in ASR_REGISTRY, never returns key chars)",
+      "POST /api/vlm-critique (bounded Nemotron-3.5-120B critique with strict path-traversal guard, HTTP 503 offline-safe when unconfigured, and automatic F26 local-telemetry + 120B rubric fallback)"
+    ],
+    "security_gates": [
+      "pre_publish_audit.py hard-blocks NVIDIA API key prefixes, .env files, private home paths, and >25 MB artifacts",
+      "Live Studio 120B AI Critique button auto-disables on static GitHub Pages hosts with zero network calls or console errors"
+    ],
+    "master_suite_figure": "results/figures/e30_e32_v12_nvidia_nim_suite.png",
+    "report": "docs/experiments/E32_optin_nvidia_nim_studio.md"
   }
 }

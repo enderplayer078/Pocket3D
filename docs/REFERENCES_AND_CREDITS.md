@@ -1,7 +1,7 @@
-# Pocket3D (v11.5 · E01–E29) — Academic References, Open-Source Attribution & Credits
+# Pocket3D (v12 · E01–E32) — Academic References, Open-Source Attribution & Credits
 
 > **Project:** Pocket3D (`CP412704 — Artificial Intelligence Workshop II`, College of Computing, Khon Kaen University, Academic Year 2026s2)
-> **Purpose:** Complete scholarly citation ledger, license audit, and component-level credit attribution for every research paper, open-source repository, pretrained checkpoint, and dataset used or surveyed across Pocket3D E01–E29 (including WePocketModel, sand3d, Hunyuan3D-2/2.1, TRELLIS-image-large, TRELLIS.2, StableDelight, Marigold-IID, MV-Adapter, Zero123++, TripoSG, PartCrafter, OmniPart, PartField, Hi3DGen, Direct3D-S2, Step1X-3D, TreeMeshGPT, BPT, MeshAnything V2, Orient-Anything, LayoutVLM, Holodeck, MIDI-3D, OpenThai2.1, Paxa PoopeyASR, Thonburian Whisper, MMS-TTS-Tha, F5-TTS Thai/MLX, UniRig, RigAnything, MagicArticulate, Puppeteer, Make-It-Animatable, `gait-motion`, `open-3d-skills`, MikkTSpace tangent-space baking, Quaternion SLERP, Qwen4-35B-A3B, Z-Image-Turbo/mflux, SigLIP, Qwen2.5-Coder, Blender Cycles/AgX (`bpy` 5.2.5 LTS), xatlas, rembg, Kenney/Quaternius CC0 packs, and Three.js).
+> **Purpose:** Complete scholarly citation ledger, license audit, and component-level credit attribution for every research paper, open-source repository, pretrained checkpoint, and dataset used or surveyed across Pocket3D E01–E32 (including WePocketModel, sand3d, Hunyuan3D-2/2.1, TRELLIS-image-large, TRELLIS.2, StableDelight, Marigold-IID, MV-Adapter, Zero123++, TripoSG, PartCrafter, OmniPart, PartField, Hi3DGen, Direct3D-S2, Step1X-3D, TreeMeshGPT, BPT, MeshAnything V2, Orient-Anything, LayoutVLM, Holodeck, MIDI-3D, OpenThai2.1, Paxa PoopeyASR, Thonburian Whisper, MMS-TTS-Tha, F5-TTS Thai/MLX, UniRig, RigAnything, MagicArticulate, Puppeteer, Make-It-Animatable, `gait-motion`, `open-3d-skills`, MikkTSpace tangent-space baking, Quaternion SLERP, NVIDIA Nemotron 3.5 Super VL 120B / Lightning 30B / Nemotron 3 Nano Omni 30B & NVIDIA NIM Build API, Qwen4-35B-A3B, Z-Image-Turbo/mflux, SigLIP, Qwen2.5-Coder, Blender Cycles/AgX (`bpy` 5.2.5 LTS), xatlas, rembg, Kenney/Quaternius CC0 packs, and Three.js).
 > **Academic Integrity Statement:** All third-party datasets (including CC BY-NC 4.0 derived assemblies) are used strictly for non-commercial university coursework and academic research. Our `PocketVoxel` engine (`src/voxel_3d/pocket_voxel.py`) and verifier (`src/voxel_3d/verifier.py`) are clean-room NumPy/PyTorch implementations inspired by the published mathematical formulations cited below, with full author attribution.
 
 ---
@@ -57,6 +57,8 @@
 | 44 | **Meta MMS (`mms-tts-tha`)** | Vineel Pratap, Andros Tjandra, Bowen Shi, Paden Tomasello, Arun Babu, et al. *(Meta AI)* | **arXiv May 2023 / JMLR 2024** | HF `facebook/mms-tts-tha` · [arXiv:2305.13516](https://arxiv.org/abs/2305.13516) | **CC-BY-NC-4.0** *(Non-Commercial Academic Only)* | **`E21` Offline Neural Thai VITS TTS (`145 MB`, `769.8 ms`, `RTF 0.128`):** Evaluated alongside built-in `macos_say` inside `TTS_REGISTRY` for Thai spoken status feedback. |
 | 45 | **MikkTSpace Tangent-Space Normal Mapping** | Morten S. Mikkelsen *(Univ. of Copenhagen)* | **M.Sc. Thesis 2008** | `mmikk/MikkTSpace` · Blender `mesh.calc_tangents()` | **Zlib / Public Reference** | **`E24` Game-Ready High→Low Retopology (`retopology_engine.py`):** Industry-standard tangent-space basis matching glTF 2.0, Blender Cycles, Godot 4, Unity, and Unreal Engine 5 so `2048px` baked normal maps render seam-free on `6K` retopologized meshes. |
 | 46 | **Quaternion SLERP** | Ken Shoemake *(Singer-Link)* | **ACM SIGGRAPH 1985** | `DOI: 10.1145/325165.325242` | **Foundational Algorithm** | **`E27` Multi-Clip Locomotion Blending (`animation_blender_pack.py`):** Shortest-arc unit-quaternion spherical linear interpolation (`quat_slerp`) + C¹ smoothstep blending unifying `idle → walk → run → wave → idle` (`180` frames, `0.0000 m` foot ground). |
+| 47 | **NVIDIA Nemotron 3.5 (Super VL 120B & Lightning 30B)** | NVIDIA Research & Nemotron Team | **arXiv 2026** | HF `nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-BF16` · `build.nvidia.com` · [arXiv:2610.38095](https://arxiv.org/abs/2610.38095) | **NVIDIA Open Model / OpenMDW-1.1** | **`E30–E32` Frontier Cloud Eval & Blind-Judge Audit (`src/providers/nvidia_nim.py`):** Hybrid Mamba-Transformer MoE (`120B-A12B` & `30B-A3B`) evaluated head-to-head against local M4 `WePM-4B-WiSE25/45` (`E31`: `4B` beats `30B` overall and `120B` on Task B) and deployed as external `120B` blind rubric auditor (`E30`: `8/8` A/B alignment; logged hosted `image_url` HTTP 503 outage `F26`). |
+| 48 | **NVIDIA Nemotron 3 Nano Omni (`30B-A3B`)** | NVIDIA Research & Nemotron Team | **arXiv 2026** | HF `nvidia/Nemotron-3-Nano-Omni-30B-A3B-Reasoning-BF16` · [arXiv:2604.24954](https://arxiv.org/abs/2604.24954) | **NVIDIA Open Model License** | **`E31–E32` Cloud Omni-Modal Speech Probe (`nvidia_omni_30b`, `default=False`):** Verified `0.0%` CER on English WAV (`4,712 ms`) while documenting honest **`F25`** Thai phonetic collapse (`1,536/1,536` reasoning token exhaustion, `content=""`) proving local `OpenThai2.1-MLX` & `PoopeyASR` are strictly required for Thai/Isan. |
 
 ---
 
@@ -85,6 +87,7 @@
 | **Kenney Furniture Kit & Quaternius CC0 Packs** | Kenney (`kenney.nl`) · Quaternius (`quaternius.com`) | `kenney.nl/assets/furniture-kit` · `quaternius.com/packs/ultimatehomeinterior.html`, `ultimatefurniture.html`, `universalbasecharacters.html` | **CC0 1.0 Universal (Public Domain)** | **v10 `E20`/`E22`/`E25` Verified CC0 Low-Poly glTF/FBX Asset Packs:** Commercial-safe interior furniture (140+ Kenney assets, Quaternius interior/furniture) & rigged base humanoid test meshes. |
 | **HD-2D World Builder, Open 3D Skills, Material Painter & ThreeRT** | `Return7-T` · `Moh4696` · `alla2001` · MeshyAI | `Return7-T/hd2d-world-builder` (MIT) · `Moh4696/open-3d-skills` (MIT) · `alla2001/material-painter` (GPL-3.0) · `meshy-dev/ThreeRT` (MIT SDK) | MIT / GPL-3.0 | **Tech Radar & `E27` Engineering References:** `Moh4696/open-3d-skills` (MIT) directly inspired `E27` `src/mesh_3d/exploded_view_reel.py` technical exploded-view assembly reels; walkable clearance QA (`check-clearance.py`), native Rust+wgpu Metal PBR painting, and future `9.9 MB` native WebGPU app packaging. |
 | **`img2threejs`, `cpp-3d-styles` & `Lemo-Opuscar`** | `hoainho` · `petergpt` · Lemomo/LemoLab | `hoainho/img2threejs` (Apache-2.0) · `petergpt/cpp-3d-styles` (MIT) · `lemomo-ai/lemo-opuscar` (Code MIT / Docs `CC BY-NC 4.0`) | Apache-2.0 / MIT / Split `CC BY-NC 4.0` | **Tech Radar Procedural 3D & Demo Video References:** Pure TypeScript `THREE.Group` + Python stdlib QA gate (`img2threejs`) and deterministic 1080p code-to-video presentation reels (`cpp-3d-styles` MIT / `Lemo-Opuscar` academic coursework). |
+| **NVIDIA NIM Build API** | NVIDIA Corporation | `build.nvidia.com` (`integrate.api.nvidia.com/v1`) | NVIDIA API Terms *(Developer Preview)* | **`E30–E32` Opt-In Cloud Inference Gateway (`src/providers/nvidia_nim.py`):** OpenAI-compatible HTTPS API powering optional `120B` Live Studio critique (`/api/vlm-critique`), `30B/120B` `E11-Bench-50` benchmarks, and `Omni-30B` probes (`0.00` Colab Units, strictly offline-safe). |
 
 ---
 
@@ -541,5 +544,29 @@
   pages     = {245--254},
   year      = {1985},
   doi       = {10.1145/325165.325242}
+}
+
+@article{nvidia2026nemotron35,
+  title   = {Nemotron 3.5 Super and Lightning: Open, Efficient Mixture-of-Experts Hybrid Mamba-Transformer Models for Agentic AI},
+  author  = {{NVIDIA}},
+  journal = {arXiv preprint arXiv:2610.38095},
+  year    = {2026},
+  note    = {NVIDIA Open Model / OpenMDW-1.1 License; 120B-A12B Super VL and 30B-A3B Lightning evaluated in Pocket3D E30--E32}
+}
+
+@article{nvidia2026nemotron3omni,
+  title   = {Nemotron 3 Nano Omni: Efficient and Open Multimodal Intelligence},
+  author  = {{NVIDIA}},
+  journal = {arXiv preprint arXiv:2604.24954},
+  year    = {2026},
+  note    = {NVIDIA Open Model License; 30B-A3B omni-modal audio/vision/text model probed in Pocket3D E31--E32 (F25)}
+}
+
+@misc{nvidia2026nim,
+  title        = {NVIDIA NIM Microservices and Build API Catalog},
+  author       = {{NVIDIA Corporation}},
+  year         = {2026},
+  howpublished = {\url{https://build.nvidia.com/}},
+  note         = {OpenAI-compatible inference API (\texttt{integrate.api.nvidia.com/v1}) integrated as opt-in provider in Pocket3D v12 E30--E32 (\texttt{src/providers/nvidia\_nim.py})}
 }
 ```

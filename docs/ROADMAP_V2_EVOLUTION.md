@@ -1,13 +1,13 @@
-# Pocket3D — Living Evolution Roadmap & Research Decision Journal (`v1 → v11.5 Cloud Frontier Complete → v12 Horizon`)
+# Pocket3D — Living Evolution Roadmap & Research Decision Journal (`v1 → v12 NVIDIA NIM Frontier Complete → v12.5 Horizon`)
 
 **Course:** `CP412704 — Artificial Intelligence Workshop II` (College of Computing, Khon Kaen University, Academic Year 2026s2)  
-**Journal Started:** `2026-12-08` (Week 02) · **Last Updated:** `2026-12-26` (**Pocket3D v11.5 `E01–E29` & `F01–F24` Complete!**)  
-**Colab Pro Compute Ledger:** **`197.60 / 200.00` current balance remaining (`Active assignments: 0` · `0.00` Units on `E12–E27` · only `2.40` Units spent on `E28–E29`!)**  
+**Journal Started:** `2026-12-08` (Week 02) · **Last Updated:** `2026-12-26` (**Pocket3D v12 `E01–E32` & `F01–F26` Complete!**)  
+**Colab Pro Compute Ledger:** **`197.60 / 200.00` current balance remaining (`Active assignments: 0` · `0.00` Units on `E12–E27` & `E30–E32` · only `2.40` Units spent on `E28–E29`!)**  
 **Cross-References:** [FINAL_REPORT.md](./FINAL_REPORT.md) · [POCKET3D_V11_DECK.html](./presentation/POCKET3D_V11_DECK.html) · [TEAM_OVERVIEW.md](./TEAM_OVERVIEW.md) · [V10_DEEP_RESEARCH_REPORT.md](./research/V10_DEEP_RESEARCH_REPORT.md) · [V11_3D_QUALITY_UPGRADE_PLAYBOOK.md](./research/V11_3D_QUALITY_UPGRADE_PLAYBOOK.md) · [REFERENCES_AND_CREDITS.md](./REFERENCES_AND_CREDITS.md)
 
 ---
 
-## 1. Completed Milestone Journal (`v1 → v11.5`, `2026-12-07` to `2026-12-26`)
+## 1. Completed Milestone Journal (`v1 → v12`, `2026-12-07` to `2026-12-26`)
 
 Every single Season 2 roadmap goal drafted on Dec 8 (`Phase 6 → Phase 10`) was not only completed, audited honestly with real Blender Cycles AgX renders, and documented — it evolved into a full **4-subsystem plug-and-play platform (`Pocket3D v10`)**:
 
@@ -22,10 +22,11 @@ Every single Season 2 roadmap goal drafted on Dec 8 (`Phase 6 → Phase 10`) was
 | **v10 (`E19–E23`)** | **Full 4-Subsystem Plug-and-Play Studio + Next-Gen Backbone Pilot (`0.00` Colab Units!)** | Landed zero-dep **`src/contracts/`**, **`E19`** `Marigold-IID` delighting (`-41.9%` seat glare, `0` regressions, `F19` clamped) + `Zero123++` feasibility, **`E20`** Track B Room v2 (**7 bilingual Thai/EN themes** `18/18` routing, `Orient-Anything 4/4`, `SigLIP 15/15+5/5`, `0` col, 6 rendered rooms **`9.0–9.2/10`**), **`E21`/`E21b`** Speech + Post-Correction (`OpenThai2.1-MLX` `9.91% → 4.17%` CER, `PoopeyASR` `45.8 ms` `17.66% → 7.04%` CER, live `WePM-4B` **`90% → 100%`** Asset-Type), **`E22`** Zero-CUDA Auto-Rig (`6/6` `.glb`/`.fbx`/`.bvh`, `0.0000 m` foot ground, `asset_quality_gate.py` `13/13` PASS, `PartCrafter → Rig` zero-code bridge, `multimodal_e2e_cli.py` `3/3` traces, `Team_Starter_Kit/Update2/`), and **`E23`** `TripoSG 1.5B` (`PCB 0.9308` IoU) + `PartCrafter` (honest negative `F22` at 512 tok on M4). | ✅ Done |
 | **v11 (`E24–E27` + v11.1)** | **Pocket3D v11 Frontier Upgrade + v11.1 Local Polish (`0.00` Colab Units!)** | **`E24–E27`:** `6K` High→Low Cycles Retopo (`-89.09%`, `0` defects, `F23` `TreeMeshGPT`), `TripoSG` v11 PBR, `E25` Hero-in-Room Cycles AgX Fusion (`9.2–9.3/10`), `E26` `200`-run Acoustic Robustness + 3-Turn Thai Vespa Dialogue, `E27` `5/5` Exploded PBR Reels + `180`-frame SLERP Locomotion Pack. **v11.1 Polish:** `18.0s` Cycles AgX Demo Reel MP4 (`Kanya` Thai narration), Godot 4 `.tscn` + packed `.blend` Exporter (`2/2`), `E21d` Live-Mic Field-Bench CLI, & Zero-404 Live Browser QA + Responsive Deck (`52/52` tests PASS). | ✅ Done |
 | **v11.5 (`E28–E29`)** | **Colab Pro Cloud Frontier Batch (`TRELLIS`, `BPT 8K`, `UniRig`) + Zero-Code Hot-Swap (`2.40` Units total!)** | **`E28` (`0.97` U):** Logged honest `F24` (regional A100/L4/G4 HTTP 503 + `TRELLIS.2-4B` VRAM/SM80/gated DINOv3) → pivoted cleanly to MIT **`microsoft/TRELLIS-image-large` (`1.2B`)** on `T4 High-RAM` via pure-PyTorch `SubMConv3d` shim: **`8/8` PASS** (`6/8` Cloud wins, `1` mixed, `1` Local M4 win on Robot) + **`3/3` Cloud-Geom + Local-M4 PBR hybrids PASS** `--require-pbr`. **`E29` (`1.43` U):** MIT **`BPT 8K`** (`3/4` PASS: Robot `2,422f`, Box `708f` watertight, Umbrella `656f`; honest T4 timeout on hollow Vespa) + MIT **`UniRig`** (`4/4` neural skeletons + `4/4` hybrid `--require-rig` PASS, unlocking quadruped Elephant `28j` & radial Umbrella `51j`) + **live `POCKET3D_RIG_PROVIDER=unirig_external` hot-swap PASS (`0.142s`)**! **`197.60` Units left, `0` active VMs.** | ✅ Done |
+| **v12 (`E30–E32`)** | **NVIDIA NIM Frontier Eval (`120B` Blind Judge, Local `4B` vs Cloud `30B/120B/Omni` Pareto) & Opt-In Studio (`0.00` Colab Units!)** | **`E30`:** External 3-tier blind audit (`SigLIP-224` + OpenCV + untrained `WePM-4B` + live `Nemotron-3.5-120B` auditor) scored **`8/8 (100%)` randomized blind A/B alignment** (independently confirming Local M4 Robot win `0.88 vs 0.62`), frozen SigLIP **`ρ = 0.7724`**, candid `-0.914` single-render strictness analysis, and logged **`F26`** (hosted `image_url` HTTP 503 outage). **`E31` (`156` NIM calls):** Offline **`WePM-4B-WiSE25` (`0.8757`) beats `7.5×` larger Cloud `30B` (`0.8364`)**, **`WiSE45` Task B (`0.9542`) beats `30×` larger Cloud `120B` (`0.9299`)**, `<0.04 ms` `E21b` beats Cloud `30B` (`25,600–54,200×` faster), and **`F25`** proved `Omni-30B` fails Thai speech. **`E32`:** Zero-dep `src/providers/nvidia_nim.py` + offline-safe Live Studio `/api/vlm-critique` + `F26` fallback + `pre_publish_audit.py` secret blocker. | ✅ Done |
 
 ---
 
-## 2. Strategic Decision Log (`2026-12-08 → 2026-12-25`)
+## 2. Strategic Decision Log (`2026-12-08 → 2026-12-26`)
 
 1. **Decision #1 (`2026-12-13`, `E09 → E10`):** Never chase proxy metrics when blind human vision says fail — pivoted from blind 7B Text → Voxel Code (`2.2/10`) to **Hybrid Neural-Symbolic (`WePM-4B` Architect + `Z-Image-Turbo` + `Hunyuan3D` + `0.27s` Voxel)**, achieving `+7.5` points visual uplift immediately.
 2. **Decision #2 (`2026-12-19`, `E11`):** Adopt **WiSE-FT weight-space interpolation (`λ = 0.25 / 0.45`)** and strict held-out checkpoint selection (matching CP412704 Week 05's Qwen4 GRPO lesson) whenever SFT/GRPO risks crushing OOD Thai priors.
@@ -33,26 +34,28 @@ Every single Season 2 roadmap goal drafted on Dec 8 (`Phase 6 → Phase 10`) was
 4. **Decision #4 (`2026-12-25`, `E19–E22`):** Keep Pocket3D **100% zero-dependency plug-and-play** via `src/contracts/` (`CORE3D_REGISTRY`, `SCENE_REGISTRY`, `ASR_REGISTRY`, `TTS_REGISTRY`, `RIG_REGISTRY`) so teammates can hot-swap custom CP412704 models via 1 env var and future v11/v12 3D backbones drop straight in without breaking Live Studio or QA tests.
 5. **Decision #5 (`2026-12-25`, `E24–E27`):** Reject untextured autoregressive retopology (`TreeMeshGPT` `F23`) on M4 in favor of **MikkTSpace High→Low Cycles `2048px` Normal/ORM Baking** (`-89.09%` faces, `0` defects, `100%` PBR preservation), and unify all 4 tracks through `hero_room_fusion.py`, `voice_dialogue_session.py`, `exploded_view_reel.py`, and `animation_blender_pack.py`.
 6. **Decision #6 (`2026-12-26`, `E28–E29`):** When Colab Pro `asia-southeast1` returned HTTP 503 for A100/L4/G4 (`F24`), pivot cleanly with zero wasted Units to `T4 High-RAM` + pure-PyTorch CUDA shims (`SubMConv3d`, `torch_scatter`, `torch_cluster.fps`, `flash_attn` SDPA), proving **Cloud-Geometry (`TRELLIS` `1.2B`) + Local-M4 Multi-Mesh PBR (`E16/E19`)** and **Cloud-Skeleton (`UniRig`) + Local-M4 Skinning/PBR (`E22`)** deliver frontier quality for just **`2.40` Colab Units total**!
+7. **Decision #7 (`2026-12-26`, `E30–E32`):** Keep Pocket3D **strictly local-first** and integrate cloud frontier LLMs/VLMs (`NVIDIA NIM`) solely as zero-dependency **opt-in plugins** (`default=False`). Both `F25` (`Omni-30B` Thai failure) and `F26` (hosted `120B` `image_url` HTTP 503 outage) proved that offline M4 specialist models (`WePM-4B-WiSE25/45`, `OpenThai2.1-MLX`/`PoopeyASR`, `E21b`) deliver superior resilience, Thai accuracy, and specialized CIELAB recoloring while opt-in cloud `120B` excels as an external blind rubric auditor.
 
 ---
 
-## 3. Forward Roadmap: Pocket3D v12 Horizon (`Jan–Mar 2027` · `197.60` Colab Units Remaining)
+## 3. Forward Roadmap: Pocket3D v12.5 Horizon (`Jan–Mar 2027` · `197.60` Colab Units Remaining)
 
 Full model specs, license red-lines, and `CORE3D_REGISTRY` drop-in recipes live in [V11_3D_QUALITY_UPGRADE_PLAYBOOK.md](./research/V11_3D_QUALITY_UPGRADE_PLAYBOOK.md).
 
-### Completed Phase v11.0–v11.5 (`E23–E29`, Only `2.40` Colab Units Total!)
+### Completed Phase v11.0–v12.0 (`E23–E32`, Only `2.40` Colab Units Total!)
 - ✅ **`E23`–`E27` + v11.1 (`0.00` Units):** Local M4 next-gen pilot (`TripoSG`/`PartCrafter`), `6K` High→Low Cycles Retopo (`F23`), Hero-in-Room Cycles AgX Fusion, `200`-run Acoustic Robustness + 3-Turn Voice Dialogue, Exploded-View PBR Reels + SLERP Locomotion Pack, `18.0s` Demo Reel MP4, Godot 4 `.tscn`/`.blend` Exporter, `E21d` Live-Mic Field-Bench CLI, & Zero-404 Live Browser QA.
 - ✅ **`E28`–`E29` (`2.40` Units total: `E28 0.97 + E29 1.43`, `197.60` left, `0` active VMs):** MIT `TRELLIS-image-large` (`8/8` + `3/3` Hybrid PBR, `F24`), MIT `BPT 8K` (`3/4` artist retopo), and MIT `UniRig` (`4/4` neural skeletons + `4/4` hybrid skinned + live `POCKET3D_RIG_PROVIDER=unirig_external` hot-swap proof).
+- ✅ **`E30`–`E32` (`0.00` Colab Units):** External `120B` Blind-Judge Audit (`8/8` A/B, SigLIP `ρ = 0.7724`, `F26`), Local M4 vs Cloud `30B/120B/Omni` Frontier Pareto (`WePM-4B` beats Cloud `30B` overall & Cloud `120B` on Task B; `E21b` beats Cloud `30B` `25,600–54,200×` faster; `F25`), and opt-in zero-dep `src/providers/nvidia_nim.py` Live Studio integration.
 
-### Optional Future Cloud Sweep (`E30`, Only When A100 Capacity Returns in `asia-southeast1`, Est. `~5–8` of `197.60` Units)
-- **`E30` — Native A100 `TRELLIS.2-4B` (O-Voxel Opacity PBR) + `Hunyuan3D 2.1` / `Hi3DGen`:** Run pre-wired `results/e28_colab_trellis2/run_e28_colab_a100.py` (using verified ungated `camenduru/dinov3-vitl16-pretrain-lvd1689m` + `ZhengPeng7/BiRefNet`) plus `Vespa` BPT 8K when regional A100/L4 capacity clears.
+### Optional Future Cloud Sweep (`E33`, Only When A100 Capacity Returns in `asia-southeast1`, Est. `~5–8` of `197.60` Units)
+- **`E33` — Native A100 `TRELLIS.2-4B` (O-Voxel Opacity PBR) + `Hunyuan3D 2.1` / `Hi3DGen`:** Run pre-wired `results/e28_colab_trellis2/run_e28_colab_a100.py` (using verified ungated `camenduru/dinov3-vitl16-pretrain-lvd1689m` + `ZhengPeng7/BiRefNet`) plus `Vespa` BPT 8K when regional A100/L4 capacity clears.
 - **Live Human-Mic Classroom Field Test (`E21d` Live):** Run `src/speech/field_mic_bench.py` with live Khon Kaen student voices alongside Track 1 teammate Whisper+LoRA adapters.
 
-### Phase v12.0 — Unified Long-Context Foundation Model & Demo Day Packaging
+### Phase v12.5 — Unified Long-Context Foundation Model & Demo Day Packaging
 - **`Qwen4-35B-A3B` (Apache-2.0, 1M Native Context, `3.8B` Active MoE + `oMLX` PLE Offload):** Evaluate unifying `WePM-4B` Architect + `Qwen2.5-Coder-7B` + multi-room scene reasoning under a single 1M-context multimodal foundation model (on `48–64 GB` Apple Silicon or Colab A100, using held-out GRPO checkpointing per Week 05).
-- **Presentation & Native App Packaging:** Present directly from our offline bilingual slide deck ([POCKET3D_V11_DECK.html](./presentation/POCKET3D_V11_DECK.html)) + `18.0s` `pocket3d_v11_demo_reel.mp4`, and evaluate **`meshy-dev/ThreeRT`** (`--renderer webgpu`, `9.9 MB` native macOS app) as a lightweight native wrapper for Pocket3D Live Studio.
+- **Presentation & Native App Packaging:** Present directly from our offline bilingual 19-slide deck ([POCKET3D_V11_DECK.html](./presentation/POCKET3D_V11_DECK.html)) + `18.0s` `pocket3d_v11_demo_reel.mp4`, and evaluate **`meshy-dev/ThreeRT`** (`--renderer webgpu`, `9.9 MB` native macOS app) as a lightweight native wrapper for Pocket3D Live Studio.
 
 ---
 
 ## 4. Ongoing Engineering Discipline
-- Every new experiment (`E30+`) MUST log structured JSON metrics, render real **Blender Cycles AgX** comparisons, update `docs/REFERENCES_AND_CREDITS.md` with primary-source licenses & BibTeX, pass `tests/` + `src/eval/pre_publish_audit.py` (`0` leaks, `0` broken links, `0` drift), and keep internal `~/.cache/huggingface` near-zero.
+- Every new experiment (`E33+`) MUST log structured JSON metrics, render real **Blender Cycles AgX** comparisons, update `docs/REFERENCES_AND_CREDITS.md` with primary-source licenses & BibTeX, pass `tests/` + `src/eval/pre_publish_audit.py` (`0` leaks, `0` broken links, `0` drift), and keep internal `~/.cache/huggingface` near-zero.

@@ -4,12 +4,12 @@
 College of Computing, Khon Kaen University · Semester 2, 2026  
 Instructor: Dr. Teerapong Panboonyuen (P'Kao)
 
-[![Live Showcase](https://img.shields.io/badge/Live_3D_Showcase-GitHub_Pages_(v11.5)-0f766e?style=flat-square)](https://enderplayer078.github.io/Pocket3D/) [![Milestones](https://img.shields.io/badge/Experiments-E01%E2%80%93E29_Verified-0369a1?style=flat-square)](results/metrics.json) [![Local AI](https://img.shields.io/badge/Runtime-Local_M4_%2B_Cloud_Hybrid_(2.40_U)-111827?style=flat-square)](#live-studio-quickstart-http1270018765) [![Slides](https://img.shields.io/badge/Interactive_Deck-EN%2FTH_18_Slides-4338ca?style=flat-square)](docs/presentation/POCKET3D_V11_DECK.html)
+[![Live Showcase](https://img.shields.io/badge/Live_3D_Showcase-GitHub_Pages_(v12)-0f766e?style=flat-square)](https://enderplayer078.github.io/Pocket3D/) [![Milestones](https://img.shields.io/badge/Experiments-E01%E2%80%93E32_Verified-0369a1?style=flat-square)](results/metrics.json) [![Local AI](https://img.shields.io/badge/Runtime-Local_M4_%2B_Opt--In_NIM_(0_U_v12)-111827?style=flat-square)](#live-studio-quickstart-http1270018765) [![Slides](https://img.shields.io/badge/Interactive_Deck-EN%2FTH_19_Slides-4338ca?style=flat-square)](docs/presentation/POCKET3D_V11_DECK.html)
 
 > **Live Interactive 3D Showcase & Research Ledger:** https://enderplayer078.github.io/Pocket3D/  
-> **Interactive Bilingual Presentation Deck (18 Slides, Zero-CDN, EN/TH):** [docs/presentation/POCKET3D_V11_DECK.html](docs/presentation/POCKET3D_V11_DECK.html)  
-> **Vision (`Pocket3D v11.5`):** A Local-First, Cloud-Extensible Modular 4-Track Multimodal AI 3D Creation Studio running on consumer Apple Silicon (MacBook Air M4 16 GB · `0.00` Colab Units across `E12–E27`) + verified plug-and-play Colab Pro Cloud Frontier extensions (`E28–E29` · `2.40` total Units, `197.60` remaining, `0` active VMs) behind zero-dependency `src/contracts/` registries:  
-> **Track 1 Bilingual Speech (`E21/E21b/E26/E21d`: `OpenThai2.1-MLX` `4.17%` Clean / `9.71%` 8 dB Noise & `PoopeyASR` `~30 ms` CPU + 3-Turn Stateful Thai Voice-Edit Dialogue + 1-Click Live-Mic Field-Bench CLI) → Multimodal VLM Planning (`WePM-4B WiSE-FT`) → Track A Core 3D (`Smart 0.6B↔1.1B` + `SAM 2.1` + `E17/E19 Marigold-IID Delight PBR` + `E24` 6K Cycles Normal-Baked Retopo `-89.1%` + `E28` Cloud `TRELLIS 1.2B` Hybrid PBR + `E29` `BPT 8K` Artist Retopo) ↔ Track B 7-Theme Room v2 & Hero Fusion (`E20/E25`: `3/3` Track A/Rig Assets Placed Inside Cycles Rooms, `0` Collisions + Godot 4 `.tscn` / `.blend` Project Exporter) → Track 3 Zero-CUDA Auto-Rigging, Exploded-View PBR Reels, SLERP Multi-Engine Bundle & `E29` `UniRig` Zero-Code Hot-Swap (`E22/E27/E29`).**
+> **Interactive Bilingual Presentation Deck (19 Slides, Zero-CDN, EN/TH):** [docs/presentation/POCKET3D_V11_DECK.html](docs/presentation/POCKET3D_V11_DECK.html)  
+> **Vision (`Pocket3D v12`):** A 100% Offline-Safe Local-First, Cloud-Extensible Modular 4-Track Multimodal AI 3D Creation Studio on Apple Silicon (MacBook Air M4 16 GB · `0.00` Colab Units across `E12–E27` & `E30–E32`) + Colab Pro Cloud Frontier extensions (`E28–E29` · `2.40` total Units, `197.60` preserved, `0` active VMs) + **Zero-Unit NVIDIA Build NIM Frontier Validation & Opt-In Hybrid Critique (`E30–E32`):**  
+> **Track 1 Bilingual Speech (`E21/E21b/E26/E31`: `OpenThai2.1-MLX + E21b` `4.17%` CER at `0.037 ms` — `25,600×` faster & `2.2×` cleaner than Cloud `Nemotron-30B` `9.29%` + `F25` Omni-30B Thai fail) → Multimodal VLM Planning (`WePM-4B WiSE-FT` `0.8757` beats `7.5×` Cloud `30B` `0.8364`; `WiSE45` `0.9542` beats `30×` Cloud `120B` `0.9299` on Recolor) → Track A Core 3D (`Smart 0.6B↔1.1B` + `SAM 2.1` + `E17/E19` Delight PBR + `E24` 6K Retopo `-89.1%` + `E28` `TRELLIS 1.2B` Hybrid PBR + `E29` `BPT 8K`) ↔ Track B 7-Theme Room v2 & Hero Fusion (`E20/E25`: `9.2–9.3/10`, `0` col.) → Track 3 Zero-CUDA Auto-Rig, Exploded/SLERP Pack & `E29` `UniRig` Hot-Swap (`E22/E27/E29`) → Independent Blind Evaluation & Opt-In Hybrid Critique (`E30` `8/8` = `100%` Blind A/B, `SigLIP ρ=0.7724`, `F26`; `E32` `POST /api/vlm-critique` + Secret Gate).**
 
 ---
 
@@ -35,17 +35,18 @@ Instructor: Dr. Teerapong Panboonyuen (P'Kao)
                      └──► E27 Part B: Quaternion-SLERP showcase_mix (180f · 5 clips) → Certified .glb / .fbx / .bvh Bundle
 ```
 
-- **Interactive Bilingual Slide Deck (`EN/TH`, 18 Slides):** [docs/presentation/POCKET3D_V11_DECK.html](docs/presentation/POCKET3D_V11_DECK.html)
+- **Interactive Bilingual Slide Deck (`EN/TH`, 19 Slides):** [docs/presentation/POCKET3D_V11_DECK.html](docs/presentation/POCKET3D_V11_DECK.html)
 - **Plug-and-Play Contract Registries (`POCKET3D_{ASR,TTS,MESH3D,RIG,SCENE}_PROVIDER`):** [src/contracts/](src/contracts/)
+- **Opt-In Cloud Provider Adapter (`NVIDIA_API_KEY` via `.env`, 100% Offline-Safe):** [src/providers/nvidia_nim.py](src/providers/nvidia_nim.py)
 - **Full Academic Citations & Open-Source Licenses:** [docs/REFERENCES_AND_CREDITS.md](docs/REFERENCES_AND_CREDITS.md)
-- **Single Source of Truth Metrics (`E01–E29`):** [results/metrics.json](results/metrics.json)
+- **Single Source of Truth Metrics (`E01–E32`):** [results/metrics.json](results/metrics.json)
 - **Architecture & Guardrails:** [ARCHITECTURE.md](ARCHITECTURE.md)
 
 ---
 
-## Full Experiment Progression (`E01 → E29`)
+## Full Experiment Progression (`E01 → E32`)
 
-> **Scientific Honesty Principle:** *"A failed run is still a result. Show it."* Every experiment below includes real Blender Cycles renders and honest failure forensics (`F01–F24`), including negative results and real catches in `E09` (`F13`), `E11` (`F15`), `E15` (`F18`), `E19` (`F19`), `E20` (`F20`), `E21` (`F21`), `E23` (`F22` `PartCrafter`), `E24` (`F23` `TreeMeshGPT`), and `E28–E29` (`F24` Colab A100/L4 HTTP 503 capacity + `TRELLIS.2-4B` SM>=8.0/24GB & Py3.13/CU13 `spconv` + `BPT` T4 Vespa timeout + `UniRig` `pyrender` skin block & honest Local-vs-Cloud visual scorecard).
+> **Scientific Honesty Principle:** *"A failed run is still a result. Show it."* Every experiment below includes real Blender Cycles renders and honest failure forensics (`F01–F26`), including negative results and real catches in `E09` (`F13`), `E11` (`F15`), `E15` (`F18`), `E19` (`F19`), `E20` (`F20`), `E21` (`F21`), `E23` (`F22` `PartCrafter`), `E24` (`F23` `TreeMeshGPT`), `E28–E29` (`F24` Colab capacity & Py3.13 shims), `E31` (`F25` `Nemotron-3-Nano-Omni-30B` English-only acoustic bias & Thai 1,536-token exhaustion), and `E30` (`F26` hosted NIM `image_url` HTTP 503 safety-screening outage & `-0.914` pt stricter single-frame bias).
 
 | Exp | Milestone | Key Models / Method | Verified Result (Real Visual QA) | Report |
 | :--- | :--- | :--- | :--- | :--- |
@@ -78,10 +79,16 @@ Instructor: Dr. Teerapong Panboonyuen (P'Kao)
 | **E27** | **Exploded-View Reels & SLERP Engine Pack** 🏆 | `exploded_view_reel.py` (MIT `open-3d-skills`) + `animation_blender_pack.py` (MIT `gait-motion`) (`0 U`) | **`5/5` Exploded PBR GLBs (`0` overlaps, `0.37–2.13s`)** + `180`-frame **`showcase_mix`** (`minZ=0.0000m`) certified `.glb` (`2.03 MB` · 5 clips) / `.fbx` / `.bvh` (**`6/6` Gate PASS**) | [E27](docs/experiments/E27_exploded_view_and_motion_suite.md) |
 | **E28** | **Colab Pro `TRELLIS 1.2B` vs Local M4 + Hybrid PBR** 🏆 | `microsoft/TRELLIS-image-large` (MIT, `0.97 U` on T4 High-RAM · `F24` pivot + Py3.13 `SubMConv3d` shim) + Local `E16/E19` PBR | **`8/8` QA Gate PASS** (`minY=0.0m`, `6/8` Cloud wins, `1` mixed, `1` Local win) + **`3/3` Cloud-Geom+Local-PBR Hybrids PASS `--require-pbr`** (`trellis2_4b_external`) | [E28](docs/experiments/E28_colab_trellis2_ovoxel_pbr.md) |
 | **E29** | **Colab Pro `BPT 8K` + `UniRig` Hot-Swap Proof** 🏆 | MIT `BPT 8K` + SIGGRAPH'25 MIT `UniRig` (`1.43 U` on T4 High-RAM) + Local Hybrid Skin + `multimodal_e2e_cli` swap | **`BPT 8K` `3/4` (`-84.9%` to `-98.8%`**, Robot `2,422f`, Box `708f`, Umbrella `656f`); **`UniRig` `4/4` skel + `4/4` `--require-rig` PASS** (Quadruped Elephant `28j`) + **Zero-Code `unirig_external` E2E swap (`0.14s`)** | [E29](docs/experiments/E29_colab_bpt_and_unirig.md) |
+| **E30** | **Strict-Blind 3-Tier VLM Judge (`120B` + `SigLIP`)** 🏆 | `Nemotron-3.5-VL-120B` + Frozen Base `WePM-4B` (`3.78 GiB`) + Frozen `SigLIP-224` (`0.00 U`) | **`8/8 (100%)` randomized blind A/B alignment** (`seed=42`, `19S+8AB`), Frozen `SigLIP-224` **`ρ = 0.7724`** (`n=14`), honest **`F26`** NIM `image_url` `HTTP 503` audit & `-0.914` pt stricter single-frame bias (`9` critiques) | [E30](docs/experiments/E30_120b_vlm_blind_judge.md) |
+| **E31** | **Local M4 vs NVIDIA NIM Cloud Frontier Pareto** 🏆 | `E11-Bench-50` + Thai/EN Speech (`156` NIM calls: `120B` / `30B` / `Omni-30B` · `0.00 U`) | Local **`WePM-4B-WiSE25` (`0.8757`) beats `7.5×` Cloud `30B` (`0.8364`)**; **`WiSE45` (`0.9542`) beats `30×` Cloud `120B` (`0.9299`) on Recolor**; Local **`E21b` (`4.17%` CER @ `0.037 ms`) beats Cloud `30B` (`9.29%` @ `948 ms`, `25,600×` faster)**; honest **`F25`** Omni-30B Thai fail | [E31](docs/experiments/E31_local_vs_cloud_frontier_pareto.md) |
+| **E32** | **Opt-In NIM Hybrid Studio & Security Gate** 🏆 | `src/providers/nvidia_nim.py` + `GET /api/providers` + `POST /api/vlm-critique` + `pre_publish_audit.py` (`0.00 U`) | **`100%` offline core** (`197.60 U` preserved) + opt-in `120B AI Critique (NIM)` with `F26` fallback, path-traversal `400` guard, static-host safety & automated NVIDIA API key blocker | [E32](docs/experiments/E32_optin_nvidia_nim_studio.md) |
 
 ---
 
-## Visual Proof Highlights (`Local M4 16 GB` + `2.40`-Unit Colab Pro Cloud Frontier)
+## Visual Proof Highlights (`Local M4 16 GB` + `2.40`-Unit Colab Frontier + `0.00`-Unit NVIDIA NIM)
+
+### 00a. Pocket3D v12 NVIDIA NIM Frontier Suite (`E30–E32`, `0.00` Colab Units): `8/8` Blind A/B Judge, Local 4B vs 30B/120B Pareto (`25,600×` Faster Thai ASR) & Opt-In Hybrid Gate
+![E30-E32 Pocket3D v12 NVIDIA NIM Frontier Suite](results/figures/e30_e32_v12_nvidia_nim_suite.png)
 
 ### 00. Pocket3D v11.5 Cloud Frontier (`E28–E29`, `2.40` Units): `TRELLIS 1.2B` Hybrid PBR (`8/8` PASS), `BPT 8K` Artist Retopo (`−85%` to `−99%`) & `UniRig` Neural Skeletons (`4/4`)
 ![E28-E29 Pocket3D v11.5 Cloud Frontier Suite](results/figures/e28_e29_v115_cloud_frontier_suite.png)
@@ -119,8 +126,9 @@ export HF_HUB_OFFLINE=1
 python web/serve.py --host 127.0.0.1 --port 8765
 ```
 
-Features included in **Live Studio `v11.5`**:
-- **Modular Provider Registry API (`GET /api/providers`, `GET /api/speech/providers`, `GET /api/rig/providers`):** Lists all registered `ASR`, `TTS`, `CORE3D` (incl. `trellis2_4b_external`, `bpt_8k_external`, `triposg_mps_local`, `partcrafter_mps_local`), `RIG` (incl. `unirig_external`), and `SCENE` (incl. `pocket3d_hero_room_fusion`) providers plus 1-env-var teammate hot-swap keys (`POCKET3D_{ASR,TTS,MESH3D,RIG,SCENE}_PROVIDER`).
+Features included in **Live Studio `v12.0`**:
+- **Opt-In NVIDIA NIM 120B Render Critique (`POST /api/vlm-critique` · `E32`):** Runs 100% offline-safe by default (HTTP `503` `{offline_safe: true}` if no `NVIDIA_API_KEY` is configured; zero console errors on GitHub Pages). When `.env` provides a key, unlocks 1-click **120B AI Critique (NIM)** in Live Studio with strict `results/`/`web/assets/` path-traversal protection and automatic `F26` local-telemetry + `Nemotron-3.5-120B` rubric fallback!
+- **Modular Provider Registry API (`GET /api/providers`, `GET /api/speech/providers`, `GET /api/rig/providers`):** Lists all registered `ASR` (incl. opt-in `nvidia_omni_30b`), `TTS`, `CORE3D` (incl. `trellis2_4b_external`, `bpt_8k_external`, `triposg_mps_local`, `partcrafter_mps_local`), `RIG` (incl. `unirig_external`), and `SCENE` (incl. `pocket3d_hero_room_fusion`) providers plus `nvidia_nim` capability status (never returning any key characters) and 1-env-var teammate hot-swap keys (`POCKET3D_{ASR,TTS,MESH3D,RIG,SCENE}_PROVIDER`).
 - **v11 Frontier Asset & Scene APIs (`POST /api/retopologize`, `/api/explode-view`, `/api/hero-room-fusion`, `/api/voice-dialogue` · `E24–E27`):** 1-click **6K Game-Ready Cycles Normal-Baked Retopology (`-89.1%`, 0 defects)**, **Interactive Exploded-View PBR Assembly GLB (`explode_assemble`)**, **Track A → Track B Hero Asset-in-Room Fusion (`floor_bay`/`desk_top`/`rug_center`)**, and **Stateful Multi-Turn Voice-Edit Dialogue (`Create→Recolor→Rig`)** directly from the studio!
 - **Offline Bilingual Voice-to-3D & TTS (`POST /api/voice-to-3d`, `POST /api/tts-reply` · `E21/E21b`):** Browser mic recorder (`MediaRecorder`) transcribes offline via `openthaiv21_mlx` (`4.17%` CER w/ `E21b`) or `poopey_asr` (`~30–46 ms` CPU) into an **editable Human-in-the-Loop transcript box (`F21`)** before routing to CAD, Core 3D, Room v2, or Recolor, with optional Thai/EN spoken TTS confirmation.
 - **Smart Auto Mode + Optional `E19` Neural Delight PBR (`POST /api/generate`):** Toggle `delight_mode: off | auto | neural` (`Marigold-IID FP16` + `E16` `F19` dielectric clamping) alongside `v9.8` Smart `2mini↔1.1B` Auto-Router, `SAM 2.1` Multi-Mesh, `True glTF 2.0 PBR`, `0.27s` Direct Voxel, and `<0.57s` CIELAB Recolor.
@@ -131,11 +139,12 @@ Features included in **Live Studio `v11.5`**:
 
 ## Repository Structure
 - `src/contracts/` — Zero-dependency dataclasses, JSON Schemas & `ProviderRegistry` (`speech.py`, `mesh3d.py`, `rigging.py`, `scene.py`, `registry.py`)
+- `src/providers/` — `E30–E32` Opt-In NVIDIA Build NIM Client, 120B VL Judge, 30B Architect & `nvidia_omni_30b` ASR Adapter (`nvidia_nim.py` · pure stdlib, 100% offline-safe)
 - `src/speech/` — `E21/E21b/E26/E21d` Offline Bilingual ASR, TTS, Thai 3D Post-Correction, 5-Condition Noise Bench, Live-Mic Field Bench CLI & Stateful Voice-Edit Dialogue (`asr_providers.py`, `tts_engine.py`, `thai_3d_postprocessor.py`, `robustness_bench.py`, `field_mic_bench.py`, `voice_dialogue_session.py`, `voice_to_3d_bridge.py`, `audio_utils.py`)
 - `src/mesh_3d/` — `text_to_3d_pipeline.py` (`Pocket3DCoreProvider`), `cloud_trellis2_provider.py` (`E28` `trellis2_4b_external`), `cloud_rig_retopo_providers.py` (`E29` `bpt_8k_external` + `unirig_external`), `nextgen_backbones.py` (`E23/E24` `TripoSG` v11 PBR / `PartCrafter` / `Hi3DGen`), `retopology_engine.py` (`E24`), `exploded_view_reel.py` & `animation_blender_pack.py` (`E27`), `delight_pbr.py` (`E19`), `auto_rig_prop.py` & `auto_rig_humanoid.py` & `gait_motion_bridge.py` (`E22`), `run_mesh_engine.py`, `silhouette_texture.py`, `sam2_lifting.py`, `part_segmenter.py`, `pbr_materials.py`, `mesh_color_editor.py`, `rig_ready_prep.py`
 - `src/scene_3d/` — `E20/E25` 7-Theme Room v2, Hero Asset-in-Room Fusion & Godot 4/Blender Project Exporter (`hero_room_fusion.py`, `engine_project_exporter.py`, `open_scene_composer.py`, `room_modules.py`, `cc0_catalog.py`, `orient_canonical.py`, `semantic_reranker.py`, `spatial_verifier.py`, `objaverse_retriever.py`)
 - `src/studio/` — `live_backend.py`, `live_generate_job.py`, `multimodal_e2e_cli.py`, `hybrid_router.py`, `multipart_architect.py`, `retrieve_edit.py`, `color_audit.py`
-- `src/eval/` — `pre_publish_audit.py` (6-surface privacy/sync gate), `asset_quality_gate.py` (zero-CUDA binary glTF 2.0 QA CLI) & `render_demo_reel.py` (18s Cycles AgX 4-chapter demo reel)
+- `src/eval/` — `pre_publish_audit.py` (6-surface privacy/secret/sync gate), `vlm_blind_judge.py` (`E30`), `benchmark_e31_pareto.py` (`E31`), `asset_quality_gate.py` (zero-CUDA binary glTF 2.0 QA CLI) & `render_demo_reel.py` (18s Cycles AgX 4-chapter demo reel)
 - `src/voxel_3d/`, `src/local_vlm/`, `src/cad_3d/`, `src/rag_3d/`, `src/verifier/` — Torch-free Voxel, WePM MLX client, Lossless BF16 LoRA, 3D RAG & `sand3d` verifier
 - `web/` — Zero-framework Live Multimodal 3D Studio (`serve.py`, `index.html`, `js/live_studio.js`, `js/viewer3d.js`, `js/i18n.js`, `js/app.js`, `data/showcase_data.json`)
-- `docs/` — Interactive Bilingual Deck (`docs/presentation/POCKET3D_V11_DECK.html`), Full Experiment Reports (`E01–E29`), `REFERENCES_AND_CREDITS.md`, `FINAL_REPORT.md`
+- `docs/` — Interactive Bilingual Deck (`docs/presentation/POCKET3D_V11_DECK.html`), Full Experiment Reports (`E01–E32`), `REFERENCES_AND_CREDITS.md`, `FINAL_REPORT.md`

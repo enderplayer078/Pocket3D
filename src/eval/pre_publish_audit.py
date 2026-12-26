@@ -32,6 +32,7 @@ FORBIDDEN_STRINGS = (
     "90_Private",
     "ghp_",
     "AIzaSy",
+    "nvapi-",
 )
 
 TEXT_EXTS = {".md", ".html", ".js", ".css", ".json", ".py", ".yml", ".yaml", ".txt"}
