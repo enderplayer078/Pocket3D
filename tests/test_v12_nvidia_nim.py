@@ -161,10 +161,12 @@ class TestV12PrePublishSecurityAndLiveBackend(unittest.TestCase):
 
         backend = LiveStudioBackend()
 
-        # 1. Status reports v12 / E01-E32 with zero secret chars
+        # 1. Status reports v12+ / E01-E32+ with zero secret chars
         st = backend.get_status()
-        self.assertIn("12", str(st.get("version", "")))
-        self.assertIn("E32", str(st.get("milestones", "")))
+        ver_num = float(str(st.get("version", "v0")).lstrip("v"))
+        ms_end = int(str(st.get("milestones", "E01-E00")).split("-E")[-1])
+        self.assertGreaterEqual(ver_num, 12.0)
+        self.assertGreaterEqual(ms_end, 32)
         self.assertNotIn(_FAKE_NV_PREFIX, json.dumps(st))
 
         # 2. Providers expose nvidia_omni_30b and nvidia_nim capability dict with zero secret chars

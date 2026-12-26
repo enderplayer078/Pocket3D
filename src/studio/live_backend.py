@@ -499,8 +499,8 @@ class LiveStudioBackend:
         nim_status = self._nvidia_nim_status()
         return {
             "ok": True,
-            "version": "v12.0",
-            "milestones": "E01-E32",
+            "version": "v13.0",
+            "milestones": "E01-E34",
             "live_api": True,
             "hybrid_studio": True,
             "warm_blender_ready": self.builder.is_warm(),
@@ -751,8 +751,8 @@ class LiveStudioBackend:
         nim_status = self._nvidia_nim_status()
         return {
             "ok": True,
-            "version": "v12.0",
-            "milestones": "E01-E32",
+            "version": "v13.0",
+            "milestones": "E01-E34",
             "contract_version": regs["contract_version"],
             "nvidia_nim": nim_status,
             "registries": {

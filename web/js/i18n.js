@@ -1,4 +1,4 @@
-// Bilingual copy dictionary (English / Thai) for Pocket3D v12 Showcase (Phases 1–32 · E01–E32 · F01–F26)
+// Bilingual copy dictionary (English / Thai) for Pocket3D v13.0 Showcase (Phases 1–34 · E01–E34 · F01–F28)
 
 export const COPY = {
   en: {
@@ -13,8 +13,8 @@ export const COPY = {
     btn_report: "Print View",
     hero_title_pre: "Local Multimodal 3D Research Studio on ",
     hero_title_em: "Apple Silicon",
-    cta_live: "Explore v12 3D Studio",
-    cta_how: "Full Timeline (E01–E32)",
+    cta_live: "Explore v13.0 3D Studio",
+    cta_how: "Full Timeline (E01–E34)",
     cta_studio: "Compare 44 Models",
     cta_statechart: "Step Through FSM",
     hero_card_title: "Matched SimReady-10 Progression (0% → 100%)",
@@ -122,7 +122,7 @@ export const COPY = {
     tab_p6: "Phase 6 · 4B 100% (E05)",
     tab_p4: "Phase 4 · 2B Loop (E04)",
     tab_p23: "Phase 2–3 · LoRA & GRPO",
-    tab_figs: "All Figures (E01–E32)",
+    tab_figs: "All Figures (E01–E34)",
     fail_kicker: "05 / Scientific Transparency (F01–F26)",
     fail_title: "Honest Failure Log — Every Failed Run Is a Result",
     fail_lead:
@@ -147,8 +147,8 @@ export const COPY = {
     btn_report: "โหมดพิมพ์",
     hero_title_pre: "สตูดิโอวิจัยสร้างโมเดล 3D ออฟไลน์บน ",
     hero_title_em: "Apple Silicon",
-    cta_live: "เปิดสตูดิโอ v12",
-    cta_how: "ดูไทม์ไลน์ E01–E32",
+    cta_live: "เปิดสตูดิโอ v13.0",
+    cta_how: "ดูไทม์ไลน์ E01–E34",
     cta_studio: "เทียบคลัง 3D (44 ชิ้น)",
     cta_statechart: "กดไล่แผนผัง Statechart",
     hero_card_title: "พัฒนาการ SimReady-10 ชุดเดียวกัน (0% → 100%)",

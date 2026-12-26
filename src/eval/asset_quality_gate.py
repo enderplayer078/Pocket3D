@@ -393,6 +393,7 @@ def audit_glb(
     pbr_basecolor_mats = 0
     pbr_mr_mats = 0
     pbr_normal_mats = 0
+    pbr_occlusion_mats = 0
     pbr_emissive_mats = 0
     for mat in materials:
         pbr = mat.get("pbrMetallicRoughness", {}) or {}
@@ -402,6 +403,8 @@ def audit_glb(
             pbr_mr_mats += 1
         if "normalTexture" in mat:
             pbr_normal_mats += 1
+        if "occlusionTexture" in mat:
+            pbr_occlusion_mats += 1
         if "emissiveTexture" in mat:
             pbr_emissive_mats += 1
 
@@ -486,6 +489,7 @@ def audit_glb(
             "baseColorTexture_count": pbr_basecolor_mats,
             "metallicRoughnessTexture_count": pbr_mr_mats,
             "normalTexture_count": pbr_normal_mats,
+            "occlusionTexture_count": pbr_occlusion_mats,
             "emissiveTexture_count": pbr_emissive_mats,
             "has_pbr_maps": has_pbr_maps,
         },

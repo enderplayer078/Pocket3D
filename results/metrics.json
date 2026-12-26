@@ -5172,5 +5172,219 @@
     ],
     "master_suite_figure": "results/figures/e30_e32_v12_nvidia_nim_suite.png",
     "report": "docs/experiments/E32_optin_nvidia_nim_studio.md"
+  },
+  "E33_pbr_v2_ao_curvature_neural_normals_quad": {
+    "date": "2026-12-26",
+    "colab_units_spent": 0.0,
+    "summary": {
+      "total_objects": 4,
+      "gate_pass_count": 4,
+      "baseline_occlusion_pass": 0,
+      "e33_occlusion_pass": 4,
+      "total_boundary_edges_before": 99239,
+      "total_boundary_edges_after": 53204,
+      "mean_siglip_quality_delta": 0.00116,
+      "mean_siglip_pbr_delta": 0.00045,
+      "nim120b_total": 4,
+      "nim120b_e33_wins": 4,
+      "total_seconds": 213.41
+    },
+    "siglip": {
+      "vespa": {
+        "baseline": {
+          "siglip_quality_margin": -0.00704,
+          "siglip_pbr_margin": -0.0069
+        },
+        "e33_pbr_v2": {
+          "siglip_quality_margin": -0.00811,
+          "siglip_pbr_margin": -0.00832
+        },
+        "delta_quality": -0.00107,
+        "delta_pbr": -0.00142
+      },
+      "pcb": {
+        "baseline": {
+          "siglip_quality_margin": -0.02743,
+          "siglip_pbr_margin": 0.01543
+        },
+        "e33_pbr_v2": {
+          "siglip_quality_margin": -0.02816,
+          "siglip_pbr_margin": 0.01532
+        },
+        "delta_quality": -0.00073,
+        "delta_pbr": -0.00011
+      },
+      "keyboard": {
+        "baseline": {
+          "siglip_quality_margin": 0.00247,
+          "siglip_pbr_margin": -0.01473
+        },
+        "e33_pbr_v2": {
+          "siglip_quality_margin": 0.00502,
+          "siglip_pbr_margin": -0.01386
+        },
+        "delta_quality": 0.00255,
+        "delta_pbr": 0.00087
+      },
+      "umbrella": {
+        "baseline": {
+          "siglip_quality_margin": -0.02361,
+          "siglip_pbr_margin": -0.02905
+        },
+        "e33_pbr_v2": {
+          "siglip_quality_margin": -0.01971,
+          "siglip_pbr_margin": -0.02659
+        },
+        "delta_quality": 0.0039,
+        "delta_pbr": 0.00246
+      }
+    },
+    "nim120b_blind_ab": [
+      {
+        "object_id": "vespa",
+        "swapped": true,
+        "ok": true,
+        "latency_ms": 1751.82,
+        "unblinded_winner": "e33_pbr_v2",
+        "score_baseline": 6.8,
+        "score_e33_pbr_v2": 7.2,
+        "rationale": "Option A demonstrates superior contrast, dynamic range, and edge sharpness, indicating better material definition and lighting depth. It also includes occlusion textures and supports both JPEG and PNG formats, providing more complete PBR map coverage than Option B."
+      },
+      {
+        "object_id": "pcb",
+        "swapped": true,
+        "ok": true,
+        "latency_ms": 1387.16,
+        "unblinded_winner": "e33_pbr_v2",
+        "score_baseline": 7.2,
+        "score_e33_pbr_v2": 7.6,
+        "rationale": "Option A demonstrates superior contrast, dynamic range, and edge sharpness, along with complete PBR map coverage including occlusion textures. Option B shows marginally better SigLIP alignment but lacks occlusion maps and has lower visual telemetry metrics."
+      },
+      {
+        "object_id": "keyboard",
+        "swapped": false,
+        "ok": true,
+        "latency_ms": 1414.52,
+        "unblinded_winner": "e33_pbr_v2",
+        "score_baseline": 7.8,
+        "score_e33_pbr_v2": 8.1,
+        "rationale": "Option B shows marginally better SigLIP quality and PBR alignment margins, along with complete PBR map coverage including occlusion textures, while maintaining equivalent rendering telemetry to Option A."
+      },
+      {
+        "object_id": "umbrella",
+        "swapped": true,
+        "ok": true,
+        "latency_ms": 1631.53,
+        "unblinded_winner": "e33_pbr_v2",
+        "score_baseline": 6.8,
+        "score_e33_pbr_v2": 7.2,
+        "rationale": "Option A shows slightly higher contrast, dynamic range, and edge sharpness, indicating better detail definition. It also includes occlusion textures and a broader image mime support, contributing to superior PBR material fidelity compared to Option B."
+      }
+    ],
+    "findings": [
+      "F27_quadriflow_multi_component_cancelled_vs_voxel_100pct_quads_and_e24_decimate",
+      "F28_smooth_shell_fragmented_uv_ao_rnm_micro_speckles_vs_hard_surface_gains"
+    ],
+    "master_figure": "results/figures/e33_pbr_v2_cycles_agx_master.png",
+    "report": "docs/experiments/E33_pbr_v2_ao_curvature_quad.md"
+  },
+  "E34_best_of_n_auto_judge_and_360_repaint": {
+    "date": "2026-12-26",
+    "colab_units_spent": 0.0,
+    "summary": {
+      "bestof3_prompts": 3,
+      "bestof3_mean_gain_vs_seed0": 0.01472,
+      "bestof3_mean_gain_vs_worst": 0.02335,
+      "backbone_judge_objects": 3,
+      "backbone_selections": {
+        "vespa": "TRELLIS-1.2B_HybridPBR_E28",
+        "pcb": "TripoSG-1.5B_E24PBR",
+        "robot": "TripoSG-1.5B_E24PBR"
+      },
+      "repaint360_gate_pass": 3,
+      "repaint360_nim120b_wins": 2,
+      "repaint360_nim120b_total": 3,
+      "total_seconds": 1619.88
+    },
+    "bestof3_2d": {
+      "vespa": {
+        "prompt": "a mint-green vintage Vespa scooter with chrome headlight, brown leather seat, and rubber tires",
+        "n_candidates": 3,
+        "best_index": 0,
+        "best_name": "vespa_seed42.png",
+        "best_score": 0.77974,
+        "seed0_score": 0.77974,
+        "worst_score": 0.77595,
+        "gain_vs_seed0": 0.0,
+        "gain_vs_worst": 0.00379
+      },
+      "pcb": {
+        "prompt": "a detailed green electronic printed circuit board (PCB) with IC chips, capacitors, and silver solder pads",
+        "n_candidates": 3,
+        "best_index": 2,
+        "best_name": "pcb_seed314.png",
+        "best_score": 0.78205,
+        "seed0_score": 0.74314,
+        "worst_score": 0.72667,
+        "gain_vs_seed0": 0.03891,
+        "gain_vs_worst": 0.05538
+      },
+      "robot": {
+        "prompt": "a cute stylized white and blue miniature toy robot with glossy dark visor and articulated limbs",
+        "n_candidates": 3,
+        "best_index": 2,
+        "best_name": "robot_seed314.png",
+        "best_score": 0.83808,
+        "seed0_score": 0.83283,
+        "worst_score": 0.82721,
+        "gain_vs_seed0": 0.00525,
+        "gain_vs_worst": 0.01087
+      }
+    },
+    "backbone_3way_judge": {
+      "vespa": {
+        "selected_backbone": "TRELLIS-1.2B_HybridPBR_E28",
+        "selected_score": 0.65042,
+        "margin_over_runner_up": 0.04491
+      },
+      "pcb": {
+        "selected_backbone": "TripoSG-1.5B_E24PBR",
+        "selected_score": 0.62392,
+        "margin_over_runner_up": 0.01531
+      },
+      "robot": {
+        "selected_backbone": "TripoSG-1.5B_E24PBR",
+        "selected_score": 0.58594,
+        "margin_over_runner_up": 0.08028
+      }
+    },
+    "nim120b_blind_ab_360": [
+      {
+        "object_id": "vespa",
+        "swapped": true,
+        "unblinded_winner": "e34_repaint360",
+        "score_orig": 6.8,
+        "score_rep360": 7.2,
+        "rationale": "Option A shows slightly higher edge sharpness (51.67 vs 47.13) and contrast (36.32 vs 35.89), indicating better textural definition in occluded rear/side areas. Option B has marginally better SigLIP prompt alignment (0.13576 vs 0.13124) but lower detail margin (0.08599 vs 0.09203), suggesting A preserves more fine surface detail despite slightly weaker prompt matching."
+      },
+      {
+        "object_id": "pcb",
+        "swapped": true,
+        "unblinded_winner": "baseline_single_view",
+        "score_orig": 7.6,
+        "score_rep360": 7.4,
+        "rationale": "Option B shows marginally better alignment with the rear/side PCB prompt (lower SigLIP distance), slightly higher edge definition (176.64 vs 175.7), and marginally higher contrast (36.14 vs 35.95), while detail margin is nearly identical. Differences are minimal, so both are strong, but B edges ahead on the key metrics."
+      },
+      {
+        "object_id": "robot",
+        "swapped": false,
+        "unblinded_winner": "e34_repaint360",
+        "score_orig": 7.4,
+        "score_rep360": 7.6,
+        "rationale": "Option B shows marginally higher alignment with the prompt (0.10566 vs 0.10297), better detail margin (0.07832 vs 0.07201), slightly sharper edges (15.94 vs 15.92 p90), and higher contrast (24.09 vs 23.79 std). All differences are very small, so the lead is slim."
+      }
+    ],
+    "master_figure": "results/figures/e34_bestofn_and_360_repaint_master.png",
+    "report": "docs/experiments/E34_best_of_n_and_360_repaint.md"
   }
 }

@@ -347,6 +347,8 @@ function renderFiguresGrid(data) {
   const grid = document.getElementById("figures-grid");
   if (!grid) return;
   const EXTRA_FIGS = {
+    e33_pbr_v2_cycles_agx_master: ["./assets/figures/e33_pbr_v2_cycles_agx_master.png", "E33 True 3D PBR v2 Cycles AgX Master · [0.00 Colab U] Full-Scene Winding-Invariant 3D AO + Curvature + Marigold-Normals RNM + glTF occlusionTexture (0/4→4/4), −46.4% Open Holes Sealed, 4/4 NIM 120B Wins, Honest F27 & F28"],
+    e34_bestofn_and_360_repaint_master: ["./assets/figures/e34_bestofn_and_360_repaint_master.png", "E34 Best-of-3 Judge, 3-Way Backbone Auto-Selector & 360° Repaint · [0.00 Colab U] 3/3 (100%) Oracle Backbone Match (Vespa→TRELLIS, PCB/Robot→TripoSG), Best-of-3 2D (+0.0554 PCB), 360° Repaint 3/3 Gate PASS & Front MAE 0.42–0.75/255"],
     e30_e32_v12_nvidia_nim_suite: ["./assets/figures/e30_e32_v12_nvidia_nim_suite.png", "E30–E32 Pocket3D v12 NVIDIA NIM Frontier Suite · [0.00 Colab Units · 197.60 U Preserved] E30 8/8 (100%) Blind A/B & SigLIP ρ=0.7724 (F26), E31 Local 4B Beats 7.5×–30× Cloud & 25,600× Faster Thai ASR (F25), & E32 Opt-In NIM Architecture + Secret Gate"],
     e30_blind_judge_correlation: ["./assets/figures/e30_blind_judge_correlation.png", "E30 Strict-Blind 3-Tier VLM Judge · [0.00 Colab Units · 19 Singles + 8 A/B Pairs] 8/8 (100%) Randomized A/B Alignment (seed=42), Frozen SigLIP-224 Spearman ρ=0.7724, & Honest F26 NIM Vision 503 + −0.914 pt Stricter Bias"],
     e31_local_vs_cloud_pareto: ["./assets/figures/e31_local_vs_cloud_pareto.png", "E31 Local M4 ($0 Offline) vs NVIDIA NIM Cloud Frontier Pareto · [156 NIM Calls · 0.00 Colab U] WePM-4B-WiSE25 (0.8757) beats 7.5× Cloud 30B (0.8364), WiSE45 Recolor (0.9542) beats 30× Cloud 120B (0.9299), & Local E21b Thai ASR (4.17% CER @ 0.037ms) crushes Cloud 30B (9.29% @ 948ms)"],
@@ -448,6 +450,32 @@ function renderFailures(data) {
   const lblFix = lang === "th" ? "วิธีแก้ & ผลลัพธ์" : "Resolution";
 
   const EXTRA_FAILS = [
+    {
+      id: "F28",
+      phase: "E33 · Visual Cycles AgX Catch on Smooth Curved AI Shells",
+      tone: "warn",
+      title_en: "Smooth-Shell Fragmented-UV AO/RNM Micro-Speckles Masked by Proxy Metrics (F28)",
+      title_th: "จุดละเอียดบนผิวโค้งเรียบจาก UV แตกย่อยที่ตัวเลข Proxy มองข้ามแต่ตาเปล่าจับได้ใน Cycles AgX (F28)",
+      symptom_en: "While E33 Full-Scene 3D AO + Marigold-Normals RNM cleanly boosted hard-surface electronics (PCB, Keyboard) and won 4/4 NIM 120B blind A/B, direct visual inspection of smooth curved AI shells (Vespa fairing, Umbrella canopy) caught subtle micro-speckles from fragmented xatlas micro-island tangent discontinuities and double-wall thin-shell AO.",
+      symptom_th: "แม้ E33 จะช่วยให้ PCB และ Keyboard คมและมีเงาซอกลึกขึ้นชัดเจนพร้อมชนะ NIM 120B 4/4 แต่การตรวจภาพ Cycles AgX ด้วยตาเปล่าพบจุดละเอียดจาง ๆ บนผิวโค้งเรียบของ Vespa และร่มจาก UV แตกย่อย",
+      root_cause_en: "AI marching-cubes meshes carry 33–47% inverted-winding faces under doubleSided shading and tiny xatlas UV islands whose tangent handedness flips across smooth lacquer/fabric surfaces; proxy metrics misread those speckles as higher edge sharpness.",
+      root_cause_th: "เมชจาก AI มีหน้าสามเหลี่ยมกลับทิศ 33–47% และเกาะ UV ขนาดเล็กที่แกน tangent กลับทิศบนผิวเรียบ ทำให้ตัวเลข edge p90 เข้าใจผิดว่าเป็นรายละเอียดเพิ่ม",
+      fix_en: "Solved via Winding-Invariant Double-Sided AO `max(AO_out, AO_in)`, post-bake `--inner-cap`, MedianFilter(3) spike clamping, and adaptive gating (full AO+RNM on hard-surface electronics, pure glTF occlusionTexture on smooth lacquer/fabric).",
+      fix_th: "แก้ด้วย Double-Sided AO `max(AO_out, AO_in)`, ย้าย `--inner-cap` ไปทำหลังอบ AO, กรอง spike ด้วย MedianFilter(3) และแยกเปิด Full AO+RNM เฉพาะงาน Hard-Surface",
+    },
+    {
+      id: "F27",
+      phase: "E33 · Native Blender QuadriFlow vs Voxel Quads & E24 Decimate",
+      tone: "info",
+      title_en: "Blender QuadriFlow Rejects Multi-Component / High-Genus AI Meshes (F27)",
+      title_th: "Blender QuadriFlow ปฏิเสธเมช AI แบบหลายชิ้นส่วนและมีรูพรุน (F27)",
+      symptom_en: "Native `bpy.ops.object.quadriflow_remesh` produces 100% clean quads on simple genus-0 primitives (Suzanne 481/481) yet deterministically returns `CANCELLED` on multi-part AI meshes (Vespa, PCB, Umbrella) even after Voxel Remesh manifoldization.",
+      symptom_th: "QuadriFlow ในตัว Blender ทำงานได้ 100% บนทรงเดี่ยว (Suzanne 481/481) แต่คืน `CANCELLED` บนเมช AI หลายชิ้น/มีรู (Vespa, PCB, Umbrella) แม้จะผ่าน Voxel Remesh แล้ว",
+      root_cause_en: "QuadriFlow's global cross-field solver requires a single low-genus manifold shell without tiny disconnected islands or multi-hole thin frames.",
+      root_cause_th: "ตัวคำนวณ cross-field ของ QuadriFlow ต้องการพื้นผิวเดี่ยวที่ไม่มีรูเล็กหรือหลายชิ้นแยกกัน",
+      fix_en: "Documented honestly: Blender Voxel Remesh delivers 100.0% watertight quads in 0.44–0.54s (0.22–0.51% RMS), while E24 Cycles High→Low Decimate + MikkTSpace Normal Bake remains 6–35× tighter (0.015–0.072% RMS) and preserves multi-part SAM 2.1 materials.",
+      fix_th: "บันทึกผลตรงไปตรงมา: Voxel Remesh ได้ 100.0% Quads ใน 0.44–0.54s (RMS 0.22–0.51%) ส่วน E24 Decimate+Cycles Bake ยังแม่นกว่า 6–35× และคงชิ้นส่วน SAM 2.1 ครบ",
+    },
     {
       id: "F26",
       phase: "E30 & E32 · Honest NIM Cloud Outage & Single-Frame Calibration Audit",

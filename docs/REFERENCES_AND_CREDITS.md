@@ -569,4 +569,20 @@
   howpublished = {\url{https://build.nvidia.com/}},
   note         = {OpenAI-compatible inference API (\texttt{integrate.api.nvidia.com/v1}) integrated as opt-in provider in Pocket3D v12 E30--E32 (\texttt{src/providers/nvidia\_nim.py})}
 }
+
+@article{ke2025marigoldnormals,
+  title   = {Marigold: Affordable Adaptation of Diffusion-Based Image Generators for Image Analysis (Surface Normals v1.1)},
+  author  = {Ke, Bingxin and Qu, Kevin and Wang, Tianfu and Metzger, Nando and Huang, Shengyu and Li, Bo and Obukhov, Anton and Schindler, Konrad},
+  journal = {IEEE Transactions on Pattern Analysis and Machine Intelligence (TPAMI) / CVPR 2024},
+  year    = {2025},
+  note    = {Apache-2.0 License; \texttt{prs-eth/marigold-normals-v1-1} FP16 multi-view normal extraction in Pocket3D v13.0 E33}
+}
+
+@misc{barrebrisebois2012rnm,
+  title        = {Blending in Detail: Reoriented Normal Mapping (RNM)},
+  author       = {Barr{\'e}-Brisebois, Colin and Hill, Stephen},
+  year         = {2012},
+  howpublished = {\url{https://blog.selfshadow.com/publications/blending-in-detail/}},
+  note         = {OpenGL tangent-space normal detail fusion implemented in Pocket3D v13.0 E33 (\texttt{src/mesh\_3d/pbr\_v2\_bake\_engine.py})}
+}
 ```
