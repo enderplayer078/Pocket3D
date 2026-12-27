@@ -497,10 +497,17 @@ class LiveStudioBackend:
         if (INDEX_DIR / "simready_wepm2b.npz").is_file():
             rag_indexes.append({"id": "wepm2b", "label": "WePM-2B SimReady-120 (85.3% R@5)", "size": 120})
         nim_status = self._nvidia_nim_status()
+        local_critic_ready = False
+        try:
+            from local_vlm.visual_3d_critic import is_critic_model_available
+
+            local_critic_ready = bool(MLX_PYTHON.is_file() and is_critic_model_available())
+        except Exception:
+            local_critic_ready = False
         return {
             "ok": True,
-            "version": "v13.0",
-            "milestones": "E01-E34",
+            "version": "v13.5",
+            "milestones": "E01-E36",
             "live_api": True,
             "hybrid_studio": True,
             "warm_blender_ready": self.builder.is_warm(),
@@ -512,6 +519,7 @@ class LiveStudioBackend:
             "exploded_ready": SAND3D_PYTHON.is_file(),
             "hero_fusion_ready": SAND3D_PYTHON.is_file(),
             "cloud_frontier_ready": True,
+            "local_3d_critic_available": local_critic_ready,
             "nvidia_nim": nim_status,
             "models": models,
             "mesh_engines": mesh_engines,
@@ -728,6 +736,8 @@ class LiveStudioBackend:
         has_trellis = bool(os.environ.get("POCKET3D_TRELLIS2_ENDPOINT")) or (e28_out.is_dir() and any(e28_out.glob("*.glb")))
         e29_bpt = ROOT / "results" / "e29_colab_bpt_unirig" / "bpt_outputs"
         has_bpt = bool(os.environ.get("BPT_REPO_DIR")) or (e29_bpt.is_dir() and any(e29_bpt.glob("*.glb")))
+        e35_hi = ROOT / "results" / "e35_colab_frontier" / "outputs" / "hi3dgen"
+        has_hi3dgen = bool(os.environ.get("POCKET3D_HI3DGEN_ENDPOINT")) or (e35_hi.is_dir() and any(e35_hi.glob("*.glb")))
         for item in mesh_list:
             pid = item["provider_id"]
             if pid == "partcrafter_mps_local":
@@ -739,7 +749,7 @@ class LiveStudioBackend:
             elif pid == "bpt_8k_external":
                 item["available"] = has_bpt
             elif pid == "hi3dgen_colab_remote":
-                item["available"] = bool(os.environ.get("POCKET3D_HI3DGEN_ENDPOINT"))
+                item["available"] = has_hi3dgen
             else:
                 item["available"] = has_mesh
 
@@ -749,11 +759,19 @@ class LiveStudioBackend:
             item["available"] = has_bpy
 
         nim_status = self._nvidia_nim_status()
+        local_critic_ready = False
+        try:
+            from local_vlm.visual_3d_critic import is_critic_model_available
+
+            local_critic_ready = bool(MLX_PYTHON.is_file() and is_critic_model_available())
+        except Exception:
+            local_critic_ready = False
         return {
             "ok": True,
-            "version": "v13.0",
-            "milestones": "E01-E34",
+            "version": "v13.5",
+            "milestones": "E01-E36",
             "contract_version": regs["contract_version"],
+            "local_3d_critic_available": local_critic_ready,
             "nvidia_nim": nim_status,
             "registries": {
                 "ASR": {
@@ -2938,11 +2956,74 @@ print("__VOICE_DIALOGUE__" + json.dumps(out, ensure_ascii=False))
             pass
         return info
 
-    def vlm_critique(self, *, image_rel_path: str, prompt: str = "") -> tuple[dict[str, Any], int]:
-        """POST /api/vlm-critique — E32 Opt-In NVIDIA NIM 120B render critique with F26 fallback."""
+    def _run_local_3d_critic(self, resolved: Path, rel_norm: str) -> tuple[dict[str, Any], int]:
+        """E36 100% offline Apple Silicon MLX critic via `.venvs/wepm-mlx` subprocess (zero eager GPU imports)."""
+        from local_vlm.visual_3d_critic import DEFAULT_CRITIC_MLX_DIR, is_critic_model_available
+
+        if not MLX_PYTHON.is_file() or not is_critic_model_available(DEFAULT_CRITIC_MLX_DIR):
+            return (
+                {
+                    "ok": False,
+                    "offline_safe": True,
+                    "mode": "local_wepm4b_3d_critic_mlx",
+                    "error": "Local WePM-4B-3D-Critic-MLX weights not installed on External SSD",
+                },
+                503,
+            )
+        script = ROOT / "src" / "local_vlm" / "visual_3d_critic.py"
+        pr = subprocess.run(
+            [str(MLX_PYTHON), str(script), "--image", str(resolved), "--model-dir", str(DEFAULT_CRITIC_MLX_DIR)],
+            capture_output=True,
+            text=True,
+            env=self._ssd_env(),
+            timeout=90,
+            check=False,
+        )
+        if pr.returncode != 0:
+            return (
+                {
+                    "ok": False,
+                    "offline_safe": True,
+                    "mode": "local_wepm4b_3d_critic_mlx",
+                    "error": (pr.stderr or pr.stdout or "Local 3D critic failed")[-300:],
+                },
+                503,
+            )
+        lines = [ln.strip() for ln in pr.stdout.splitlines() if ln.strip().startswith("{")]
+        data = json.loads(lines[-1]) if lines else {}
+        parsed = data.get("parsed") if isinstance(data.get("parsed"), dict) else {}
+        return (
+            {
+                "ok": bool(data.get("ok")),
+                "offline_safe": True,
+                "model": "WePM-4B-3D-Critic-MLX",
+                "mode": "local_wepm4b_3d_critic_mlx",
+                "image_rel_path": rel_norm,
+                "scores": {
+                    "geometry_silhouette": parsed.get("geometry_score"),
+                    "material_pbr_realism": parsed.get("pbr_score"),
+                    "artifact_cleanliness": parsed.get("cleanliness_score"),
+                    "overall_quality": parsed.get("overall_score"),
+                },
+                "defect_class": parsed.get("defect_class"),
+                "repair_action": parsed.get("repair_action"),
+                "critique": parsed.get("verdict", ""),
+                "closed_loop_repair": data.get("closed_loop_repair", {}),
+                "latency_ms": data.get("latency_ms"),
+                "peak_memory_gib": data.get("peak_memory_gib"),
+            },
+            200 if data.get("ok") else 503,
+        )
+
+    def vlm_critique(self, *, image_rel_path: str, prompt: str = "", mode: str = "nim") -> tuple[dict[str, Any], int]:
+        """POST /api/vlm-critique — E32 Opt-In NVIDIA NIM 120B or E36 Offline Local WePM-4B-3D-Critic MLX."""
         resolved, rel_norm, path_err = self._resolve_critique_image_path(image_rel_path)
         if path_err or resolved is None or rel_norm is None:
             return {"ok": False, "error": path_err or "Invalid image_rel_path"}, 400
+
+        req_mode = str(mode or "nim").strip().lower()
+        if req_mode == "local":
+            return self._run_local_3d_critic(resolved, rel_norm)
 
         from providers.nvidia_nim import (
             DEFAULT_VL_JUDGE_MODEL,
@@ -2953,6 +3034,8 @@ print("__VOICE_DIALOGUE__" + json.dumps(out, ensure_ascii=False))
         )
 
         if not is_available():
+            if req_mode == "auto":
+                return self._run_local_3d_critic(resolved, rel_norm)
             return (
                 {
                     "ok": False,

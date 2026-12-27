@@ -298,6 +298,7 @@ class Pocket3DHandler(http.server.SimpleHTTPRequestHandler):
                 res, status = self.backend.vlm_critique(
                     image_rel_path=str(body.get("image_rel_path", "")),
                     prompt=str(body.get("prompt", "")),
+                    mode=str(body.get("mode", "nim")),
                 )
                 self._send_json(res, status=status)
                 return

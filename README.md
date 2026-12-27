@@ -4,7 +4,7 @@
 College of Computing, Khon Kaen University · Semester 2, 2026  
 Instructor: Dr. Teerapong Panboonyuen (P'Kao)
 
-[![Live Showcase](https://img.shields.io/badge/Live_3D_Showcase-GitHub_Pages_(v13.0)-0f766e?style=flat-square)](https://enderplayer078.github.io/Pocket3D/) [![Milestones](https://img.shields.io/badge/Experiments-E01%E2%80%93E34_Verified-0369a1?style=flat-square)](results/metrics.json) [![Local AI](https://img.shields.io/badge/Runtime-Local_M4_%2B_Opt--In_NIM_(0_U_v12–v13.0)-111827?style=flat-square)](#live-studio-quickstart-http1270018765) [![Slides](https://img.shields.io/badge/Interactive_Deck-EN%2FTH_19_Slides-4338ca?style=flat-square)](docs/presentation/POCKET3D_V11_DECK.html)
+[![Live Showcase](https://img.shields.io/badge/Live_3D_Showcase-GitHub_Pages_(v13.5)-0f766e?style=flat-square)](https://enderplayer078.github.io/Pocket3D/) [![Milestones](https://img.shields.io/badge/Experiments-E01%E2%80%93E36_Verified-0369a1?style=flat-square)](results/metrics.json) [![Local AI](https://img.shields.io/badge/Runtime-Local_M4_%2B_Colab_Frontier_%2B_Offline_Critic-111827?style=flat-square)](#live-studio-quickstart-http1270018765) [![Slides](https://img.shields.io/badge/Interactive_Deck-EN%2FTH_19_Slides-4338ca?style=flat-square)](docs/presentation/POCKET3D_V11_DECK.html)
 
 > **Live Interactive 3D Showcase & Research Ledger:** https://enderplayer078.github.io/Pocket3D/  
 > **Interactive Bilingual Presentation Deck (19 Slides, Zero-CDN, EN/TH):** [docs/presentation/POCKET3D_V11_DECK.html](docs/presentation/POCKET3D_V11_DECK.html)  
@@ -39,14 +39,14 @@ Instructor: Dr. Teerapong Panboonyuen (P'Kao)
 - **Plug-and-Play Contract Registries (`POCKET3D_{ASR,TTS,MESH3D,RIG,SCENE}_PROVIDER`):** [src/contracts/](src/contracts/)
 - **Opt-In Cloud Provider Adapter (`NVIDIA_API_KEY` via `.env`, 100% Offline-Safe):** [src/providers/nvidia_nim.py](src/providers/nvidia_nim.py)
 - **Full Academic Citations & Open-Source Licenses:** [docs/REFERENCES_AND_CREDITS.md](docs/REFERENCES_AND_CREDITS.md)
-- **Single Source of Truth Metrics (`E01–E34`):** [results/metrics.json](results/metrics.json)
+- **Single Source of Truth Metrics (`E01–E36`):** [results/metrics.json](results/metrics.json)
 - **Architecture & Guardrails:** [ARCHITECTURE.md](ARCHITECTURE.md)
 
 ---
 
-## Full Experiment Progression (`E01 → E34`)
+## Full Experiment Progression (`E01 → E36`)
 
-> **Scientific Honesty Principle:** *"A failed run is still a result. Show it."* Every experiment below includes real Blender Cycles renders and honest failure forensics (`F01–F26`), including negative results and real catches in `E09` (`F13`), `E11` (`F15`), `E15` (`F18`), `E19` (`F19`), `E20` (`F20`), `E21` (`F21`), `E23` (`F22` `PartCrafter`), `E24` (`F23` `TreeMeshGPT`), `E28–E29` (`F24` Colab capacity & Py3.13 shims), `E31` (`F25` `Nemotron-3-Nano-Omni-30B` English-only acoustic bias & Thai 1,536-token exhaustion), and `E30` (`F26` hosted NIM `image_url` HTTP 503 safety-screening outage & `-0.914` pt stricter single-frame bias).
+> **Scientific Honesty Principle:** *"A failed run is still a result. Show it."* Every experiment below includes real Blender Cycles renders and honest failure forensics (`F01–F29`), including negative results and real catches in `E09` (`F13`), `E11` (`F15`), `E15` (`F18`), `E19` (`F19`), `E20` (`F20`), `E21` (`F21`), `E23` (`F22` `PartCrafter`), `E24` (`F23` `TreeMeshGPT`), `E28–E29` (`F24` Colab capacity & Py3.13 shims), `E31` (`F25` `Omni-30B` Thai fail), `E30` (`F26` NIM `image_url` HTTP 503), `E33` (`F27` `QuadriFlow` vs Voxel/Decimate & `F28` smooth-shell AO micro-speckles), and `E36` (`F29` unseen monochrome-hero albedo shift on `WePM-4B-3D-Critic`).
 
 | Exp | Milestone | Key Models / Method | Verified Result (Real Visual QA) | Report |
 | :--- | :--- | :--- | :--- | :--- |
@@ -84,12 +84,16 @@ Instructor: Dr. Teerapong Panboonyuen (P'Kao)
 | **E32** | **Opt-In NIM Hybrid Studio & Security Gate** 🏆 | `src/providers/nvidia_nim.py` + `GET /api/providers` + `POST /api/vlm-critique` + `pre_publish_audit.py` (`0.00 U`) | **`100%` offline core** (`197.60 U` preserved) + opt-in `120B AI Critique (NIM)` with `F26` fallback, path-traversal `400` guard, static-host safety & automated NVIDIA API key blocker | [E32](docs/experiments/E32_optin_nvidia_nim_studio.md) |
 | **E33** | **True 3D PBR v2 (`occlusionTexture` + Marigold-Normals RNM + QuadriFlow)** 🏆 | Full-Scene Winding-Invariant 3D AO + 3D Dihedral Curvature + `marigold-normals-v1-1` MPS + Inner-Cap + `QuadriFlow` (`0.00 U`) | **glTF `occlusionTexture` `0/4 → 4/4` (`14/14` parts)**, **`4/4` PBR Gate PASS**, **`-46.4%`** open boundaries sealed (`99.2K→53.2K`), **`4/4` NIM 120B Blind A/B wins**, honest **`F27`** (`QuadriFlow` vs `100%` Voxel Quads / `E24`) & **`F28`** (smooth-shell UV micro-speckles) | [E33](docs/experiments/E33_pbr_v2_ao_curvature_quad.md) |
 | **E34** | **Best-of-3 Judge, 3-Way Backbone Auto-Selector & 360° Repaint** 🏆 | `best_of_n_judge.py` (`Z-Image` N=3 + `Hunyuan3D`/`TripoSG`/`TRELLIS`) + `mv_repaint_360.py` CIELAB-Anchored (`0.00 U`) | **3-Way Backbone Judge `3/3 (100%)` Oracle Match** (`Vespa→TRELLIS`, `PCB/Robot→TripoSG`), Best-of-3 2D up to **`+0.0554`** lift, **360° Repaint `3/3` Gate PASS**, Front preserved (`MAE 0.42–0.75/255`), **`2/3` NIM 120B Rear/Side wins** | [E34](docs/experiments/E34_best_of_n_and_360_repaint.md) |
+| **E35** | **Colab Pro `Hi3DGen` & Official `PartCrafter-1024` (`F22` Ablation)** 🏆 | MIT `Stable-X/trellis-normal-v0-1` + `StableNormal_turbo` + MIT `wgsxm/PartCrafter` `1024`-tok/`50`-step (`1.26 U` on T4) | **`Hi3DGen` `4/4` Gate PASS** (`352K–1.22M` faces, untextured clay `Vespa 0.1631` beats textured local `0.1569`, razor-sharp PCB/Box relief); **`PartCrafter-1024` `3/3` Gate PASS** — **resolved `F22` on `Vespa`** (`4/4` watertight parts, `dom_slot=74.52%`) while candidly logging `F22` persistence on `Robot` (`96.89%`) & OOD `PCB` | [E35](docs/experiments/E35_colab_frontier_hi3dgen_and_partcrafter1024.md) |
+| **E36** | **`WePM-4B-3D-Critic` Multimodal Vision LoRA + WiSE-FT (`F29`)** 🏆 | `tencent/WePocketModel1.0-4B` `rsLoRA r=16` 4-bit NF4 QLoRA + Frozen `336px` Vision Cache (`0.87 U` T4) → Local M4 MLX (`3.91 GiB`, `$0` Offline) | Zero-leakage eval (`40` renders / `7` unseen objects): **Eval Loss `-78.44%` (`1.3047→0.2813`)**, **`WiSE75` Pearson `r: -0.147→+0.725`**, **Spearman `ρ: 0.050→0.501` (`10×`)**, **MAE `2.257→1.698` (`-24.8%`)**, **`19/19 (100%)` defect recall** (`F13` `0/5→5/5`), beats pure `SFT100`, wired into `/api/vlm-critique` (`mode=local`); honest **`F29`** monochrome-hero shift | [E36](docs/experiments/E36_wepm4b_3d_visual_critic_closed_loop.md) |
 
 ---
 
-## Visual Proof Highlights (`Local M4 16 GB` + `2.40`-Unit Colab Frontier + `0.00`-Unit NVIDIA NIM)
+## Visual Proof Highlights (`Local M4 16 GB` + `4.53`-Unit Colab Frontier + `0.00`-Unit NVIDIA NIM)
 
-### 000. Pocket3D v13.0 Local 3D Quality Frontier (`E33–E34`, `0.00` Colab Units): True 3D PBR v2 (`occlusionTexture 4/4`), 3-Way Backbone Auto-Judge (`3/3` Oracle) & 360° Multi-View Repaint
+### 000. Pocket3D v13.5 3D Quality Frontier & Offline Visual Critic (`E33–E36`): True 3D PBR v2 (`occlusionTexture 4/4`), 3-Way Backbone Judge (`3/3`), `Hi3DGen` / `PartCrafter-1024` & `WePM-4B-3D-Critic` (`WiSE75`, `r=0.725`, `100%` Defect Recall)
+![E36 WePM-4B-3D-Critic Multimodal Vision LoRA + WiSE-FT Suite](results/figures/e36_critic_ablation_suite.png)
+![E35 Colab Pro Hi3DGen Normal Bridging and PartCrafter-1024 F22 Ablation](results/figures/e35_hi3dgen_partcrafter1024_cycles_agx.png)
 ![E33 True 3D PBR v2 Cycles AgX Master Sheet](results/figures/e33_pbr_v2_cycles_agx_master.png)
 ![E34 Best-of-3 Judge, 3-Way Backbone Auto-Selector and 360 Repaint](results/figures/e34_bestofn_and_360_repaint_master.png)
 

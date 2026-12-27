@@ -2607,9 +2607,9 @@ export function initLiveStudio(getLang, openLightbox, onModeChange = null) {
     offlineBanner.style.borderColor = "rgba(15,118,110,0.28)";
     offlineBanner.innerHTML = th
       ? `<span class="tag tag-teal">STATIC SHOWCASE</span>
-        <span>หน้าเว็บสาธารณะ (GitHub Pages · ออฟไลน์ 100%) — หมุนชม 30 โมเดลจริงจาก <strong>Pocket3D v13.0 (E01–E34)</strong> รวมผลงาน E28–E29 Cloud Frontier, E30–E32 NVIDIA NIM และ E33–E34 3D Quality Frontier (0.00 U)! รัน <code>python3 web/serve.py</code> บน M4 เพื่อปลดล็อก Live Studio v13.0 &amp; ปุ่ม 120B Critique (เสริม)</span>`
+        <span>หน้าเว็บสาธารณะ (GitHub Pages · ออฟไลน์ 100%) — หมุนชม 30 โมเดลจริงจาก <strong>Pocket3D v13.5 (E01–E36)</strong> รวม E33–E34 3D Quality Frontier, E35 Hi3DGen/PartCrafter-1024 และ E36 WePM-4B-3D-Critic! รัน <code>python3 web/serve.py</code> บน M4 เพื่อปลดล็อก Live Studio v13.5 &amp; Offline 3D Critic</span>`
       : `<span class="tag tag-teal">STATIC SHOWCASE</span>
-        <span>Interactive 3D Project Page (GitHub Pages · 100% Offline-Safe) — Orbit 30 verified <strong>Pocket3D v13.0 (E01–E34)</strong> models (incl. E28–E29 Cloud Frontier, E30–E32 NVIDIA NIM &amp; E33–E34 3D Quality Frontier at 0.00 Colab U). Run <code>python3 web/serve.py</code> on M4 for Live Studio v13.0 &amp; opt-in 120B AI Critique.</span>`;
+        <span>Interactive 3D Project Page (GitHub Pages · 100% Offline-Safe) — Orbit 30 verified <strong>Pocket3D v13.5 (E01–E36)</strong> models (incl. E33–E34 Local Quality Frontier, E35 Hi3DGen/PartCrafter-1024 &amp; E36 WePM-4B-3D-Critic). Run <code>python3 web/serve.py</code> on M4 for Live Studio v13.5 &amp; Offline 3D Critic.</span>`;
   }
 
   async function bootStaticShowcase() {
